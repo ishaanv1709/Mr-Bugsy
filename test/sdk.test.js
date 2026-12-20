@@ -43,7 +43,12 @@ test('official MCP client connects, validates inputs, and receives structured re
     assert.equal(review.structuredContent.launchPlan.boundaries[0].resource,'invoice');
     assert.equal(review.structuredContent.launchPlan.activation[1].steps.length,3);
     assert.equal(review.structuredContent.coverage.files.analyzed,2);
-    const security=await client.callTool({name:'review_security',arguments:{source_type:'folder',source:resolve('examples/demo-app'),description:'AI invoicing SaaS'}});
+    const security=await client.callTool({name:'review_security',arguments:{control_examples:[{id:'payment-confirmation',expected:1,actual:2}],control_checks:{'reset-lifecycle':'failed','record-ownership':'passed'},source_type:'folder',source:resolve('examples/demo-app'),description:'AI invoicing SaaS'}});
+    const plan=security.structuredContent.launchControls
+    assert.deepEqual(plan.items.find(x=>x.id==='payment-confirmation').mismatches,[1])
+    assert.ok(plan.reviewFirst.includes('reset-lifecycle'))
+    assert.ok(plan.reviewFirst.includes('record-ownership'))
+    assert.equal(plan.items.find(x=>x.id==='record-ownership').status,'review related evidence')
     assert.equal(security.structuredContent.owaspMatrix.length,4);
     assert.equal(security.structuredContent.owaspMatrix.flatMap(matrix=>matrix.categories).length,40);
     assert.ok(security.structuredContent.findings.some(f=>f.id==='unscoped-record-read'));

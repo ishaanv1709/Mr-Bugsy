@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.13.1
+
+Add 60 launch controls, evidence links, suggested fixes and synthetic outcome comparisons to review_security. Keep caller reports separate from related signals and mismatches.
+
 ## 0.13.0
 
 Recover shipping settings from approved synthetic quotes through prepare_repair or the CLI. Ask a distinguishing question, run a separate validator and try both decisions in the browser. The Node 24 showcase now covers five workflows.
