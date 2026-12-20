@@ -16,6 +16,27 @@ body:
         - Automated evaluation
     validations:
       required: true
+  - type: dropdown
+    id: attempt
+    attributes:
+      label: Which attempt are you reporting?
+      options:
+        - First attempt without another person helping
+        - First attempt with help
+        - Repeat visit or automated check
+    validations:
+      required: true
+  - type: dropdown
+    id: five_minutes
+    attributes:
+      label: Did you confirm a useful recommendation in your own code within five minutes including setup?
+      options:
+        - "Yes, I checked the cited evidence"
+        - "No, I needed more time"
+        - "No, I could not verify anything useful"
+        - "I ran the sample or did not time the attempt"
+    validations:
+      required: true
   - type: input
     attributes:
       label: Release, operating system, Node version and client
@@ -51,4 +72,4 @@ body:
     attributes:
       label: Optional consent
       options:
-        - label: Include my anonymous outcome in aggregate trial results.
+        - label: Include my de-identified outcome in aggregate trial results.
