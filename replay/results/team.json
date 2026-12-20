@@ -4,175 +4,175 @@
       "id": "ownership:invoice",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "approval:send_invoice",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Invoice totals",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Payment reconciliation",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Invoice ownership",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Usage metering",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Tool permissions",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Scoped retrieval",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Payment must never exceed invoice total",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "journey:Freelancer",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "journey:Agency",
       "critical": false,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "accessibility:Freelancer",
       "critical": false,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "accessibility:Agency",
       "critical": false,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "delivery",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:payment",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:job",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:email",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:onboarding",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:database",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:integration",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:ai",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:partial",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Invitation expiry",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Membership and roles",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Document ownership",
       "critical": true,
       "status": "passed",
-      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
       "reference": "expanded.mjs"
     }
   ],
@@ -182,182 +182,182 @@
     "verify": [],
     "improve": [],
     "scope": "Applies only to supplied fixtures and evidence. A model result never establishes production readiness.",
-    "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+    "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
     "tests": [
       {
         "id": "ownership:invoice",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "approval:send_invoice",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Invoice totals",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Payment reconciliation",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Invoice ownership",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Invitation expiry",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Membership and roles",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Document ownership",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Usage metering",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Tool permissions",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Scoped retrieval",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "rule:Payment must never exceed invoice total",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "journey:Freelancer",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "journey:Agency",
         "status": "passed",
         "critical": false,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "accessibility:Freelancer",
         "status": "passed",
         "critical": false,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "accessibility:Agency",
         "status": "passed",
         "critical": false,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:payment",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:job",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:email",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:onboarding",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:database",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:integration",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:ai",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "recovery:partial",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       },
       {
         "id": "delivery",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
       }
     ],
     "unbound": [],

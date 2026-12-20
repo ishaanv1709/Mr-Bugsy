@@ -1,7 +1,7 @@
 {
   "delta": {
-    "beforeId": "efb4eac0-5ec4-4514-af13-6440f05f48f9",
-    "afterId": "25a1023f-ae01-488e-8fa1-be9aa2ae735a",
+    "beforeId": "ac2a9f55-f95a-446f-970b-9608a1d9ebe1",
+    "afterId": "50154178-bcd6-40b6-8334-0dc245bd2178",
     "changes": {
       "severity": {
         "escalated": [],
@@ -155,8 +155,8 @@
     "scope": "Resolved means a signal disappeared at comparable coverage. Moved candidates and reduced coverage require follow-up. Changed test results are caller-supplied."
   },
   "final": {
-    "beforeId": "25a1023f-ae01-488e-8fa1-be9aa2ae735a",
-    "afterId": "a4f5d93b-b20c-4237-bfa5-b2eaf995bfa7",
+    "beforeId": "50154178-bcd6-40b6-8334-0dc245bd2178",
+    "afterId": "442a0f1c-d372-48f1-88f5-9732d5744dde",
     "changes": {
       "severity": {
         "escalated": [],
@@ -281,10 +281,10 @@
   "history": {
     "entries": [
       {
-        "id": "337ef5bf-f8e9-45ad-bcde-642019c254d3",
-        "recordedAt": "2026-12-20T15:12:00.459Z",
+        "id": "c0ad71c3-6a95-4494-95f6-385cac19b34f",
+        "recordedAt": "2026-12-20T15:14:38.474Z",
         "label": "team",
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "verdict": "Supplied checks passed",
         "blockers": 0,
         "verification": 0,
@@ -292,10 +292,10 @@
         "checks": 25
       },
       {
-        "id": "5572a07b-3a9d-444d-9333-20c353be5965",
-        "recordedAt": "2026-12-20T15:11:57.527Z",
+        "id": "0272274a-4c8e-41ab-bac2-08ed137e6d33",
+        "recordedAt": "2026-12-20T15:14:35.384Z",
         "label": "agent",
-        "revision": "e8cf4294c409f5ab914a2c7d6abcf757482a840d46c0b8be0a7551a2d40d4bb0",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
         "verdict": "Verification required",
         "blockers": 0,
         "verification": 4,
@@ -303,10 +303,10 @@
         "checks": 25
       },
       {
-        "id": "ab83b005-5a6e-4378-91d5-e4bdf96d95e7",
-        "recordedAt": "2026-12-20T15:11:54.586Z",
+        "id": "7f417457-02f6-4d16-887b-abc982870fc7",
+        "recordedAt": "2026-12-20T15:14:32.394Z",
         "label": "before",
-        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+        "revision": "10288ec69602c3f74c09e5e15f331a07618a75437d95b7ad4628f5f89e54d83e",
         "verdict": "Release blocked",
         "blockers": 14,
         "verification": 1,
@@ -315,8 +315,8 @@
       }
     ],
     "comparison": {
-      "beforeId": "5572a07b-3a9d-444d-9333-20c353be5965",
-      "afterId": "337ef5bf-f8e9-45ad-bcde-642019c254d3",
+      "beforeId": "0272274a-4c8e-41ab-bac2-08ed137e6d33",
+      "afterId": "c0ad71c3-6a95-4494-95f6-385cac19b34f",
       "changes": {
         "severity": {
           "escalated": [],
@@ -428,179 +428,179 @@
         "id": "ownership:invoice",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "approval:send_invoice",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Invoice totals",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Payment reconciliation",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Invoice ownership",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Invitation expiry",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Membership and roles",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Document ownership",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Usage metering",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Tool permissions",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Scoped retrieval",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "rule:Payment must never exceed invoice total",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "journey:Freelancer",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "journey:Agency",
         "status": "passed",
         "critical": false,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "accessibility:Freelancer",
         "status": "passed",
         "critical": false,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "accessibility:Agency",
         "status": "passed",
         "critical": false,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:payment",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:job",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:email",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:onboarding",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:database",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:integration",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:ai",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "recovery:partial",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       },
       {
         "id": "delivery",
         "status": "passed",
         "critical": true,
-        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
         "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
       }
     ],
     "provenance": "Caller-supplied results. SHA-256 identifies the reference string only. Artifact contents and execution are not independently verified.",
-    "report": "# Mr Bugsy release review\n\nSupplied checks passed\n\nRevision 3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5\n\n25 of 25 checks reported passing for this sampled revision.\nCaller-supplied evidence. Stored reference hashes cannot verify artifact contents or execution.\n0 blockers and 0 items requiring verification.\n5 files sampled.\n\n0 severity increases, 0 decreases.\n0 test regressions, 0 missing test results.\n0 findings without comparable coverage.\n\nResults apply to the sampled revision. Review evidence locally before shipping."
+    "report": "# Mr Bugsy release review\n\nSupplied checks passed\n\nRevision 9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1\n\n25 of 25 checks reported passing for this sampled revision.\nCaller-supplied evidence. Stored reference hashes cannot verify artifact contents or execution.\n0 blockers and 0 items requiring verification.\n5 files sampled.\n\n0 severity increases, 0 decreases.\n0 test regressions, 0 missing test results.\n0 findings without comparable coverage.\n\nResults apply to the sampled revision. Review evidence locally before shipping."
   }
 }
