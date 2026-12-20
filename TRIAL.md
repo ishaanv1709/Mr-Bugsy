@@ -52,3 +52,5 @@ claude mcp remove --scope user saas-audit-mcp
 ## How we count results
 
 Count one consenting first attempt per independent founder reviewing their own project. Include failed installs in the denominator. Keep automated checks, repeated attempts, sample runs, assisted sessions and team estimates separate. The initial target is four of five founders confirming a useful result without help within five minutes. Track corrections, accepted recommendations, implemented changes and repeat use separately. A small volunteer sample cannot estimate overall detection accuracy.
+
+The [trial intake workflow](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/trials.yml) refreshes a count of consenting self-reports when issues change. It counts the earliest eligible submission per GitHub account. The repository owner, sample runs, automated evaluations and repeat visits are excluded. A person must still review the evidence before drawing conclusions.

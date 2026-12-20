@@ -1,0 +1,31 @@
+name: Founder trial intake
+on:
+  workflow_dispatch:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, transferred]
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/trials.yml
+      - .github/trials.mjs
+      - .github/trials.test.mjs
+      - .github/ISSUE_TEMPLATE/trial.yml
+permissions:
+  contents: read
+  issues: read
+concurrency:
+  group: trial-intake
+  cancel-in-progress: true
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test .github/trials.test.mjs
+      - name: Count consented outcomes without printing issue text
+        run: node .github/trials.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
