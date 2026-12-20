@@ -1,0 +1,852 @@
+[
+  {
+    "id": "S01",
+    "label": "letter_rate",
+    "when": {
+      "parcel": [
+        "envelope"
+      ],
+      "weight_g": [
+        1,
+        100
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ],
+      "zone": [
+        "metro",
+        "regional",
+        "rural"
+      ]
+    }
+  },
+  {
+    "id": "S02",
+    "label": "metro_courier",
+    "when": {
+      "zone": [
+        "metro"
+      ],
+      "service": [
+        "express",
+        "overnight"
+      ],
+      "distance_km": [
+        0,
+        40
+      ],
+      "weight_g": [
+        1,
+        5000
+      ]
+    }
+  },
+  {
+    "id": "S03",
+    "label": "freight_quote",
+    "when": {
+      "parcel": [
+        "box",
+        "crate"
+      ],
+      "weight_g": [
+        20001,
+        30000
+      ],
+      "zone": [
+        "regional",
+        "rural",
+        "island",
+        "cross_border"
+      ],
+      "account": [
+        "merchant",
+        "enterprise"
+      ]
+    }
+  },
+  {
+    "id": "S04",
+    "label": "coolant_pack",
+    "when": {
+      "parcel": [
+        "cooler"
+      ],
+      "service": [
+        "express",
+        "overnight"
+      ],
+      "weight_g": [
+        800,
+        16000
+      ],
+      "weekend": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "S05",
+    "label": "long_route",
+    "when": {
+      "zone": [
+        "regional",
+        "rural",
+        "island"
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ],
+      "distance_km": [
+        1201,
+        4700
+      ],
+      "account": [
+        "member",
+        "merchant",
+        "enterprise"
+      ]
+    }
+  },
+  {
+    "id": "S06",
+    "label": "customs_form",
+    "when": {
+      "zone": [
+        "cross_border"
+      ],
+      "value_cents": [
+        2000,
+        250000
+      ],
+      "parcel": [
+        "box",
+        "tube",
+        "crate",
+        "cooler"
+      ]
+    }
+  },
+  {
+    "id": "S07",
+    "label": "vip_pickup",
+    "when": {
+      "account": [
+        "enterprise"
+      ],
+      "zone": [
+        "metro",
+        "regional"
+      ],
+      "weight_g": [
+        1,
+        15000
+      ],
+      "weekend": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "S08",
+    "label": "island_barge",
+    "when": {
+      "zone": [
+        "island"
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ],
+      "parcel": [
+        "box",
+        "crate",
+        "cooler"
+      ],
+      "distance_km": [
+        100,
+        3000
+      ]
+    }
+  },
+  {
+    "id": "S09",
+    "label": "tube_sort",
+    "when": {
+      "parcel": [
+        "tube"
+      ],
+      "weight_g": [
+        250,
+        4000
+      ],
+      "service": [
+        "economy",
+        "standard",
+        "express"
+      ],
+      "signature": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "S10",
+    "label": "weekend_rush",
+    "when": {
+      "weekend": [
+        true
+      ],
+      "service": [
+        "express",
+        "overnight"
+      ],
+      "zone": [
+        "metro",
+        "regional",
+        "rural"
+      ],
+      "value_cents": [
+        5000,
+        120000
+      ]
+    }
+  },
+  {
+    "id": "S11",
+    "label": "secure_handoff",
+    "when": {
+      "signature": [
+        true
+      ],
+      "value_cents": [
+        50000,
+        250000
+      ],
+      "account": [
+        "guest",
+        "member",
+        "merchant"
+      ],
+      "parcel": [
+        "envelope",
+        "box",
+        "crate"
+      ]
+    }
+  },
+  {
+    "id": "S12",
+    "label": "bulk_lane",
+    "when": {
+      "account": [
+        "merchant",
+        "enterprise"
+      ],
+      "weight_g": [
+        5000,
+        18000
+      ],
+      "distance_km": [
+        51,
+        999
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ]
+    }
+  },
+  {
+    "id": "S13",
+    "label": "fragile_scan",
+    "when": {
+      "parcel": [
+        "box",
+        "cooler"
+      ],
+      "service": [
+        "standard",
+        "express"
+      ],
+      "value_cents": [
+        15000,
+        84999
+      ],
+      "signature": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "S14",
+    "label": "remote_fuel",
+    "when": {
+      "zone": [
+        "rural",
+        "island"
+      ],
+      "distance_km": [
+        800,
+        6000
+      ],
+      "weight_g": [
+        3001,
+        30000
+      ]
+    }
+  },
+  {
+    "id": "S15",
+    "label": "free_standard",
+    "when": {
+      "account": [
+        "member",
+        "merchant"
+      ],
+      "service": [
+        "standard"
+      ],
+      "value_cents": [
+        7500,
+        49999
+      ],
+      "zone": [
+        "metro",
+        "regional",
+        "rural"
+      ]
+    }
+  },
+  {
+    "id": "S16",
+    "label": "express_credit",
+    "when": {
+      "service": [
+        "express"
+      ],
+      "account": [
+        "merchant",
+        "enterprise"
+      ],
+      "distance_km": [
+        0,
+        300
+      ],
+      "weight_g": [
+        1,
+        2500
+      ]
+    }
+  },
+  {
+    "id": "S17",
+    "label": "locker_drop",
+    "when": {
+      "parcel": [
+        "envelope",
+        "box"
+      ],
+      "signature": [
+        false
+      ],
+      "weight_g": [
+        1,
+        2000
+      ],
+      "zone": [
+        "metro",
+        "regional"
+      ]
+    }
+  },
+  {
+    "id": "S18",
+    "label": "cargo_screen",
+    "when": {
+      "parcel": [
+        "tube",
+        "crate"
+      ],
+      "zone": [
+        "island",
+        "cross_border"
+      ],
+      "value_cents": [
+        30000,
+        250000
+      ],
+      "service": [
+        "standard",
+        "express"
+      ]
+    }
+  },
+  {
+    "id": "S19",
+    "label": "manifest_check",
+    "when": {
+      "account": [
+        "merchant",
+        "enterprise"
+      ],
+      "zone": [
+        "cross_border"
+      ],
+      "weight_g": [
+        100,
+        22000
+      ],
+      "signature": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "S20",
+    "label": "urban_window",
+    "when": {
+      "zone": [
+        "metro"
+      ],
+      "weekend": [
+        true
+      ],
+      "distance_km": [
+        10,
+        15
+      ],
+      "service": [
+        "standard",
+        "express"
+      ]
+    }
+  },
+  {
+    "id": "S21",
+    "label": "starter_coupon",
+    "when": {
+      "account": [
+        "guest"
+      ],
+      "value_cents": [
+        2500,
+        3999
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ],
+      "parcel": [
+        "envelope",
+        "box"
+      ]
+    }
+  },
+  {
+    "id": "S22",
+    "label": "crate_lift",
+    "when": {
+      "parcel": [
+        "crate"
+      ],
+      "weight_g": [
+        12000,
+        30000
+      ],
+      "zone": [
+        "metro",
+        "regional",
+        "rural"
+      ],
+      "weekend": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "S23",
+    "label": "priority_sort",
+    "when": {
+      "service": [
+        "express",
+        "overnight"
+      ],
+      "account": [
+        "member",
+        "enterprise"
+      ],
+      "weight_g": [
+        1001,
+        6000
+      ],
+      "signature": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "S24",
+    "label": "regional_relay",
+    "when": {
+      "zone": [
+        "regional"
+      ],
+      "distance_km": [
+        150,
+        700
+      ],
+      "parcel": [
+        "box",
+        "tube",
+        "cooler"
+      ],
+      "weight_g": [
+        1,
+        8000
+      ]
+    }
+  },
+  {
+    "id": "S25",
+    "label": "micro_parcel",
+    "when": {
+      "weight_g": [
+        1,
+        50
+      ],
+      "parcel": [
+        "envelope",
+        "box"
+      ],
+      "account": [
+        "guest",
+        "member",
+        "merchant"
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ]
+    }
+  },
+  {
+    "id": "S26",
+    "label": "insurance_step",
+    "when": {
+      "value_cents": [
+        49900,
+        50099
+      ],
+      "signature": [
+        false
+      ],
+      "zone": [
+        "regional",
+        "rural",
+        "island",
+        "cross_border"
+      ]
+    }
+  },
+  {
+    "id": "S27",
+    "label": "night_dispatch",
+    "when": {
+      "service": [
+        "overnight"
+      ],
+      "zone": [
+        "metro",
+        "regional"
+      ],
+      "weekend": [
+        false
+      ],
+      "weight_g": [
+        1,
+        7000
+      ]
+    }
+  },
+  {
+    "id": "S28",
+    "label": "fleet_discount",
+    "when": {
+      "account": [
+        "enterprise"
+      ],
+      "distance_km": [
+        500,
+        2500
+      ],
+      "parcel": [
+        "box",
+        "crate"
+      ],
+      "service": [
+        "standard",
+        "express"
+      ]
+    }
+  },
+  {
+    "id": "S29",
+    "label": "chilled_relay",
+    "when": {
+      "parcel": [
+        "cooler"
+      ],
+      "zone": [
+        "regional",
+        "rural"
+      ],
+      "distance_km": [
+        200,
+        550
+      ],
+      "weight_g": [
+        500,
+        9999
+      ]
+    }
+  },
+  {
+    "id": "S30",
+    "label": "preclearance",
+    "when": {
+      "zone": [
+        "cross_border"
+      ],
+      "value_cents": [
+        80000,
+        250000
+      ],
+      "account": [
+        "merchant",
+        "enterprise"
+      ],
+      "service": [
+        "express",
+        "overnight"
+      ]
+    }
+  },
+  {
+    "id": "S31",
+    "label": "oversize_tube",
+    "when": {
+      "parcel": [
+        "tube"
+      ],
+      "weight_g": [
+        4001,
+        12000
+      ],
+      "distance_km": [
+        251,
+        1800
+      ]
+    }
+  },
+  {
+    "id": "S32",
+    "label": "distance_review",
+    "when": {
+      "distance_km": [
+        995,
+        1005
+      ],
+      "service": [
+        "economy",
+        "standard",
+        "express"
+      ],
+      "account": [
+        "member",
+        "merchant"
+      ],
+      "weekend": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "S33",
+    "label": "local_return",
+    "when": {
+      "zone": [
+        "metro",
+        "regional"
+      ],
+      "distance_km": [
+        0,
+        99
+      ],
+      "parcel": [
+        "envelope",
+        "box",
+        "tube"
+      ],
+      "signature": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "S34",
+    "label": "light_export",
+    "when": {
+      "zone": [
+        "cross_border"
+      ],
+      "weight_g": [
+        1,
+        499
+      ],
+      "parcel": [
+        "envelope",
+        "tube"
+      ],
+      "value_cents": [
+        1,
+        20000
+      ]
+    }
+  },
+  {
+    "id": "S35",
+    "label": "pallet_band",
+    "when": {
+      "parcel": [
+        "crate"
+      ],
+      "weight_g": [
+        19950,
+        20050
+      ],
+      "account": [
+        "merchant",
+        "enterprise"
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ]
+    }
+  },
+  {
+    "id": "S36",
+    "label": "member_upgrade",
+    "when": {
+      "account": [
+        "member"
+      ],
+      "value_cents": [
+        10000,
+        30000
+      ],
+      "service": [
+        "standard",
+        "express"
+      ],
+      "weekend": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "S37",
+    "label": "resort_supply",
+    "when": {
+      "zone": [
+        "island"
+      ],
+      "parcel": [
+        "crate",
+        "cooler"
+      ],
+      "weight_g": [
+        2500,
+        25000
+      ],
+      "account": [
+        "merchant",
+        "enterprise"
+      ],
+      "signature": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "S38",
+    "label": "rural_weekend",
+    "when": {
+      "zone": [
+        "rural"
+      ],
+      "weekend": [
+        true
+      ],
+      "distance_km": [
+        100,
+        900
+      ],
+      "service": [
+        "economy",
+        "standard"
+      ]
+    }
+  },
+  {
+    "id": "S39",
+    "label": "sample_lane",
+    "when": {
+      "value_cents": [
+        0,
+        499
+      ],
+      "parcel": [
+        "envelope",
+        "box",
+        "cooler"
+      ],
+      "weight_g": [
+        1,
+        300
+      ],
+      "zone": [
+        "metro",
+        "regional",
+        "cross_border"
+      ]
+    }
+  },
+  {
+    "id": "S40",
+    "label": "bonded_transfer",
+    "when": {
+      "zone": [
+        "island",
+        "cross_border"
+      ],
+      "account": [
+        "enterprise"
+      ],
+      "signature": [
+        true
+      ],
+      "value_cents": [
+        125000,
+        250000
+      ],
+      "distance_km": [
+        1000,
+        6000
+      ]
+    }
+  }
+]
