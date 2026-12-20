@@ -38,6 +38,7 @@ function judge(domain,path){
  return {failed,publicFailed,blocked}
 }
 
+const masked=process.argv.includes('--masked')
 const score={}
 const arms=['plain','fast','vitest','bugsy']
 const tasks=['finance','operations']
@@ -47,7 +48,7 @@ for(const domain of tasks){
  score[domain]={}
  const names=['starter',...arms]
  for(const name of names){
-   const {failed,publicFailed,blocked}=name==='starter'?base:judge(domain,'submissions/'+domain+'-'+name)
+   const {failed,publicFailed,blocked}=name==='starter'?base:judge(domain,masked?'masked-submissions/'+domain+'-'+name+'/original-labels':'submissions/'+domain+'-'+name)
    score[domain][name]={full:200-blocked.size,exact:16000-failed.size,newFull:diff(base.blocked,blocked),lostFull:diff(blocked,base.blocked),regressed:diff(failed,base.failed),publicExact:4800-publicFailed.size}
  }
 }

@@ -17,7 +17,11 @@ async function formulas(demo){
  console.log(JSON.stringify(report,null,2))
  return report
 }
-if(mode==='formulas'&&file)await formulas(file==='demo')
+if(mode==='labels'){
+ const {labelsLocal}=await import('../src/formula-labels.js')
+ console.log(JSON.stringify(labelsLocal(process.argv.slice(3)),null,2))
+}
+else if(mode==='formulas'&&file)await formulas(file==='demo')
 else if(mode==='invoices')await invoices(file==='demo')
 else if(mode==='showcase'){
  const {execFileSync}=await import('node:child_process')
