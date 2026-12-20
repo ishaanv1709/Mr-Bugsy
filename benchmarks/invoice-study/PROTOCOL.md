@@ -1,0 +1,7 @@
+# Invoice restoration without oracle access
+
+New independent task family after policy recovery tied. This is the last comparison for this release. Published alongside both previous studies, no pooled score. The product developer specified the billing equation, bounds and broad noise model to the fixture author. An independent critic created instances, drift and private cases. The repair method is specialized for this model. No claims about arbitrary billing software.
+
+One new agent per arm, five minutes each, same inherited model and visible files, independent sessions. Plain Node, Node with fast-check 4.3.0, Node with Vitest 4.0.18 and Node with Mr Bugsy invoice recovery. Actual package usage required. Every agent may create local scripts including solvers, using only Node and their assigned tool. No oracle. Directory separation by instruction. Freeze implementation, inputs, scoring rules and private judge manifest before dispatch. Commit rates before scoring. Replace invalid or late submission with starter, allow fresh reruns only for infrastructure failures before results.
+
+Score exact first-submission invoice totals. Strictly higher total than every comparison arm with no more regressions on starter passes than any arm is a win. Report every total including ties. No credit for training-set agreement. One synthetic trial per workflow, no inference of broad market superiority.

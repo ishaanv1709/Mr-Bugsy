@@ -1,0 +1,87 @@
+{
+  "starter": {
+    "passed": 2272,
+    "total": 7009,
+    "gained": 0,
+    "regressed": 0,
+    "shipping": 707,
+    "benefits": 555,
+    "rebates": 1010
+  },
+  "policy": {
+    "plain": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    },
+    "fast": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    },
+    "vitest": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    },
+    "bugsy": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    }
+  },
+  "limited": {
+    "plain": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    },
+    "fast": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    },
+    "vitest": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    },
+    "bugsy": {
+      "passed": 7009,
+      "total": 7009,
+      "gained": 4737,
+      "regressed": 0,
+      "shipping": 2358,
+      "benefits": 2398,
+      "rebates": 2253
+    }
+  }
+}
