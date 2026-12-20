@@ -1,11 +1,11 @@
 {
-  "version": "0.13.0",
-  "sha256": "25474fa1b6312eeec17bc102d08c1f505ce9bf64a5f9c68ca19d0d9c0ae5ad44",
-  "package": "/saas-audit-mcp-0.13.0.tgz",
+  "version": "0.13.1",
+  "sha256": "717d6ca8b6f927dc76a08a5f23ce89d129e3bd572b965869a51deaa9a45ceee9",
+  "package": "/saas-audit-mcp-0.13.1.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows x64, Node 24, Chromium-family browser",
-    "passed": 80,
+    "passed": 146,
     "skipped": 0
   },
   "synthetic": {
@@ -864,6 +864,187 @@
         }
       },
       "win": false
+    },
+    "dispatch": {
+      "results": {
+        "east": {
+          "plain": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 659,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          },
+          "fast": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 659,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          },
+          "vitest": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 659,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          },
+          "bugsy": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 659,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          }
+        },
+        "west": {
+          "plain": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 640,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          },
+          "fast": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 640,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          },
+          "vitest": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 640,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          },
+          "bugsy": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 640,
+            "correct": 5760,
+            "cases": 5760,
+            "lost": 0
+          }
+        }
+      },
+      "total": {
+        "plain": {
+          "broken": 64,
+          "repaired": 64,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1299,
+          "correct": 11520,
+          "cases": 11520,
+          "lost": 0
+        },
+        "fast": {
+          "broken": 64,
+          "repaired": 64,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1299,
+          "correct": 11520,
+          "cases": 11520,
+          "lost": 0
+        },
+        "vitest": {
+          "broken": 64,
+          "repaired": 64,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1299,
+          "correct": 11520,
+          "cases": 11520,
+          "lost": 0
+        },
+        "bugsy": {
+          "broken": 64,
+          "repaired": 64,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1299,
+          "correct": 11520,
+          "cases": 11520,
+          "lost": 0
+        }
+      },
+      "win": false,
+      "latency": {
+        "east": {
+          "plain": {
+            "rawMs": 45562,
+            "chargedMs": 45562,
+            "savingMs": 28527
+          },
+          "fast": {
+            "rawMs": 46460,
+            "chargedMs": 46460,
+            "savingMs": 29425
+          },
+          "vitest": {
+            "rawMs": 43274,
+            "chargedMs": 43274,
+            "savingMs": 26239
+          },
+          "bugsy": {
+            "rawMs": 17035,
+            "chargedMs": 17035
+          }
+        },
+        "west": {
+          "plain": {
+            "rawMs": 37017,
+            "chargedMs": 37017,
+            "savingMs": 23009
+          },
+          "fast": {
+            "rawMs": 44945,
+            "chargedMs": 44945,
+            "savingMs": 30937
+          },
+          "vitest": {
+            "rawMs": 41377,
+            "chargedMs": 41377,
+            "savingMs": 27369
+          },
+          "bugsy": {
+            "rawMs": 14008,
+            "chargedMs": 14008
+          }
+        }
+      },
+      "faster": true
     }
+  },
+  "launchControls": {
+    "count": 60,
+    "scope": "Guidance and supplied evidence comparisons. No automatic production fixes.",
+    "guide": "https://github.com/ishaanv1709/Mr-Bugsy/blob/main/LAUNCH-CONTROLS.md"
   }
 }
