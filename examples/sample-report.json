@@ -1,10 +1,10 @@
 {
-  "version": "0.6.1",
+  "version": "0.6.2",
   "fixture": "examples/demo-app",
   "scope": "Read-only source fixture; no user or attacker activity.",
   "combined": {
-    "id": "ac5c7e85-0a57-4e77-b114-65da9f4db085",
-    "createdAt": "2026-12-20T04:27:37.579Z",
+    "id": "c5115fa9-849e-4d09-adf0-49d0634e8d42",
+    "createdAt": "2026-12-20T04:32:23.825Z",
     "mode": "folder",
     "description": "An invoicing SaaS for freelancers and agencies",
     "audiences": [
@@ -611,7 +611,7 @@
   },
   "security": {
     "kind": "focused_security_review",
-    "createdAt": "2026-12-20T04:27:37.596Z",
+    "createdAt": "2026-12-20T04:32:23.838Z",
     "sourceType": "folder",
     "scope": {
       "files": 2,
@@ -1142,7 +1142,7 @@
   },
   "fde": {
     "kind": "fde_review",
-    "createdAt": "2026-12-20T04:27:37.597Z",
+    "createdAt": "2026-12-20T04:32:23.839Z",
     "sourceType": "folder",
     "scope": {
       "files": 2,
@@ -1721,7 +1721,7 @@
   },
   "product": {
     "kind": "product_engineering_review",
-    "createdAt": "2026-12-20T04:27:37.598Z",
+    "createdAt": "2026-12-20T04:32:23.839Z",
     "sourceType": "folder",
     "brief": "An invoicing SaaS for freelancers and agencies",
     "scope": {

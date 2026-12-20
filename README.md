@@ -1,16 +1,22 @@
-![SaaS Audit MCP, Security, Reliability and Product](assets/banner.png)
+<p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
-# SaaS Audit MCP
+<p align="center">Review customer access, reliability and onboarding inside Codex or Claude Code.</p>
 
-**Audit your AI-built SaaS before customers do.** SaaS Audit MCP is an MCP server only: no dashboard, account, or hosted service.
+<p align="center"><a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.6.2/saas-audit-mcp-0.6.2.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
 
-Public [homepage](https://saas-audit-mcp-demo.vercel.app/), [docs](https://saas-audit-mcp-demo.vercel.app/docs/), and [reproducible demo](https://saas-audit-mcp-demo.vercel.app/demo/).
+<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.6.2">v0.6.2</a></p>
+
+<p align="center"><a href="#quick-install">Install</a> · <a href="https://saas-audit-mcp-demo.vercel.app/docs/">Docs</a> · <a href="https://saas-audit-mcp-demo.vercel.app/demo/">Live demo</a> · <a href="examples/sample-report.json">Sample report</a> · <a href="BENCHMARK.md">Benchmarks</a></p>
+
+## Mr Bugsy
+
+Mr Bugsy runs locally as an MCP server. The package and client identifier remain <code>saas-audit-mcp</code> so existing connections keep working.
 
 The [competitive evidence](COMPETITIVE.md) records where specialist QA and security products go deeper. The [defensive security research](SECURITY_RESEARCH.md) and [product/FDE research](PRODUCT_FDE_RESEARCH.md) explain the review questions and their sources. The [100-launch benchmark manifest](benchmarks/product-hunt-100-manifest.json) fixes the final public test sample before results are collected.
 
 The [controlled fixture benchmark](BENCHMARK.md), [changelog](CHANGELOG.md), and [security policy](SECURITY.md) document what has and has not been verified.
 
-SaaS Audit MCP is a local MCP server that acts as an FDE, product engineer, and defensive security reviewer for an AI-built SaaS. It accepts a local folder, public GitHub repository, or hosted website plus a product brief. It returns prioritized evidence, separate professional reviews, implementation plans, and explicit test status for each user workflow.
+Mr Bugsy is a local MCP server that acts as an FDE, product engineer, and defensive security reviewer for an AI-built SaaS. It accepts a local folder, public GitHub repository, or hosted website plus a product brief. It returns prioritized evidence, separate professional reviews, implementation plans, and explicit test status for each user workflow.
 
 Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub imports. Chrome or Edge is required for browser journeys; set `MCP_BROWSER_PATH` if it is not in a standard location.
 
@@ -20,8 +26,12 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 
 Run one of these from a terminal with Node 20+ and npm. The first start downloads the versioned package and dependencies. Windows users can use the local setup below if npx is unavailable to the client.
 
-    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.1.tgz saas-audit-mcp
-    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.1.tgz saas-audit-mcp
+    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.2.tgz saas-audit-mcp
+    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.2.tgz saas-audit-mcp
+
+Verify the executable with the offline fixture before registering it. The output must include the version, 14 tools, launch_audit and invoice review OK.
+
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.2.tgz saas-audit-doctor
 
 ## Try the offline demo
 
@@ -97,7 +107,7 @@ Call `review_saas_product` with:
 
 Every report distinguishes an observed issue from missing evidence and a hypothesis. The tool does not claim a system is secure or that a user flow passed unless it actually tested it.
 
-Run `npm test` to check the MCP handshake, focused reviews, tenant logic, and browser fixture. 
+Run `npm test` to check the MCP handshake, focused reviews, tenant logic, and browser fixture.
 
 ## Fourteen MCP tools and one prompt
 
@@ -217,7 +227,7 @@ Use `check_tenant_isolation` with a test resource owned by customer A and bearer
 }
 ```
 
-SaaS Audit MCP makes two HTTPS GET requests. It reports each status, whether successful response bodies match, and a cautious verdict. `expected_marker` should be a unique, non-secret string known to appear in customer A's response; if it also appears for B, the result identifies an observed cross-tenant read. Tokens, marker, and bodies are never included in the result. The endpoint must be a test resource you are authorized to inspect. A single check cannot prove that all tenant boundaries hold.
+Mr Bugsy makes two HTTPS GET requests. It reports each status, whether successful response bodies match, and a cautious verdict. `expected_marker` should be a unique, non-secret string known to appear in customer A's response; if it also appears for B, the result identifies an observed cross-tenant read. Tokens, marker, and bodies are never included in the result. The endpoint must be a test resource you are authorized to inspect. A single check cannot prove that all tenant boundaries hold.
 
 For cookie based sessions, pass `owner_cookie` and `other_cookie` in place of the two token fields. The result never includes the cookies.
 
@@ -239,4 +249,4 @@ For broader coverage, use `base_url` and `cases` instead of `resource_url`. Each
 
 ## Scope and privacy
 
-SaaS Audit MCP reads only the folder or public pages you point it at. It does not run source code. GitHub imports use a temporary shallow clone, which is deleted after the review. With `OPENAI_API_KEY`, the optional critique sends the brief, findings, and extracted evidence to the OpenAI API; raw files and staging tokens are excluded. Without the key, the review works locally. Reports are returned to your MCP client and are not saved by SaaS Audit MCP.
+Mr Bugsy reads only the folder or public pages you point it at. It does not run source code. GitHub imports use a temporary shallow clone, which is deleted after the review. With `OPENAI_API_KEY`, the optional critique sends the brief, findings, and extracted evidence to the OpenAI API; raw files and staging tokens are excluded. Without the key, the review works locally. Reports are returned to your MCP client and are not saved by Mr Bugsy.

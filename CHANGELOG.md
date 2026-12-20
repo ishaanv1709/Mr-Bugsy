@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+Introduce Mr Bugsy as the display name while preserving installed identifiers. Fix the standalone doctor executable on npm installs. Verify tool discovery and an invoice review before accepting setup.
+
 ## 0.6.1
 
 Guided customer access plans, per-audience activation scripts, source coverage, explicit AI opt-in, diagnostic handshake, agent registration and blind fixture results.

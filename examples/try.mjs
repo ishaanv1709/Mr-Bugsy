@@ -23,7 +23,7 @@ try{
   const product=await call('review_product_engineering',{...brief,source:join(here,'demo-app')});
   const fde=await call('review_fde',{source_type:'folder',source:join(here,'demo-app'),description:brief.description,journeys:brief.journeys});
   console.log('Guided review',before.launchPlan.boundaries[0].resource,before.launchPlan.activation[1].suggestedCopy);
-  console.log('SaaS Audit MCP — zero-credential demo');
+  console.log('Mr Bugsy | zero-credential demo');
   console.log('Input: bundled invoicing SaaS for freelancers and agencies');
   console.log(`Before: ${before.findings.length} findings`);
   console.log(`Customer boundary signal: ${security.findings.find(f=>f.id==='unscoped-record-read')?.title||'not found'}`);

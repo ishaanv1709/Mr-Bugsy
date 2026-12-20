@@ -1,10 +1,10 @@
 {
-  "version": "0.6.1",
-  "sha256": "E51DC5D2395E3390287E2785F05D3B837B1DE1574436594A75BC393C99901B6F",
-  "package": "/saas-audit-mcp-0.6.1.tgz",
+  "version": "0.6.2",
+  "sha256": "d2b928b991b2d7e762d59de216d177a7d5abb77dd3cf2040217e446140bda599",
+  "package": "/saas-audit-mcp-0.6.2.tgz",
   "repository": "https://github.com/ishaanv1709/saas-audit-mcp",
   "tests": {
-    "platform": "Windows x64, Node 24, Edge",
+    "platform": "Windows x64, Node 24, Chromium-family browser",
     "passed": 25,
     "skipped": 0
   },

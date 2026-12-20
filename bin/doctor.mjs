@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import {fileURLToPath} from 'node:url';
 console.log(process.platform,process.arch,process.version);
 if(Number(process.versions.node.split('.')[0])<20)throw Error('Install Node 20 or later.');

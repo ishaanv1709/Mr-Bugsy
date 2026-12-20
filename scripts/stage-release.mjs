@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const {version}=read('package.json');
+const archive='saas-audit-mcp-'+version+'.tgz';
+for(const path of ['plugin.json','.claude-plugin/plugin.json','package-lock.json','examples/sample-report.json']){
+ if(read(path).version!==version)throw Error(path+' version mismatch');
+}
+for(const path of ['index.html','docs/index.html','demo/index.html']){
+ const page=fs.readFileSync('public-demo/'+path,'utf8');
+ if(!page.includes(archive)||[...page.matchAll(/saas-audit-mcp-[\d.]+tgz/g)].some(m=>m[0]!==archive))throw Error(path+' stale release');
+}
+if(!fs.readFileSync('bin/doctor.mjs','utf8').startsWith('#!/usr/bin/env node\n'))throw Error('Broken npm launcher');
+const manifest=read('public-demo/release.json');
+manifest.version=version;
+manifest.package='/'+archive;
+manifest.sha256=createHash('sha256').update(fs.readFileSync(archive)).digest('hex');
+fs.copyFileSync(archive,'public-demo/'+archive);
+fs.copyFileSync('examples/sample-report.json','public-demo/sample-report.json');
+fs.writeFileSync('public-demo/release.json',JSON.stringify(manifest,null,2)+'\n');
+console.log(manifest.sha256);
