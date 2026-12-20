@@ -1,0 +1,326 @@
+[
+  {
+    "id": "events-core",
+    "price": 446,
+    "included": 72,
+    "block": 25
+  },
+  {
+    "id": "events-plus",
+    "price": 341,
+    "included": 136,
+    "block": 5
+  },
+  {
+    "id": "events-team",
+    "price": 41,
+    "included": 160,
+    "block": 1
+  },
+  {
+    "id": "exports-core",
+    "price": 429,
+    "included": 100,
+    "block": 10
+  },
+  {
+    "id": "exports-plus",
+    "price": 81,
+    "included": 140,
+    "block": 10
+  },
+  {
+    "id": "exports-team",
+    "price": 97,
+    "included": 216,
+    "block": 100
+  },
+  {
+    "id": "imports-core",
+    "price": 57,
+    "included": 80,
+    "block": 20
+  },
+  {
+    "id": "imports-plus",
+    "price": 284,
+    "included": 152,
+    "block": 25
+  },
+  {
+    "id": "imports-team",
+    "price": 438,
+    "included": 168,
+    "block": 50
+  },
+  {
+    "id": "lookups-core",
+    "price": 344,
+    "included": 60,
+    "block": 100
+  },
+  {
+    "id": "lookups-plus",
+    "price": 290,
+    "included": 164,
+    "block": 20
+  },
+  {
+    "id": "lookups-team",
+    "price": 325,
+    "included": 204,
+    "block": 10
+  },
+  {
+    "id": "labels-core",
+    "price": 341,
+    "included": 100,
+    "block": 20
+  },
+  {
+    "id": "labels-plus",
+    "price": 246,
+    "included": 132,
+    "block": 25
+  },
+  {
+    "id": "labels-team",
+    "price": 54,
+    "included": 140,
+    "block": 100
+  },
+  {
+    "id": "alerts-core",
+    "price": 225,
+    "included": 84,
+    "block": 50
+  },
+  {
+    "id": "alerts-plus",
+    "price": 378,
+    "included": 152,
+    "block": 50
+  },
+  {
+    "id": "alerts-team",
+    "price": 112,
+    "included": 136,
+    "block": 25
+  },
+  {
+    "id": "checks-core",
+    "price": 440,
+    "included": 72,
+    "block": 1
+  },
+  {
+    "id": "checks-plus",
+    "price": 405,
+    "included": 96,
+    "block": 20
+  },
+  {
+    "id": "checks-team",
+    "price": 123,
+    "included": 132,
+    "block": 1
+  },
+  {
+    "id": "reports-core",
+    "price": 362,
+    "included": 104,
+    "block": 10
+  },
+  {
+    "id": "reports-plus",
+    "price": 151,
+    "included": 160,
+    "block": 1
+  },
+  {
+    "id": "reports-team",
+    "price": 273,
+    "included": 216,
+    "block": 25
+  },
+  {
+    "id": "archives-core",
+    "price": 123,
+    "included": 48,
+    "block": 25
+  },
+  {
+    "id": "archives-plus",
+    "price": 451,
+    "included": 104,
+    "block": 25
+  },
+  {
+    "id": "archives-team",
+    "price": 397,
+    "included": 180,
+    "block": 50
+  },
+  {
+    "id": "transfers-core",
+    "price": 205,
+    "included": 60,
+    "block": 10
+  },
+  {
+    "id": "transfers-plus",
+    "price": 248,
+    "included": 100,
+    "block": 1
+  },
+  {
+    "id": "transfers-team",
+    "price": 132,
+    "included": 132,
+    "block": 5
+  },
+  {
+    "id": "uploads-core",
+    "price": 113,
+    "included": 112,
+    "block": 1
+  },
+  {
+    "id": "uploads-plus",
+    "price": 203,
+    "included": 156,
+    "block": 10
+  },
+  {
+    "id": "uploads-team",
+    "price": 241,
+    "included": 216,
+    "block": 50
+  },
+  {
+    "id": "scans-core",
+    "price": 411,
+    "included": 28,
+    "block": 5
+  },
+  {
+    "id": "scans-plus",
+    "price": 301,
+    "included": 80,
+    "block": 5
+  },
+  {
+    "id": "scans-team",
+    "price": 367,
+    "included": 148,
+    "block": 100
+  },
+  {
+    "id": "jobs-core",
+    "price": 406,
+    "included": 36,
+    "block": 10
+  },
+  {
+    "id": "jobs-plus",
+    "price": 419,
+    "included": 108,
+    "block": 100
+  },
+  {
+    "id": "jobs-team",
+    "price": 308,
+    "included": 188,
+    "block": 1
+  },
+  {
+    "id": "renders-core",
+    "price": 94,
+    "included": 52,
+    "block": 50
+  },
+  {
+    "id": "renders-plus",
+    "price": 304,
+    "included": 164,
+    "block": 1
+  },
+  {
+    "id": "renders-team",
+    "price": 110,
+    "included": 132,
+    "block": 1
+  },
+  {
+    "id": "emails-core",
+    "price": 331,
+    "included": 60,
+    "block": 100
+  },
+  {
+    "id": "emails-plus",
+    "price": 450,
+    "included": 152,
+    "block": 1
+  },
+  {
+    "id": "emails-team",
+    "price": 216,
+    "included": 168,
+    "block": 50
+  },
+  {
+    "id": "messages-core",
+    "price": 249,
+    "included": 80,
+    "block": 20
+  },
+  {
+    "id": "messages-plus",
+    "price": 256,
+    "included": 136,
+    "block": 1
+  },
+  {
+    "id": "messages-team",
+    "price": 45,
+    "included": 144,
+    "block": 1
+  },
+  {
+    "id": "requests-core",
+    "price": 228,
+    "included": 32,
+    "block": 1
+  },
+  {
+    "id": "requests-plus",
+    "price": 243,
+    "included": 84,
+    "block": 20
+  },
+  {
+    "id": "requests-team",
+    "price": 170,
+    "included": 196,
+    "block": 25
+  },
+  {
+    "id": "searches-core",
+    "price": 288,
+    "included": 52,
+    "block": 25
+  },
+  {
+    "id": "searches-plus",
+    "price": 264,
+    "included": 80,
+    "block": 25
+  },
+  {
+    "id": "searches-team",
+    "price": 302,
+    "included": 200,
+    "block": 20
+  }
+]
