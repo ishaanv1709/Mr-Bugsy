@@ -1,4 +1,20 @@
 # Mr Bugsy repair kit
+## Repair calculations from examples
+
+Use `mr-bugsy-repair formulas demo` on a synthetic catalog or `mr-bugsy-repair formulas catalog.json validation.json` on your own reviewed examples. The second file is optional. Mr Bugsy reads both as JSON, searches only the training examples and checks the resulting proposal separately. It never executes the formula text as JavaScript. [Example catalog](examples/formula/catalog.json) and [validation format](examples/formula/validation.json).
+
+In an MCP client, ask `prepare_repair` with this argument.
+
+~~~json
+{"brief":"Recover the original fee rounding rule","formulas":[{"id":"fee","formula":"Math.ceil(x / 10)","examples":[{"input":{"x":13},"expected":1},{"input":{"x":22},"expected":2},{"input":{"x":34},"expected":3},{"input":{"x":40},"expected":4}]}]}
+~~~
+
+Two interpretations agree on all four prices. At x = 35, rounding down gives 3 and rounding to nearest gives 4. The result asks for that missing example. Check that the input is valid, add an approved answer to examples, then repeat. Alternative search is bounded. Missing questions do not establish uniqueness.
+
+The CLI creates a separate review directory with the candidate catalog, proposed changes, distinguishing questions and detailed report. An unchanged row already matches the examples. A candidate requires at least three distinct inputs and an exact fit. A pending row keeps the original. A partial proposal in the report is diagnostic only. Validation is independent of selection, so a failed validation is visible in the report and requires review before using the candidate.
+
+Use only numeric fields with consistent keys. Supported operations include arithmetic, comparisons, conditionals, min, max, floor, ceil, round and abs. Numeric equality follows JavaScript. The MCP accepts up to five formulas with 3–60 examples each. The CLI accepts up to 100 per file, 500 examples per row and 4 MiB per file. Synthetic data only.
+
 ## Estimate rates without an old billing service
 
 Run `mr-bugsy-repair invoices demo` or `mr-bugsy-repair invoices rates.json history.json holdout.json`. The optional third file contains independent examples and is first read after fitting. The command creates a new folder with candidate.json and report.json. Compare estimates and examine historical discrepancies, pending rows and holdout regressions. Never apply estimates directly to live billing.
@@ -9,7 +25,7 @@ In MCP, pass a brief and `billing: {rates, history}` to `prepare_repair`. Limit 
 
 ## Recover eligibility rules
 
-Run `mr-bugsy-repair showcase` to reproduce three repairs and replay both generated test suites on Node 24+. It creates three new local directories.
+Run `mr-bugsy-repair showcase` to reproduce four repairs and replay both generated test suites on Node 24+. It creates four new local directories.
 
 For your own trusted synthetic fixtures, copy the [example format](examples/policy) and run `mr-bugsy-repair recover --approved-local-fixture schema.json rules.json approved.mjs 400`. The optional final number limits distinct inputs. The approved module must export a deterministic synchronous run(input) returning matching labels in catalog order. The worker checks the collected answers a second time for consistency. The original files stay unchanged.
 

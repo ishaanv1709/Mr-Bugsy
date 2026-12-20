@@ -1,0 +1,356 @@
+[
+  {
+    "id": "extra_seats",
+    "formula": "Math.min(0, members - allowance) * rate",
+    "examples": [
+      {
+        "input": {
+          "members": 0,
+          "allowance": 3,
+          "rate": 20
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "members": 1,
+          "allowance": 4,
+          "rate": 23
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "members": 2,
+          "allowance": 5,
+          "rate": 26
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "members": 3,
+          "allowance": 6,
+          "rate": 29
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "members": 4,
+          "allowance": 7,
+          "rate": 32
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "members": 5,
+          "allowance": 3,
+          "rate": 35
+        },
+        "expected": 70
+      },
+      {
+        "input": {
+          "members": 6,
+          "allowance": 4,
+          "rate": 38
+        },
+        "expected": 76
+      },
+      {
+        "input": {
+          "members": 7,
+          "allowance": 5,
+          "rate": 41
+        },
+        "expected": 82
+      },
+      {
+        "input": {
+          "members": 8,
+          "allowance": 6,
+          "rate": 44
+        },
+        "expected": 88
+      },
+      {
+        "input": {
+          "members": 9,
+          "allowance": 7,
+          "rate": 47
+        },
+        "expected": 94
+      },
+      {
+        "input": {
+          "members": 10,
+          "allowance": 3,
+          "rate": 50
+        },
+        "expected": 350
+      }
+    ]
+  },
+  {
+    "id": "boxes",
+    "formula": "Math.floor(items / capacity)",
+    "examples": [
+      {
+        "input": {
+          "items": 0,
+          "capacity": 4
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "items": 15,
+          "capacity": 5
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "items": 30,
+          "capacity": 6
+        },
+        "expected": 5
+      },
+      {
+        "input": {
+          "items": 45,
+          "capacity": 7
+        },
+        "expected": 7
+      },
+      {
+        "input": {
+          "items": 60,
+          "capacity": 8
+        },
+        "expected": 8
+      },
+      {
+        "input": {
+          "items": 75,
+          "capacity": 9
+        },
+        "expected": 9
+      },
+      {
+        "input": {
+          "items": 90,
+          "capacity": 10
+        },
+        "expected": 9
+      },
+      {
+        "input": {
+          "items": 105,
+          "capacity": 4
+        },
+        "expected": 27
+      },
+      {
+        "input": {
+          "items": 120,
+          "capacity": 5
+        },
+        "expected": 24
+      },
+      {
+        "input": {
+          "items": 135,
+          "capacity": 6
+        },
+        "expected": 23
+      },
+      {
+        "input": {
+          "items": 150,
+          "capacity": 7
+        },
+        "expected": 22
+      }
+    ]
+  },
+  {
+    "id": "net_sales",
+    "formula": "sales + returns + shipping",
+    "examples": [
+      {
+        "input": {
+          "sales": 200,
+          "returns": 5,
+          "shipping": 20
+        },
+        "expected": 215
+      },
+      {
+        "input": {
+          "sales": 201,
+          "returns": 8,
+          "shipping": 21
+        },
+        "expected": 214
+      },
+      {
+        "input": {
+          "sales": 204,
+          "returns": 11,
+          "shipping": 22
+        },
+        "expected": 215
+      },
+      {
+        "input": {
+          "sales": 209,
+          "returns": 14,
+          "shipping": 20
+        },
+        "expected": 215
+      },
+      {
+        "input": {
+          "sales": 216,
+          "returns": 17,
+          "shipping": 21
+        },
+        "expected": 220
+      },
+      {
+        "input": {
+          "sales": 225,
+          "returns": 20,
+          "shipping": 22
+        },
+        "expected": 227
+      },
+      {
+        "input": {
+          "sales": 236,
+          "returns": 23,
+          "shipping": 20
+        },
+        "expected": 233
+      },
+      {
+        "input": {
+          "sales": 249,
+          "returns": 26,
+          "shipping": 21
+        },
+        "expected": 244
+      },
+      {
+        "input": {
+          "sales": 264,
+          "returns": 29,
+          "shipping": 22
+        },
+        "expected": 257
+      },
+      {
+        "input": {
+          "sales": 281,
+          "returns": 32,
+          "shipping": 20
+        },
+        "expected": 269
+      },
+      {
+        "input": {
+          "sales": 300,
+          "returns": 35,
+          "shipping": 21
+        },
+        "expected": 286
+      }
+    ]
+  },
+  {
+    "id": "refund",
+    "formula": "Math.ceil(cents * percent / 10)",
+    "examples": [
+      {
+        "input": {
+          "cents": 159,
+          "percent": 10
+        },
+        "expected": 16
+      },
+      {
+        "input": {
+          "cents": 182,
+          "percent": 12
+        },
+        "expected": 22
+      },
+      {
+        "input": {
+          "cents": 205,
+          "percent": 14
+        },
+        "expected": 29
+      },
+      {
+        "input": {
+          "cents": 228,
+          "percent": 16
+        },
+        "expected": 36
+      },
+      {
+        "input": {
+          "cents": 251,
+          "percent": 18
+        },
+        "expected": 45
+      },
+      {
+        "input": {
+          "cents": 274,
+          "percent": 20
+        },
+        "expected": 55
+      },
+      {
+        "input": {
+          "cents": 297,
+          "percent": 22
+        },
+        "expected": 65
+      },
+      {
+        "input": {
+          "cents": 320,
+          "percent": 24
+        },
+        "expected": 77
+      },
+      {
+        "input": {
+          "cents": 343,
+          "percent": 26
+        },
+        "expected": 89
+      },
+      {
+        "input": {
+          "cents": 366,
+          "percent": 28
+        },
+        "expected": 102
+      },
+      {
+        "input": {
+          "cents": 389,
+          "percent": 30
+        },
+        "expected": 117
+      }
+    ]
+  }
+]

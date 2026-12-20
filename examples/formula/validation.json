@@ -1,0 +1,352 @@
+[
+  {
+    "id": "extra_seats",
+    "examples": [
+      {
+        "input": {
+          "members": 11,
+          "allowance": 4,
+          "rate": 53
+        },
+        "expected": 371
+      },
+      {
+        "input": {
+          "members": 12,
+          "allowance": 5,
+          "rate": 56
+        },
+        "expected": 392
+      },
+      {
+        "input": {
+          "members": 13,
+          "allowance": 6,
+          "rate": 59
+        },
+        "expected": 413
+      },
+      {
+        "input": {
+          "members": 14,
+          "allowance": 7,
+          "rate": 62
+        },
+        "expected": 434
+      },
+      {
+        "input": {
+          "members": 15,
+          "allowance": 3,
+          "rate": 65
+        },
+        "expected": 780
+      },
+      {
+        "input": {
+          "members": 16,
+          "allowance": 4,
+          "rate": 68
+        },
+        "expected": 816
+      },
+      {
+        "input": {
+          "members": 17,
+          "allowance": 5,
+          "rate": 71
+        },
+        "expected": 852
+      },
+      {
+        "input": {
+          "members": 18,
+          "allowance": 6,
+          "rate": 74
+        },
+        "expected": 888
+      },
+      {
+        "input": {
+          "members": 19,
+          "allowance": 7,
+          "rate": 77
+        },
+        "expected": 924
+      },
+      {
+        "input": {
+          "members": 20,
+          "allowance": 3,
+          "rate": 80
+        },
+        "expected": 1360
+      },
+      {
+        "input": {
+          "members": 21,
+          "allowance": 4,
+          "rate": 83
+        },
+        "expected": 1411
+      }
+    ]
+  },
+  {
+    "id": "boxes",
+    "examples": [
+      {
+        "input": {
+          "items": 165,
+          "capacity": 8
+        },
+        "expected": 21
+      },
+      {
+        "input": {
+          "items": 180,
+          "capacity": 9
+        },
+        "expected": 20
+      },
+      {
+        "input": {
+          "items": 195,
+          "capacity": 10
+        },
+        "expected": 20
+      },
+      {
+        "input": {
+          "items": 210,
+          "capacity": 4
+        },
+        "expected": 53
+      },
+      {
+        "input": {
+          "items": 225,
+          "capacity": 5
+        },
+        "expected": 45
+      },
+      {
+        "input": {
+          "items": 240,
+          "capacity": 6
+        },
+        "expected": 40
+      },
+      {
+        "input": {
+          "items": 255,
+          "capacity": 7
+        },
+        "expected": 37
+      },
+      {
+        "input": {
+          "items": 270,
+          "capacity": 8
+        },
+        "expected": 34
+      },
+      {
+        "input": {
+          "items": 285,
+          "capacity": 9
+        },
+        "expected": 32
+      },
+      {
+        "input": {
+          "items": 300,
+          "capacity": 10
+        },
+        "expected": 30
+      },
+      {
+        "input": {
+          "items": 315,
+          "capacity": 4
+        },
+        "expected": 79
+      }
+    ]
+  },
+  {
+    "id": "net_sales",
+    "examples": [
+      {
+        "input": {
+          "sales": 321,
+          "returns": 38,
+          "shipping": 22
+        },
+        "expected": 305
+      },
+      {
+        "input": {
+          "sales": 344,
+          "returns": 41,
+          "shipping": 20
+        },
+        "expected": 323
+      },
+      {
+        "input": {
+          "sales": 369,
+          "returns": 44,
+          "shipping": 21
+        },
+        "expected": 346
+      },
+      {
+        "input": {
+          "sales": 396,
+          "returns": 47,
+          "shipping": 22
+        },
+        "expected": 371
+      },
+      {
+        "input": {
+          "sales": 425,
+          "returns": 50,
+          "shipping": 20
+        },
+        "expected": 395
+      },
+      {
+        "input": {
+          "sales": 456,
+          "returns": 53,
+          "shipping": 21
+        },
+        "expected": 424
+      },
+      {
+        "input": {
+          "sales": 489,
+          "returns": 56,
+          "shipping": 22
+        },
+        "expected": 455
+      },
+      {
+        "input": {
+          "sales": 524,
+          "returns": 59,
+          "shipping": 20
+        },
+        "expected": 485
+      },
+      {
+        "input": {
+          "sales": 561,
+          "returns": 62,
+          "shipping": 21
+        },
+        "expected": 520
+      },
+      {
+        "input": {
+          "sales": 600,
+          "returns": 65,
+          "shipping": 22
+        },
+        "expected": 557
+      },
+      {
+        "input": {
+          "sales": 641,
+          "returns": 68,
+          "shipping": 20
+        },
+        "expected": 593
+      }
+    ]
+  },
+  {
+    "id": "refund",
+    "examples": [
+      {
+        "input": {
+          "cents": 412,
+          "percent": 32
+        },
+        "expected": 132
+      },
+      {
+        "input": {
+          "cents": 435,
+          "percent": 34
+        },
+        "expected": 148
+      },
+      {
+        "input": {
+          "cents": 458,
+          "percent": 36
+        },
+        "expected": 165
+      },
+      {
+        "input": {
+          "cents": 481,
+          "percent": 38
+        },
+        "expected": 183
+      },
+      {
+        "input": {
+          "cents": 504,
+          "percent": 40
+        },
+        "expected": 202
+      },
+      {
+        "input": {
+          "cents": 527,
+          "percent": 42
+        },
+        "expected": 221
+      },
+      {
+        "input": {
+          "cents": 550,
+          "percent": 44
+        },
+        "expected": 242
+      },
+      {
+        "input": {
+          "cents": 573,
+          "percent": 46
+        },
+        "expected": 264
+      },
+      {
+        "input": {
+          "cents": 596,
+          "percent": 48
+        },
+        "expected": 286
+      },
+      {
+        "input": {
+          "cents": 619,
+          "percent": 50
+        },
+        "expected": 310
+      },
+      {
+        "input": {
+          "cents": 642,
+          "percent": 52
+        },
+        "expected": 334
+      }
+    ]
+  }
+]

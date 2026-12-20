@@ -10,11 +10,21 @@ async function invoices(demo){
  console.log(JSON.stringify(result,null,2))
  return result
 }
-if(mode==='invoices')await invoices(file==='demo')
+async function formulas(demo){
+ const {formulaFiles}=await import('../src/formula-catalog.js')
+ const paths=demo?['catalog','validation'].map(name=>new URL('../examples/formula/'+name+'.json',import.meta.url)):[file,output]
+ const report=formulaFiles(...paths)
+ console.log(JSON.stringify(report,null,2))
+ return report
+}
+if(mode==='formulas'&&file)await formulas(file==='demo')
+else if(mode==='invoices')await invoices(file==='demo')
 else if(mode==='showcase'){
  const {execFileSync}=await import('node:child_process')
  const {runLocal,recoverLocal}=await import('../src/reconcile-runner.js')
  const {resolve}=await import('node:path')
+ const catalog=await formulas(true)
+ if(catalog.validation.regressed||catalog.validation.after!==catalog.validation.total)throw Error('Formula replay failed')
  const billing=runLocal([],true)
  const benefits=recoverLocal([],true)
  if(billing.initial>=billing.checked||billing.matched!==billing.checked||!benefits.initialMisses||benefits.pending.length||benefits.remainingMisses)throw Error('Incomplete recovery')
