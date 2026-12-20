@@ -1,0 +1,554 @@
+{
+  "tests": [
+    {
+      "id": "ownership:invoice",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "approval:send_invoice",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "rule:Invoice totals",
+      "critical": true,
+      "status": "passed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "rule:Payment reconciliation",
+      "critical": true,
+      "status": "passed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "rule:Invoice ownership",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "rule:Usage metering",
+      "critical": true,
+      "status": "passed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "rule:Tool permissions",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "rule:Scoped retrieval",
+      "critical": true,
+      "status": "passed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "rule:Payment must never exceed invoice total",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "journey:Freelancer",
+      "critical": true,
+      "status": "passed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "journey:Agency",
+      "critical": false,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "accessibility:Freelancer",
+      "critical": false,
+      "status": "passed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "accessibility:Agency",
+      "critical": false,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "delivery",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:payment",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:job",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:email",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:onboarding",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:database",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:integration",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:ai",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    },
+    {
+      "id": "recovery:partial",
+      "critical": true,
+      "status": "failed",
+      "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+      "reference": "regression.mjs"
+    }
+  ],
+  "decision": {
+    "verdict": "Release blocked",
+    "blockers": [
+      "ownership:invoice",
+      "approval:send_invoice",
+      "rule:Invoice ownership",
+      "rule:Tool permissions",
+      "rule:Payment must never exceed invoice total",
+      "delivery",
+      "recovery:payment",
+      "recovery:job",
+      "recovery:email",
+      "recovery:onboarding",
+      "recovery:database",
+      "recovery:integration",
+      "recovery:ai",
+      "recovery:partial"
+    ],
+    "verify": [
+      "No tests found in reviewed files"
+    ],
+    "improve": [
+      "Provide a visible entry for Agency to Invite team",
+      "journey:Agency",
+      "accessibility:Agency"
+    ],
+    "scope": "Applies only to supplied fixtures and evidence. A model result never establishes production readiness.",
+    "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+    "tests": [
+      {
+        "id": "ownership:invoice",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "approval:send_invoice",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "rule:Invoice totals",
+        "status": "passed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "rule:Payment reconciliation",
+        "status": "passed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "rule:Invoice ownership",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "rule:Usage metering",
+        "status": "passed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "rule:Tool permissions",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "rule:Scoped retrieval",
+        "status": "passed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "rule:Payment must never exceed invoice total",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "journey:Freelancer",
+        "status": "passed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "journey:Agency",
+        "status": "failed",
+        "critical": false,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "accessibility:Freelancer",
+        "status": "passed",
+        "critical": false,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "accessibility:Agency",
+        "status": "failed",
+        "critical": false,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "delivery",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:payment",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:job",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:email",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:onboarding",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:database",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:integration",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:ai",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      },
+      {
+        "id": "recovery:partial",
+        "status": "failed",
+        "critical": true,
+        "reference": "regression.mjs",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41"
+      }
+    ],
+    "unbound": [],
+    "provenance": "A pass requires a matching revision of sampled files, pages and brief. Evidence remains caller-supplied. Mismatched records are listed in unbound."
+  },
+  "recovery": {
+    "scope": "policy model only",
+    "results": [
+      {
+        "name": "payment",
+        "fault": "provider offline",
+        "events": [
+          {
+            "event": "provider offline",
+            "visible": "completed",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": true
+        },
+        "status": "model failed",
+        "action": "Keep the payment pending and reconcile by payment key."
+      },
+      {
+        "name": "job",
+        "fault": "worker stopped",
+        "events": [
+          {
+            "event": "worker stopped",
+            "visible": "completed",
+            "saved": true,
+            "effects": 1
+          },
+          {
+            "event": "resume",
+            "effects": 2,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": false
+        },
+        "status": "model failed",
+        "action": "Persist job state before dispatch and requeue once."
+      },
+      {
+        "name": "email",
+        "fault": "mail rejected",
+        "events": [
+          {
+            "event": "mail rejected",
+            "visible": "completed",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": true
+        },
+        "status": "model failed",
+        "action": "Retain an outbox entry until receipt confirmation."
+      },
+      {
+        "name": "onboarding",
+        "fault": "session interrupted",
+        "events": [
+          {
+            "event": "session interrupted",
+            "visible": "completed",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": true
+        },
+        "status": "model failed",
+        "action": "Save the last completed step and resume there."
+      },
+      {
+        "name": "database",
+        "fault": "connection lost",
+        "events": [
+          {
+            "event": "connection lost",
+            "visible": "completed",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": true
+        },
+        "status": "model failed",
+        "action": "Roll back partial writes and preserve a retryable intent."
+      },
+      {
+        "name": "integration",
+        "fault": "event delayed",
+        "events": [
+          {
+            "event": "event delayed",
+            "visible": "completed",
+            "saved": true,
+            "effects": 1
+          },
+          {
+            "event": "resume",
+            "effects": 2,
+            "revision": 2
+          },
+          {
+            "event": "late revision 1",
+            "revision": 1
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": false
+        },
+        "status": "model failed",
+        "action": "Ignore stale events after the latest committed revision."
+      },
+      {
+        "name": "ai",
+        "fault": "model timeout",
+        "events": [
+          {
+            "event": "model timeout",
+            "visible": "completed",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": true
+        },
+        "status": "model failed",
+        "action": "Return pending status and defer billing until success."
+      },
+      {
+        "name": "partial",
+        "fault": "second step failed",
+        "events": [
+          {
+            "event": "second step failed",
+            "visible": "completed",
+            "saved": true,
+            "effects": 1
+          },
+          {
+            "event": "resume",
+            "effects": 2,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": false,
+          "recovered": false
+        },
+        "status": "model failed",
+        "action": "Resume from a checkpoint without repeating the first effect."
+      }
+    ]
+  }
+}

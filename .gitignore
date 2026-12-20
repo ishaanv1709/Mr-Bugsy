@@ -12,3 +12,5 @@ benchmarks/product-hunt-*-sites*/
 
 mr-bugsy-evidence-*/
 examples/.proof-*/
+replay/evidence-*/
+replay/.run-*/

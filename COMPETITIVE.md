@@ -35,9 +35,9 @@ Lead the launch with the full readiness question: *Your app works. Is it ready f
 
 ## Evidence from the shipped workflow
 
-The [0.7.1 release](https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.7.1) installs directly from a pinned archive version. We tested the [trial commands](TRIAL.md) on Windows with Node 24 and separate temporary client profiles and empty npm caches. Claude Code reported a connection. Codex ran prove_fixture_improvement and returned text and both screenshots. No human usability outcome follows from this test.
+The [0.7.1 release](https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.7.1) installs directly from a pinned archive version. We tested the [trial commands](TRIAL.md) on Windows with Node 24 and separate temporary client profiles and empty npm caches. Claude Code reported a connection. Codex ran prove_fixture_improvement and returned text and both screenshots. No human usability outcome follows from this test.
 
-The [installation matrix](https://github.com/ishaanv1709/saas-audit-mcp/actions/runs/50585508653) exercises the archive on three OS families and two Node versions. These jobs run a fixture suite through the MCP. Desktop clients were checked separately on Windows. The [independent labels](BENCHMARK.md) measure selected synthetic classifications.
+The [installation matrix](https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50585508653) exercises the archive on three OS families and two Node versions. These jobs run a fixture suite through the MCP. Desktop clients were checked separately on Windows. The [independent labels](BENCHMARK.md) measure selected synthetic classifications.
 
 The strongest evidence for choosing Mr Bugsy is its ability to keep a source clue, customer-visible state, mock service outcome, generated tests and release decision together inside an agent. The [invoice example](INVESTIGATION.md) demonstrates that sequence in one call. For an unfamiliar app the developer must supply a reviewed fixture adapter. Matching a route or permission word does not establish how it behaves.
 

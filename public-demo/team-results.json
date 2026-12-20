@@ -1,0 +1,575 @@
+{
+  "tests": [
+    {
+      "id": "ownership:invoice",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "approval:send_invoice",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Invoice totals",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Payment reconciliation",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Invoice ownership",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Usage metering",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Tool permissions",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Scoped retrieval",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Payment must never exceed invoice total",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "journey:Freelancer",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "journey:Agency",
+      "critical": false,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "accessibility:Freelancer",
+      "critical": false,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "accessibility:Agency",
+      "critical": false,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "delivery",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:payment",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:job",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:email",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:onboarding",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:database",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:integration",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:ai",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "recovery:partial",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Invitation expiry",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Membership and roles",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    },
+    {
+      "id": "rule:Document ownership",
+      "critical": true,
+      "status": "passed",
+      "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+      "reference": "expanded.mjs"
+    }
+  ],
+  "decision": {
+    "verdict": "Supplied checks passed",
+    "blockers": [],
+    "verify": [],
+    "improve": [],
+    "scope": "Applies only to supplied fixtures and evidence. A model result never establishes production readiness.",
+    "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+    "tests": [
+      {
+        "id": "ownership:invoice",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "approval:send_invoice",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Invoice totals",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Payment reconciliation",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Invoice ownership",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Invitation expiry",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Membership and roles",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Document ownership",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Usage metering",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Tool permissions",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Scoped retrieval",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "rule:Payment must never exceed invoice total",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "journey:Freelancer",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "journey:Agency",
+        "status": "passed",
+        "critical": false,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "accessibility:Freelancer",
+        "status": "passed",
+        "critical": false,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "accessibility:Agency",
+        "status": "passed",
+        "critical": false,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:payment",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:job",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:email",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:onboarding",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:database",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:integration",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:ai",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "recovery:partial",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      },
+      {
+        "id": "delivery",
+        "status": "passed",
+        "critical": true,
+        "reference": "expanded.mjs",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5"
+      }
+    ],
+    "unbound": [],
+    "provenance": "A pass requires a matching revision of sampled files, pages and brief. Evidence remains caller-supplied. Mismatched records are listed in unbound."
+  },
+  "recovery": {
+    "scope": "policy model only",
+    "results": [
+      {
+        "name": "payment",
+        "fault": "provider offline",
+        "events": [
+          {
+            "event": "provider offline",
+            "visible": "pending",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Keep the payment pending and reconcile by payment key."
+      },
+      {
+        "name": "job",
+        "fault": "worker stopped",
+        "events": [
+          {
+            "event": "worker stopped",
+            "visible": "pending",
+            "saved": true,
+            "effects": 1
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Persist job state before dispatch and requeue once."
+      },
+      {
+        "name": "email",
+        "fault": "mail rejected",
+        "events": [
+          {
+            "event": "mail rejected",
+            "visible": "pending",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Retain an outbox entry until receipt confirmation."
+      },
+      {
+        "name": "onboarding",
+        "fault": "session interrupted",
+        "events": [
+          {
+            "event": "session interrupted",
+            "visible": "pending",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Save the last completed step and resume there."
+      },
+      {
+        "name": "database",
+        "fault": "connection lost",
+        "events": [
+          {
+            "event": "connection lost",
+            "visible": "pending",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Roll back partial writes and preserve a retryable intent."
+      },
+      {
+        "name": "integration",
+        "fault": "event delayed",
+        "events": [
+          {
+            "event": "event delayed",
+            "visible": "pending",
+            "saved": true,
+            "effects": 1
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          },
+          {
+            "event": "late revision 1",
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Ignore stale events after the latest committed revision."
+      },
+      {
+        "name": "ai",
+        "fault": "model timeout",
+        "events": [
+          {
+            "event": "model timeout",
+            "visible": "pending",
+            "saved": true,
+            "effects": 0
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Return pending status and defer billing until success."
+      },
+      {
+        "name": "partial",
+        "fault": "second step failed",
+        "events": [
+          {
+            "event": "second step failed",
+            "visible": "pending",
+            "saved": true,
+            "effects": 1
+          },
+          {
+            "event": "resume",
+            "effects": 1,
+            "revision": 2
+          }
+        ],
+        "attempts": 2,
+        "checks": {
+          "preserved": true,
+          "honest": true,
+          "recovered": true
+        },
+        "status": "model passed",
+        "action": "Resume from a checkpoint without repeating the first effect."
+      }
+    ]
+  }
+}

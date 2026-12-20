@@ -2,9 +2,9 @@
 
 <p align="center">Review customer access, reliability and onboarding inside Codex or Claude Code.</p>
 
-<p align="center"><a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.8.0/saas-audit-mcp-0.8.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
+<p align="center"><a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.8.0/saas-audit-mcp-0.8.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
 
-<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.8.0">v0.8.0</a></p>
+<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.8.0">v0.8.0</a></p>
 
 <p align="center"><a href="#quick-install">Install</a> · <a href="https://saas-audit-mcp-demo.vercel.app/docs/">Docs</a> · <a href="https://saas-audit-mcp-demo.vercel.app/demo/">Live demo</a> · <a href="examples/sample-report.json">Sample report</a> · <a href="BENCHMARK.md">Benchmarks</a></p>
 
@@ -21,6 +21,10 @@ Mr Bugsy is a local MCP server that acts as an FDE, product engineer, and defens
 Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub imports. Chrome or Edge is required for browser journeys; set `MCP_BROWSER_PATH` if it is not in a standard location.
 
 [Try the first-use study](TRIAL.md) and report a useful finding or setup problem.
+
+## The full 25-check demo
+
+[Inspect the screenshots, test results and source](replay/README.md). The first repair passed 22 checks and introduced an invitation flow. Mr Bugsy added three more questions about expiry, revoked membership and ownership transfers. The expanded fixture passed all 25 checks. Run `npm run demo:team` in the installed source checkout with Chrome, Edge or Chromium.
 
 ## Watch the same tests fail and pass
 
@@ -55,7 +59,7 @@ Run `npm run demo:live` to add bounded HTTPS customer-isolation and role-matrix 
 
 ## Evidence and limitations
 
-[Check installation runs](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/install.yml) for the released package on Windows, macOS and Linux with Node 20 and 24. Each automated run checks both download sources, tool discovery, the bundled demo and 162 labeled signals. Human first-use trials are tracked separately.
+[Check installation runs](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/install.yml) for the released package on Windows, macOS and Linux with Node 20 and 24. Each automated run checks both download sources, tool discovery, the bundled demo and 162 labeled signals. Human first-use trials are tracked separately.
 
 The second blind set matched 21 of 32 labels before fixes. See [first-run evidence](benchmarks/holdout-first-run.json) and [current results](benchmarks/holdout-results.json).
 

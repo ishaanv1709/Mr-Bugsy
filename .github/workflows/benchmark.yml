@@ -23,7 +23,7 @@ jobs:
       - name: Fetch and verify the release before extraction
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.7.0/saas-audit-mcp-0.7.0.tgz -o frozen.tgz
+          curl -fsSL --retry 3 https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.7.0/saas-audit-mcp-0.7.0.tgz -o frozen.tgz
           echo '8edc252987bb29402f2ac4a1a5960e440fd346475d82a3a22fad6a8a05389510  frozen.tgz' | sha256sum -c -
           tar -xzf frozen.tgz
       - name: Reproduce all original observations including mismatches

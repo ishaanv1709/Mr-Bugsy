@@ -32,7 +32,7 @@ Record the elapsed time when the first review returns. Check the cited line your
 
 ## Share a redacted result
 
-[Report a first attempt or setup problem](https://github.com/ishaanv1709/saas-audit-mcp/issues/new?template=trial.yml). GitHub issues are public and associated with your account. The aggregate study is optional. Never upload source, findings containing sensitive details, paths, logs, screenshots, tokens or customer data.
+[Report a first attempt or setup problem](https://github.com/ishaanv1709/Mr-Bugsy/issues/new?template=trial.yml). GitHub issues are public and associated with your account. The aggregate study is optional. Never upload source, findings containing sensitive details, paths, logs, screenshots, tokens or customer data.
 
 If you later implement a recommendation, rerun the same review and separately verify the original behavior. You can update your original issue with a non-sensitive outcome. Please distinguish a disappearing source signal from a passing behavior test.
 
@@ -53,4 +53,4 @@ claude mcp remove --scope user saas-audit-mcp
 
 Count one consenting first attempt per independent founder reviewing their own project. Include failed installs in the denominator. Keep automated checks, repeated attempts, sample runs, assisted sessions and team estimates separate. The initial target is four of five founders confirming a useful result without help within five minutes. Track corrections, accepted recommendations, implemented changes and repeat use separately. A small volunteer sample cannot estimate overall detection accuracy.
 
-The [trial intake workflow](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/trials.yml) refreshes a count of consenting self-reports when issues change. It counts the earliest eligible submission per GitHub account. The repository owner, sample runs, automated evaluations and repeat visits are excluded. A person must still review the evidence before drawing conclusions.
+The [trial intake workflow](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/trials.yml) refreshes a count of consenting self-reports when issues change. It counts the earliest eligible submission per GitHub account. The repository owner, sample runs, automated evaluations and repeat visits are excluded. A person must still review the evidence before drawing conclusions.

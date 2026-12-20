@@ -1,0 +1,606 @@
+{
+  "delta": {
+    "beforeId": "efb4eac0-5ec4-4514-af13-6440f05f48f9",
+    "afterId": "25a1023f-ae01-488e-8fa1-be9aa2ae735a",
+    "changes": {
+      "severity": {
+        "escalated": [],
+        "deescalated": [],
+        "unranked": []
+      },
+      "routes": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "GET /api/invoices",
+          "GET /api/invoices/download"
+        ]
+      },
+      "dependencies": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "workflows": {
+        "added": [
+          "Invitation expiry",
+          "Membership and roles",
+          "Document ownership"
+        ],
+        "removed": [],
+        "changed": [
+          "Create invoice",
+          "Invite team",
+          "Invoice totals",
+          "Payment reconciliation",
+          "Invoice ownership",
+          "Tool permissions",
+          "Payment must never exceed invoice total"
+        ]
+      },
+      "files": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "invoice.mjs"
+        ]
+      },
+      "risks": {
+        "introduced": [
+          "rule:Invitation expiry",
+          "rule:Membership and roles",
+          "rule:Document ownership"
+        ],
+        "persistent": [
+          "No tests found in reviewed files"
+        ],
+        "noLongerReported": [
+          "ownership:invoice",
+          "approval:send_invoice",
+          "rule:Invoice ownership",
+          "rule:Tool permissions",
+          "rule:Payment must never exceed invoice total",
+          "delivery",
+          "recovery:payment",
+          "recovery:job",
+          "recovery:email",
+          "recovery:onboarding",
+          "recovery:database",
+          "recovery:integration",
+          "recovery:ai",
+          "recovery:partial"
+        ]
+      },
+      "coverageReduced": false,
+      "tests": {
+        "regressed": [],
+        "improved": [
+          "ownership:invoice",
+          "approval:send_invoice",
+          "rule:Invoice ownership",
+          "rule:Tool permissions",
+          "rule:Payment must never exceed invoice total",
+          "journey:Agency",
+          "accessibility:Agency",
+          "delivery",
+          "recovery:payment",
+          "recovery:job",
+          "recovery:email",
+          "recovery:onboarding",
+          "recovery:database",
+          "recovery:integration",
+          "recovery:ai",
+          "recovery:partial"
+        ],
+        "lostEvidence": [],
+        "newFailures": []
+      }
+    },
+    "introduced": [],
+    "resolved": [],
+    "persistent": [
+      {
+        "id": "no-tests",
+        "location": null,
+        "title": "No tests found in reviewed files",
+        "area": "Reliability",
+        "severity": "high",
+        "confidence": "missing evidence",
+        "action": "Add a signup-to-value smoke test and a permission regression test."
+      },
+      {
+        "id": "help-gap",
+        "location": null,
+        "title": "No help or contact path was discovered",
+        "area": "Journey",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Give blocked users a visible route to help."
+      },
+      {
+        "id": "no-monitoring",
+        "location": null,
+        "title": "No error monitoring integration found",
+        "area": "Reliability",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Capture production errors with release and user context."
+      },
+      {
+        "id": "no-rate-limit",
+        "location": null,
+        "title": "No rate limit implementation found",
+        "area": "Stress readiness",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Protect login, signup, AI calls, and expensive endpoints with quotas."
+      },
+      {
+        "id": "pricing-gap",
+        "location": null,
+        "title": "Pricing or plan explanation was not discovered",
+        "area": "Product",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Explain cost, trial limits, and what happens at the end of the trial."
+      }
+    ],
+    "moved": [],
+    "unverified": [],
+    "counts": {
+      "introduced": 0,
+      "resolved": 0,
+      "persistent": 5
+    },
+    "scope": "Resolved means a signal disappeared at comparable coverage. Moved candidates and reduced coverage require follow-up. Changed test results are caller-supplied."
+  },
+  "final": {
+    "beforeId": "25a1023f-ae01-488e-8fa1-be9aa2ae735a",
+    "afterId": "a4f5d93b-b20c-4237-bfa5-b2eaf995bfa7",
+    "changes": {
+      "severity": {
+        "escalated": [],
+        "deescalated": [],
+        "unranked": []
+      },
+      "routes": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "GET /api/invoices",
+          "GET /api/invoices/download"
+        ]
+      },
+      "dependencies": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "workflows": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Create invoice",
+          "Invite team",
+          "Invoice totals",
+          "Invoice ownership",
+          "Invitation expiry",
+          "Membership and roles",
+          "Document ownership",
+          "Payment must never exceed invoice total"
+        ]
+      },
+      "files": {
+        "added": [
+          "controls.mjs",
+          "workspace.mjs",
+          "workspace.test.mjs"
+        ],
+        "removed": [],
+        "changed": [
+          "invoice.mjs"
+        ]
+      },
+      "risks": {
+        "introduced": [],
+        "persistent": [],
+        "noLongerReported": [
+          "rule:Invitation expiry",
+          "rule:Membership and roles",
+          "rule:Document ownership",
+          "No tests found in reviewed files"
+        ]
+      },
+      "coverageReduced": false,
+      "tests": {
+        "regressed": [],
+        "improved": [],
+        "lostEvidence": [],
+        "newFailures": []
+      }
+    },
+    "introduced": [],
+    "resolved": [
+      {
+        "id": "no-tests",
+        "location": null,
+        "title": "No tests found in reviewed files",
+        "area": "Reliability",
+        "severity": "high",
+        "confidence": "missing evidence",
+        "action": "Add a signup-to-value smoke test and a permission regression test."
+      }
+    ],
+    "persistent": [
+      {
+        "id": "help-gap",
+        "location": null,
+        "title": "No help or contact path was discovered",
+        "area": "Journey",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Give blocked users a visible route to help."
+      },
+      {
+        "id": "no-monitoring",
+        "location": null,
+        "title": "No error monitoring integration found",
+        "area": "Reliability",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Capture production errors with release and user context."
+      },
+      {
+        "id": "no-rate-limit",
+        "location": null,
+        "title": "No rate limit implementation found",
+        "area": "Stress readiness",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Protect login, signup, AI calls, and expensive endpoints with quotas."
+      },
+      {
+        "id": "pricing-gap",
+        "location": null,
+        "title": "Pricing or plan explanation was not discovered",
+        "area": "Product",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "action": "Explain cost, trial limits, and what happens at the end of the trial."
+      }
+    ],
+    "moved": [],
+    "unverified": [],
+    "counts": {
+      "introduced": 0,
+      "resolved": 1,
+      "persistent": 4
+    },
+    "scope": "Resolved means a signal disappeared at comparable coverage. Moved candidates and reduced coverage require follow-up. Changed test results are caller-supplied."
+  },
+  "history": {
+    "entries": [
+      {
+        "id": "337ef5bf-f8e9-45ad-bcde-642019c254d3",
+        "recordedAt": "2026-12-20T15:12:00.459Z",
+        "label": "team",
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "verdict": "Supplied checks passed",
+        "blockers": 0,
+        "verification": 0,
+        "passed": 25,
+        "checks": 25
+      },
+      {
+        "id": "5572a07b-3a9d-444d-9333-20c353be5965",
+        "recordedAt": "2026-12-20T15:11:57.527Z",
+        "label": "agent",
+        "revision": "e8cf4294c409f5ab914a2c7d6abcf757482a840d46c0b8be0a7551a2d40d4bb0",
+        "verdict": "Verification required",
+        "blockers": 0,
+        "verification": 4,
+        "passed": 22,
+        "checks": 25
+      },
+      {
+        "id": "ab83b005-5a6e-4378-91d5-e4bdf96d95e7",
+        "recordedAt": "2026-12-20T15:11:54.586Z",
+        "label": "before",
+        "revision": "7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41",
+        "verdict": "Release blocked",
+        "blockers": 14,
+        "verification": 1,
+        "passed": 6,
+        "checks": 22
+      }
+    ],
+    "comparison": {
+      "beforeId": "5572a07b-3a9d-444d-9333-20c353be5965",
+      "afterId": "337ef5bf-f8e9-45ad-bcde-642019c254d3",
+      "changes": {
+        "severity": {
+          "escalated": [],
+          "deescalated": [],
+          "unranked": []
+        },
+        "routes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "GET /api/invoices",
+            "GET /api/invoices/download"
+          ]
+        },
+        "dependencies": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "workflows": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "Create invoice",
+            "Invite team",
+            "Invoice totals",
+            "Invoice ownership",
+            "Invitation expiry",
+            "Membership and roles",
+            "Document ownership",
+            "Payment must never exceed invoice total"
+          ]
+        },
+        "files": {
+          "added": [
+            "controls.mjs",
+            "workspace.mjs",
+            "workspace.test.mjs"
+          ],
+          "removed": [],
+          "changed": [
+            "invoice.mjs"
+          ]
+        },
+        "risks": {
+          "introduced": [],
+          "persistent": [],
+          "noLongerReported": [
+            "rule:Invitation expiry",
+            "rule:Membership and roles",
+            "rule:Document ownership",
+            "No tests found in reviewed files"
+          ]
+        },
+        "coverageReduced": false,
+        "tests": {
+          "regressed": [],
+          "improved": [],
+          "lostEvidence": [],
+          "newFailures": []
+        }
+      },
+      "introduced": [],
+      "resolved": [
+        {
+          "id": "no-tests",
+          "location": null,
+          "area": "Reliability",
+          "severity": "high"
+        }
+      ],
+      "persistent": [
+        {
+          "id": "help-gap",
+          "location": null,
+          "area": "Journey",
+          "severity": "medium"
+        },
+        {
+          "id": "no-monitoring",
+          "location": null,
+          "area": "Reliability",
+          "severity": "medium"
+        },
+        {
+          "id": "no-rate-limit",
+          "location": null,
+          "area": "Stress readiness",
+          "severity": "medium"
+        },
+        {
+          "id": "pricing-gap",
+          "location": null,
+          "area": "Product",
+          "severity": "medium"
+        }
+      ],
+      "moved": [],
+      "unverified": [],
+      "counts": {
+        "introduced": 0,
+        "resolved": 1,
+        "persistent": 4
+      },
+      "scope": "Resolved means a signal disappeared at comparable coverage. Moved candidates and reduced coverage require follow-up. Changed test results are caller-supplied."
+    },
+    "evidence": [
+      {
+        "id": "ownership:invoice",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "approval:send_invoice",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Invoice totals",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Payment reconciliation",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Invoice ownership",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Invitation expiry",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Membership and roles",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Document ownership",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Usage metering",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Tool permissions",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Scoped retrieval",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "rule:Payment must never exceed invoice total",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "journey:Freelancer",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "journey:Agency",
+        "status": "passed",
+        "critical": false,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "accessibility:Freelancer",
+        "status": "passed",
+        "critical": false,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "accessibility:Agency",
+        "status": "passed",
+        "critical": false,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:payment",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:job",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:email",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:onboarding",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:database",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:integration",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:ai",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "recovery:partial",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      },
+      {
+        "id": "delivery",
+        "status": "passed",
+        "critical": true,
+        "revision": "3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5",
+        "referenceHash": "1128daef9c5a0a797201628154280235c9cd3e15300d36b6d9093b17c9153134"
+      }
+    ],
+    "provenance": "Caller-supplied results. SHA-256 identifies the reference string only. Artifact contents and execution are not independently verified.",
+    "report": "# Mr Bugsy release review\n\nSupplied checks passed\n\nRevision 3ee40bfb495ace568daf389d4f5edd2b12c4fe9b36062e7c4792fb79894ec9c5\n\n25 of 25 checks reported passing for this sampled revision.\nCaller-supplied evidence. Stored reference hashes cannot verify artifact contents or execution.\n0 blockers and 0 items requiring verification.\n5 files sampled.\n\n0 severity increases, 0 decreases.\n0 test regressions, 0 missing test results.\n0 findings without comparable coverage.\n\nResults apply to the sampled revision. Review evidence locally before shipping."
+  }
+}

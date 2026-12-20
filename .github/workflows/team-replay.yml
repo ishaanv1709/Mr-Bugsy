@@ -1,0 +1,27 @@
+name: Mr Bugsy 25-check replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'replay/**'
+      - 'examples/proof/**'
+      - 'src/**'
+      - '.github/workflows/team-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node --test replay/team/workspace.test.mjs
+      - run: npm run demo:team

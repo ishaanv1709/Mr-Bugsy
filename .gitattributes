@@ -1,2 +1,4 @@
 mcp.js text eol=lf
 bin/*.mjs text eol=lf
+replay/**/*.mjs text eol=lf
+replay/*.mjs text eol=lf

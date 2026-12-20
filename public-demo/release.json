@@ -2,7 +2,7 @@
   "version": "0.8.0",
   "sha256": "d2f49f948a786708c90400bb7c4c100f8eb884c92493509d58c4e71a14269208",
   "package": "/saas-audit-mcp-0.8.0.tgz",
-  "repository": "https://github.com/ishaanv1709/saas-audit-mcp",
+  "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows x64, Node 24, Chromium-family browser",
     "passed": 37,

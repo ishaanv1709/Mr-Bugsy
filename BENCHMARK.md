@@ -29,4 +29,4 @@ An independent AI critic received only the label format and a brief to create sy
 
 The original reader skipped Java and C# files. We left all ten labels from the two incomplete apps unscored. Among 50 scored labels, the original version matched 21 of 30 positives and 20 of 20 negatives. It missed both scored premature delivery messages and both registered agent tools. Matching the 60 labels after revising the code measures regression coverage only. The labels check individual classifications, without measuring unrelated output or actual user benefit.
 
-Run npm run benchmark:apps on the current version. The [frozen replay](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/benchmark.yml) verifies the original GitHub archive hash, runs the same input against 0.7.0 and compares every observation, including unscored rows, with the published baseline.
+Run npm run benchmark:apps on the current version. The [frozen replay](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/benchmark.yml) verifies the original GitHub archive hash, runs the same input against 0.7.0 and compares every observation, including unscored rows, with the published baseline.

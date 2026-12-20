@@ -50,6 +50,7 @@
   "scripts": {
     "mcp": "node mcp.js",
     "demo": "node examples/try.mjs",
+    "demo:team": "node replay/replay.mjs --approved-local-fixture",
     "demo:live": "node examples/try.mjs --live",
     "test": "node --test",
     "benchmark:fixtures": "node scripts/benchmark-fixtures.mjs",
@@ -70,6 +71,6 @@
   "homepage": "https://saas-audit-mcp-demo.vercel.app/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ishaanv1709/saas-audit-mcp.git"
+    "url": "git+https://github.com/ishaanv1709/Mr-Bugsy.git"
   }
 }
