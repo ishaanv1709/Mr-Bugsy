@@ -1,0 +1,54 @@
+name: First installation and review
+description: Share a redacted first-use outcome, including failures.
+title: "[Trial] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public feedback only. Omit customer names, private findings, source, credentials, URLs, paths and logs. See SECURITY.md for sensitive issues."
+  - type: dropdown
+    id: role
+    attributes:
+      label: Who used the product?
+      options:
+        - Founder or builder reviewing my own product
+        - Developer using the sample
+        - Developer reviewing a team project
+        - Automated evaluation
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Release, operating system, Node version and client
+      placeholder: "0.6.1, Windows, Node 24, Codex"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: How far did you get?
+      options:
+        - Install failed
+        - Installed but could not connect
+        - Connected but no useful finding
+        - Useful finding
+        - Implemented a change
+        - Reran and verified a change
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Minutes to install and minutes to first useful result, or step where you stopped
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How many recommendations were useful, misleading or missed? Describe a non-sensitive example.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Did you need help? Would you use it again or recommend it? What should change?
+  - type: checkboxes
+    attributes:
+      label: Optional consent
+      options:
+        - label: Include my anonymous outcome in aggregate trial results.

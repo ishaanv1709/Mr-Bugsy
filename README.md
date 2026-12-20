@@ -14,6 +14,8 @@ SaaS Audit MCP is a local MCP server that acts as an FDE, product engineer, and 
 
 Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub imports. Chrome or Edge is required for browser journeys; set `MCP_BROWSER_PATH` if it is not in a standard location.
 
+[Try the first-use study](TRIAL.md) and report a useful finding or setup problem.
+
 ## Quick install
 
 Run one of these from a terminal with Node 20+ and npm. The first start downloads the versioned package and dependencies. Windows users can use the local setup below if npx is unavailable to the client.
