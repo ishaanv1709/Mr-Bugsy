@@ -1,0 +1,98 @@
+[
+  {
+    "name": "finance-plain",
+    "file": "a.json",
+    "seconds": 77,
+    "reason": null
+  },
+  {
+    "name": "finance-plain",
+    "file": "b.json",
+    "seconds": 105,
+    "reason": null
+  },
+  {
+    "name": "operations-bugsy",
+    "file": "a.json",
+    "seconds": 128,
+    "reason": null
+  },
+  {
+    "name": "operations-bugsy",
+    "file": "b.json",
+    "seconds": 128,
+    "reason": null
+  },
+  {
+    "name": "finance-fast",
+    "file": "a.json",
+    "seconds": 127,
+    "reason": null
+  },
+  {
+    "name": "finance-fast",
+    "file": "b.json",
+    "seconds": 127,
+    "reason": null
+  },
+  {
+    "name": "operations-vitest",
+    "file": "a.json",
+    "seconds": 57,
+    "reason": null
+  },
+  {
+    "name": "operations-vitest",
+    "file": "b.json",
+    "seconds": 57,
+    "reason": null
+  },
+  {
+    "name": "finance-vitest",
+    "file": "a.json",
+    "seconds": 55,
+    "reason": null
+  },
+  {
+    "name": "finance-vitest",
+    "file": "b.json",
+    "seconds": 55,
+    "reason": null
+  },
+  {
+    "name": "operations-plain",
+    "file": "a.json",
+    "seconds": 62,
+    "reason": null
+  },
+  {
+    "name": "operations-plain",
+    "file": "b.json",
+    "seconds": 62,
+    "reason": null
+  },
+  {
+    "name": "finance-bugsy",
+    "file": "a.json",
+    "seconds": 186,
+    "reason": null
+  },
+  {
+    "name": "finance-bugsy",
+    "file": "b.json",
+    "seconds": 186,
+    "reason": null
+  },
+  {
+    "name": "operations-fast",
+    "file": "a.json",
+    "seconds": 52,
+    "reason": null
+  },
+  {
+    "name": "operations-fast",
+    "file": "b.json",
+    "seconds": 53,
+    "reason": null
+  }
+]
