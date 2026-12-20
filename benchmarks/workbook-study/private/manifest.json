@@ -1,0 +1,12 @@
+{
+  "finance/public/a.json": "3d38da68e18740c19e662a5973c7b35d2c757eaa87142483f59a79ed8e05b3ac",
+  "private/finance-a.json": "f17fc629f64715822846263e421f8862670a9b70eff7a97ad49954ccd6231b3b",
+  "finance/public/b.json": "7fc926a69690be81a679d3b7fb7b481200459a361ed0cae0f494dee4c4dd5540",
+  "private/finance-b.json": "1dcf6833deb74fd9a5d607d9c3880a1e641680acee47a6d2c193d66fcd9d9916",
+  "finance/public/README.md": "a8bca43f285f3fbb1bf5b165f0a75ff1a615186dd8cb85c42ee66e6b0f2bd333",
+  "operations/public/a.json": "318f25cfd85bbbfded2391a04e08c9e5a874e3c1c3c213f9061bef3834c320c1",
+  "private/operations-a.json": "d5352e357e73ef44fb624c5bb385cd8191bdc37492d3fa3cf86ca2592a84b12b",
+  "operations/public/b.json": "68d49be2813f04aae8eeeeaa18cfcdfc3a92f835902c95d043461ad60a3da8c3",
+  "private/operations-b.json": "730a510df0964635aaf67ddff3aeb74d67143c7dad5aa8cda49de8343e173429",
+  "operations/public/README.md": "dfd1c10f42e9e1c50bbc5e671955457da8a480eff2cfc07e62d6390a84ebe2fa"
+}

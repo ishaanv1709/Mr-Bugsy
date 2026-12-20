@@ -1,0 +1,1 @@
+The critic's judge emits both 24 public and 80 fresh outcomes per row, in that order. The preregistered metric only counts fresh cases, indices 24–103. Compute full correctness over those 80 outcomes and disclose public correctness separately. Discard invalid catalog files to starter if rejected by the independent grammar validator. Save each entry before scoring.
