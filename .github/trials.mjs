@@ -13,10 +13,11 @@ export const headings = [
   'Optional consent'
 ];
 
-export function summarize(issues, owner) {
+export function summarize(issues, owner, limit=Infinity) {
   const seen = new Set();
   const counts = {firstAttempts:0, unaidedInFiveMinutes:0, assisted:0, setupFailed:0, changed:0, reran:0};
   for (const issue of [...issues].sort((a,b)=>a.number-b.number)) {
+    if(counts.firstAttempts>=limit)break;
     const user = issue.user;
     if (issue.pull_request || !user?.id || user.type !== 'User' ||
         owner.toLowerCase() === user.login.toLowerCase() ||
@@ -59,9 +60,15 @@ async function run(){
     issues.push(...batch);
     if(batch.length<100)break;
   }
-  const c=summarize(issues,repo.split('/')[0]);
+  const owner=repo.split('/')[0];
+  const c=summarize(issues,owner);
+  const first=summarize(issues,owner,5);
   const summary=[
     '## First-use trial',
+    '',
+    'First five eligible attempts: '+first.firstAttempts+'/5 received. '+first.unaidedInFiveMinutes+' reported a useful result without help within five minutes. '+first.setupFailed+' could not finish setup.',
+    '',
+    '### All eligible attempts',
     '',
     '| Consenting self-reports | Count |',
     '| --- | ---: |',
@@ -76,6 +83,6 @@ async function run(){
     ''
   ].join('\n');
   appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
-  console.log(c);
+  console.log({firstFive:first,all:c});
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) await run();
