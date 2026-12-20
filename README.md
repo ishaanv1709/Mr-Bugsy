@@ -36,7 +36,7 @@ Mr Bugsy can find an input where they disagree. In this [interactive replay](htt
 
     npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz mr-bugsy-repair showcase
 
-Node 24+. This offline showcase estimates 54 metered rates from 1,620 synthetic invoices, then checks the candidate against 1,112 separate invoices. It also repairs a rounding mistake and recovers eligibility rules from examples. Original files stay unchanged.
+Node 24+. This offline showcase estimates 54 metered rates from 1,620 synthetic invoices, then checks the candidate against 1,112 separate invoices. It also checks four calculations on a separate validation set, repairs a rounding mistake and recovers eligibility rules from examples. Original files stay unchanged.
 
 In a separate first-submission migration trial, the agent using Mr Bugsy passed 216/216 cases. Plain Node passed 202. Fast-check and Vitest also passed 216. All workflows tied on policy and invoice restoration. [Inspect every trial](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/REPAIR-TRIALS.md) or [use your own synthetic fixtures](REPAIR.md).
 

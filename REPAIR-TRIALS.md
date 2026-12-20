@@ -1,5 +1,15 @@
 # Could agents repair more on their first submission?
 
+## Reproduce every saved result
+
+From a trusted repository checkout with Node 24, run `node scripts/replay-repairs.mjs`. It checks all saved scores against the submitted code, including the two workbook conditions. These comparisons are separate experiments with different tasks. Read them individually.
+
+## Formula migration
+
+Twelve sessions, three per arm, each restored all 45 calculations on all 5,400 unseen examples. That is a four-way tie repeated three times. The agents could write their own helpers. [All session details](benchmarks/formula-study/RESULTS.md).
+
+## Original 0.11.0 comparisons
+
 **One lead against plain Node on migrations. No outright win against the assisted workflows.** These are first-submission scores after agents could test their own solutions. This is a small exploratory comparison on synthetic tasks, with one fresh coding agent per workflow per row. Exact output earns one point. A missed case earns zero.
 
 | Independent judge | Starter | Plain Node | fast-check | Vitest | Mr Bugsy |

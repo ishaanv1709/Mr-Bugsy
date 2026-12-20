@@ -15,3 +15,10 @@ examples/.proof-*/
 replay/evidence-*/
 replay/.run-*/
 benchmarks/blind-repair/drift/generated/
+
+.migration-runs/
+bugsy-formulas-*/
+bugsy-labels-*/
+bugsy-review-*/
+bugsy-policy-*/
+bugsy-invoices-*/
