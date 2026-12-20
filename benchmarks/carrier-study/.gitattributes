@@ -1,3 +1,4 @@
 private/** -text
 public/** -text
 manifest.json -text
+**/*.json -text
