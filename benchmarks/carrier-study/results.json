@@ -1,0 +1,131 @@
+{
+  "results": {
+    "parcel": {
+      "plain": {
+        "broken": 36,
+        "repaired": 36,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 657,
+        "correct": 6400,
+        "cases": 6400,
+        "lost": 0
+      },
+      "fast": {
+        "broken": 36,
+        "repaired": 36,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 657,
+        "correct": 6400,
+        "cases": 6400,
+        "lost": 0
+      },
+      "vitest": {
+        "broken": 36,
+        "repaired": 36,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 657,
+        "correct": 6400,
+        "cases": 6400,
+        "lost": 0
+      },
+      "bugsy": {
+        "broken": 36,
+        "repaired": 36,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 657,
+        "correct": 6400,
+        "cases": 6400,
+        "lost": 0
+      }
+    },
+    "freight": {
+      "plain": {
+        "broken": 32,
+        "repaired": 32,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 622,
+        "correct": 5184,
+        "cases": 5184,
+        "lost": 0
+      },
+      "fast": {
+        "broken": 32,
+        "repaired": 32,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 622,
+        "correct": 5184,
+        "cases": 5184,
+        "lost": 0
+      },
+      "vitest": {
+        "broken": 32,
+        "repaired": 32,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 622,
+        "correct": 5184,
+        "cases": 5184,
+        "lost": 0
+      },
+      "bugsy": {
+        "broken": 32,
+        "repaired": 32,
+        "controls": 4,
+        "preserved": 4,
+        "baseline": 622,
+        "correct": 5184,
+        "cases": 5184,
+        "lost": 0
+      }
+    }
+  },
+  "total": {
+    "plain": {
+      "broken": 68,
+      "repaired": 68,
+      "controls": 8,
+      "preserved": 8,
+      "baseline": 1279,
+      "correct": 11584,
+      "cases": 11584,
+      "lost": 0
+    },
+    "fast": {
+      "broken": 68,
+      "repaired": 68,
+      "controls": 8,
+      "preserved": 8,
+      "baseline": 1279,
+      "correct": 11584,
+      "cases": 11584,
+      "lost": 0
+    },
+    "vitest": {
+      "broken": 68,
+      "repaired": 68,
+      "controls": 8,
+      "preserved": 8,
+      "baseline": 1279,
+      "correct": 11584,
+      "cases": 11584,
+      "lost": 0
+    },
+    "bugsy": {
+      "broken": 68,
+      "repaired": 68,
+      "controls": 8,
+      "preserved": 8,
+      "baseline": 1279,
+      "correct": 11584,
+      "cases": 11584,
+      "lost": 0
+    }
+  },
+  "win": false
+}

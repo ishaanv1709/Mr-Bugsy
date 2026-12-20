@@ -1,11 +1,11 @@
 {
-  "version": "0.12.0",
-  "sha256": "8b8c97db18850df0ead33638cd2007c0221827024e14396c59798c04fa52a611",
-  "package": "/saas-audit-mcp-0.12.0.tgz",
+  "version": "0.13.0",
+  "sha256": "25474fa1b6312eeec17bc102d08c1f505ce9bf64a5f9c68ca19d0d9c0ae5ad44",
+  "package": "/saas-audit-mcp-0.13.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows x64, Node 24, Chromium-family browser",
-    "passed": 75,
+    "passed": 80,
     "skipped": 0
   },
   "synthetic": {
@@ -732,6 +732,137 @@
           "win": false
         }
       ],
+      "win": false
+    },
+    "carriers": {
+      "results": {
+        "parcel": {
+          "plain": {
+            "broken": 36,
+            "repaired": 36,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 657,
+            "correct": 6400,
+            "cases": 6400,
+            "lost": 0
+          },
+          "fast": {
+            "broken": 36,
+            "repaired": 36,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 657,
+            "correct": 6400,
+            "cases": 6400,
+            "lost": 0
+          },
+          "vitest": {
+            "broken": 36,
+            "repaired": 36,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 657,
+            "correct": 6400,
+            "cases": 6400,
+            "lost": 0
+          },
+          "bugsy": {
+            "broken": 36,
+            "repaired": 36,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 657,
+            "correct": 6400,
+            "cases": 6400,
+            "lost": 0
+          }
+        },
+        "freight": {
+          "plain": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 622,
+            "correct": 5184,
+            "cases": 5184,
+            "lost": 0
+          },
+          "fast": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 622,
+            "correct": 5184,
+            "cases": 5184,
+            "lost": 0
+          },
+          "vitest": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 622,
+            "correct": 5184,
+            "cases": 5184,
+            "lost": 0
+          },
+          "bugsy": {
+            "broken": 32,
+            "repaired": 32,
+            "controls": 4,
+            "preserved": 4,
+            "baseline": 622,
+            "correct": 5184,
+            "cases": 5184,
+            "lost": 0
+          }
+        }
+      },
+      "total": {
+        "plain": {
+          "broken": 68,
+          "repaired": 68,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1279,
+          "correct": 11584,
+          "cases": 11584,
+          "lost": 0
+        },
+        "fast": {
+          "broken": 68,
+          "repaired": 68,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1279,
+          "correct": 11584,
+          "cases": 11584,
+          "lost": 0
+        },
+        "vitest": {
+          "broken": 68,
+          "repaired": 68,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1279,
+          "correct": 11584,
+          "cases": 11584,
+          "lost": 0
+        },
+        "bugsy": {
+          "broken": 68,
+          "repaired": 68,
+          "controls": 8,
+          "preserved": 8,
+          "baseline": 1279,
+          "correct": 11584,
+          "cases": 11584,
+          "lost": 0
+        }
+      },
       "win": false
     }
   }

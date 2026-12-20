@@ -4,6 +4,21 @@
 
 From a trusted repository checkout with Node 24 and dependencies installed (npm ci --ignore-scripts), run `node scripts/replay-repairs.mjs`. It checks all saved scores against the submitted code, including the two workbook conditions. These comparisons are separate experiments with different tasks. Read them individually.
 
+## Shipping migration
+
+**Accuracy tie.** The starter matched 1,279 of 11,584 unseen quotes. Eight independent agent sessions covered two synthetic catalogs and four workflows. All saved entries were valid. Each workflow restored all 36 broken parcel contracts and 32 broken freight contracts, preserved four controls per catalog and lost zero previously correct quotes.
+
+| Workflow | Parcel exact | Freight exact | Parcel save (s) | Freight save (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Node | 6400/6400 | 5184/5184 | 77 | 84 |
+| fast-check | 6400/6400 | 5184/5184 | 57 | 57 |
+| Vitest | 6400/6400 | 5184/5184 | 78 | 72 |
+| Mr Bugsy | 6400/6400 | 5184/5184 | 29 | 23 |
+
+Save times describe the last file modification relative to scheduled dispatch, rounded up. Agents could continue verification afterward. One run per cell, variable scheduling and tool overhead. Timing was not a winning criterion. No speed or accuracy superiority inferred.
+
+The [protocol](benchmarks/carrier-study/PROTOCOL.md) and solver were frozen at 2479318, independent inputs and scorer at 0cef182 and submissions at 4b582f5. [Scores](benchmarks/carrier-study/results.json) and [clock records](benchmarks/carrier-study/submissions/timing.json). On the separate development pilot only 44 of 50 contracts matched all fresh samples. Clean historical prices, known equations and rich boundary examples simplify the task. Results do not extend to arbitrary rate sheets or noisy data.
+
 ## Workbook migration
 
 Each agent workflow repaired 352 broken calculations and preserved 48 correct ones over 32,000 unseen cases with no regressions. Replacing labels produced the same tie on the same data. These are first submitted agent solutions, including their own scripts. [All results, timing and limitations](benchmarks/workbook-study/RESULTS.md).

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const json=p=>JSON.parse(readFileSync(p,'utf8'))
-const studies=['migration','policy','invoice','formula','workbook','masked']
+const studies=['migration','policy','invoice','formula','workbook','masked','carrier']
 for(const study of studies){
  const masked=study==='masked'
  const base='benchmarks/'+(masked?'workbook':study)+'-study/'
@@ -15,7 +15,7 @@ for(const study of studies){
  const stored=json(base+(masked?'masked-':'')+'results.json')
  assert.deepEqual(observed,stored,study+' scorer changed')
  console.log(study,'reproduced')
- if(['masked','workbook'].includes(study)){
+ if(['masked','workbook','carrier'].includes(study)){
   console.table(observed.total)
   console.log('Strict win:',observed.win)
  }

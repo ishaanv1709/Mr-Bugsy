@@ -6,6 +6,8 @@ on:
     paths:
       - 'benchmarks/*-study/**'
       - 'src/formula*.js'
+      - 'src/carrier*.js'
+      - 'scripts/shipping-demo.mjs'
       - 'scripts/replay-repairs.mjs'
       - '.github/workflows/repair-replay.yml'
 permissions:
@@ -23,5 +25,6 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: node scripts/replay-repairs.mjs
-      - run: node --test test/formulas.test.js
+      - run: node --test test/formulas.test.js test/carrier.test.js
+      - run: node scripts/shipping-demo.mjs && git diff --exit-code public-demo/carrier-fit.js public-demo/carrier-rate.js public-demo/shipping.json
       - run: node scripts/formula-demo.mjs && git diff --exit-code public-demo/rounding.json
