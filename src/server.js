@@ -147,7 +147,7 @@ const reportSchema=z.object({id:z.string().optional(),findings:z.array(findingSc
 const compareSchema=z.object({before:reportSchema,after:reportSchema});
 
 export function createServer({publicAuditDeps={}}={}){
-  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.10.0'},{maxToolInputElements:80_000});
+  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.10.1'},{maxToolInputElements:80_000});
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
   server.registerTool('probe_staging_resilience',{title:'Probe staging resilience',description:'Run up to 30 GET requests with at most 3 workers against an authorized public staging site. Report errors and latency percentiles; this is not a capacity benchmark.',inputSchema:probeSchema,annotations:{readOnlyHint:true}},async args=>result(await probeStaging(args.url,args.authorized,args.requests,args.concurrency)));
   server.registerTool('check_tenant_isolation',{title:'Check customer data isolation',description:'Test two authorized staging customers across up to 12 detail, list, search, export, file, AI retrieval, and controlled write cases. With resource_url alone, run the simple single-resource GET check. Never returns credentials or response bodies.',inputSchema:isolationSchema,annotations:{readOnlyHint:false,destructiveHint:true}},async args=>result(args.cases?await checkTenantBoundary(args):await checkTenantIsolation(args)));

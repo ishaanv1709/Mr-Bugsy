@@ -1,3 +1,7 @@
+# 0.10.1
+
+Resolve macOS temporary directory aliases before launching the limited local runner. The replay checks the original generator and all three original guard hashes.
+
 # 0.10.0
 
 Adds prepare_repair, a standalone event test builder and a local assertion sensitivity command for reviewed synthetic modules. Measurement requires Node 24.
