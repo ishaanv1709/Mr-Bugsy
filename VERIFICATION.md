@@ -29,3 +29,11 @@ Use record_release only when local persistence is desired. Inspect release_histo
 - Run node --test replay/team/amounts.test.mjs for invoice-level cent rounding, discounts and cumulative payment limits. Six arithmetic mutations must be rejected. These are supplementary tests. They do not inflate the 25-check count.
 - [Live sample](https://saas-audit-mcp-demo.vercel.app/api/replay) runs real synthetic handlers for invoice isolation, pending status and three team rules. The response identifies the recorded three-stage browser counts separately. Run the packaged command to repeat all browser checks.
 - [Alternative evidence if the site is unavailable](https://github.com/ishaanv1709/Mr-Bugsy/tree/main/replay/results).
+
+## Import an existing Jest report from a source checkout
+
+Capture the reviewed revision before running your own trusted tests. Use a mapping file such as the following with the actual 64-character revision and an exact Jest fullName for each obligation.
+
+    {"revision":"<revision>","tests":[{"id":"delivery","name":"invoice waits","critical":true}]}
+
+Run `node scripts/import-tests.mjs jest.json mapping.json` on your local JSON report. Inspect the resulting tests array and provide it to decide_release for the same folder and brief. This source-only utility does not run the project. It preserves caller provenance and maps ambiguous results to unknown. No case name, stack trace or raw assertion text goes into the output records.

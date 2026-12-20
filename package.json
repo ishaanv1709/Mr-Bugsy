@@ -37,6 +37,7 @@
     ".mcp.json",
     "benchmarks/product-hunt-100-manifest.json",
     "scripts/benchmark-fixtures.mjs",
+    "scripts/import-tests.mjs",
     "scripts/independent.mjs",
     "benchmarks/independent*.json",
     "test",

@@ -16,3 +16,14 @@ Deferred by owner: founder trials, external Product Hunt site tests and video pr
 ## Limits still tracked
 
 Daily public timing needs seven days of observations. The first repair comparison tied. The syntax graph follows bounded named imports, and handler wrappers still need reviewed arguments. The hosted sample runs a subset live. The complete browser suite runs locally and in CI. No independently signed external runner integration is claimed. Five change labels remained missed after tuning. See VERIFICATION.md and BENCHMARK.md.
+
+## Evidence still needed
+
+- [ ] Seven days of [public site measurements](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/site-health.yml). A daily observation measures one request.
+- [ ] Generalize from exported-handler wrappers to automatically wired framework fixtures. Database policies and dynamic call targets remain unresolved.
+- [ ] Extend the fresh feature study beyond its 13/18 tuned additions. Preserve historical first-run outputs.
+- [ ] Establish an advantage on larger repeated blind repairs. The first [comparison](benchmarks/repair-comparison) tied on all 14 checks.
+- [ ] Full live browser execution on hosted infrastructure. The hosted API executes the invoice and team subset and labels the full counts as recorded.
+- [ ] Independent attestation beyond local process observations and public CI logs.
+
+[Published installation matrix](https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50654377953) passed on Node 20 and 24 on Windows, Linux and macOS. The [three-stage replay](https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50654341914) also passed.
