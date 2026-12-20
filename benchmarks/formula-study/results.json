@@ -1,0 +1,154 @@
+{
+  "starter": {
+    "full": 6,
+    "exact": 1557
+  },
+  "arms": {
+    "plain": {
+      "runs": [
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        }
+      ],
+      "full": 135,
+      "exact": 16200,
+      "newFull": 117,
+      "regressed": 0
+    },
+    "fast": {
+      "runs": [
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        }
+      ],
+      "full": 135,
+      "exact": 16200,
+      "newFull": 117,
+      "regressed": 0
+    },
+    "vitest": {
+      "runs": [
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        }
+      ],
+      "full": 135,
+      "exact": 16200,
+      "newFull": 117,
+      "regressed": 0
+    },
+    "bugsy": {
+      "runs": [
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        },
+        {
+          "full": 45,
+          "exact": 5400,
+          "newFull": 39,
+          "regressed": 0,
+          "failures": []
+        }
+      ],
+      "full": 135,
+      "exact": 16200,
+      "newFull": 117,
+      "regressed": 0
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "plain",
+      "rounds": [
+        0,
+        0,
+        0
+      ],
+      "win": false
+    },
+    {
+      "arm": "fast",
+      "rounds": [
+        0,
+        0,
+        0
+      ],
+      "win": false
+    },
+    {
+      "arm": "vitest",
+      "rounds": [
+        0,
+        0,
+        0
+      ],
+      "win": false
+    }
+  ],
+  "win": false
+}
