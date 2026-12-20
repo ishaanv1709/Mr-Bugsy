@@ -1,0 +1,18 @@
+{
+  "domains": [
+    "billing",
+    "logistics",
+    "analytics"
+  ],
+  "publicPerFormula": 36,
+  "privatePerFormula": 120,
+  "sha256": {
+    "private/score.mjs": "655b6e1ac0abfdb5a4f8533411a1603d76bdeaabb1233b1b197fc636af973f64",
+    "public/billing.json": "1be88d3d59036ec678bda4ec0e19767d071f4711e6a3a36d0087180da1bbda58",
+    "private/billing.json": "c0972e65c640cb3cc3744bc2e133c3cccae09bf3efc1bbe1a1faebe4e8dc4c44",
+    "public/logistics.json": "9605fa11388d416387edf87eb050760683437c0e4d5df86021ea9afd71a7a253",
+    "private/logistics.json": "bdff068f95ffb482579abe1a4e8f3875d0033436811a126e45f74b62e3246b9a",
+    "public/analytics.json": "8685f81fa442b0e88837ff7c00d1aefdaf094b026e7968fbc1d4945823adfcc8",
+    "private/analytics.json": "f89d8d88f8d796f1f9d241ae71d6a98a8a22daa5939db95e4e9ebb6d04f8b462"
+  }
+}

@@ -1,0 +1,3 @@
+# Restore three formula catalogs
+
+Each JSON file is an array of 15 records with id, formula and 36 approved examples containing input and expected output. Each formula has 120 hidden cases. Numerical equality is strict. Some calculations still work, preserve those. Use the field names and ids as context. Preserve structure and intent. Only change the formula string. Maximum length 240 characters. Valid JS math expressions over supplied field names, numeric constants, arithmetic (+ - * / %), comparisons, && ||, parentheses, ternary and Math.min/max/floor/ceil/round/abs. No other syntax. Successful delivery means three repaired JSON catalogs in place, not a test or explanation by itself. Offline Node scripts can be added in this directory.
