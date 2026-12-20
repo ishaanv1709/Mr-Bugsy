@@ -4,6 +4,21 @@
 
 From a trusted repository checkout with Node 24 and dependencies installed (npm ci --ignore-scripts), run `node scripts/replay-repairs.mjs`. It checks all saved scores against the submitted code, including the two workbook conditions. These comparisons are separate experiments with different tasks. Read them individually.
 
+## Time to a correct first submission
+
+**Timing criterion met. Accuracy tied.** Each agent submitted exactly once. Every workflow repaired 64/64 damaged contracts, preserved 8/8 controls and got 11,520/11,520 unseen quotes right. The starting settings matched 1,299 quotes. No losses. All submitted within the 240 second limit. In these two fresh synthetic shipping migrations the agents using Mr Bugsy finished 60–69% sooner than each other workflow (rounded).
+
+| Workflow | East seconds | West seconds | East time saved by Bugsy | West time saved by Bugsy |
+| --- | ---: | ---: | ---: | ---: |
+| Plain Node | 45.562 | 37.017 | 28.527 | 23.009 |
+| fast-check | 46.460 | 44.945 | 29.425 | 30.937 |
+| Vitest | 43.274 | 41.377 | 26.239 | 27.369 |
+| Mr Bugsy | 17.035 | 14.008 | — | — |
+
+The [protocol](benchmarks/dispatch-study/PROTOCOL.md) at a51ac27 set a 20% threshold against each workflow in both batches before data creation. Frozen inputs and runner at 4e3f3c7. [Submissions and timestamps](benchmarks/dispatch-study/submissions) locked at 9c71ae4 before [scoring](benchmarks/dispatch-study/results.json). The runner starts immediately before releasing instructions and records receipt by polling at 25 ms. Times include tool and inference latency. Replays recompute correctness and margins from saved submissions and clock records. They cannot reproduce elapsed time itself.
+
+One fresh session per cell. No estimate of statistical significance. The specialist tool already knows the pricing model. Testing libraries serve different purposes. This speed result does not demonstrate better accuracy, general coding speed or superiority over commercial products.
+
 ## Shipping migration
 
 **Accuracy tie.** The starter matched 1,279 of 11,584 unseen quotes. Eight independent agent sessions covered two synthetic catalogs and four workflows. All saved entries were valid. Each workflow restored all 36 broken parcel contracts and 32 broken freight contracts, preserved four controls per catalog and lost zero previously correct quotes.
