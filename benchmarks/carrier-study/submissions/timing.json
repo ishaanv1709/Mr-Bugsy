@@ -1,0 +1,50 @@
+[
+  {
+    "name": "parcel-plain",
+    "file": "rates.json",
+    "seconds": 77,
+    "reason": null
+  },
+  {
+    "name": "freight-bugsy",
+    "file": "rates.json",
+    "seconds": 23,
+    "reason": null
+  },
+  {
+    "name": "parcel-fast",
+    "file": "rates.json",
+    "seconds": 57,
+    "reason": null
+  },
+  {
+    "name": "freight-vitest",
+    "file": "rates.json",
+    "seconds": 72,
+    "reason": null
+  },
+  {
+    "name": "parcel-vitest",
+    "file": "rates.json",
+    "seconds": 78,
+    "reason": null
+  },
+  {
+    "name": "freight-plain",
+    "file": "rates.json",
+    "seconds": 84,
+    "reason": null
+  },
+  {
+    "name": "parcel-bugsy",
+    "file": "rates.json",
+    "seconds": 29,
+    "reason": null
+  },
+  {
+    "name": "freight-fast",
+    "file": "rates.json",
+    "seconds": 57,
+    "reason": null
+  }
+]
