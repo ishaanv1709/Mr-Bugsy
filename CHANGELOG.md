@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.14.0
+
+Run 190 synthetic contract cases through local adapters, compare observations, review an additive Vercel header change and retest with rollback. The MCP can recheck recorded observations from local folders and GitHub without executing repository code.
+
 ## 0.13.1
 
 Add 60 launch controls, evidence links, suggested fixes and synthetic outcome comparisons to review_security. Include sampled source paths and the GitHub revision. Separate caller-reported retests from changes applied. Generate missing response-header defaults in a new review file.
