@@ -1,11 +1,11 @@
 {
-  "version": "0.13.1",
-  "sha256": "717d6ca8b6f927dc76a08a5f23ce89d129e3bd572b965869a51deaa9a45ceee9",
-  "package": "/saas-audit-mcp-0.13.1.tgz",
+  "version": "0.14.0",
+  "sha256": "c1058102c702cd96377f014c54ede011e64dfcd65840b0b0e15753db063e415a",
+  "package": "/saas-audit-mcp-0.14.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows x64, Node 24, Chromium-family browser",
-    "passed": 146,
+    "passed": 150,
     "skipped": 0
   },
   "synthetic": {
@@ -1044,7 +1044,14 @@
   },
   "launchControls": {
     "count": 60,
-    "scope": "Guidance and supplied evidence comparisons. No automatic production fixes.",
-    "guide": "https://github.com/ishaanv1709/Mr-Bugsy/blob/main/LAUNCH-CONTROLS.md"
+    "scenarios": 190,
+    "scope": "Synthetic local adapter execution. GitHub and folder reviews recheck recorded observations. Application-specific adapters required.",
+    "guide": "https://github.com/ishaanv1709/Mr-Bugsy/blob/main/CONTRACTS.md",
+    "demo": {
+      "before": 59,
+      "after": 60,
+      "correctedCases": 3,
+      "regressedCases": 0
+    }
   }
 }
