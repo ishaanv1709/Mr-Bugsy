@@ -1,0 +1,809 @@
+{
+  "windowStart": "2026-12-12",
+  "windowEnd": "2026-12-18",
+  "selectedAt": "2026-12-19",
+  "selectionSnapshot": "benchmarks/product-hunt-2026-12-18-selection.md",
+  "selection": "100 distinct Product Hunt launches and public website origins dated December 12–18. December 13 outbound links were unavailable through the public reader, so the sample uses six dates in the seven-day window; lower-ranked December 18 homepage entries fill the sample. Product Hunt ranks are snapshots; inclusion is not a quality judgment.",
+  "products": [
+    {
+      "date": "2026-12-12",
+      "rank": 1,
+      "name": "Weaver",
+      "productHunt": "https://www.producthunt.com/products/weaver-5",
+      "url": "https://weaver.app/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 2,
+      "name": "GPT-6.3 Astra",
+      "productHunt": "https://www.producthunt.com/products/openai",
+      "url": "https://openai.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 3,
+      "name": "Tabifai",
+      "productHunt": "https://www.producthunt.com/products/tabifai",
+      "url": "https://www.tabifai.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 7,
+      "name": "Tickabee",
+      "productHunt": "https://www.producthunt.com/products/tickabee",
+      "url": "https://tickabee.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 8,
+      "name": "Sonura 1.0",
+      "productHunt": "https://www.producthunt.com/products/sonura",
+      "url": "https://sonurastudio.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 13,
+      "name": "Echoes",
+      "productHunt": "https://www.producthunt.com/products/echoes-4",
+      "url": "https://callechoes.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 15,
+      "name": "SnapDraw 2.0",
+      "productHunt": "https://www.producthunt.com/products/snapdraw",
+      "url": "https://snapdraw.ashsoft.us/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 17,
+      "name": "Athletica",
+      "productHunt": "https://www.producthunt.com/products/athletica-3",
+      "url": "https://athletica.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/12"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 1,
+      "name": "own.page 2.0",
+      "productHunt": "https://www.producthunt.com/products/own-page",
+      "url": "https://own.page/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 2,
+      "name": "PixVerse V7",
+      "productHunt": "https://www.producthunt.com/products/pixverse",
+      "url": "https://pixverse.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 4,
+      "name": "Monid: Free Social API",
+      "productHunt": "https://www.producthunt.com/products/monid",
+      "url": "https://monid.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 5,
+      "name": "Jason Harness",
+      "productHunt": "https://www.producthunt.com/products/reply-io",
+      "url": "https://reply.io/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 8,
+      "name": "CodeRabbit v2 Review Harness",
+      "productHunt": "https://www.producthunt.com/products/coderabbit",
+      "url": "https://coderabbit.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 10,
+      "name": "Arcjet",
+      "productHunt": "https://www.producthunt.com/products/arcjet",
+      "url": "https://arcjet.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 11,
+      "name": "Google Antigravity v2.39.0",
+      "productHunt": "https://www.producthunt.com/products/google-antigravity",
+      "url": "https://antigravity.google/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-14",
+      "rank": 15,
+      "name": "Oey! by VoiceTaking",
+      "productHunt": "https://www.producthunt.com/products/voicetaking",
+      "url": "https://voicetaking.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/14"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 1,
+      "name": "Karpo Land",
+      "productHunt": "https://www.producthunt.com/products/karpo-land",
+      "url": "https://karpo.land/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 2,
+      "name": "Krisp Voice Isolation API",
+      "productHunt": "https://www.producthunt.com/products/krisp",
+      "url": "https://krisp.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 3,
+      "name": "tiun Revenue Agent",
+      "productHunt": "https://www.producthunt.com/products/tiun-2",
+      "url": "https://tiun.io/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 4,
+      "name": "SciSpace API",
+      "productHunt": "https://www.producthunt.com/products/typeset",
+      "url": "https://scispace.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 5,
+      "name": "Agent Max by Animaker",
+      "productHunt": "https://www.producthunt.com/products/animaker",
+      "url": "https://www.animaker.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 7,
+      "name": "CtrlOps 2.0",
+      "productHunt": "https://www.producthunt.com/products/ctrlops",
+      "url": "https://ctrlops.io/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 8,
+      "name": "Claude Widgets",
+      "productHunt": "https://www.producthunt.com/products/claude",
+      "url": "https://www.anthropic.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 11,
+      "name": "MailCheap",
+      "productHunt": "https://www.producthunt.com/products/mailcheap-3",
+      "url": "https://mailcheap.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 12,
+      "name": "Cloudflare Clef 2",
+      "productHunt": "https://www.producthunt.com/products/cloudflare",
+      "url": "https://www.cloudflare.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 13,
+      "name": "Stack Overflow for Agents",
+      "productHunt": "https://www.producthunt.com/products/stack-overflow",
+      "url": "https://stackoverflow.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-15",
+      "rank": 17,
+      "name": "TurnShift",
+      "productHunt": "https://www.producthunt.com/products/turnshift",
+      "url": "https://turnshift.app/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/15"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 1,
+      "name": "G-MOS",
+      "productHunt": "https://www.producthunt.com/products/g-mos",
+      "url": "https://g-mos.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 2,
+      "name": "Kea by Heard Labs",
+      "productHunt": "https://www.producthunt.com/products/kea-by-heard-labs",
+      "url": "https://joinkea.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 3,
+      "name": "Willow Notetaker",
+      "productHunt": "https://www.producthunt.com/products/willow-voice",
+      "url": "https://willowvoice.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 5,
+      "name": "Paradev Cloud",
+      "productHunt": "https://www.producthunt.com/products/superset-5",
+      "url": "https://superset.sh/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 6,
+      "name": "Sunflower",
+      "productHunt": "https://www.producthunt.com/products/sunflower-3",
+      "url": "https://sunflower.me/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 7,
+      "name": "Gleap 2",
+      "productHunt": "https://www.producthunt.com/products/gleap",
+      "url": "https://gleap.io/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 9,
+      "name": "Google Lyria 4",
+      "productHunt": "https://www.producthunt.com/products/google",
+      "url": "https://www.google.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 11,
+      "name": "Tempo",
+      "productHunt": "https://www.producthunt.com/products/tempo-labs",
+      "url": "https://www.tempo.new/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 14,
+      "name": "Anime.js Editor",
+      "productHunt": "https://www.producthunt.com/products/anime-js-editor",
+      "url": "https://animejs.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 15,
+      "name": "AWS Amplify",
+      "productHunt": "https://www.producthunt.com/products/aws",
+      "url": "https://aws.amazon.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 16,
+      "name": "Insta360 Toast",
+      "productHunt": "https://www.producthunt.com/products/insta-360",
+      "url": "https://www.insta360.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-16",
+      "rank": 17,
+      "name": "Nemotron 3.5 Decision",
+      "productHunt": "https://www.producthunt.com/products/nvidia",
+      "url": "https://www.nvidia.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/16"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 1,
+      "name": "LayerPx",
+      "productHunt": "https://www.producthunt.com/products/layer-4",
+      "url": "https://layer.cafe/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 2,
+      "name": "Ateve",
+      "productHunt": "https://www.producthunt.com/products/ateve",
+      "url": "https://ateve.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 3,
+      "name": "Vocci",
+      "productHunt": "https://www.producthunt.com/products/vocci",
+      "url": "https://vocci.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 4,
+      "name": "Aina Ring",
+      "productHunt": "https://www.producthunt.com/products/dune-4",
+      "url": "https://www.aina.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 5,
+      "name": "Clueso AI",
+      "productHunt": "https://www.producthunt.com/products/clueso",
+      "url": "https://clueso.io/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 6,
+      "name": "Hermes Mobile",
+      "productHunt": "https://www.producthunt.com/products/hermes-4",
+      "url": "https://nousresearch.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 7,
+      "name": "Infino for OpenSearch",
+      "productHunt": "https://www.producthunt.com/products/infino-ai",
+      "url": "https://infino.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 8,
+      "name": "Gemini Decision 2",
+      "productHunt": "https://www.producthunt.com/products/gemini-6",
+      "url": "https://blog.google/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 9,
+      "name": "Bug Scouts",
+      "productHunt": "https://www.producthunt.com/products/qa-tech",
+      "url": "https://qa.tech/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 10,
+      "name": "Free AI pentest for Replit, Claude Code",
+      "productHunt": "https://www.producthunt.com/products/perfai-security-for-vibe-coded-apps",
+      "url": "https://perfai.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 11,
+      "name": "Tonen",
+      "productHunt": "https://www.producthunt.com/products/tonen",
+      "url": "https://tonen.app/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 12,
+      "name": "Keyplar",
+      "productHunt": "https://www.producthunt.com/products/keyplar",
+      "url": "https://keyplar.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 13,
+      "name": "Vibe Buddy",
+      "productHunt": "https://www.producthunt.com/products/vibe-buddy",
+      "url": "https://vibebuddy.sh/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 14,
+      "name": "EvalRouter by Kimpton",
+      "productHunt": "https://www.producthunt.com/products/evalrouter-by-kimpton-2",
+      "url": "https://evalrouter.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 15,
+      "name": "Plumbline",
+      "productHunt": "https://www.producthunt.com/products/plumbline",
+      "url": "https://plumblinesecurity.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 16,
+      "name": "Search Everything by Context.dev",
+      "productHunt": "https://www.producthunt.com/products/context-dev",
+      "url": "https://context.dev/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-17",
+      "rank": 17,
+      "name": "SideChime",
+      "productHunt": "https://www.producthunt.com/products/sidechime",
+      "url": "https://sidechime.tech/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/17"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 1,
+      "name": "Revolte 2.0",
+      "productHunt": "https://www.producthunt.com/products/revolte",
+      "url": "https://revolte.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 2,
+      "name": "Inflow AI",
+      "productHunt": "https://www.producthunt.com/products/meridian-16",
+      "url": "https://stayinflowai.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 3,
+      "name": "Agentcall",
+      "productHunt": "https://www.producthunt.com/products/agentcall-3",
+      "url": "https://agentcall.dev/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 4,
+      "name": "Wandeo",
+      "productHunt": "https://www.producthunt.com/products/wandeo",
+      "url": "https://wandeo.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 5,
+      "name": "Snap by Brila",
+      "productHunt": "https://www.producthunt.com/products/snap-by-brila",
+      "url": "https://snap.brila.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 6,
+      "name": "Hintora",
+      "productHunt": "https://www.producthunt.com/products/hintora",
+      "url": "https://hintora.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 7,
+      "name": "Dex Orchestration",
+      "productHunt": "https://www.producthunt.com/products/dex-by-exmergo",
+      "url": "https://trydex.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 8,
+      "name": "OpenQodex",
+      "productHunt": "https://www.producthunt.com/products/openqodex",
+      "url": "https://openqodex.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 9,
+      "name": "Copostr",
+      "productHunt": "https://www.producthunt.com/products/copostr",
+      "url": "https://copostr.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 10,
+      "name": "Habit Spatial",
+      "productHunt": "https://www.producthunt.com/products/rtrvr-ai",
+      "url": "https://rtrvr.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 11,
+      "name": "Swytchcode Agent Policies",
+      "productHunt": "https://www.producthunt.com/products/swytchcode",
+      "url": "https://swytchcode.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 12,
+      "name": "KADS",
+      "productHunt": "https://www.producthunt.com/products/kads",
+      "url": "https://kads.ai/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 13,
+      "name": "Clipwing",
+      "productHunt": "https://www.producthunt.com/products/clipwing",
+      "url": "https://clipwing.pro/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 14,
+      "name": "Revternal",
+      "productHunt": "https://www.producthunt.com/products/revternal",
+      "url": "https://revternal.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 15,
+      "name": "B8Grid",
+      "productHunt": "https://www.producthunt.com/products/b8grid",
+      "url": "https://b8grid.cloud/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 16,
+      "name": "Heedeo",
+      "productHunt": "https://www.producthunt.com/products/heedeo",
+      "url": "https://heedeo.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 17,
+      "name": "Radiq",
+      "productHunt": "https://www.producthunt.com/products/radiq",
+      "url": "https://myradiq.com/",
+      "listing": "https://www.producthunt.com/leaderboard/daily/2026/12/18"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 18,
+      "name": "Sprocket",
+      "productHunt": "https://www.producthunt.com/products/sprocket-2",
+      "url": "https://usesprocket.dev/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 19,
+      "name": "ulpaso",
+      "productHunt": "https://www.producthunt.com/products/ulpaso-2",
+      "url": "https://ulpaso.app/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 20,
+      "name": "FindMeProfit",
+      "productHunt": "https://www.producthunt.com/products/findmeprofit",
+      "url": "https://findmeprofit.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 21,
+      "name": "Cubicles",
+      "productHunt": "https://www.producthunt.com/products/cubicles-lol",
+      "url": "https://cubicles.lol/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 22,
+      "name": "FeatureTape",
+      "productHunt": "https://www.producthunt.com/products/featuretape",
+      "url": "https://featuretape.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 23,
+      "name": "Fredrin",
+      "productHunt": "https://www.producthunt.com/products/fredrin",
+      "url": "https://www.fredrin.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 24,
+      "name": "stepinside",
+      "productHunt": "https://www.producthunt.com/products/stepinside",
+      "url": "https://stepinside.app/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 25,
+      "name": "Bombastra",
+      "productHunt": "https://www.producthunt.com/products/bombastra",
+      "url": "https://bombastra.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 26,
+      "name": "Yakatale",
+      "productHunt": "https://www.producthunt.com/products/yakatale",
+      "url": "https://yakatale.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 28,
+      "name": "Gamabl",
+      "productHunt": "https://www.producthunt.com/products/gamabl",
+      "url": "https://gamabl.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 29,
+      "name": "Spitball",
+      "productHunt": "https://www.producthunt.com/products/spitball",
+      "url": "https://spitball.ing/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 30,
+      "name": "Infinomni",
+      "productHunt": "https://www.producthunt.com/products/infinomni",
+      "url": "https://infinomni.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 31,
+      "name": "Vaultite",
+      "productHunt": "https://www.producthunt.com/products/vaultite",
+      "url": "https://vaultite.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 32,
+      "name": "Proto-Mind",
+      "productHunt": "https://www.producthunt.com/products/proto-mind",
+      "url": "https://virencore.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 33,
+      "name": "Purrsuit",
+      "productHunt": "https://www.producthunt.com/products/purrsuit",
+      "url": "https://purrsuit.io/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 34,
+      "name": "TinySearch",
+      "productHunt": "https://www.producthunt.com/products/tinysearch",
+      "url": "https://www.tinyfish.ai/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 35,
+      "name": "Murshid Browser",
+      "productHunt": "https://www.producthunt.com/products/murshid-browser",
+      "url": "https://murshid.one/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 37,
+      "name": "MAO",
+      "productHunt": "https://www.producthunt.com/products/mao-multi-agentic-orchestration-tool",
+      "url": "https://trymao.dev/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 38,
+      "name": "Drift: One Life",
+      "productHunt": "https://www.producthunt.com/products/drift-one-life",
+      "url": "https://body-atlas-drift.divyaansh.chatgpt.site/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 39,
+      "name": "NanoCorp",
+      "productHunt": "https://www.producthunt.com/products/nanocorp",
+      "url": "https://nanocorp.so/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 41,
+      "name": "StackBlaze",
+      "productHunt": "https://www.producthunt.com/products/stackblaze",
+      "url": "https://www.stackblaze.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 43,
+      "name": "Neural Canvas",
+      "productHunt": "https://www.producthunt.com/products/neural-canvas-3",
+      "url": "https://worklayer-neural-canvas.web.app/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 45,
+      "name": "Suzu Transcribe",
+      "productHunt": "https://www.producthunt.com/products/suzu-transcribe",
+      "url": "https://transcribe.usesuzu.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 46,
+      "name": "tinytoken",
+      "productHunt": "https://www.producthunt.com/products/tinytoken",
+      "url": "https://github.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 47,
+      "name": "Aura",
+      "productHunt": "https://www.producthunt.com/products/aura-50",
+      "url": "https://aura.talk/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 48,
+      "name": "Ichi Go",
+      "productHunt": "https://www.producthunt.com/products/ichi-go",
+      "url": "https://ichigoapp.com/",
+      "listing": "https://www.producthunt.com/"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 50,
+      "name": "Termexo Server",
+      "productHunt": "https://www.producthunt.com/products/termexo",
+      "url": "https://www.termexo.com/",
+      "listing": "https://www.producthunt.com/"
+    }
+  ]
+}

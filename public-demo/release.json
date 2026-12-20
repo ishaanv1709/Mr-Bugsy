@@ -1,0 +1,25 @@
+{
+  "version": "0.6.1",
+  "sha256": "E51DC5D2395E3390287E2785F05D3B837B1DE1574436594A75BC393C99901B6F",
+  "package": "/saas-audit-mcp-0.6.1.tgz",
+  "repository": "https://github.com/ishaanv1709/saas-audit-mcp",
+  "tests": {
+    "platform": "Windows x64, Node 24, Edge",
+    "passed": 25,
+    "skipped": 0
+  },
+  "synthetic": {
+    "firstRun": [
+      {
+        "matched": 33,
+        "total": 46
+      },
+      {
+        "matched": 21,
+        "total": 32
+      }
+    ],
+    "afterTuning": "78/78"
+  },
+  "limitations": "AI-labeled fixtures. No measured founder outcomes."
+}

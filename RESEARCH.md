@@ -1,0 +1,31 @@
+# Evidence behind the public interaction review
+
+Researched 19 December 2026. Reddit posts below describe individual experiences; they are leads for product design, not prevalence estimates or independently verified incidents.
+
+## Problems builders describe
+
+| Observed discussion | Product response |
+| --- | --- |
+| [Founders report customers signing up and paying but failing to finish setup or return](https://www.reddit.com/r/SaaS/comments/1xcaeen/saas_founders_how_did_you_fix_customer_onboarding/). | `review_product_engineering` maps first-value and recovery paths; `explore_public_interactions` checks safe public steps; `run_staging_journey` executes an authorized account flow. |
+| [A founder describes a solid product whose first few minutes leave new users lost](https://www.reddit.com/r/SaaS/comments/1pmnid7/your_users_dont_churn_because_your_product_is_bad/), and [another notes that features may work technically while real workflows differ](https://www.reddit.com/r/SaaS/comments/1ya7eqa/my_first_beta_users_are_breaking_the_product_i/). | The product review compares the brief and audience paths; the interaction explorer records observable changes and no-effect hypotheses. It does not replace interviews with target users. |
+| [SaaS builders discuss RLS, service-role bypasses, and testing with two authenticated customers](https://www.reddit.com/r/SaaS/comments/1yfrb58/honest_question_how_are_you_securing_apps_you/). Another [builder describes permissive RLS, client-exposed keys, and an admin route without auth](https://www.reddit.com/r/vibecoding/comments/1ymdvu1/i_audited_my_own_vibecoded_app_after_the_supabase/). | Source rules flag patterns; `check_tenant_isolation` and `check_access_matrix` run authorized disposable-account checks. No finding from these posts is attributed to any benchmarked product. |
+| [QA practitioners question AI test prioritization without business context and call for known expected results](https://www.reddit.com/r/QualityAssurance/comments/1xbuhqd/ai_in_qa_what_actually_works/). [A separate discussion warns that false positives waste time](https://www.reddit.com/r/QualityAssurance/comments/1l3ny32/what_ai_qa_testing_toolsservices_are_you_actually/). | Each tool reports what executed, what was skipped, and what remains unverified. No-effect clicks are low-confidence hypotheses; role checks use explicit expected outcomes and disposable markers. |
+
+## Competitive position, based on published capabilities
+
+| Product | What its own documentation demonstrates | Our defensible fit | Where it is stronger |
+| --- | --- | --- | --- |
+| [QA.tech](https://qa.tech/product/knowledge-graph) | Autonomous exploration of logged-in journeys, coverage map, test generation, PR testing, and MCP access. | Local MIT MCP that combines source, public-product, FDE, defensive security, and explicit two-customer checks in one review. | Autonomous end-to-end QA, maintained tests, PR integration, and app memory. |
+| [Sybqa](https://sybqa.com/) | Public link and goal, browser plan, desktop/mobile evidence, optional AI specialists, retest workflow. | Source-aware fix hints and security/FDE/tenant tools alongside product review, without a hosted account. | Hosted visual QA, reviewed plans, screenshots, and retest experience. |
+| [BrowserStack Test Companion](https://www.browserstack.com/docs/test-companion/overview) | Test generation, script writing, failure debugging, accessibility remediation, and real-device coverage. | Small local MCP package with a launch-oriented cross-discipline report. | Accessibility depth, device coverage, and mature test infrastructure. |
+| [Layzr Interact](https://www.layzr.ai/agentic-website-audits) | Plain-English buyer tasks executed in a browser, with live view and transcripts. | Explicitly bounded public interactions plus source and authorization evidence in one local workflow. | Its advertised buyer task runs are broader than our safe public click pass. |
+
+The reviewed competitor pages do **not** establish that a competitor lacks a feature it does not mention. We do not claim universal superiority. The product is positioned for a founder who wants a local, open-source MCP to connect product friction, release operations, and defensive security evidence. Its public interaction pass is deliberately smaller than autonomous logged-in QA.
+
+## Product Hunt live-test protocol
+
+The final check uses ten web-delivered products selected below the top ten on Product Hunt's [18 December 2026 listing](https://www.producthunt.com/) as viewed on 19 December in India. Rank is a snapshot, not a quality judgment. Each site gets the same four read-only MCP tools: `review_saas_product`, `review_product_engineering`, `inspect_public_experience` (up to two pages), and `explore_public_interactions` (one page, up to four safe click attempts). The run sends GET requests only and does not create accounts, submit forms, test private APIs, or make security claims about the companies. Public copy may support product opportunities but cannot verify private code, FDE controls, tenant isolation, or real-user comprehension. Unreachable or gated sites remain in the denominator with a coverage limit. The complete manifest and per-site results live in `benchmarks/`.
+
+## 100-launch benchmark protocol
+
+The next, broader gate uses [100 distinct Product Hunt launch pages and website origins](benchmarks/product-hunt-100-manifest.json) dated 12–18 December 2026. The public reader did not expose enough December 13 outbound links, so the sample uses six dates inside that seven-day window and includes lower-ranked December 18 launches from the homepage. Each URL receives `audit_public_launch` with one page per browser lens and four safe click attempts shared across desktop and mobile. The combined review may sample up to eight public pages. Response-header facts are repeated in two document requests; a no-effect control becomes a finding only after a fresh independent session reproduces it. Unactionable controls, blocked requests, and browser timeouts are coverage limits. The benchmark keeps all 100 selected products, including failures, in its denominator. It does not test private authorization, credential validity, or exploitability on third-party sites.

@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
+import { resolve } from 'node:path';
+
+test('official MCP client connects, validates inputs, and receives structured reports',async()=>{
+  const client=new Client({name:'release-test',version:'1.0.0'},{versionNegotiation:{mode:'auto'}});
+  const transport=new StdioClientTransport({command:process.execPath,args:[resolve('mcp.js')],cwd:resolve('.')});
+  try{
+    await client.connect(transport);
+    const {tools}=await client.listTools();
+    assert.deepEqual(tools.map(tool=>tool.name),['review_saas_product','probe_staging_resilience','check_tenant_isolation','run_staging_journey','inspect_public_experience','explore_public_interactions','inspect_public_security','audit_public_launch','review_dependency_risk','check_access_matrix','compare_audit_reports','review_security','review_fde','review_product_engineering']);
+    const {prompts}=await client.listPrompts();
+    assert.ok(prompts.some(prompt=>prompt.name==='launch_audit'));
+    const prompt=await client.getPrompt({name:'launch_audit',arguments:{source:'examples/demo-app',source_type:'folder',description:'Invoices for freelancers and agencies'}});
+    assert.match(prompt.messages[0].content.text,/product engineer/);
+    const invalid=await client.callTool({name:'probe_staging_resilience',arguments:{url:'https://example.com',authorized:false,requests:1000}});
+    assert.equal(invalid.isError,true);
+    const invalidMatrix=await client.callTool({name:'check_access_matrix',arguments:{base_url:'https://example.com',authorized:false,actors:[],cases:[]}});
+    assert.equal(invalidMatrix.isError,true);
+    const review=await client.callTool({name:'review_saas_product',arguments:{source_type:'folder',source:resolve('examples/demo-app'),description:'Invoicing for freelancers and agencies',audiences:['freelancers','agencies'],journeys:['create invoice']}});
+    assert.equal(review.isError,undefined);
+    assert.ok(review.structuredContent.findings.some(f=>f.id==='audience-gap'));
+    assert.equal(review.structuredContent.launchPlan.boundaries[0].resource,'invoice');
+    assert.equal(review.structuredContent.launchPlan.activation[1].steps.length,3);
+    assert.equal(review.structuredContent.coverage.files.analyzed,2);
+    const security=await client.callTool({name:'review_security',arguments:{source_type:'folder',source:resolve('examples/demo-app'),description:'AI invoicing SaaS'}});
+    assert.equal(security.structuredContent.owaspMatrix.length,4);
+    assert.equal(security.structuredContent.owaspMatrix.flatMap(matrix=>matrix.categories).length,40);
+    assert.ok(security.structuredContent.findings.some(f=>f.id==='unscoped-record-read'));
+    const fde=await client.callTool({name:'review_fde',arguments:{source_type:'folder',source:resolve('examples/demo-app'),description:'AI invoicing SaaS',journeys:['create invoice']}});
+    assert.ok(fde.structuredContent.controls.some(c=>c.id==='rate-limits'));
+    const product=await client.callTool({name:'review_product_engineering',arguments:{source_type:'folder',source:resolve('examples/demo-app'),description:'Invoicing for freelancers and agencies',audiences:['freelancers','agencies']}});
+    assert.ok(product.structuredContent.audiencePaths.some(a=>a.audience==='agencies'&&a.status==='path not found'));
+    const compared=await client.callTool({name:'compare_audit_reports',arguments:{before:review.structuredContent,after:review.structuredContent}});
+    assert.equal(compared.structuredContent.counts.introduced,0);
+  }finally{await client.close();}
+});

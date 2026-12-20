@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.6.1
+
+Guided customer access plans, per-audience activation scripts, source coverage, explicit AI opt-in, diagnostic handshake, agent registration and blind fixture results.
+
+## 0.6.0
+
+- Added passive AI trust-boundary signals and source attack-path explanations with blue-team guidance.
+- Expanded security source rules for token configuration, CSRF exceptions, session storage, filesystem paths, AI network destinations, and code execution flags.
+- Expanded FDE checks for silent integration failures, transactional email, restore drills, smoke checks, reconciliation, and support diagnostics.
+- Expanded product checks for first value, empty states, setup recovery, plan terms, exit paths, and feedback.
+- Added Codex and Claude Code MCP registration instructions, portable and Claude plugin manifests, and a local doctor command.
+- Added a seven-case controlled fixture benchmark and research notes.
+
+This version passed 25/25 local tests with Edge available. Codex was configured and Claude Code connected on the development machine. Independent fresh-user installation is a separate release gate.

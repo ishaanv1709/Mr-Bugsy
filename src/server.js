@@ -1,0 +1,199 @@
+import {launchPlan} from './plan.js';
+import { McpServer } from '@modelcontextprotocol/server';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import * as z from 'zod/v4';
+import { stat } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { analyze } from './analyze.js';
+import { compareReports } from './compare.js';
+import { reviewSecurity } from './security/review.js';
+import { reviewFde } from './fde.js';
+import { reviewProduct } from './product.js';
+import { inspectPublicExperience } from './experience.js';
+import { checkAccessMatrix } from './access-matrix.js';
+import { explorePublicInteractions } from './interaction.js';
+import { inspectPublicSecurity } from './public-security.js';
+import { reviewDependencyRisk } from './dependencies.js';
+import { crawl, fetchPublic, filesFromFolder, sourceFromGithub, aiReview, probeStaging, checkTenantIsolation, checkTenantBoundary } from '../core.js';
+import { crawlRendered, runJourney } from '../browser.js';
+
+const description='Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
+
+async function websitePages(url){
+  try{const pages=await crawlRendered(url);if(pages.some(page=>page.status>0))return pages;}catch{}
+  return crawl(url);
+}
+
+async function loadInput(args){
+  let files=[],pages=[];
+  if(args.source_type==='folder'){
+    const path=resolve(args.source);
+    if(!(await stat(path)).isDirectory())throw new Error('Source must be a folder.');
+    files=await filesFromFolder(path);
+  }else if(args.source_type==='github')files=await sourceFromGithub(args.source);
+  else pages=await websitePages(args.source);
+  if(args.website_url&&args.source_type!=='website')pages=await websitePages(args.website_url);
+  if(!files.length&&!pages.length)throw new Error('No reviewable pages or files found.');
+  return {files,pages};
+}
+
+async function review(args){
+  const {files,pages}=await loadInput(args);
+  const report=analyze({pages,files,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],mode:args.source_type});
+  const resources=args.resources||[...new Set(files.flatMap(f=>[...f.content.matchAll(/prisma\.(\w+)\./g)].map(m=>m[1])))].slice(0,10);
+  report.launchPlan=launchPlan({files,pages,sourceType:args.source_type,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},resources);
+  report.coverage={files:files.coverage||{analyzed:files.length},pages:pages.length,failedPages:pages.filter(p=>!p.status||p.status>=400).length,behavior:'not executed'};
+  report.ai=await aiReview(report,args.description||'');
+  return result(report);
+}
+
+const reviewSchema=z.object({
+  source_type:z.enum(['folder','github','website']).describe('The input type.'),
+  source:z.string().min(1).describe('Absolute folder path, GitHub repository URL, or public website URL.'),
+  website_url:z.url().optional().describe('Optional public website URL to review alongside source.'),
+  description:z.string().max(3000).optional().describe('What the product promises, who it serves, and how it makes money.'),
+  resources:z.array(z.string().trim().min(1).max(60)).max(12).optional().describe('Customer-owned resources for the access plan, such as invoices or projects.'),
+  audiences:z.array(z.string().min(1).max(80)).max(10).optional().describe('Intended user or buyer groups.'),
+  journeys:z.array(z.string().min(1).max(100)).max(20).optional().describe('Critical user workflows such as signup, invite, checkout, and recovery.')
+});
+const securitySchema=reviewSchema.pick({source_type:true,source:true,website_url:true,description:true});
+const fdeSchema=reviewSchema.pick({source_type:true,source:true,website_url:true,description:true,journeys:true});
+const productSchema=reviewSchema;
+
+const probeSchema=z.object({
+  url:z.url().describe('Public staging URL.'),
+  authorized:z.literal(true).describe('Confirm permission to probe this staging site.'),
+  requests:z.number().int().min(1).max(30).optional(),
+  concurrency:z.number().int().min(1).max(3).optional()
+});
+
+const isolationSchema=z.object({
+  resource_url:z.url().optional().describe('HTTPS URL for a single test resource owned by account A.'),
+  base_url:z.url().optional().describe('HTTPS staging origin for a multi-surface boundary review.'),
+  cases:z.array(z.object({name:z.string().min(1),surface:z.enum(['detail','list','search','export','file','ai_retrieval','write']),path:z.string().min(1),method:z.enum(['GET','POST','PUT','PATCH','DELETE']).optional(),body:z.unknown().optional(),expected_marker:z.string().max(200).optional(),allow_mutation:z.boolean().optional()})).min(1).max(12).optional().describe('Test cases for customer-owned detail, list, search, export, file, AI retrieval, or controlled write routes.'),
+  owner_token:z.string().optional().describe('Bearer token for the owner account.'),
+  other_token:z.string().optional().describe('Bearer token for a separate customer account.'),
+  owner_cookie:z.string().optional().describe('Alternative: Cookie header for the owner account.'),
+  other_cookie:z.string().optional().describe('Alternative: Cookie header for the separate customer account.'),
+  expected_marker:z.string().max(200).optional().describe('Unique non-secret text in A’s resource used to confirm whether B received it.'),
+  authorized:z.literal(true).describe('Confirm permission to test these staging accounts and resource.')
+});
+
+const stepSchema=z.object({
+  type:z.enum(['goto','click','fill','expect_visible','expect_text','expect_url']),
+  selector:z.string().optional(),value:z.string().optional(),text:z.string().optional(),url:z.string().optional()
+});
+const journeySchema=z.object({
+  url:z.url().describe('Starting public HTTPS staging URL.'),
+  authorized:z.literal(true).describe('Confirm permission to interact with this staging app.'),
+  capture_screenshot:z.boolean().optional().describe('Return a screenshot of the final or failed page as image content.'),
+  steps:z.array(stepSchema).min(1).max(20)
+});
+const experienceSchema=z.object({
+  url:z.url().describe('Public HTTPS website homepage.'),
+  max_pages:z.number().int().min(1).max(8).optional().describe('Maximum same-origin public pages to inspect, default 6.'),
+  capture_screenshot:z.boolean().optional().describe('Return a mobile homepage screenshot as MCP image content.')
+});
+const interactionSchema=z.object({
+  url:z.url().describe('Public HTTPS website to explore.'),
+  max_pages:z.number().int().min(1).max(5).optional().describe('Same-origin pages to visit, default 3.'),
+  max_actions:z.number().int().min(1).max(20).optional().describe('Maximum safe clicks across pages, default 12.'),
+  viewports:z.array(z.enum(['desktop','mobile'])).min(1).max(2).optional().describe('Desktop and mobile by default; choose one for a narrower pass.'),
+  source_type:z.enum(['folder','github']).optional().describe('Optional local folder or public GitHub repo for source-location hints.'),
+  source:z.string().optional().describe('Folder path or public GitHub URL when source_type is provided.')
+});
+const publicSecuritySchema=z.object({
+  url:z.url().describe('Public HTTPS website to inspect in a browser.'),
+  max_pages:z.number().int().min(1).max(5).optional().describe('Same-origin document pages to inspect, default 2.'),
+  confirm:z.boolean().optional().describe('Repeat the first document response to confirm response-header observations, default true.')
+});
+const publicAuditSchema=z.object({
+  url:z.url().describe('Public HTTPS SaaS website.'),
+  description:z.string().max(3000).optional().describe('Product promise and intended users.'),
+  audiences:z.array(z.string().min(1).max(80)).max(10).optional(),
+  journeys:z.array(z.string().min(1).max(100)).max(20).optional(),
+  max_pages:z.number().int().min(1).max(5).optional().describe('Pages for each browser lens, default 2.'),
+  max_actions:z.number().int().min(1).max(20).optional().describe('Total safe click attempts across desktop and mobile, default 6.')
+});
+const dependencySchema=z.object({folder:z.string().min(1).describe('Local Node.js project folder containing package-lock.json.')});
+const accessMatrixSchema=z.object({
+  base_url:z.url().describe('Authorized HTTPS staging origin.'),
+  authorized:z.literal(true).describe('Confirm permission to check these disposable accounts and routes.'),
+  actors:z.array(z.object({name:z.string().min(1).max(40),bearer:z.string().optional(),cookie:z.string().optional()})).min(2).max(5).describe('Named test roles. Omit credentials for an anonymous actor.'),
+  cases:z.array(z.object({name:z.string().min(1).max(100),path:z.string().min(1),expect:z.record(z.string(),z.object({access:z.enum(['allow','deny']),marker:z.string().max(200).optional()}))})).min(1).max(12).describe('GET-only same-origin routes, expected role access, and disposable markers for allowed responses.')
+});
+
+const findingSchema=z.object({id:z.string()}).passthrough();
+const reportSchema=z.object({id:z.string().optional(),findings:z.array(findingSchema).max(500)}).passthrough();
+const compareSchema=z.object({before:reportSchema,after:reportSchema});
+
+export function createServer({publicAuditDeps={}}={}){
+  const server=new McpServer({name:'saas-audit-mcp',version:'0.6.1'},{maxToolInputElements:10_000});
+  server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
+  server.registerTool('probe_staging_resilience',{title:'Probe staging resilience',description:'Run up to 30 GET requests with at most 3 workers against an authorized public staging site. Report errors and latency percentiles; this is not a capacity benchmark.',inputSchema:probeSchema,annotations:{readOnlyHint:true}},async args=>result(await probeStaging(args.url,args.authorized,args.requests,args.concurrency)));
+  server.registerTool('check_tenant_isolation',{title:'Check customer data isolation',description:'Test two authorized staging customers across up to 12 detail, list, search, export, file, AI retrieval, and controlled write cases. With resource_url alone, run the simple single-resource GET check. Never returns credentials or response bodies.',inputSchema:isolationSchema,annotations:{readOnlyHint:false,destructiveHint:true}},async args=>result(args.cases?await checkTenantBoundary(args):await checkTenantIsolation(args)));
+  server.registerTool('run_staging_journey',{title:'Run staging journey',description:'Execute explicit browser steps on an authorized staging app and report the first failure. Can click and submit forms, changing staging data.',inputSchema:journeySchema,annotations:{readOnlyHint:false,destructiveHint:true}},async args=>{
+    const {screenshot,...data}=await runJourney(args);
+    return {content:[{type:'text',text:JSON.stringify(data,null,2)},...(screenshot?[{type:'image',data:screenshot,mimeType:'image/png'}]:[])],structuredContent:data};
+  });
+  server.registerTool('inspect_public_experience',{title:'Inspect public experience',description:'Follow up to eight same-origin public pages in a GET-only browser session; check broken navigation, CTA paths, accessible names, input labels, and mobile overflow. Optionally return a mobile screenshot.',inputSchema:experienceSchema,annotations:{readOnlyHint:true}},async args=>{
+    const {screenshot,...data}=await inspectPublicExperience(args);
+    return {content:[{type:'text',text:JSON.stringify(data,null,2)},...(screenshot?[{type:'image',data:screenshot,mimeType:'image/png'}]:[])],structuredContent:data};
+  });
+  server.registerTool('explore_public_interactions',{title:'Explore public product interactions',description:'Click bounded, safe public disclosures, tabs, menus, pricing toggles, and previews; record before/after state, skipped risky controls, product friction, suggested fixes, acceptance checks, and optional source hints. GET only; no form submission or account workflows.',inputSchema:interactionSchema,annotations:{readOnlyHint:true}},async args=>{
+    if(Boolean(args.source_type)!==Boolean(args.source))throw new Error('Provide both source_type and source for source hints.');
+    const files=args.source_type?(await loadInput({source_type:args.source_type,source:args.source})).files:[];
+    return result(await explorePublicInteractions(args,{sourceFiles:files}));
+  });
+  server.registerTool('inspect_public_security',{title:'Inspect public browser security',description:'Read-only browser inspection of response headers, cookie flags, form destinations, first-party client script literals, and third-party origins. Confirms observable facts without testing credential validity, private access, or exploitability.',inputSchema:publicSecuritySchema,annotations:{readOnlyHint:true}},async args=>result(await inspectPublicSecurity(args)));
+  server.registerTool('audit_public_launch',{title:'Audit a public SaaS launch',description:'Run the combined, focused security, FDE, product, public experience, interaction, and passive browser security lenses on one hosted SaaS. Return directly observed facts separately from hypotheses and private unknowns. GET only; no accounts or exploit attempts.',inputSchema:publicAuditSchema,annotations:{readOnlyHint:true}},async args=>{
+    const input=publicAuditDeps.loadInput|| (async ({source})=>({files:[],pages:[await fetchPublic(source)]}));
+    const experienceLens=publicAuditDeps.inspectPublicExperience||inspectPublicExperience;
+    const interactionLens=publicAuditDeps.explorePublicInteractions||explorePublicInteractions;
+    const securityLens=publicAuditDeps.inspectPublicSecurity||inspectPublicSecurity;
+    let files=[],pages=[],sourceError=null;
+    try { ({files,pages}=await input({source_type:'website',source:args.url})); }
+    catch(error) { sourceError=String(error.message||error).slice(0,200); }
+    const common={files,pages,description:args.description||'',sourceType:'website'};
+    const rawBody=(pages[0]?.html||'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    const rawShell=pages.length>0&&!/<h1\b/i.test(pages[0]?.html||'')&&rawBody.length<100;
+    const combined=pages.length&&!rawShell?analyze({pages,files,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],mode:'website'}):{status:'not verified',reason:rawShell?'Raw HTML has too little visible copy to judge; rendered browser review required.':sourceError};
+    const security=pages.length?reviewSecurity(common):{status:'not verified',error:sourceError};
+    const fde=pages.length?reviewFde({...common,journeys:args.journeys||[]}):{status:'not verified',error:sourceError};
+    const product=pages.length&&!rawShell?reviewProduct({...common,audiences:args.audiences||[],journeys:args.journeys||[]}):{status:'not verified',reason:rawShell?'Raw HTML has too little visible copy to judge; rendered browser review required.':sourceError};
+    const browserPages=args.max_pages||2;
+    const safeLens=async fn=>{try{return await fn();}catch(error){return {status:'not verified',error:String(error.message||error).slice(0,200),findings:[],pages:[]};}};
+    const [experience,interactions,publicSecurity]=await Promise.all([
+      safeLens(()=>experienceLens({url:args.url,max_pages:browserPages})),
+      safeLens(()=>interactionLens({url:args.url,max_pages:browserPages,max_actions:args.max_actions||6})),
+      safeLens(()=>securityLens({url:args.url,max_pages:browserPages}))
+    ]);
+    const observed=[...(experience.findings||[]),...(interactions.findings||[]),...(publicSecurity.findings||[])];
+    const confirmed=observed.filter(f=>String(f.verdict||'').startsWith('confirmed'));
+    const candidates=observed.filter(f=>!String(f.verdict||'').startsWith('confirmed'));
+    return result({kind:'public_launch_audit',source:args.url,description:args.description||'',summary:{confirmedPublicObservations:confirmed.length,candidates:candidates.length,productOpportunities:product.opportunities?.length||0,sourceFiles:0,htmlSample:'one raw public HTML response; rendered copy may differ',rawHtmlShell:rawShell,privateSecurityVerified:false,sourceError,lensErrors:{experience:experience.error||null,interactions:interactions.error||null,publicSecurity:publicSecurity.error||null}},confirmed,candidates,
+      combined,security,fde,product,experience,interactions,publicSecurity,
+      limitations:['Confirmed means the stated public browser fact was directly observed or independently reproduced; it does not establish exploitability or business impact.','Product and combined review from one raw HTML response are candidates; missing text or calls to action may be supplied by JavaScript and need rendered-browser confirmation.','Private access control, tenant isolation, source-level security, and FDE controls remain unverified without owner-authorized access.']});
+  });
+  server.registerTool('review_dependency_risk',{title:'Review npm dependency advisories',description:'Use npm audit to look up current advisories in the npm registry for a local package-lock.json. Package names and versions leave this machine. Returns fix availability and an explicit not-verified status if the lookup fails; other ecosystems are not covered.',inputSchema:dependencySchema,annotations:{readOnlyHint:true}},async args=>result(await reviewDependencyRisk(args)));
+  server.registerTool('check_access_matrix',{title:'Check role access matrix',description:'Run authorized, GET-only staging checks for up to five test roles and twelve same-origin routes. Compare expected allow/deny decisions and disposable response markers; never return credentials or bodies.',inputSchema:accessMatrixSchema,annotations:{readOnlyHint:true}},async args=>result(await checkAccessMatrix(args)));
+  server.registerTool('compare_audit_reports',{title:'Compare audit reports',description:'Compare two reviews for introduced, resolved, and persistent findings. Does not store reports.',inputSchema:compareSchema,annotations:{readOnlyHint:true}},async args=>result(compareReports(args.before,args.after)));
+  server.registerTool('review_security',{title:'Focused security review',description:'Defensive AI SaaS security review mapped to OWASP Web, API, LLM, and Agentic Top 10 lists, plus ASVS chapter scope. Returns source evidence, plausible paths, preconditions, blue-team actions, and safe verification plans. No jailbreak prompts, exploits, or red team activity.',inputSchema:securitySchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);return result(reviewSecurity({files,pages,description:args.description||'',sourceType:args.source_type}));});
+  server.registerTool('review_fde',{title:'Focused FDE review',description:'Review SaaS architecture, deployment signals, resilience controls, failure modes, critical journeys, and an implementation plan with acceptance checks.',inputSchema:fdeSchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);return result(reviewFde({files,pages,description:args.description||'',journeys:args.journeys||[],sourceType:args.source_type}));});
+  server.registerTool('review_product_engineering',{title:'Focused product engineering review',description:'Review the product promise, audience paths, funnel, onboarding, pricing, trust, accessibility signals, and user journey verification plan.',inputSchema:productSchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);return result(reviewProduct({files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],sourceType:args.source_type}));});
+  server.registerPrompt('launch_audit',{
+    title:'Run a complete SaaS launch audit',
+    description:'Guide an FDE, product engineer, and security tester review using this MCP’s tools.',
+    argsSchema:z.object({
+      source:z.string().min(1).describe('Local folder, GitHub URL, or public website URL.'),
+      source_type:z.enum(['folder','github','website']),
+      description:z.string().min(1).describe('Product promise, users, and business model.'),
+      audiences:z.string().optional().describe('Comma-separated buyer or user groups.'),
+      staging_url:z.string().optional().describe('Optional authorized staging URL for hands-on tests.')
+    })
+  },({source,source_type,description,audiences,staging_url})=>({messages:[{role:'user',content:{type:'text',text:`Act as an FDE, product engineer, and security tester. Audit this SaaS for launch readiness.\nSource (${source_type}): ${source}\nBrief: ${description}\nAudiences: ${audiences||'Infer from the brief and mark assumptions.'}\nStaging URL: ${staging_url||'Not supplied.'}\n\nFor a public website, call audit_public_launch first to combine source-free FDE, product, security, desktop/mobile interaction, and passive browser evidence. For a local folder or GitHub source, call review_saas_product, review_security, review_fde, and review_product_engineering; for a local Node.js lockfile also call review_dependency_risk. Inspect evidence, confidence, the OWASP matrix, architecture and failure modes, audience paths, and execution plans. The public audit can confirm only observed facts and independently reproduced interaction behavior; use skipped controls to identify unverified paths. If a staging site is supplied, propose concrete browser steps and use run_staging_journey only with authorization and disposable accounts. If the user supplies two authorized customer accounts and an owned test resource, use check_tenant_isolation with a unique marker. For role boundaries, use check_access_matrix with explicit expectations and disposable markers. Use probe_staging_resilience only on an authorized staging site. Distinguish completed tests from source signals and hypotheses. Deliver ranked launch blockers, exact evidence and reproduction steps, implementation tasks, acceptance criteria, and remaining unknowns. Never claim a customer boundary or flow passed without an executed test.`}}]}));
+  return server;
+}
+
+export function startServer(){return serveStdio(createServer);}

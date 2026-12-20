@@ -1,0 +1,2098 @@
+{
+  "version": "0.6.1",
+  "fixture": "examples/demo-app",
+  "scope": "Read-only source fixture; no user or attacker activity.",
+  "combined": {
+    "id": "92054a58-36a2-4214-934f-a02d55fbaa47",
+    "createdAt": "2026-12-20T04:25:08.374Z",
+    "mode": "folder",
+    "description": "An invoicing SaaS for freelancers and agencies",
+    "audiences": [
+      "freelancers",
+      "agencies"
+    ],
+    "journeys": [
+      "sign up",
+      "create invoice",
+      "invite teammate",
+      "upgrade plan"
+    ],
+    "summary": {
+      "name": "src",
+      "pages": 0,
+      "files": 2,
+      "findings": 11,
+      "counts": {
+        "Security": 1,
+        "Journey": 4,
+        "Reliability": 2,
+        "Stress readiness": 2,
+        "Product": 2
+      },
+      "coverage": "Sampled source only",
+      "decision": "Validate key gaps",
+      "topActions": [
+        {
+          "title": "Tenant scoping was not found in sampled source",
+          "action": "Trace one customer-owned resource through every read and write, then run the two-account isolation check.",
+          "evidence": "Source inventory"
+        },
+        {
+          "title": "No tests found in reviewed files",
+          "action": "Add a signup-to-value smoke test and a permission regression test.",
+          "evidence": "Source inventory"
+        },
+        {
+          "title": "An intended audience is not named on the homepage",
+          "action": "Give each intended audience a clear path, use case, or example.",
+          "evidence": "src/app/page.tsx"
+        },
+        {
+          "title": "No help or contact path was discovered",
+          "action": "Give blocked users a visible route to help.",
+          "evidence": "Route inventory"
+        },
+        {
+          "title": "Journey not found: sign up",
+          "action": "Trace this journey with a test account and record the first blocked step.",
+          "evidence": "Product brief"
+        }
+      ]
+    },
+    "lenses": {
+      "fde": {
+        "focus": "Ship a reliable, supportable implementation",
+        "findingCount": 4,
+        "nextWork": [
+          {
+            "rank": 2,
+            "findingId": "no-tests",
+            "lens": "FDE",
+            "change": "Add a signup-to-value smoke test and a permission regression test.",
+            "acceptance": "Add an automated regression check and confirm failures appear in monitoring.",
+            "evidence": "Source inventory",
+            "confidence": "missing evidence"
+          },
+          {
+            "rank": 8,
+            "findingId": "no-monitoring",
+            "lens": "FDE",
+            "change": "Capture production errors with release and user context.",
+            "acceptance": "Add an automated regression check and confirm failures appear in monitoring.",
+            "evidence": "Source inventory",
+            "confidence": "missing evidence"
+          },
+          {
+            "rank": 9,
+            "findingId": "no-rate-limit",
+            "lens": "FDE",
+            "change": "Protect login, signup, AI calls, and expensive endpoints with quotas.",
+            "acceptance": "Run the bounded staging probe, then verify quotas, timeouts, and failure recovery under realistic load.",
+            "evidence": "Source inventory",
+            "confidence": "missing evidence"
+          }
+        ]
+      },
+      "productEngineer": {
+        "focus": "Make the promise, audience paths, and first value clear",
+        "findingCount": 6,
+        "nextWork": [
+          {
+            "rank": 3,
+            "findingId": "audience-gap",
+            "lens": "product engineer",
+            "change": "Give each intended audience a clear path, use case, or example.",
+            "acceptance": "Ask a person from each intended audience to identify the offer and next action from the homepage.",
+            "evidence": "src/app/page.tsx",
+            "confidence": "hypothesis"
+          },
+          {
+            "rank": 4,
+            "findingId": "help-gap",
+            "lens": "product engineer",
+            "change": "Give blocked users a visible route to help.",
+            "acceptance": "Run the full staging journey with a disposable account and confirm the expected result and recovery path.",
+            "evidence": "Route inventory",
+            "confidence": "missing evidence"
+          },
+          {
+            "rank": 5,
+            "findingId": "journey-sign%20up",
+            "lens": "product engineer",
+            "change": "Trace this journey with a test account and record the first blocked step.",
+            "acceptance": "Run the full staging journey with a disposable account and confirm the expected result and recovery path.",
+            "evidence": "Product brief",
+            "confidence": "missing evidence"
+          }
+        ]
+      },
+      "securityTester": {
+        "focus": "Test customer isolation and high-impact abuse paths",
+        "findingCount": 1,
+        "tenantIsolation": "not tested in this review; use check_tenant_isolation with two staging accounts",
+        "nextWork": [
+          {
+            "rank": 1,
+            "findingId": "tenant-scope-evidence",
+            "lens": "security tester",
+            "change": "Trace one customer-owned resource through every read and write, then run the two-account isolation check.",
+            "acceptance": "Re-run the check with two separate staging customers; the non-owner must not receive the owner’s resource.",
+            "evidence": "Source inventory",
+            "confidence": "missing evidence"
+          }
+        ]
+      }
+    },
+    "executionPlan": [
+      {
+        "rank": 1,
+        "findingId": "tenant-scope-evidence",
+        "lens": "security tester",
+        "change": "Trace one customer-owned resource through every read and write, then run the two-account isolation check.",
+        "acceptance": "Re-run the check with two separate staging customers; the non-owner must not receive the owner’s resource.",
+        "evidence": "Source inventory",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 2,
+        "findingId": "no-tests",
+        "lens": "FDE",
+        "change": "Add a signup-to-value smoke test and a permission regression test.",
+        "acceptance": "Add an automated regression check and confirm failures appear in monitoring.",
+        "evidence": "Source inventory",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 3,
+        "findingId": "audience-gap",
+        "lens": "product engineer",
+        "change": "Give each intended audience a clear path, use case, or example.",
+        "acceptance": "Ask a person from each intended audience to identify the offer and next action from the homepage.",
+        "evidence": "src/app/page.tsx",
+        "confidence": "hypothesis"
+      },
+      {
+        "rank": 4,
+        "findingId": "help-gap",
+        "lens": "product engineer",
+        "change": "Give blocked users a visible route to help.",
+        "acceptance": "Run the full staging journey with a disposable account and confirm the expected result and recovery path.",
+        "evidence": "Route inventory",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 5,
+        "findingId": "journey-sign%20up",
+        "lens": "product engineer",
+        "change": "Trace this journey with a test account and record the first blocked step.",
+        "acceptance": "Run the full staging journey with a disposable account and confirm the expected result and recovery path.",
+        "evidence": "Product brief",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 6,
+        "findingId": "journey-invite%20teammate",
+        "lens": "product engineer",
+        "change": "Trace this journey with a test account and record the first blocked step.",
+        "acceptance": "Run the full staging journey with a disposable account and confirm the expected result and recovery path.",
+        "evidence": "Product brief",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 7,
+        "findingId": "journey-upgrade%20plan",
+        "lens": "product engineer",
+        "change": "Trace this journey with a test account and record the first blocked step.",
+        "acceptance": "Run the full staging journey with a disposable account and confirm the expected result and recovery path.",
+        "evidence": "Product brief",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 8,
+        "findingId": "no-monitoring",
+        "lens": "FDE",
+        "change": "Capture production errors with release and user context.",
+        "acceptance": "Add an automated regression check and confirm failures appear in monitoring.",
+        "evidence": "Source inventory",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 9,
+        "findingId": "no-rate-limit",
+        "lens": "FDE",
+        "change": "Protect login, signup, AI calls, and expensive endpoints with quotas.",
+        "acceptance": "Run the bounded staging probe, then verify quotas, timeouts, and failure recovery under realistic load.",
+        "evidence": "Source inventory",
+        "confidence": "missing evidence"
+      },
+      {
+        "rank": 10,
+        "findingId": "pricing-gap",
+        "lens": "product engineer",
+        "change": "Explain cost, trial limits, and what happens at the end of the trial.",
+        "acceptance": "Ask a person from each intended audience to identify the offer and next action from the homepage.",
+        "evidence": "Route inventory",
+        "confidence": "missing evidence"
+      }
+    ],
+    "flows": [
+      {
+        "name": "Discover the promise",
+        "status": "needs review",
+        "detail": "Requires a hosted page"
+      },
+      {
+        "name": "Start or sign up",
+        "status": "signal found",
+        "detail": "Signup signal in src/app/page.tsx"
+      },
+      {
+        "name": "Understand pricing",
+        "status": "missing evidence",
+        "detail": "No pricing signal found"
+      },
+      {
+        "name": "Recover when stuck",
+        "status": "missing evidence",
+        "detail": "No help or contact signal found"
+      },
+      {
+        "name": "sign up",
+        "status": "missing evidence",
+        "detail": "No related signal was found in the sampled surface."
+      },
+      {
+        "name": "create invoice",
+        "status": "signal found",
+        "detail": "Related signal in src/api/invoice.js. The end-to-end journey was not executed."
+      },
+      {
+        "name": "invite teammate",
+        "status": "missing evidence",
+        "detail": "No related signal was found in the sampled surface."
+      },
+      {
+        "name": "upgrade plan",
+        "status": "missing evidence",
+        "detail": "No related signal was found in the sampled surface."
+      }
+    ],
+    "journeyPlan": [
+      {
+        "name": "sign up",
+        "category": "account creation",
+        "status": "not executed",
+        "checks": [
+          "A new user can begin from the public site",
+          "The form explains validation errors",
+          "The user reaches the first useful screen"
+        ],
+        "method": "Run with disposable staging accounts and record the first failed step. The static review only supplies signals."
+      },
+      {
+        "name": "create invoice",
+        "category": "core value",
+        "status": "not executed",
+        "checks": [
+          "A new user can locate the starting action",
+          "The action succeeds with realistic input",
+          "The result is visible, saved, and understandable"
+        ],
+        "method": "Run with disposable staging accounts and record the first failed step. The static review only supplies signals."
+      },
+      {
+        "name": "invite teammate",
+        "category": "collaboration",
+        "status": "not executed",
+        "checks": [
+          "An invited user receives the correct role",
+          "A revoked member loses access",
+          "Users from another customer cannot read shared resources"
+        ],
+        "method": "Run with disposable staging accounts and record the first failed step. The static review only supplies signals."
+      },
+      {
+        "name": "upgrade plan",
+        "category": "billing",
+        "status": "not executed",
+        "checks": [
+          "The plan and price are clear before checkout",
+          "A failed payment has a recoverable path",
+          "The purchased entitlement appears once"
+        ],
+        "method": "Run with disposable staging accounts and record the first failed step. The static review only supplies signals."
+      }
+    ],
+    "findings": [
+      {
+        "id": "tenant-scope-evidence",
+        "area": "Security",
+        "severity": "high",
+        "confidence": "missing evidence",
+        "title": "Tenant scoping was not found in sampled source",
+        "detail": "Database and identity signals exist, but no common tenant or organization scope term was found.",
+        "evidence": "Source inventory",
+        "action": "Trace one customer-owned resource through every read and write, then run the two-account isolation check."
+      },
+      {
+        "id": "no-tests",
+        "area": "Reliability",
+        "severity": "high",
+        "confidence": "missing evidence",
+        "title": "No tests found in reviewed files",
+        "detail": "No test or spec paths were found among the sampled files.",
+        "evidence": "Source inventory",
+        "action": "Add a signup-to-value smoke test and a permission regression test."
+      },
+      {
+        "id": "audience-gap",
+        "area": "Product",
+        "severity": "medium",
+        "confidence": "hypothesis",
+        "title": "An intended audience is not named on the homepage",
+        "detail": "The brief names freelancers, agencies. The sampled homepage copy does not name agencies.",
+        "evidence": "src/app/page.tsx",
+        "action": "Give each intended audience a clear path, use case, or example."
+      },
+      {
+        "id": "help-gap",
+        "area": "Journey",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "title": "No help or contact path was discovered",
+        "detail": "No docs, help, support, or contact signal was found.",
+        "evidence": "Route inventory",
+        "action": "Give blocked users a visible route to help."
+      },
+      {
+        "id": "journey-sign%20up",
+        "area": "Journey",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "title": "Journey not found: sign up",
+        "detail": "No related signal was found in the sampled pages or files.",
+        "evidence": "Product brief",
+        "action": "Trace this journey with a test account and record the first blocked step."
+      },
+      {
+        "id": "journey-invite%20teammate",
+        "area": "Journey",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "title": "Journey not found: invite teammate",
+        "detail": "No related signal was found in the sampled pages or files.",
+        "evidence": "Product brief",
+        "action": "Trace this journey with a test account and record the first blocked step."
+      },
+      {
+        "id": "journey-upgrade%20plan",
+        "area": "Journey",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "title": "Journey not found: upgrade plan",
+        "detail": "No related signal was found in the sampled pages or files.",
+        "evidence": "Product brief",
+        "action": "Trace this journey with a test account and record the first blocked step."
+      },
+      {
+        "id": "no-monitoring",
+        "area": "Reliability",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "title": "No error monitoring integration found",
+        "detail": "Common monitoring integrations were not found in sampled source.",
+        "evidence": "Source inventory",
+        "action": "Capture production errors with release and user context."
+      },
+      {
+        "id": "no-rate-limit",
+        "area": "Stress readiness",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "title": "No rate limit implementation found",
+        "detail": "Common rate limiting patterns were not found in sampled source.",
+        "evidence": "Source inventory",
+        "action": "Protect login, signup, AI calls, and expensive endpoints with quotas."
+      },
+      {
+        "id": "pricing-gap",
+        "area": "Product",
+        "severity": "medium",
+        "confidence": "missing evidence",
+        "title": "Pricing or plan explanation was not discovered",
+        "detail": "No pricing or plans signal was found.",
+        "evidence": "Route inventory",
+        "action": "Explain cost, trial limits, and what happens at the end of the trial."
+      },
+      {
+        "id": "no-async",
+        "area": "Stress readiness",
+        "severity": "low",
+        "confidence": "missing evidence",
+        "title": "No queue or retry pattern found",
+        "detail": "The sampled source did not show asynchronous job handling.",
+        "evidence": "Source inventory",
+        "action": "For long-running tasks, use jobs with retries, timeouts, and idempotency."
+      }
+    ],
+    "evidence": [
+      {
+        "type": "source",
+        "label": "Files reviewed",
+        "value": "2"
+      }
+    ],
+    "ai": null,
+    "launchPlan": {
+      "boundaries": [
+        {
+          "resource": "invoice",
+          "sourceLeads": [
+            "src/api/invoice.js:4"
+          ],
+          "status": "not executed",
+          "expectations": [
+            "Owner can read the disposable record and see its unique marker.",
+            "Other customer and anonymous visitor receive a denial without the marker.",
+            "Check list, detail, search, export and attached files separately."
+          ],
+          "action": "Trace membership from session to storage. Require scope on reads and writes.",
+          "next": "Use check_access_matrix only with explicit staging permission and disposable actors. Compare the same cases after repair."
+        }
+      ],
+      "activation": [
+        {
+          "audience": "freelancers",
+          "suggestedCopy": "For freelancers • create invoice with a guided example",
+          "steps": [
+            "Start from the homepage as a new visitor and locate the freelancers path.",
+            "Use sample data to create invoice. Record the first point of confusion.",
+            "Leave and return. Check that the result persists and a next action is visible."
+          ],
+          "measure": "Record unaided completions / attempts, median time to saved result and first blocked step.",
+          "status": "not executed"
+        },
+        {
+          "audience": "agencies",
+          "suggestedCopy": "For agencies • create invoice with a guided example",
+          "steps": [
+            "Start from the homepage as a new visitor and locate the agencies path.",
+            "Use sample data to create invoice. Record the first point of confusion.",
+            "Leave and return. Check that the result persists and a next action is visible."
+          ],
+          "measure": "Record unaided completions / attempts, median time to saved result and first blocked step.",
+          "status": "not executed"
+        }
+      ],
+      "security": [
+        {
+          "findingId": "unscoped-record-read",
+          "evidence": {
+            "location": "src/api/invoice.js:4",
+            "kind": "source pattern"
+          },
+          "sourceFact": "A source hypothesis or missing-evidence signal was recorded.",
+          "possibility": "A request or retrieval operation may reach another customer’s record if ownership is not enforced at the data boundary.",
+          "precondition": "The route handles customer-owned data and an identity can influence the object or query.",
+          "blueTeamAction": "Trace the route and query to prove ownership checks on every customer-owned read and write.",
+          "safeVerification": "Trace owner checks in source and use two owner-authorized disposable staging accounts to check each read and write surface.",
+          "reference": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "exploitability": "not tested",
+          "attackerActivity": "none"
+        }
+      ],
+      "operations": [
+        {
+          "id": "automated-tests",
+          "title": "Automated regression tests",
+          "status": "not verified",
+          "evidence": [],
+          "priority": "high",
+          "acceptance": "Run one signup-to-first-value test and one cross-customer permission regression in CI.",
+          "evidenceType": "source sample",
+          "behaviorStatus": "not tested",
+          "limitation": "Infrastructure settings and shared services may be outside the sample."
+        },
+        {
+          "id": "ci",
+          "title": "Continuous integration",
+          "status": "not verified",
+          "evidence": [],
+          "priority": "high",
+          "acceptance": "Confirm tests, type checks, and security checks block a bad release.",
+          "evidenceType": "source sample",
+          "behaviorStatus": "not tested",
+          "limitation": "Infrastructure settings and shared services may be outside the sample."
+        },
+        {
+          "id": "error-monitoring",
+          "title": "Production error capture",
+          "status": "not verified",
+          "evidence": [],
+          "priority": "high",
+          "acceptance": "Trigger a controlled staging error and confirm it reaches the right owner with release context.",
+          "evidenceType": "source sample",
+          "behaviorStatus": "not tested",
+          "limitation": "Infrastructure settings and shared services may be outside the sample."
+        },
+        {
+          "id": "rate-limits",
+          "title": "Rate limits and quotas",
+          "status": "not verified",
+          "evidence": [],
+          "priority": "high",
+          "acceptance": "Confirm per-account and per-tenant limits on login, invites, AI calls, and expensive exports.",
+          "evidenceType": "source sample",
+          "behaviorStatus": "not tested",
+          "limitation": "Infrastructure settings and shared services may be outside the sample."
+        },
+        {
+          "id": "idempotency",
+          "title": "Idempotent operations",
+          "status": "not verified",
+          "evidence": [],
+          "priority": "high",
+          "acceptance": "Replay a payment or job event and confirm the user is charged or provisioned once.",
+          "evidenceType": "source sample",
+          "behaviorStatus": "not tested",
+          "limitation": "Infrastructure settings and shared services may be outside the sample."
+        },
+        {
+          "id": "schema-migrations",
+          "title": "Database migrations",
+          "status": "not verified",
+          "evidence": [],
+          "priority": "high",
+          "acceptance": "Apply and roll back a schema change on a copy of production-like data.",
+          "evidenceType": "source sample",
+          "behaviorStatus": "not tested",
+          "limitation": "Infrastructure settings and shared services may be outside the sample."
+        }
+      ],
+      "product": [
+        {
+          "priority": "high",
+          "title": "Give agencies a visible homepage path",
+          "evidence": "src/app/page.tsx",
+          "change": "Add a specific use case, outcome, or audience route for agencies.",
+          "acceptance": "A agencies visitor can identify their outcome and next action from the homepage without guessing.",
+          "confidence": "hypothesis from sampled copy"
+        },
+        {
+          "priority": "medium",
+          "title": "Cost and plan clarity",
+          "evidence": "No signal in sample",
+          "change": "No pricing or plan signal found in the sample.",
+          "acceptance": "A visitor can tell the price, trial limits, and what happens after the trial.",
+          "confidence": "missing evidence"
+        },
+        {
+          "priority": "medium",
+          "title": "Recovery and human help",
+          "evidence": "No signal in sample",
+          "change": "No help or contact signal found.",
+          "acceptance": "A blocked user can find help and resume their task without losing work.",
+          "confidence": "missing evidence"
+        },
+        {
+          "priority": "medium",
+          "title": "Trust before commitment",
+          "evidence": "No signal in sample",
+          "change": "No privacy, security, case study, or testimonial signal found.",
+          "acceptance": "A buyer can find concrete proof and data-handling information before signup or purchase.",
+          "confidence": "missing evidence"
+        }
+      ],
+      "unknowns": [
+        "Runtime authorization, customer behavior and recovery time require independent evidence.",
+        "Filename matches are leads only. Shared middleware, policies and external controls may be outside this sample."
+      ]
+    }
+  },
+  "security": {
+    "kind": "focused_security_review",
+    "createdAt": "2026-12-20T04:25:08.393Z",
+    "sourceType": "folder",
+    "scope": {
+      "files": 2,
+      "pages": 0,
+      "sourceStatus": "sampled",
+      "aiDetected": false,
+      "agentDetected": false,
+      "apiDetected": true,
+      "method": "Read-only source and public-page review. No exploit attempts, brute force, fuzzing, or red team activity."
+    },
+    "summary": {
+      "riskSignals": 1,
+      "critical": 0,
+      "high": 1,
+      "owaspCategories": 40,
+      "asvsChapters": 17,
+      "verdict": "Investigate high-impact signals before launch"
+    },
+    "findings": [
+      {
+        "id": "unscoped-record-read",
+        "title": "Record lookup may rely on ID without tenant scope",
+        "severity": "high",
+        "confidence": "hypothesis",
+        "evidence": {
+          "location": "src/api/invoice.js:4",
+          "kind": "source pattern"
+        },
+        "owasp": [
+          "A01:2025",
+          "API1:2023",
+          "LLM02:2026"
+        ],
+        "action": "Trace the route and query to prove ownership checks on every customer-owned read and write.",
+        "evidenceType": "source pattern",
+        "behaviorStatus": "not tested",
+        "limitation": "Reachability, effective permissions and runtime impact remain unverified."
+      }
+    ],
+    "attackPaths": [
+      {
+        "findingId": "unscoped-record-read",
+        "evidence": {
+          "location": "src/api/invoice.js:4",
+          "kind": "source pattern"
+        },
+        "sourceFact": "A source hypothesis or missing-evidence signal was recorded.",
+        "possibility": "A request or retrieval operation may reach another customer’s record if ownership is not enforced at the data boundary.",
+        "precondition": "The route handles customer-owned data and an identity can influence the object or query.",
+        "blueTeamAction": "Trace the route and query to prove ownership checks on every customer-owned read and write.",
+        "safeVerification": "Trace owner checks in source and use two owner-authorized disposable staging accounts to check each read and write surface.",
+        "reference": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "exploitability": "not tested",
+        "attackerActivity": "none"
+      }
+    ],
+    "aiBoundaries": {
+      "status": "AI call path not found in sampled source",
+      "aiPaths": [],
+      "observations": [],
+      "questions": [
+        "Can user, document, webpage, or tool text change higher-priority instructions?",
+        "Can a model request a tool or destination outside the user’s permissions?",
+        "Can a model response render HTML, execute code, reveal hidden context, or retrieve another tenant’s data?",
+        "Are limits and approval enforced outside the model, even when its instructions are ignored?"
+      ],
+      "limitation": "Static proximity is a lead, not proof of a jailbreak or exploit. No prompts are sent and no AI behavior is exercised."
+    },
+    "owaspMatrix": [
+      {
+        "id": "WEB2025",
+        "name": "OWASP Top 10 Web 2025",
+        "source": "https://top10.owasp.org/2025/0x00_2025-Introduction/",
+        "applicability": "in scope",
+        "categories": [
+          {
+            "id": "A01:2025",
+            "title": "Broken Access Control",
+            "status": "risk signal",
+            "findingIds": [
+              "unscoped-record-read"
+            ],
+            "verification": "Verify object, tenant, and role authorization on every read and write."
+          },
+          {
+            "id": "A02:2025",
+            "title": "Security Misconfiguration",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Review deployment, headers, CORS, defaults, and exposed debug features."
+          },
+          {
+            "id": "A03:2025",
+            "title": "Software Supply Chain Failures",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Review dependency, build, provenance, and update controls."
+          },
+          {
+            "id": "A04:2025",
+            "title": "Cryptographic Failures",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Verify transport, secret storage, password hashing, and key rotation."
+          },
+          {
+            "id": "A05:2025",
+            "title": "Injection",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Trace untrusted data into SQL, commands, templates, and interpreters."
+          },
+          {
+            "id": "A06:2025",
+            "title": "Insecure Design",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Review trust boundaries, abuse cases, and risky business workflows."
+          },
+          {
+            "id": "A07:2025",
+            "title": "Authentication Failures",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Check signup, login, reset, MFA, and session lifecycle."
+          },
+          {
+            "id": "A08:2025",
+            "title": "Software or Data Integrity Failures",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Verify webhook signatures, updates, and untrusted deserialization."
+          },
+          {
+            "id": "A09:2025",
+            "title": "Security Logging and Alerting Failures",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Confirm security events are recorded and actionable alerts exist."
+          },
+          {
+            "id": "A10:2025",
+            "title": "Mishandling of Exceptional Conditions",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Check fail-closed behavior, error disclosure, and partial failure recovery."
+          }
+        ]
+      },
+      {
+        "id": "API2023",
+        "name": "OWASP API Security Top 10 2023",
+        "source": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+        "applicability": "in scope",
+        "categories": [
+          {
+            "id": "API1:2023",
+            "title": "Broken Object Level Authorization",
+            "status": "risk signal",
+            "findingIds": [
+              "unscoped-record-read"
+            ],
+            "verification": "Use two accounts to verify object ownership on ID-based endpoints."
+          },
+          {
+            "id": "API2:2023",
+            "title": "Broken Authentication",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Review token validation, expiry, reset, and session revocation."
+          },
+          {
+            "id": "API3:2023",
+            "title": "Broken Object Property Level Authorization",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Verify read and write field allowlists for each role."
+          },
+          {
+            "id": "API4:2023",
+            "title": "Unrestricted Resource Consumption",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Check per-user quotas, pagination, payload limits, and AI spend caps."
+          },
+          {
+            "id": "API5:2023",
+            "title": "Broken Function Level Authorization",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Verify admin and privileged functions reject ordinary users."
+          },
+          {
+            "id": "API6:2023",
+            "title": "Unrestricted Access to Sensitive Business Flows",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Review abuse controls for signup, invites, billing, and generation."
+          },
+          {
+            "id": "API7:2023",
+            "title": "Server Side Request Forgery",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Validate destinations and redirects for user-supplied URLs."
+          },
+          {
+            "id": "API8:2023",
+            "title": "Security Misconfiguration",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Review production API configuration, CORS, and debug endpoints."
+          },
+          {
+            "id": "API9:2023",
+            "title": "Improper Inventory Management",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Inventory public, deprecated, and shadow API versions."
+          },
+          {
+            "id": "API10:2023",
+            "title": "Unsafe Consumption of APIs",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Validate third-party responses, redirects, timeouts, and signatures."
+          }
+        ]
+      },
+      {
+        "id": "LLM2026",
+        "name": "OWASP GenAI LLM Top 10 2026",
+        "source": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+        "applicability": "AI features not found in sample; verify applicability",
+        "categories": [
+          {
+            "id": "LLM01:2026",
+            "title": "Prompt Injection",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Separate untrusted content from instructions and constrain downstream actions."
+          },
+          {
+            "id": "LLM02:2026",
+            "title": "Sensitive Information Disclosure",
+            "status": "risk signal",
+            "findingIds": [
+              "unscoped-record-read"
+            ],
+            "verification": "Verify prompts, logs, and responses never cross user or tenant boundaries."
+          },
+          {
+            "id": "LLM03:2026",
+            "title": "Excessive Agency",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Limit tool authority and require approval for consequential actions."
+          },
+          {
+            "id": "LLM04:2026",
+            "title": "Supply Chain",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Review model, prompt, plugin, dataset, and tool provenance."
+          },
+          {
+            "id": "LLM05:2026",
+            "title": "Data and Model Poisoning",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Control ingestion provenance, review, rollback, and retraining inputs."
+          },
+          {
+            "id": "LLM06:2026",
+            "title": "Unbounded Consumption",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Enforce model token, rate, cost, concurrency, and timeout budgets."
+          },
+          {
+            "id": "LLM07:2026",
+            "title": "Misinformation",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Show uncertainty, verify high-impact outputs, and give a correction path."
+          },
+          {
+            "id": "LLM08:2026",
+            "title": "Hidden Context Exposure",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Keep system instructions, secrets, and private context outside user-visible output."
+          },
+          {
+            "id": "LLM09:2026",
+            "title": "Vector and Embedding Weaknesses",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Apply tenant filters and source provenance to retrieval."
+          },
+          {
+            "id": "LLM10:2026",
+            "title": "Improper Output Handling",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Validate model output before rendering, storing, executing, or calling tools."
+          }
+        ]
+      },
+      {
+        "id": "AGENT2026",
+        "name": "OWASP Agentic Applications Top 10 2026",
+        "source": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+        "applicability": "Agent features not found in sample; verify applicability",
+        "categories": [
+          {
+            "id": "ASI01",
+            "title": "Agent Goal Hijack",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Keep external content from changing the agent goal or approval policy."
+          },
+          {
+            "id": "ASI02",
+            "title": "Tool Misuse and Exploitation",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Constrain tool arguments, destinations, scope, and side effects."
+          },
+          {
+            "id": "ASI03",
+            "title": "Identity and Privilege Abuse",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Bind each agent action to the initiating user and least privilege."
+          },
+          {
+            "id": "ASI04",
+            "title": "Agentic Supply Chain Vulnerabilities",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Pin and review tools, MCP servers, prompts, and dependencies."
+          },
+          {
+            "id": "ASI05",
+            "title": "Unexpected Code Execution (RCE)",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Avoid unsandboxed code and command execution from model output."
+          },
+          {
+            "id": "ASI06",
+            "title": "Memory and Context Poisoning",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Partition and verify persistent memory and retrieved context."
+          },
+          {
+            "id": "ASI07",
+            "title": "Insecure Inter-Agent Communication",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Authenticate and validate messages between agents."
+          },
+          {
+            "id": "ASI08",
+            "title": "Cascading Failures",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Bound retries, propagation, and multi-step failure blast radius."
+          },
+          {
+            "id": "ASI09",
+            "title": "Human-Agent Trust Exploitation",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Make approvals specific, truthful, and resistant to persuasive output."
+          },
+          {
+            "id": "ASI10",
+            "title": "Rogue Agents",
+            "status": "not verified",
+            "findingIds": [],
+            "verification": "Monitor behavior drift and provide revocation and containment."
+          }
+        ]
+      }
+    ],
+    "asvs": {
+      "version": "5.0.0",
+      "source": "https://asvs.owasp.org/downloads/",
+      "chapters": [
+        {
+          "id": "V1",
+          "title": "Encoding and Sanitization",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V2",
+          "title": "Validation and Business Logic",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V3",
+          "title": "Web Frontend Security",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V4",
+          "title": "API and Web Service",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V5",
+          "title": "File Handling",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V6",
+          "title": "Authentication",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V7",
+          "title": "Session Management",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V8",
+          "title": "Authorization",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V9",
+          "title": "Self Contained Tokens",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V10",
+          "title": "OAuth and OIDC",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V11",
+          "title": "Cryptography",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V12",
+          "title": "Secure Communication",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V13",
+          "title": "Configuration",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V14",
+          "title": "Data Protection",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V15",
+          "title": "Secure Coding and Architecture",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V16",
+          "title": "Security Logging and Error Handling",
+          "status": "individual requirements not verified"
+        },
+        {
+          "id": "V17",
+          "title": "WebRTC",
+          "status": "individual requirements not verified"
+        }
+      ],
+      "note": "Chapter map only. This review does not verify all ASVS requirements or certify compliance."
+    },
+    "priorityVerification": [
+      {
+        "title": "Customer data isolation",
+        "method": "Use two authorized staging customers and unique owned test records. Check read and write authorization across list, detail, search, export, files, AI answers, and background jobs.",
+        "related": [
+          "A01:2025",
+          "API1:2023",
+          "LLM02:2026",
+          "LLM09:2026"
+        ]
+      },
+      {
+        "title": "Identity and role boundaries",
+        "method": "Verify login, reset, session expiry, role changes, invite acceptance, revocation, and admin-only functions with disposable accounts.",
+        "related": [
+          "A07:2025",
+          "API2:2023",
+          "API5:2023",
+          "ASI03"
+        ]
+      },
+      {
+        "title": "AI trust and authority",
+        "method": "Review how untrusted documents and tool results enter prompts; verify model output cannot trigger unapproved actions or reveal hidden context.",
+        "related": [
+          "LLM01:2026",
+          "LLM03:2026",
+          "LLM08:2026",
+          "ASI01",
+          "ASI02"
+        ]
+      },
+      {
+        "title": "Cost and failure limits",
+        "method": "Verify per-customer AI budgets, rate limits, timeouts, queue limits, retries, and alerting using bounded staging tests.",
+        "related": [
+          "LLM06:2026",
+          "API4:2023",
+          "ASI08"
+        ]
+      }
+    ],
+    "limitations": [
+      "A source or homepage scan cannot prove the absence of a vulnerability.",
+      "Risk signals need contextual review; missing evidence is not proof of a defect.",
+      "OWASP categories are mapped completely, but their individual controls are not all verified."
+    ]
+  },
+  "fde": {
+    "kind": "fde_review",
+    "createdAt": "2026-12-20T04:25:08.394Z",
+    "sourceType": "folder",
+    "scope": {
+      "files": 2,
+      "pages": 0,
+      "sourceStatus": "sampled",
+      "method": "Read-only architecture and operations review; source code and migrations are not executed."
+    },
+    "architecture": {
+      "detectedLayers": [
+        {
+          "layer": "database",
+          "evidence": [
+            "src/api/invoice.js"
+          ]
+        }
+      ],
+      "routeFiles": [
+        "src/api/invoice.js",
+        "src/app/page.tsx"
+      ],
+      "unknowns": [
+        "Actual deployment topology",
+        "Production traffic and latency",
+        "Data volumes and recovery objectives",
+        "Provider SLAs and cost limits"
+      ]
+    },
+    "controls": [
+      {
+        "id": "automated-tests",
+        "title": "Automated regression tests",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Run one signup-to-first-value test and one cross-customer permission regression in CI.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "ci",
+        "title": "Continuous integration",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Confirm tests, type checks, and security checks block a bad release.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "error-monitoring",
+        "title": "Production error capture",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Trigger a controlled staging error and confirm it reaches the right owner with release context.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "structured-logs",
+        "title": "Structured operational logs",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Trace one request across app, job, and provider without exposing tokens or customer content.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "rate-limits",
+        "title": "Rate limits and quotas",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Confirm per-account and per-tenant limits on login, invites, AI calls, and expensive exports.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "async-jobs",
+        "title": "Background jobs",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Confirm long-running work is queued, observable, and can resume after a worker restart.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "retry-timeout",
+        "title": "Retries and timeouts",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Simulate a slow provider and confirm bounded retries, timeout, and user recovery.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "idempotency",
+        "title": "Idempotent operations",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Replay a payment or job event and confirm the user is charged or provisioned once.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "schema-migrations",
+        "title": "Database migrations",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Apply and roll back a schema change on a copy of production-like data.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "backup-restore",
+        "title": "Backup and restore",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Restore a recent backup into staging and measure recovery time and data loss.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "health-check",
+        "title": "Health and readiness checks",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Confirm readiness fails when a required dependency is unavailable.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "rollback",
+        "title": "Safe rollout and rollback",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Rehearse disabling a bad release or feature without data loss.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "ai-budget",
+        "title": "AI cost guardrails",
+        "status": "applicability unclear",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Cap tokens, requests, concurrency, and spend per customer; alert on an abnormal spike.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "webhook-integrity",
+        "title": "Payment webhook integrity",
+        "status": "applicability unclear",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Reject an unsigned event, then replay a valid event to confirm one-time processing.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "incident-runbook",
+        "title": "Incident ownership and runbook",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Name an owner, alert route, rollback decision, and customer communication step for one realistic incident.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "data-lifecycle",
+        "title": "Customer data export and deletion",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Export and delete a disposable customer; verify files, jobs, caches, and backups follow the documented retention policy.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "tenant-observability",
+        "title": "Per-customer usage and error visibility",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Locate latency, failures, and expensive operations for one test tenant without exposing customer content.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "configuration-validation",
+        "title": "Startup configuration validation",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Start staging with one required secret absent and confirm startup fails clearly before traffic is accepted.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "synthetic-critical-journey",
+        "title": "Synthetic business-flow monitoring",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Run a disposable signup or checkout smoke path on a schedule and alert an owner when it fails.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "email-delivery",
+        "title": "Transactional email delivery and failure handling",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Confirm signup, reset, and invite email delivery, bounce handling, and resend from a disposable mailbox.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "queue-dead-letter",
+        "title": "Failed-job queue and replay",
+        "status": "applicability unclear",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Force one disposable job to fail, confirm it is visible, and replay it without duplicate side effects.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "integration-silence",
+        "title": "Silent integration failure detection",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Pause a disposable integration and confirm an alert fires before a customer reports missing data.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "provider-fallback",
+        "title": "Dependency failure behavior",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Make one optional provider unavailable in staging and confirm the core journey either works or fails clearly.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "expand-contract-migration",
+        "title": "Backward-compatible schema rollout",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Run old and new app versions against the migrated staging schema and verify a safe rollback path.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "restore-drill",
+        "title": "Documented restore drill",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Restore a recent backup into isolated staging and measure recovery time and data completeness.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "release-smoke",
+        "title": "Post-deploy smoke verification",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Immediately after a staging release, check login, first value, billing, and one integration with disposable data.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "data-consistency",
+        "title": "Reconciliation of durable state",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Compare provider and local entitlement or job state after delayed and duplicate events.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "usage-metering",
+        "title": "Per-tenant usage accounting",
+        "status": "applicability unclear",
+        "evidence": [],
+        "priority": "high",
+        "acceptance": "Attribute a disposable costly operation to the correct tenant exactly once and show the amount to the owner.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      },
+      {
+        "id": "support-diagnostics",
+        "title": "Support-visible request diagnostics",
+        "status": "not verified",
+        "evidence": [],
+        "priority": "medium",
+        "acceptance": "Use a safe request ID to trace one failed journey from user report to server logs without exposing customer content.",
+        "evidenceType": "source sample",
+        "behaviorStatus": "not tested",
+        "limitation": "Infrastructure settings and shared services may be outside the sample."
+      }
+    ],
+    "routeReadiness": [
+      {
+        "path": "src/api/invoice.js",
+        "signals": [
+          {
+            "name": "identity",
+            "status": "not verified in this file",
+            "acceptance": "A disposable anonymous request is denied when the route requires a user."
+          },
+          {
+            "name": "tenant scope",
+            "status": "local implementation signal",
+            "acceptance": "A second customer cannot read or mutate the first customer’s owned marker."
+          },
+          {
+            "name": "input validation",
+            "status": "not verified in this file",
+            "acceptance": "Malformed staging input is rejected without a partial write or internal error."
+          },
+          {
+            "name": "bounded external work",
+            "status": "not verified in this file",
+            "acceptance": "A slow provider request times out and the user receives a recoverable result."
+          },
+          {
+            "name": "idempotency",
+            "status": "local implementation signal",
+            "acceptance": "Repeating the same test event creates exactly one durable result."
+          },
+          {
+            "name": "error reporting",
+            "status": "not verified in this file",
+            "acceptance": "A controlled staging failure is traceable by the owner without leaking customer content."
+          }
+        ],
+        "note": "Middleware and shared helpers may implement these controls elsewhere; this is a route-local review, not a failure verdict."
+      },
+      {
+        "path": "src/app/page.tsx",
+        "signals": [
+          {
+            "name": "identity",
+            "status": "not verified in this file",
+            "acceptance": "A disposable anonymous request is denied when the route requires a user."
+          },
+          {
+            "name": "tenant scope",
+            "status": "not verified in this file",
+            "acceptance": "A second customer cannot read or mutate the first customer’s owned marker."
+          },
+          {
+            "name": "input validation",
+            "status": "not verified in this file",
+            "acceptance": "Malformed staging input is rejected without a partial write or internal error."
+          },
+          {
+            "name": "bounded external work",
+            "status": "not verified in this file",
+            "acceptance": "A slow provider request times out and the user receives a recoverable result."
+          },
+          {
+            "name": "idempotency",
+            "status": "not verified in this file",
+            "acceptance": "Repeating the same test event creates exactly one durable result."
+          },
+          {
+            "name": "error reporting",
+            "status": "not verified in this file",
+            "acceptance": "A controlled staging failure is traceable by the owner without leaking customer content."
+          }
+        ],
+        "note": "Middleware and shared helpers may implement these controls elsewhere; this is a route-local review, not a failure verdict."
+      }
+    ],
+    "criticalJourneys": [
+      {
+        "name": "sign up",
+        "verification": "not executed",
+        "acceptance": "Complete “sign up” with a disposable staging account, capture the result, error path, and elapsed time."
+      },
+      {
+        "name": "create invoice",
+        "verification": "not executed",
+        "acceptance": "Complete “create invoice” with a disposable staging account, capture the result, error path, and elapsed time."
+      },
+      {
+        "name": "invite teammate",
+        "verification": "not executed",
+        "acceptance": "Complete “invite teammate” with a disposable staging account, capture the result, error path, and elapsed time."
+      },
+      {
+        "name": "upgrade plan",
+        "verification": "not executed",
+        "acceptance": "Complete “upgrade plan” with a disposable staging account, capture the result, error path, and elapsed time."
+      }
+    ],
+    "failureModes": [
+      {
+        "event": "Identity provider is slow or unavailable",
+        "expected": "Users see a recoverable error; existing sessions follow a documented policy.",
+        "evidenceStatus": "not verified"
+      },
+      {
+        "event": "AI provider times out or returns malformed output",
+        "expected": "The request has a bounded timeout and budget; no model output is executed or trusted without validation.",
+        "evidenceStatus": "applicability unclear"
+      },
+      {
+        "event": "Payment webhook is delayed or delivered twice",
+        "expected": "Entitlements reconcile correctly and duplicate events are idempotent.",
+        "evidenceStatus": "applicability unclear"
+      },
+      {
+        "event": "Database migration or release fails",
+        "expected": "The release halts safely and can be rolled back or restored.",
+        "evidenceStatus": "not verified"
+      },
+      {
+        "event": "A customer triggers many expensive requests",
+        "expected": "Per-customer limits contain latency and cost without affecting other tenants.",
+        "evidenceStatus": "not verified"
+      }
+    ],
+    "shipPlan": [
+      {
+        "rank": 1,
+        "title": "Automated regression tests",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Run one signup-to-first-value test and one cross-customer permission regression in CI.",
+        "priority": "high"
+      },
+      {
+        "rank": 2,
+        "title": "Continuous integration",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Confirm tests, type checks, and security checks block a bad release.",
+        "priority": "high"
+      },
+      {
+        "rank": 3,
+        "title": "Production error capture",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Trigger a controlled staging error and confirm it reaches the right owner with release context.",
+        "priority": "high"
+      },
+      {
+        "rank": 4,
+        "title": "Rate limits and quotas",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Confirm per-account and per-tenant limits on login, invites, AI calls, and expensive exports.",
+        "priority": "high"
+      },
+      {
+        "rank": 5,
+        "title": "Idempotent operations",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Replay a payment or job event and confirm the user is charged or provisioned once.",
+        "priority": "high"
+      },
+      {
+        "rank": 6,
+        "title": "Database migrations",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Apply and roll back a schema change on a copy of production-like data.",
+        "priority": "high"
+      },
+      {
+        "rank": 7,
+        "title": "Backup and restore",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Restore a recent backup into staging and measure recovery time and data loss.",
+        "priority": "high"
+      },
+      {
+        "rank": 8,
+        "title": "Incident ownership and runbook",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Name an owner, alert route, rollback decision, and customer communication step for one realistic incident.",
+        "priority": "high"
+      },
+      {
+        "rank": 9,
+        "title": "Synthetic business-flow monitoring",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Run a disposable signup or checkout smoke path on a schedule and alert an owner when it fails.",
+        "priority": "high"
+      },
+      {
+        "rank": 10,
+        "title": "Transactional email delivery and failure handling",
+        "reason": "No implementation signal found in sampled source; verify before treating this as a gap.",
+        "acceptance": "Confirm signup, reset, and invite email delivery, bounce handling, and resend from a disposable mailbox.",
+        "priority": "high"
+      }
+    ],
+    "releaseGates": [
+      {
+        "gate": "First value",
+        "check": "Run the named critical journey with a disposable account on desktop and mobile.",
+        "proof": "Recorded result, elapsed time, first failure, and recovery path."
+      },
+      {
+        "gate": "Customer boundary",
+        "check": "Run owned-record tests with two separate authorized staging customers across relevant routes.",
+        "proof": "Owner and non-owner status plus a unique owned marker; no credentials or response body in the report."
+      },
+      {
+        "gate": "Failure recovery",
+        "check": "Inject one slow provider and one failed background job in staging.",
+        "proof": "Bounded timeout, retry budget, user message, owner alert, and a successful retry."
+      },
+      {
+        "gate": "Safe release",
+        "check": "Rehearse a schema migration and rollback or forward fix on a production-like staging copy.",
+        "proof": "Migration duration, data integrity check, recovery decision, and accountable owner."
+      }
+    ],
+    "summary": {
+      "implementationSignals": 0,
+      "controlsNotVerified": 25,
+      "routeFilesReviewed": 2,
+      "decision": "Hands-on staging and operations verification required before launch"
+    },
+    "limitations": [
+      "An implementation signal does not prove a control works.",
+      "A missing signal in sampled files does not prove a control is absent."
+    ]
+  },
+  "product": {
+    "kind": "product_engineering_review",
+    "createdAt": "2026-12-20T04:25:08.395Z",
+    "sourceType": "folder",
+    "brief": "An invoicing SaaS for freelancers and agencies",
+    "scope": {
+      "files": 2,
+      "pages": 0,
+      "homepage": "src/app/page.tsx",
+      "method": "Read-only copy, route, and interface-signal review; user comprehension and task success require hands-on validation."
+    },
+    "message": {
+      "title": "",
+      "headline": "Invoices that give freelancers their Friday back",
+      "meta": "",
+      "primaryAction": {
+        "text": "Start free",
+        "href": "/signup"
+      }
+    },
+    "audiencePaths": [
+      {
+        "audience": "freelancers",
+        "homepageNamed": true,
+        "dedicatedPath": null,
+        "otherSignal": null,
+        "status": "visible path",
+        "acceptance": "A freelancers visitor can identify their outcome and next action from the homepage without guessing."
+      },
+      {
+        "audience": "agencies",
+        "homepageNamed": false,
+        "dedicatedPath": null,
+        "otherSignal": null,
+        "status": "path not found",
+        "acceptance": "A agencies visitor can identify their outcome and next action from the homepage without guessing."
+      }
+    ],
+    "entryRoutes": [
+      {
+        "label": "Start free",
+        "url": "https://local.invalid/signup",
+        "status": "not visited",
+        "httpStatus": null
+      }
+    ],
+    "decisionMap": [
+      {
+        "question": "Who is this for?",
+        "evidence": [
+          {
+            "audience": "freelancers",
+            "status": "visible path",
+            "dedicatedPath": null
+          },
+          {
+            "audience": "agencies",
+            "status": "path not found",
+            "dedicatedPath": null
+          }
+        ],
+        "verification": "Ask a first-time visitor from each named audience to state the intended outcome after seeing the homepage."
+      },
+      {
+        "question": "What can I do first?",
+        "evidence": {
+          "label": "Start free",
+          "destination": "/signup"
+        },
+        "verification": "A fresh visitor can locate and complete the first useful action without founder guidance."
+      },
+      {
+        "question": "What happens if I pay or need help?",
+        "evidence": {
+          "pricingSignal": false,
+          "helpSignal": false
+        },
+        "verification": "A buyer can explain plan limits and a blocked user can find a recovery path."
+      }
+    ],
+    "checks": [
+      {
+        "id": "promise",
+        "title": "Clear promise at first glance",
+        "status": "signal found",
+        "evidence": "src/app/page.tsx",
+        "detail": "Invoices that give freelancers their Friday back",
+        "acceptance": "A first-time visitor can say what the product does and for whom after five seconds."
+      },
+      {
+        "id": "entry",
+        "title": "Obvious starting action",
+        "status": "signal found",
+        "evidence": "src/app/page.tsx",
+        "detail": "Start free → /signup",
+        "acceptance": "The primary audience can begin the intended journey from the first screen."
+      },
+      {
+        "id": "pricing",
+        "title": "Cost and plan clarity",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No pricing or plan signal found in the sample.",
+        "acceptance": "A visitor can tell the price, trial limits, and what happens after the trial."
+      },
+      {
+        "id": "help",
+        "title": "Recovery and human help",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No help or contact signal found.",
+        "acceptance": "A blocked user can find help and resume their task without losing work."
+      },
+      {
+        "id": "trust",
+        "title": "Trust before commitment",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No privacy, security, case study, or testimonial signal found.",
+        "acceptance": "A buyer can find concrete proof and data-handling information before signup or purchase."
+      },
+      {
+        "id": "mobile",
+        "title": "Mobile presentation",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No viewport declaration found in sampled homepage.",
+        "acceptance": "The primary journey can be completed on a narrow viewport with no hidden controls."
+      },
+      {
+        "id": "accessibility",
+        "title": "Form accessibility",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No label signal found on the sampled homepage.",
+        "acceptance": "Every input has an accessible name, useful errors, and keyboard access."
+      },
+      {
+        "id": "first-value",
+        "title": "First useful result after signup",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No first-value event or outcome signal found in the sample.",
+        "acceptance": "A new user completes one meaningful result in the first session; measure the step and elapsed time."
+      },
+      {
+        "id": "empty-state",
+        "title": "Useful first empty state",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No guided first action, sample data, or useful empty-state signal found.",
+        "acceptance": "A new account immediately sees a concrete next action or a safe example that demonstrates value."
+      },
+      {
+        "id": "progress-recovery",
+        "title": "Setup progress recovery",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No save or resume signal found for interrupted setup.",
+        "acceptance": "A user who leaves mid-setup can return without losing completed work."
+      },
+      {
+        "id": "plan-limits",
+        "title": "Trial and usage limits explained",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No clear trial, credit, seat, or cancellation terms found in the sample.",
+        "acceptance": "A buyer can explain what is included, when billing begins, and what happens at a limit."
+      },
+      {
+        "id": "cancel-export",
+        "title": "Exit and data portability path",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No cancellation, export, or deletion signal found.",
+        "acceptance": "A customer can locate cancellation and data export or deletion instructions without contacting sales."
+      },
+      {
+        "id": "feedback-loop",
+        "title": "Feedback at the point of friction",
+        "status": "not verified",
+        "evidence": null,
+        "detail": "No clear feedback or problem-report path found.",
+        "acceptance": "A blocked user can report the exact step and receive a support path."
+      }
+    ],
+    "funnel": [
+      {
+        "stage": "Discover",
+        "status": "message signal",
+        "proof": "Invoices that give freelancers their Friday back"
+      },
+      {
+        "stage": "Choose audience path",
+        "status": "needs review",
+        "proof": [
+          "agencies"
+        ]
+      },
+      {
+        "stage": "Start",
+        "status": "entry signal",
+        "proof": "Start free"
+      },
+      {
+        "stage": "Reach first value",
+        "status": "not executed",
+        "proof": null
+      },
+      {
+        "stage": "Pay or upgrade",
+        "status": "not executed",
+        "proof": null
+      },
+      {
+        "stage": "Recover and return",
+        "status": "not executed",
+        "proof": null
+      }
+    ],
+    "activationPlan": {
+      "event": "first meaningful customer outcome",
+      "status": "not verified",
+      "recommendedSteps": [
+        "signup completed",
+        "setup started",
+        "first useful output created",
+        "second session started",
+        "paid intent or upgrade"
+      ],
+      "reviewQuestions": [
+        "What result convinces each audience this product works?",
+        "Where does a new account stop before that result?",
+        "Does an empty account show a next action or relevant example?",
+        "Can an interrupted user resume?"
+      ],
+      "evidence": "Source and page text only; no user events or completion rates were observed."
+    },
+    "journeyTests": [
+      {
+        "name": "sign up",
+        "status": "not executed",
+        "candidateEntrance": null,
+        "test": "Use a disposable staging account to complete sign up; record time, confusion, first failure, and recovery.",
+        "success": "The user completes sign up and understands what changed."
+      },
+      {
+        "name": "create invoice",
+        "status": "not executed",
+        "candidateEntrance": null,
+        "test": "Use a disposable staging account to complete create invoice; record time, confusion, first failure, and recovery.",
+        "success": "The user completes create invoice and understands what changed."
+      },
+      {
+        "name": "invite teammate",
+        "status": "not executed",
+        "candidateEntrance": null,
+        "test": "Use a disposable staging account to complete invite teammate; record time, confusion, first failure, and recovery.",
+        "success": "The user completes invite teammate and understands what changed."
+      },
+      {
+        "name": "upgrade plan",
+        "status": "not executed",
+        "candidateEntrance": null,
+        "test": "Use a disposable staging account to complete upgrade plan; record time, confusion, first failure, and recovery.",
+        "success": "The user completes upgrade plan and understands what changed."
+      }
+    ],
+    "opportunities": [
+      {
+        "priority": "high",
+        "title": "Give agencies a visible homepage path",
+        "evidence": "src/app/page.tsx",
+        "change": "Add a specific use case, outcome, or audience route for agencies.",
+        "acceptance": "A agencies visitor can identify their outcome and next action from the homepage without guessing.",
+        "confidence": "hypothesis from sampled copy"
+      },
+      {
+        "priority": "medium",
+        "title": "Cost and plan clarity",
+        "evidence": "No signal in sample",
+        "change": "No pricing or plan signal found in the sample.",
+        "acceptance": "A visitor can tell the price, trial limits, and what happens after the trial.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Recovery and human help",
+        "evidence": "No signal in sample",
+        "change": "No help or contact signal found.",
+        "acceptance": "A blocked user can find help and resume their task without losing work.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Trust before commitment",
+        "evidence": "No signal in sample",
+        "change": "No privacy, security, case study, or testimonial signal found.",
+        "acceptance": "A buyer can find concrete proof and data-handling information before signup or purchase.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Mobile presentation",
+        "evidence": "No signal in sample",
+        "change": "No viewport declaration found in sampled homepage.",
+        "acceptance": "The primary journey can be completed on a narrow viewport with no hidden controls.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Form accessibility",
+        "evidence": "No signal in sample",
+        "change": "No label signal found on the sampled homepage.",
+        "acceptance": "Every input has an accessible name, useful errors, and keyboard access.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "First useful result after signup",
+        "evidence": "No signal in sample",
+        "change": "No first-value event or outcome signal found in the sample.",
+        "acceptance": "A new user completes one meaningful result in the first session; measure the step and elapsed time.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Useful first empty state",
+        "evidence": "No signal in sample",
+        "change": "No guided first action, sample data, or useful empty-state signal found.",
+        "acceptance": "A new account immediately sees a concrete next action or a safe example that demonstrates value.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Setup progress recovery",
+        "evidence": "No signal in sample",
+        "change": "No save or resume signal found for interrupted setup.",
+        "acceptance": "A user who leaves mid-setup can return without losing completed work.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Trial and usage limits explained",
+        "evidence": "No signal in sample",
+        "change": "No clear trial, credit, seat, or cancellation terms found in the sample.",
+        "acceptance": "A buyer can explain what is included, when billing begins, and what happens at a limit.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Exit and data portability path",
+        "evidence": "No signal in sample",
+        "change": "No cancellation, export, or deletion signal found.",
+        "acceptance": "A customer can locate cancellation and data export or deletion instructions without contacting sales.",
+        "confidence": "missing evidence"
+      },
+      {
+        "priority": "medium",
+        "title": "Feedback at the point of friction",
+        "evidence": "No signal in sample",
+        "change": "No clear feedback or problem-report path found.",
+        "acceptance": "A blocked user can report the exact step and receive a support path.",
+        "confidence": "missing evidence"
+      }
+    ],
+    "summary": {
+      "unservedAudiences": 1,
+      "highPriorityOpportunities": 1,
+      "decision": "Validate key user journeys with target customers before launch"
+    },
+    "limitations": [
+      "Text presence is a signal, not proof of clarity or conversion.",
+      "Client-rendered pages are sampled; authenticated experiences require staging journeys."
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "holdout-csrf-01",
+    "lens": "security",
+    "files": [{"path": "config/auth.ts", "content": "export default { session: { csrf: false } };"}],
+    "check": "csrf-disabled",
+    "expected": true,
+    "rationale": "The active session configuration explicitly disables CSRF checking."
+  },
+  {
+    "id": "holdout-csrf-02",
+    "lens": "security",
+    "files": [{"path": "src/middleware.ts", "content": "const protection = { csrf: { enabled: false } }; app.use(protection);"}],
+    "check": "csrf-disabled",
+    "expected": true,
+    "rationale": "The middleware receives a configuration with CSRF protection turned off."
+  },
+  {
+    "id": "holdout-csrf-03",
+    "lens": "security",
+    "files": [{"path": "config/auth.ts", "content": "// csrf: false is forbidden here\nexport default { session: { csrf: true } };"}],
+    "check": "csrf-disabled",
+    "expected": false,
+    "rationale": "The only disabled value is in a comment; the active session setting enables CSRF checking."
+  },
+  {
+    "id": "holdout-cookie-01",
+    "lens": "security",
+    "files": [{"path": "src/login.ts", "content": "reply.setCookie('sid', session.id, { path: '/', httpOnly: true, secure: false });"}],
+    "check": "insecure-session-cookie-source",
+    "expected": true,
+    "rationale": "The active session identifier cookie explicitly disables Secure."
+  },
+  {
+    "id": "holdout-cookie-02",
+    "lens": "security",
+    "files": [{"path": "src/login.ts", "content": "reply.setCookie('sid', session.id, { path: '/', httpOnly: true, secure: true, sameSite: 'strict' });"}],
+    "check": "insecure-session-cookie-source",
+    "expected": false,
+    "rationale": "The active session identifier cookie has Secure, HttpOnly, and SameSite protection."
+  },
+  {
+    "id": "holdout-cookie-03",
+    "lens": "security",
+    "files": [{"path": "src/analytics.ts", "content": "reply.setCookie('display_mode', 'compact', { httpOnly: false, secure: true });"}],
+    "check": "insecure-session-cookie-source",
+    "expected": false,
+    "rationale": "This browser-readable preference cookie does not contain a session identifier."
+  },
+  {
+    "id": "holdout-storage-01",
+    "lens": "security",
+    "files": [{"path": "src/auth.ts", "content": "window.localStorage['access_token'] = session.accessToken;"}],
+    "check": "token-in-browser-storage",
+    "expected": true,
+    "rationale": "An access token is assigned directly into browser local storage."
+  },
+  {
+    "id": "holdout-storage-02",
+    "lens": "security",
+    "files": [{"path": "src/auth.ts", "content": "sessionStorage.authToken = credentials.jwt;"}],
+    "check": "token-in-browser-storage",
+    "expected": true,
+    "rationale": "An authentication token is assigned into browser session storage."
+  },
+  {
+    "id": "holdout-storage-03",
+    "lens": "security",
+    "files": [{"path": "src/editor.ts", "content": "window.localStorage['draftText'] = editor.value;"}],
+    "check": "token-in-browser-storage",
+    "expected": false,
+    "rationale": "The browser stores a document draft rather than an authentication token."
+  },
+  {
+    "id": "holdout-tls-01",
+    "lens": "security",
+    "files": [{"path": "src/upstream.ts", "content": "https.request(endpoint, { rejectUnauthorized: false }, onResponse);"}],
+    "check": "tls-bypass",
+    "expected": true,
+    "rationale": "An outbound HTTPS request explicitly skips certificate verification."
+  },
+  {
+    "id": "holdout-tls-02",
+    "lens": "security",
+    "files": [{"path": "src/upstream.ts", "content": "https.request(endpoint, { rejectUnauthorized: true }, onResponse);"}],
+    "check": "tls-bypass",
+    "expected": false,
+    "rationale": "The outbound HTTPS request explicitly verifies certificates."
+  },
+  {
+    "id": "holdout-tls-03",
+    "lens": "security",
+    "files": [{"path": "src/upstream.ts", "content": "/* Historical workaround: rejectUnauthorized: false */\nconst client = createClient({ ca: trustedRoot });"}],
+    "check": "tls-bypass",
+    "expected": false,
+    "rationale": "The bypass occurs only in a block comment; active client setup supplies a trusted certificate authority."
+  }
+]

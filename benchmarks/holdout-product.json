@@ -1,0 +1,164 @@
+[
+  {
+    "id": "holdout-product-audience-pharmacy",
+    "lens": "product",
+    "files": [{"path": "app/page.tsx", "content": "export default function Home(){return <main><h1>Stock forecasts for independent pharmacies</h1><p>See which medicines to reorder before shelves run low.</p><a href='/tour'>See the workflow</a></main>}"}],
+    "audiences": ["independent pharmacies", "wholesalers"],
+    "check": "audience",
+    "expected": true,
+    "rationale": "The first named audience is explicitly addressed in the home headline and supporting copy."
+  },
+  {
+    "id": "holdout-product-audience-clinician-absent",
+    "lens": "product",
+    "files": [{"path": "pages/index.html", "content": "<main><h1>One command center for hospital finance</h1><p>Give revenue teams a daily view of claims and denials.</p></main>"}, {"path": "docs/clinicians.md", "content": "Clinicians can review referrals after their administrator invites them."}],
+    "audiences": ["clinicians", "hospital finance teams"],
+    "check": "audience",
+    "expected": false,
+    "rationale": "Clinicians appear only in documentation; the home page serves finance teams."
+  },
+  {
+    "id": "holdout-product-entry-request-access",
+    "lens": "product",
+    "files": [{"path": "src/routes/+page.svelte", "content": "<h1>Plan your field visits</h1><p>Start with your team's territory.</p><a href='/request-access'>Request access</a>"}, {"path": "src/routes/request-access/+page.svelte", "content": "<form method='POST'><label>Work email<input name='email' type='email' required></label><button>Join the waitlist</button></form>"}],
+    "check": "entry",
+    "expected": true,
+    "rationale": "The public home page offers a real route to a usable access request form."
+  },
+  {
+    "id": "holdout-product-entry-disabled-button",
+    "lens": "product",
+    "files": [{"path": "public/index.html", "content": "<main><h1>Fleet planning made simple</h1><button type='button' disabled aria-disabled='true'>Start planning</button><p>Accounts open next quarter.</p></main>"}],
+    "check": "entry",
+    "expected": false,
+    "rationale": "The sole apparent entry control is disabled, so a visitor cannot begin."
+  },
+  {
+    "id": "holdout-product-pricing-metered",
+    "lens": "product",
+    "files": [{"path": "site/rates.html", "content": "<h1>Rates</h1><p>First 2,000 records each month are free. Additional records cost $0.004 each. Usage is billed monthly with no setup charge.</p>"}, {"path": "site/index.html", "content": "<a href='/rates.html'>Rates</a>"}],
+    "check": "pricing",
+    "expected": true,
+    "rationale": "A buyer can calculate the metered price from the public rates page."
+  },
+  {
+    "id": "holdout-product-pricing-placeholder-card",
+    "lens": "product",
+    "files": [{"path": "app/pricing/page.jsx", "content": "export default function Pricing(){return <section><h1>Simple plans</h1><div className='card'>Flexible pricing for every team</div><a href='mailto:sales@example.test'>Talk to sales</a></section>}"}],
+    "check": "pricing",
+    "expected": false,
+    "rationale": "The page presents a pricing card but gives no price, tier boundary, or quoted buying terms."
+  },
+  {
+    "id": "holdout-product-empty-state-import",
+    "lens": "product",
+    "files": [{"path": "src/Contacts.tsx", "content": "export function Contacts({rows}) { if (!rows.length) return <section><h2>Your address book is empty</h2><p>Bring your contacts over from a CSV to send your first update.</p><a href='/contacts/import'>Import a CSV</a></section>; return <ContactTable rows={rows}/>; }"}],
+    "check": "empty-state",
+    "expected": true,
+    "rationale": "The zero-row state explains the situation and gives a specific next action."
+  },
+  {
+    "id": "holdout-product-empty-state-skeleton-forever",
+    "lens": "product",
+    "files": [{"path": "components/History.vue", "content": "<template><div v-if='events.length'><EventRow v-for='e in events' :key='e.id' :event='e'/></div><div v-else class='skeleton' role='status'>Loading history...</div></template>"}],
+    "check": "empty-state",
+    "expected": false,
+    "rationale": "When no events exist, the interface shows a loading placeholder without an empty-state explanation or action."
+  },
+  {
+    "id": "holdout-product-progress-recovery-local-checkpoint",
+    "lens": "product",
+    "files": [{"path": "src/SurveyEditor.tsx", "content": "const key = `survey-draft:${surveyId}`; const [answers,setAnswers] = useState(() => JSON.parse(localStorage.getItem(key) || '{}')); function change(question,value){const next={...answers,[question]:value};setAnswers(next);localStorage.setItem(key,JSON.stringify(next));} async function submit(){try{await api.submit(answers);localStorage.removeItem(key)}catch{setNotice('Submission failed. Your answers are saved on this device; reopen this survey to continue.')}}"}],
+    "check": "progress-recovery",
+    "expected": true,
+    "rationale": "Answers survive a failed submission and can be restored on reopening the survey."
+  },
+  {
+    "id": "holdout-product-progress-recovery-reset-on-error",
+    "lens": "product",
+    "files": [{"path": "src/ImportWizard.js", "content": "async function finishImport(){ try { await upload(rows); showToast('Import complete'); } catch(e) { rows=[]; step=0; showToast('Upload failed. Please start again.'); } }"}],
+    "check": "progress-recovery",
+    "expected": false,
+    "rationale": "The error path discards entered data and restarts the workflow."
+  },
+  {
+    "id": "holdout-fde-restore-drill-sandbox",
+    "lens": "fde",
+    "files": [{"path": "ops/verify-recovery.ts", "content": "const backup = await vault.latest('production-db'); const started=Date.now(); const sandbox=await db.createEphemeral('recovery-check'); await db.restore(sandbox,backup); const actual=await db.query(sandbox,'select count(*) from invoices'); if(actual < backup.manifest.invoiceCount) throw Error('restore mismatch'); await metrics.gauge('recovery_seconds',(Date.now()-started)/1000); await sandbox.destroy();"}],
+    "check": "restore-drill",
+    "expected": true,
+    "rationale": "A repeatable isolated restore checks recovered data and measures elapsed recovery time."
+  },
+  {
+    "id": "holdout-fde-restore-drill-snapshot-schedule",
+    "lens": "fde",
+    "files": [{"path": "infra/backup.yaml", "content": "apiVersion: batch/v1\nkind: CronJob\nmetadata: {name: nightly-snapshot}\nspec: {schedule: '0 3 * * *', jobTemplate: {spec: {template: {spec: {containers: [{name: backup, image: postgres, command: ['sh','-c','pg_dump app > /backups/app.sql']}], restartPolicy: Never}}}}}"}],
+    "check": "restore-drill",
+    "expected": false,
+    "rationale": "A backup schedule creates snapshots but never restores or verifies one."
+  },
+  {
+    "id": "holdout-fde-integration-silence-heartbeat",
+    "lens": "fde",
+    "files": [{"path": "jobs/connector-watchdog.py", "content": "for connector in active_connectors():\n    last = connector.latest_success_at\n    if utcnow() - last > timedelta(hours=6):\n        incident = open_incident(connector.account_id, 'Connector has stopped syncing')\n        notify_on_call(incident)"}],
+    "check": "integration-silence",
+    "expected": true,
+    "rationale": "A watchdog detects missing successful syncs by age and escalates to an owner."
+  },
+  {
+    "id": "holdout-fde-integration-silence-inflight-errors",
+    "lens": "fde",
+    "files": [{"path": "worker/erp-sync.go", "content": "func Handle(msg Message) error { err := pushToERP(msg); if err != nil { log.Error(\"ERP request failed\", err); return queue.Retry(msg) }; return nil }"}],
+    "check": "integration-silence",
+    "expected": false,
+    "rationale": "The worker handles failures of received jobs but cannot detect when jobs stop arriving."
+  },
+  {
+    "id": "holdout-fde-email-delivery-suppression",
+    "lens": "fde",
+    "files": [{"path": "api/mail-events.rb", "content": "post '/mail/events' do\n  event = verify_mail_provider_signature(request)\n  case event.type\n  when 'delivered' then DeliveryReceipt.record(event.message_id, :delivered)\n  when 'hard_bounce', 'spam_complaint' then\n    DeliveryReceipt.record(event.message_id, :failed)\n    SuppressionList.add(event.recipient)\n    SupportAlert.create(recipient: event.recipient, reason: event.type)\n  end\nend"}],
+    "check": "email-delivery",
+    "expected": true,
+    "rationale": "Provider events are authenticated, delivery status is recorded, and failures cause suppression plus support escalation."
+  },
+  {
+    "id": "holdout-fde-email-delivery-accepted-only",
+    "lens": "fde",
+    "files": [{"path": "mail/send.ts", "content": "const response=await smtp.send({to:user.email,subject:'Your report',html}); if(response.accepted.length) await db.reports.update(id,{emailStatus:'sent'});"}],
+    "check": "email-delivery",
+    "expected": false,
+    "rationale": "SMTP acceptance is treated as delivery; the implementation has no bounce or complaint handling."
+  },
+  {
+    "id": "holdout-fde-idempotency-unique-command",
+    "lens": "fde",
+    "files": [{"path": "orders/commit.sql", "content": "CREATE UNIQUE INDEX one_command_per_account ON purchase_commands(account_id, client_command_id);"}, {"path": "orders/commit.ts", "content": "await db.transaction(async tx => {const inserted=await tx.purchaseCommands.insertOnConflictDoNothing({accountId,clientCommandId}); if(!inserted) return tx.receipts.byCommand(accountId,clientCommandId); const receipt=await tx.chargeAndCreateOrder(accountId,cart); await tx.receipts.insert({accountId,clientCommandId,receipt}); return receipt;});"}],
+    "check": "idempotency",
+    "expected": true,
+    "rationale": "A database uniqueness constraint and transaction prevent duplicate charge and order effects for the same client command."
+  },
+  {
+    "id": "holdout-fde-idempotency-process-map",
+    "lens": "fde",
+    "files": [{"path": "server/payments.js", "content": "const recentlySeen = new Map(); app.post('/pay',async(req,res)=>{const key=req.get('Idempotency-Key'); if(recentlySeen.has(key)) return res.json(recentlySeen.get(key)); const result=await gateway.charge(req.body); recentlySeen.set(key,result); res.json(result);});"}],
+    "check": "idempotency",
+    "expected": false,
+    "rationale": "A process-local map cannot prevent concurrent duplicate charges or duplicates across instances and restarts."
+  },
+  {
+    "id": "holdout-fde-support-diagnostics-trace-lookup",
+    "lens": "fde",
+    "files": [{"path": "middleware/diagnostics.ts", "content": "export async function diagnostics(req,res,next){const trace=crypto.randomUUID();res.setHeader('X-Help-Code',trace); try{await next()}catch(error){await incidentStore.put({trace,workspaceId:req.auth.workspaceId,route:req.path,error:serializeSafe(error)});res.status(500).json({message:'We could not finish that action',helpCode:trace});}}"}, {"path": "support/lookup.ts", "content": "export const findIncident = (helpCode) => incidentStore.getByTrace(helpCode);"}],
+    "check": "support-diagnostics",
+    "expected": true,
+    "rationale": "A user-visible help code links a failed request to tenant-scoped diagnostics retrievable by support."
+  },
+  {
+    "id": "holdout-fde-support-diagnostics-status-page-only",
+    "lens": "fde",
+    "files": [{"path": "ui/ErrorPanel.tsx", "content": "export function ErrorPanel(){return <aside><h2>Something is unavailable</h2><p>Check our status page or contact help@sample.test.</p></aside>}"}, {"path": "server/error.js", "content": "app.use((err,req,res,next)=>{console.error(err.message);res.status(500).send('Something is unavailable')})"}],
+    "check": "support-diagnostics",
+    "expected": false,
+    "rationale": "The status link and generic server log do not provide a shared identifier to locate the customer's failed request."
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "csrf-disabled-01",
+    "lens": "security",
+    "files": [{"path": "src/server.ts", "content": "app.use(csrf({ enabled: false }));"}],
+    "check": "csrf-disabled",
+    "expected": true,
+    "rationale": "The CSRF middleware is explicitly disabled."
+  },
+  {
+    "id": "csrf-disabled-02",
+    "lens": "security",
+    "files": [{"path": "config/security.js", "content": "export const security = { csrfProtection: false };"}],
+    "check": "csrf-disabled",
+    "expected": true,
+    "rationale": "A security configuration explicitly turns CSRF protection off."
+  },
+  {
+    "id": "csrf-disabled-03",
+    "lens": "security",
+    "files": [{"path": "src/server.ts", "content": "app.use(csrf({ enabled: true }));"}],
+    "check": "csrf-disabled",
+    "expected": false,
+    "rationale": "CSRF middleware is explicitly enabled."
+  },
+  {
+    "id": "csrf-disabled-04",
+    "lens": "security",
+    "files": [{"path": "config/security.js", "content": "// Old setting: csrfProtection: false\nexport const security = { csrfProtection: true };"}],
+    "check": "csrf-disabled",
+    "expected": false,
+    "rationale": "The disabled setting appears only in a comment; the active setting enables CSRF protection."
+  },
+  {
+    "id": "cookie-source-01",
+    "lens": "security",
+    "files": [{"path": "src/session.js", "content": "res.cookie('session', sessionId, { httpOnly: false, secure: true, sameSite: 'lax' });"}],
+    "check": "insecure-session-cookie-source",
+    "expected": true,
+    "rationale": "A session cookie is explicitly readable by browser scripts."
+  },
+  {
+    "id": "cookie-source-02",
+    "lens": "security",
+    "files": [{"path": "src/session.js", "content": "res.cookie('session', sessionId, { httpOnly: true, secure: false, sameSite: 'lax' });"}],
+    "check": "insecure-session-cookie-source",
+    "expected": true,
+    "rationale": "A session cookie is explicitly allowed over insecure transport."
+  },
+  {
+    "id": "cookie-source-03",
+    "lens": "security",
+    "files": [{"path": "src/session.js", "content": "res.cookie('session', sessionId, { httpOnly: true, secure: true, sameSite: 'lax' });"}],
+    "check": "insecure-session-cookie-source",
+    "expected": false,
+    "rationale": "The session cookie has explicit HttpOnly, Secure, and SameSite protections."
+  },
+  {
+    "id": "cookie-source-04",
+    "lens": "security",
+    "files": [{"path": "src/session.js", "content": "// Previous example: res.cookie('session', id, { secure: false });\nres.cookie('session', sessionId, { httpOnly: true, secure: true, sameSite: 'strict' });"}],
+    "check": "insecure-session-cookie-source",
+    "expected": false,
+    "rationale": "The insecure cookie appears only in a comment; the active session cookie is protected."
+  },
+  {
+    "id": "browser-token-01",
+    "lens": "security",
+    "files": [{"path": "src/auth.ts", "content": "localStorage.setItem('accessToken', accessToken);"}],
+    "check": "token-in-browser-storage",
+    "expected": true,
+    "rationale": "An access token is written to browser local storage."
+  },
+  {
+    "id": "browser-token-02",
+    "lens": "security",
+    "files": [{"path": "src/auth.ts", "content": "window.sessionStorage.setItem('auth_token', token);"}],
+    "check": "token-in-browser-storage",
+    "expected": true,
+    "rationale": "An authentication token is written to browser session storage."
+  },
+  {
+    "id": "browser-token-03",
+    "lens": "security",
+    "files": [{"path": "src/preferences.ts", "content": "localStorage.setItem('theme', 'dark');"}],
+    "check": "token-in-browser-storage",
+    "expected": false,
+    "rationale": "Only a non-sensitive preference is stored in the browser."
+  },
+  {
+    "id": "browser-token-04",
+    "lens": "security",
+    "files": [{"path": "src/auth.ts", "content": "// Do not do this: localStorage.setItem('accessToken', token);\nconst token = await getServerSessionToken();"}],
+    "check": "token-in-browser-storage",
+    "expected": false,
+    "rationale": "The browser storage call is a warning comment, not executable code."
+  },
+  {
+    "id": "tls-bypass-01",
+    "lens": "security",
+    "files": [{"path": "src/client.js", "content": "const agent = new https.Agent({ rejectUnauthorized: false });"}],
+    "check": "tls-bypass",
+    "expected": true,
+    "rationale": "The HTTPS agent explicitly skips certificate verification."
+  },
+  {
+    "id": "tls-bypass-02",
+    "lens": "security",
+    "files": [{"path": "src/bootstrap.js", "content": "process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';"}],
+    "check": "tls-bypass",
+    "expected": true,
+    "rationale": "The process disables Node TLS certificate verification."
+  },
+  {
+    "id": "tls-bypass-03",
+    "lens": "security",
+    "files": [{"path": "src/client.js", "content": "const agent = new https.Agent({ rejectUnauthorized: true });"}],
+    "check": "tls-bypass",
+    "expected": false,
+    "rationale": "The HTTPS agent explicitly requires certificate verification."
+  },
+  {
+    "id": "tls-bypass-04",
+    "lens": "security",
+    "files": [{"path": "src/bootstrap.js", "content": "// Never set NODE_TLS_REJECT_UNAUTHORIZED = '0' in production.\nprocess.env.NODE_ENV = 'production';"}],
+    "check": "tls-bypass",
+    "expected": false,
+    "rationale": "The TLS bypass is mentioned only in a warning comment."
+  }
+]

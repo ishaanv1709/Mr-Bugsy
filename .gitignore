@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+.env
+.env.*
+!.env.example
+
+.browser-tmp/
+.package-check-*/
+.vercel/
+benchmarks/product-hunt-*-sites*/
+*.log

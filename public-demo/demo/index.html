@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ecebe5"><meta name="description" content="Run a public, reproducible SaaS Audit MCP demo with source review and disposable HTTPS tenant checks."><title>Demo — SaaS Audit MCP</title><link rel="stylesheet" href="/style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="/" aria-label="SaaS Audit MCP home"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>SaaS Audit <small>MCP</small></span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="https://github.com/ishaanv1709/saas-audit-mcp">GitHub</a><a href="/release.json">Release</a><a href="/docs/">Docs</a><a href="/demo/" aria-current="page">Demo</a></nav><a class="header-download" href="/saas-audit-mcp-0.6.1.tgz" download>Download <span aria-hidden="true">↗</span></a></header>
+<main id="main"><section class="demo-section wrap" aria-labelledby="demo-title">
+  <div class="section-heading"><span class="section-kicker">DEMO / REPRODUCIBLE</span><h1 id="demo-title">Watch the findings<br>change with the build.</h1><p>The package includes an intentionally incomplete invoicing SaaS and a fixed version. The demo calls the actual MCP server. No private credentials are needed.</p></div>
+  <div class="demo-steps"><div><b>01</b><span>Download and extract the MCP</span></div><div><b>02</b><span>Run the offline source comparison</span></div><div><b>03</b><span>Run live boundary, role, site, and interaction checks</span></div></div>
+  <div class="code-block demo-install"><div class="code-head"><span>Reproduce the demo</span><span>NODE 20+</span></div><pre><code>tar -xf saas-audit-mcp-0.6.1.tgz
+cd package
+npm install
+npm run demo
+npm run demo:live</code></pre></div>
+  <div class="demo-grid"><div class="demo-result"><div class="result-head"><span>BEFORE</span><strong>10 findings</strong></div><p>Invoice lookup may rely on an ID without tenant scope. The homepage speaks to freelancers but leaves agencies without a clear path.</p><div class="result-rule">Source signal · requires staging verification</div></div><div class="demo-result after"><div class="result-head"><span>AFTER</span><strong>8 findings</strong></div><p>The lookup includes the authenticated tenant and the homepage adds an agency path. Other gaps remain visible.</p><div class="result-rule">Resolved IDs · tenant-scope-evidence, audience-gap</div></div></div>
+  <div class="live-demo"><div><span class="section-kicker">LIVE HTTPS FIXTURE</span><h2>See the checks run.</h2><p><code>npm run demo:live</code> uses invented records and disposable demo accounts for bounded GET checks. It also checks role expectations and, when Chrome or Edge is available, public navigation, mobile layout, and safe tab interactions.</p><div class="live-links"><a href="/api/demo/secure">Scoped route</a><a href="/api/demo/leaky">Leaky fixture</a></div></div><div class="code-block live-code"><div class="code-head"><span>Actual MCP verdicts</span><span>LIVE DEMO</span></div><pre><code>scoped invoice
+  owner 200 · other 403
+  no cross-tenant read observed
+
+leaky invoice fixture
+  owner 200 · other 200
+  cross-tenant read observed
+
+role matrix · 5 passed, 1 failed
+public experience · 3 pages, 0 findings
+public interactions · 6 safe click attempts, 0 confirmed no-effect findings</code></pre></div></div>
+  <p><a href="/sample-report.json">Read the full three-review example</a> · <a href="/independent-results.json">Inspect benchmark results</a></p>
+  <div class="demo-cta"><div><h2>Try it with your own SaaS.</h2><p>Download the MCP, connect it to your AI client, and start with a folder, repo, or website. Staging tests are optional and explicitly authorized.</p></div><a class="button button-dark" href="/saas-audit-mcp-0.6.1.tgz" download>Download the MCP <span aria-hidden="true">↗</span></a></div>
+</section></main>
+<footer><div class="wrap footer-inner"><div><b>SaaS Audit MCP</b><span>Local MCP · MIT open source</span></div><div><a href="/">Home</a><a href="/docs/">Docs</a><a href="/demo/">Demo</a></div><span>© 2026 · MIT</span></div></footer>
+</body></html>

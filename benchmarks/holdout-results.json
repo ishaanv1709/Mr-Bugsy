@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "product": {
+      "matched": 10,
+      "missed": 0,
+      "falsePositive": 0
+    },
+    "fde": {
+      "matched": 10,
+      "missed": 0,
+      "falsePositive": 0
+    },
+    "security": {
+      "matched": 12,
+      "missed": 0,
+      "falsePositive": 0
+    }
+  },
+  "results": [
+    {
+      "id": "holdout-product-audience-pharmacy",
+      "lens": "product",
+      "check": "audience",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-audience-clinician-absent",
+      "lens": "product",
+      "check": "audience",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-entry-request-access",
+      "lens": "product",
+      "check": "entry",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-entry-disabled-button",
+      "lens": "product",
+      "check": "entry",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-pricing-metered",
+      "lens": "product",
+      "check": "pricing",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-pricing-placeholder-card",
+      "lens": "product",
+      "check": "pricing",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-empty-state-import",
+      "lens": "product",
+      "check": "empty-state",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-empty-state-skeleton-forever",
+      "lens": "product",
+      "check": "empty-state",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-progress-recovery-local-checkpoint",
+      "lens": "product",
+      "check": "progress-recovery",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-product-progress-recovery-reset-on-error",
+      "lens": "product",
+      "check": "progress-recovery",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-restore-drill-sandbox",
+      "lens": "fde",
+      "check": "restore-drill",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-restore-drill-snapshot-schedule",
+      "lens": "fde",
+      "check": "restore-drill",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-integration-silence-heartbeat",
+      "lens": "fde",
+      "check": "integration-silence",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-integration-silence-inflight-errors",
+      "lens": "fde",
+      "check": "integration-silence",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-email-delivery-suppression",
+      "lens": "fde",
+      "check": "email-delivery",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-email-delivery-accepted-only",
+      "lens": "fde",
+      "check": "email-delivery",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-idempotency-unique-command",
+      "lens": "fde",
+      "check": "idempotency",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-idempotency-process-map",
+      "lens": "fde",
+      "check": "idempotency",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-support-diagnostics-trace-lookup",
+      "lens": "fde",
+      "check": "support-diagnostics",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-fde-support-diagnostics-status-page-only",
+      "lens": "fde",
+      "check": "support-diagnostics",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-csrf-01",
+      "lens": "security",
+      "check": "csrf-disabled",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-csrf-02",
+      "lens": "security",
+      "check": "csrf-disabled",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-csrf-03",
+      "lens": "security",
+      "check": "csrf-disabled",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-cookie-01",
+      "lens": "security",
+      "check": "insecure-session-cookie-source",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-cookie-02",
+      "lens": "security",
+      "check": "insecure-session-cookie-source",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-cookie-03",
+      "lens": "security",
+      "check": "insecure-session-cookie-source",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-storage-01",
+      "lens": "security",
+      "check": "token-in-browser-storage",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-storage-02",
+      "lens": "security",
+      "check": "token-in-browser-storage",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-storage-03",
+      "lens": "security",
+      "check": "token-in-browser-storage",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-tls-01",
+      "lens": "security",
+      "check": "tls-bypass",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-tls-02",
+      "lens": "security",
+      "check": "tls-bypass",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "holdout-tls-03",
+      "lens": "security",
+      "check": "tls-bypass",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    }
+  ]
+}

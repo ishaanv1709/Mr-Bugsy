@@ -1,0 +1,60 @@
+{
+  "name": "saas-audit-mcp",
+  "version": "0.6.1",
+  "description": "MCP server for evidence-backed SaaS security, journey, resilience, and product reviews",
+  "type": "module",
+  "bin": {
+    "saas-audit-mcp": "./mcp.js",
+    "saas-audit-doctor": "./bin/doctor.mjs"
+  },
+  "files": [
+    "mcp.js",
+    "core.js",
+    "browser.js",
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "RESEARCH.md",
+    "SECURITY_RESEARCH.md",
+    "PRODUCT_FDE_RESEARCH.md",
+    "COMPETITIVE.md",
+    "BENCHMARK.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "benchmarks/fixture-results-0.6.1.json",
+    "plugin.json",
+    "mcp.json",
+    ".claude-plugin",
+    ".mcp.json",
+    "benchmarks/product-hunt-100-manifest.json",
+    "scripts/benchmark-fixtures.mjs",
+    "scripts/independent.mjs",
+    "benchmarks/independent*.json",
+    "test",
+    "assets/banner.png",
+    "CONTRIBUTING.md",
+    "benchmarks/holdout*.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "scripts": {
+    "mcp": "node mcp.js",
+    "demo": "node examples/try.mjs",
+    "demo:live": "node examples/try.mjs --live",
+    "test": "node --test",
+    "benchmark:fixtures": "node scripts/benchmark-fixtures.mjs",
+    "doctor": "node bin/doctor.mjs",
+    "benchmark:independent": "node scripts/independent.mjs",
+    "benchmark:holdout": "node scripts/independent.mjs --holdout"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "playwright": "^1.66.1",
+    "zod": "^4.6.7",
+    "@modelcontextprotocol/client": "^2.6.0"
+  }
+}

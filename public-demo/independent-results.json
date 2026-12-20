@@ -1,0 +1,389 @@
+{
+  "summary": {
+    "product": {
+      "matched": 15,
+      "missed": 0,
+      "falsePositive": 0
+    },
+    "fde": {
+      "matched": 15,
+      "missed": 0,
+      "falsePositive": 0
+    },
+    "security": {
+      "matched": 16,
+      "missed": 0,
+      "falsePositive": 0
+    }
+  },
+  "results": [
+    {
+      "id": "product-audience-freelancer-home",
+      "lens": "product",
+      "check": "audience",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-audience-agency-only",
+      "lens": "product",
+      "check": "audience",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-audience-buried-docs",
+      "lens": "product",
+      "check": "audience",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-entry-signup-link",
+      "lens": "product",
+      "check": "entry",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-entry-dead-anchor",
+      "lens": "product",
+      "check": "entry",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-entry-comment-only",
+      "lens": "product",
+      "check": "entry",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-pricing-specific-plans",
+      "lens": "product",
+      "check": "pricing",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-pricing-navigation-only",
+      "lens": "product",
+      "check": "pricing",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-pricing-internal-variable",
+      "lens": "product",
+      "check": "pricing",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-empty-state-next-step",
+      "lens": "product",
+      "check": "empty-state",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-empty-state-blank",
+      "lens": "product",
+      "check": "empty-state",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-empty-state-misleading-comment",
+      "lens": "product",
+      "check": "empty-state",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-progress-recovery-draft",
+      "lens": "product",
+      "check": "progress-recovery",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-progress-recovery-generic-error",
+      "lens": "product",
+      "check": "progress-recovery",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "product-progress-recovery-backend-retry-only",
+      "lens": "product",
+      "check": "progress-recovery",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-restore-drill-executable",
+      "lens": "fde",
+      "check": "restore-drill",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-restore-drill-wish",
+      "lens": "fde",
+      "check": "restore-drill",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-restore-drill-backup-only",
+      "lens": "fde",
+      "check": "restore-drill",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-integration-silence-alert",
+      "lens": "fde",
+      "check": "integration-silence",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-integration-silence-retry-only",
+      "lens": "fde",
+      "check": "integration-silence",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-integration-silence-log-only",
+      "lens": "fde",
+      "check": "integration-silence",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-email-delivery-bounce-handler",
+      "lens": "fde",
+      "check": "email-delivery",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-email-delivery-send-call",
+      "lens": "fde",
+      "check": "email-delivery",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-email-delivery-template-only",
+      "lens": "fde",
+      "check": "email-delivery",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-idempotency-event-dedupe",
+      "lens": "fde",
+      "check": "idempotency",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-idempotency-header-only",
+      "lens": "fde",
+      "check": "idempotency",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-idempotency-comment-only",
+      "lens": "fde",
+      "check": "idempotency",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-support-diagnostics-correlation",
+      "lens": "fde",
+      "check": "support-diagnostics",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-support-diagnostics-console-only",
+      "lens": "fde",
+      "check": "support-diagnostics",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "fde-support-diagnostics-support-email",
+      "lens": "fde",
+      "check": "support-diagnostics",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "csrf-disabled-01",
+      "lens": "security",
+      "check": "csrf-disabled",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "csrf-disabled-02",
+      "lens": "security",
+      "check": "csrf-disabled",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "csrf-disabled-03",
+      "lens": "security",
+      "check": "csrf-disabled",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "csrf-disabled-04",
+      "lens": "security",
+      "check": "csrf-disabled",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "cookie-source-01",
+      "lens": "security",
+      "check": "insecure-session-cookie-source",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "cookie-source-02",
+      "lens": "security",
+      "check": "insecure-session-cookie-source",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "cookie-source-03",
+      "lens": "security",
+      "check": "insecure-session-cookie-source",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "cookie-source-04",
+      "lens": "security",
+      "check": "insecure-session-cookie-source",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "browser-token-01",
+      "lens": "security",
+      "check": "token-in-browser-storage",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "browser-token-02",
+      "lens": "security",
+      "check": "token-in-browser-storage",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "browser-token-03",
+      "lens": "security",
+      "check": "token-in-browser-storage",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "browser-token-04",
+      "lens": "security",
+      "check": "token-in-browser-storage",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "tls-bypass-01",
+      "lens": "security",
+      "check": "tls-bypass",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "tls-bypass-02",
+      "lens": "security",
+      "check": "tls-bypass",
+      "expected": true,
+      "observed": true,
+      "outcome": "matched"
+    },
+    {
+      "id": "tls-bypass-03",
+      "lens": "security",
+      "check": "tls-bypass",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    },
+    {
+      "id": "tls-bypass-04",
+      "lens": "security",
+      "check": "tls-bypass",
+      "expected": false,
+      "observed": false,
+      "outcome": "matched"
+    }
+  ]
+}
