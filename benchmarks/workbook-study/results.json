@@ -1,0 +1,179 @@
+{
+  "finance": {
+    "starter": {
+      "full": 24,
+      "exact": 4811,
+      "newFull": 0,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 1409
+    },
+    "plain": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    },
+    "fast": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    },
+    "vitest": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    },
+    "bugsy": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    }
+  },
+  "operations": {
+    "starter": {
+      "full": 24,
+      "exact": 3921,
+      "newFull": 0,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 1197
+    },
+    "plain": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    },
+    "fast": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    },
+    "vitest": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    },
+    "bugsy": {
+      "full": 200,
+      "exact": 16000,
+      "newFull": 176,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 4800
+    }
+  },
+  "total": {
+    "starter": {
+      "full": 48,
+      "exact": 8732,
+      "newFull": 0,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 2606
+    },
+    "plain": {
+      "full": 400,
+      "exact": 32000,
+      "newFull": 352,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 9600
+    },
+    "fast": {
+      "full": 400,
+      "exact": 32000,
+      "newFull": 352,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 9600
+    },
+    "vitest": {
+      "full": 400,
+      "exact": 32000,
+      "newFull": 352,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 9600
+    },
+    "bugsy": {
+      "full": 400,
+      "exact": 32000,
+      "newFull": 352,
+      "lostFull": 0,
+      "regressed": 0,
+      "publicExact": 9600
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "plain",
+      "margins": [
+        {
+          "domain": "finance",
+          "full": 0,
+          "exact": 0
+        },
+        {
+          "domain": "operations",
+          "full": 0,
+          "exact": 0
+        }
+      ],
+      "win": false
+    },
+    {
+      "arm": "fast",
+      "margins": [
+        {
+          "domain": "finance",
+          "full": 0,
+          "exact": 0
+        },
+        {
+          "domain": "operations",
+          "full": 0,
+          "exact": 0
+        }
+      ],
+      "win": false
+    },
+    {
+      "arm": "vitest",
+      "margins": [
+        {
+          "domain": "finance",
+          "full": 0,
+          "exact": 0
+        },
+        {
+          "domain": "operations",
+          "full": 0,
+          "exact": 0
+        }
+      ],
+      "win": false
+    }
+  ],
+  "win": false
+}

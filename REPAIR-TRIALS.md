@@ -4,6 +4,10 @@
 
 From a trusted repository checkout with Node 24, run `node scripts/replay-repairs.mjs`. It checks all saved scores against the submitted code, including the two workbook conditions. These comparisons are separate experiments with different tasks. Read them individually.
 
+## Workbook migration
+
+Every agent workflow restored all 400 calculations over 32,000 unseen cases with no regressions. Replacing labels produced the same tie on the same data. These are first submitted agent solutions, including their own scripts. [All results, timing and limitations](benchmarks/workbook-study/RESULTS.md).
+
 ## Formula migration
 
 Twelve sessions, three per arm, each restored all 45 calculations on all 5,400 unseen examples. That is a four-way tie repeated three times. The agents could write their own helpers. [All session details](benchmarks/formula-study/RESULTS.md).
