@@ -1,0 +1,547 @@
+{
+  "server": {
+    "name": "saas-audit-mcp",
+    "version": "0.7.0"
+  },
+  "corpusSha256": "6d8d6d5c88abb707993260593d17ca86d58e9213d07043cb26f7f8c2716e9d72",
+  "summary": {
+    "matched": 41,
+    "total": 60,
+    "unscored": 10,
+    "tp": 21,
+    "tn": 20,
+    "fp": 0,
+    "fn": 9,
+    "precision": 1,
+    "recall": 0.7
+  },
+  "byType": {
+    "domain": {
+      "matched": 17,
+      "total": 21,
+      "unscored": 3,
+      "tp": 10,
+      "tn": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.9091
+    },
+    "surface": {
+      "matched": 22,
+      "total": 32,
+      "unscored": 6,
+      "tp": 11,
+      "tn": 11,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1,
+      "recall": 0.7333
+    },
+    "delivery": {
+      "matched": 0,
+      "total": 3,
+      "unscored": 1,
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0
+    },
+    "authority": {
+      "matched": 2,
+      "total": 4,
+      "unscored": 0,
+      "tp": 0,
+      "tn": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0
+    }
+  },
+  "fullyMatchedApps": 3,
+  "results": [
+    {
+      "app": "folio",
+      "label": "domain:invoicing",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "folio",
+      "label": "surface:invoice:database",
+      "expected": true,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "folio",
+      "label": "surface:invoice:export",
+      "expected": true,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "folio",
+      "label": "domain:subscription",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "folio",
+      "label": "surface:invoice:cache",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "kiln",
+      "label": "domain:marketplace",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "kiln",
+      "label": "surface:listing:database",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "kiln",
+      "label": "surface:listing:api",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "kiln",
+      "label": "domain:scheduling",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "kiln",
+      "label": "surface:listing:export",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "chair",
+      "label": "domain:scheduling",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "chair",
+      "label": "surface:slot:cache",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "chair",
+      "label": "surface:slot:api",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "chair",
+      "label": "domain:marketplace",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "chair",
+      "label": "surface:slot:storage",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "meter",
+      "label": "domain:subscription",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "meter",
+      "label": "surface:subscription:database",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "meter",
+      "label": "surface:subscription:job",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "meter",
+      "label": "domain:invoicing",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "meter",
+      "label": "surface:subscription:export",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "proofroom",
+      "label": "domain:collaboration",
+      "expected": true,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "proofroom",
+      "label": "surface:proof:storage",
+      "expected": true,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "proofroom",
+      "label": "surface:comment:database",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "proofroom",
+      "label": "surface:proof:database",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "proofroom",
+      "label": "surface:comment:storage",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "fieldguide",
+      "label": "domain:ai",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "fieldguide",
+      "label": "surface:manual:retrieval",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "fieldguide",
+      "label": "authority:search_manuals",
+      "expected": true,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "fieldguide",
+      "label": "authority:reload_manuals",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "fieldguide",
+      "label": "surface:manual:export",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "dispatch",
+      "label": "domain:invoicing",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "dispatch",
+      "label": "surface:invoice:api",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "dispatch",
+      "label": "delivery:premature",
+      "expected": true,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "dispatch",
+      "label": "surface:invoice:cache",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "dispatch",
+      "label": "domain:subscription",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "bell",
+      "label": "domain:scheduling",
+      "expected": true,
+      "observed": null,
+      "files": 1,
+      "supplied": 2
+    },
+    {
+      "app": "bell",
+      "label": "surface:appointment:api",
+      "expected": true,
+      "observed": null,
+      "files": 1,
+      "supplied": 2
+    },
+    {
+      "app": "bell",
+      "label": "surface:appointment:job",
+      "expected": true,
+      "observed": null,
+      "files": 1,
+      "supplied": 2
+    },
+    {
+      "app": "bell",
+      "label": "delivery:premature",
+      "expected": false,
+      "observed": null,
+      "files": 1,
+      "supplied": 2
+    },
+    {
+      "app": "bell",
+      "label": "surface:appointment:export",
+      "expected": false,
+      "observed": null,
+      "files": 1,
+      "supplied": 2
+    },
+    {
+      "app": "studio",
+      "label": "domain:collaboration",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "studio",
+      "label": "surface:invitation:job",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "studio",
+      "label": "delivery:premature",
+      "expected": true,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "studio",
+      "label": "surface:invitation:database",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "studio",
+      "label": "domain:marketplace",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "ledgerbot",
+      "label": "domain:ai",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "ledgerbot",
+      "label": "domain:invoicing",
+      "expected": true,
+      "observed": true,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "ledgerbot",
+      "label": "authority:invoice_total",
+      "expected": true,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "ledgerbot",
+      "label": "authority:format_total",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "ledgerbot",
+      "label": "surface:invoice:retrieval",
+      "expected": false,
+      "observed": false,
+      "files": 2,
+      "supplied": 2
+    },
+    {
+      "app": "orchard",
+      "label": "domain:marketplace",
+      "expected": true,
+      "observed": null,
+      "files": 0,
+      "supplied": 2
+    },
+    {
+      "app": "orchard",
+      "label": "surface:order:database",
+      "expected": true,
+      "observed": null,
+      "files": 0,
+      "supplied": 2
+    },
+    {
+      "app": "orchard",
+      "label": "surface:order:export",
+      "expected": true,
+      "observed": null,
+      "files": 0,
+      "supplied": 2
+    },
+    {
+      "app": "orchard",
+      "label": "surface:order:job",
+      "expected": false,
+      "observed": null,
+      "files": 0,
+      "supplied": 2
+    },
+    {
+      "app": "orchard",
+      "label": "domain:subscription",
+      "expected": false,
+      "observed": null,
+      "files": 0,
+      "supplied": 2
+    },
+    {
+      "app": "presspass",
+      "label": "domain:subscription",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "presspass",
+      "label": "surface:subscription:cache",
+      "expected": true,
+      "observed": true,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "presspass",
+      "label": "surface:subscription:database",
+      "expected": true,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "presspass",
+      "label": "domain:marketplace",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    },
+    {
+      "app": "presspass",
+      "label": "surface:subscription:api",
+      "expected": false,
+      "observed": false,
+      "files": 3,
+      "supplied": 3
+    }
+  ]
+}

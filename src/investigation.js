@@ -3,12 +3,12 @@ const digest=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
 const words=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 const singular=s=>s.replace(/ies$/,'y').replace(/([^s])s$/,'$1');
 const kinds={
- database:/\b(?:db|prisma|orm|supabase|knex|sequelize|collection)\b|findUnique|findMany|findFirst|create table|\b(?:select|insert into|model\s+\w+\s*\{)/i,
+ database:/\b(?:db|prisma|orm|supabase|knex|sequelize|collection|ApplicationRecord|ActiveRecord)\b|findUnique|findMany|findFirst|create[ _]table|@Table\s*\(|models\.Model|\.objects\.(get|create|filter)|\b(?:select\s+.+\s+from|insert into|model\s+\w+\s*\{)/i,
  api:/\/api\/|@(?:get|post|route)|\b(?:app|router|api|server)\.(?:get|post|put|patch|delete|route)\b|export (?:async )?function (GET|POST|PUT|DELETE)\b/i,
  storage:/object_?store|storage|bucket|signedUrl|s3\.|putObject|getObject|blob\.|upload/i,
  cache:/cache[.(]|cache(?:Get|Set|Key)|redis|memcached|\.setex\(/i,
  job:/queue(?!d)|worker|enqueue|job\b|background|delay\(|publish\(|dispatch\(|perform_async/i,
- export:/\.csv\b|toCsv|export[A-Z]|\/export\b|download|text\/csv|generatePdf|\bexport\s+(?!default|function|const|async|class|let|type|interface|var)\w+(?:s|Data)\b/,
+ export:/\.csv\b|(?:to|write|render|generate)Csv|CSV\.(generate|open)|csv\.writer|export[A-Z]|\/export\b|download|text\/csv|generatePdf|\bexport\s+(?!default|function|const|async|class|let|type|interface|var)\w+(?:s|Data)\b/,
  retrieval:/embedding|retriev|similarity|vector|pinecone|semanticSearch|rag\.|nearestNeighbor/i
 };
 const rules={
@@ -16,7 +16,7 @@ const rules={
  marketplace:[/marketplace|inventory|seller|shopping cart/i,['Order transitions','order|checkout','A cancelled order cannot ship.'],['Refund cap','refund','Cumulative refunds cannot exceed paid value.'],['Inventory consistency','stock|inventory','Two local reservations for one unit produce one sale.']],
  scheduling:[/booking|schedul|calendar|appointment/i,['Exclusive booking','reservation|slot|booking','Concurrent local bookings yield one reservation.'],['Cancellations','cancel','A repeated cancellation frees one slot.'],['Time zones','timezone|time_zone|utc','A daylight saving change preserves the intended local time.']],
  subscription:[/subscription|entitlement|trial expiry|recurring[ _](billing|paid|contract)/i,['Plan access','plan|entitlement','Downgrades remove premium permissions.'],['Trial expiry','trial|expires','Advance the fixture clock past expiry and verify limits.'],['Billing sync','webhook|subscription','An older event cannot undo cancellation.']],
- collaboration:[/collabora|workspace|teammate|memberships\b|invitation|team chat/i,['Invitation expiry','invite|invitation','Expired invites cannot create membership.'],['Membership and roles','role|member','Removing a member revokes inherited permissions.'],['Document ownership','document|owner','Moving a document replaces prior grants.']],
+ collaboration:[/collabora|workspace|teammate|memberships\b|invitation|team chat|shared team|team shares|comments for colleagues/i,['Invitation expiry','invite|invitation','Expired invites cannot create membership.'],['Membership and roles','role|member','Removing a member revokes inherited permissions.'],['Document ownership','document|owner','Moving a document replaces prior grants.']],
  ai:[/\bai\b|llm|agent|embedding|openai|language ?model|vector|generateText/i,['Usage metering','token|usage|quota','Bill only completed requests once.'],['Tool permissions','approve|tool|permission','A sensitive tool waits for a human decision.'],['Scoped retrieval','retriev|vector|namespace','Only the active workspace contributes context.']]
 };
 const loc=r=>r.path+':'+r.line;
@@ -46,7 +46,7 @@ function index(files){
    if(s.length>1500){s=s.slice(0,1500);clipped=true}
    const tokens=words(s.replace(/\bdocument\.(?:querySelector|createElement|getElementById|body|title|addEventListener)/g,'')).map(singular);
    for(const n of tokens)if(known.test(n))names.add(n);
-   for(const m of s.matchAll(/(?:\b(?:db|prisma)\.|(?:from|collection)\(\s*['"]|\b(?:model|from|into|table)\s+|\/api\/)([a-zA-Z]\w*)/gi)){
+   for(const m of s.matchAll(/(?:\b(?:db|prisma)\.|(?:from|collection|putFile|putObject|getObject)\(\s*['"]|create_table\s+:|@Table\(name\s*=\s*["']|\b(?:model|into|table)\s+|\bfrom\s+(?!\w+\s+import\b)|\/api\/)([a-zA-Z]\w*)/gi)){
     const n=singular(m[1].toLowerCase());if(!/^(?:query|select|insert|update|delete|transaction|v\d+|raw|execute|the|storage|api)$/.test(n))names.add(n);
    }
    const row={path,line:i+1,s,tokens,fileTokens};rows.push(row);
@@ -77,17 +77,40 @@ function boundaries(rows,names){
 }
 function authority(rows){
  const tools=[];
+ const definitions=new Map(),bindings=new Map();
+ for(const r of rows){
+  const def=r.s.match(/\b(?:def|function|const|let|var)\s+(\w+)\b/);
+  if(def){
+   const entries=definitions.get(def[1])||[];
+   entries.push(r);
+   definitions.set(def[1],entries);
+  }
+  for(const registry of r.s.matchAll(/\btools\s*[:=]\s*[\[{]([^\]}]+)/g)){
+   for(const candidate of registry[1].split(',')){
+    const named=candidate.trim().match(/^(?:function_tool\(\s*(\w+)\s*\)|(\w+))$/);
+    if(named)bindings.set(named[1]||named[2],r);
+   }
+  }
+ }
+ function register(tool,r,definition=r){
+  if(tools.length>=20||tools.some(t=>t.tool===tool&&t.location===loc(r)))return;
+  const body=definition?rows.filter(x=>x.path===definition.path&&x.line>=definition.line&&x.line<definition.line+15):[];
+  const next=body.findIndex((x,i)=>i>0&&/registerTool|defineTool|:\s*tool\(|\.tool\(|^(?:export\s+)?(?:async\s+)?(?:def|function|class)\b/.test(x.s));
+  if(next>0)body.length=next;
+  const refs=re=>body.filter(x=>re.test(x.s)).map(loc);
+  const sensitive=/send|delete|remove|pay|transfer|charge|refund|publish|write|update|invite|export|grant/i.test(tool+' '+body.map(x=>x.s).join(' '));
+  tools.push({tool,location:loc(r),implementation:definition?loc(definition):null,sensitive,permission:refs(/authorize|permission|canAccess|require_?Role/i),humanApproval:refs(/humanApproval|requireApproval|approvedBy|needsApproval/i),customerContext:refs(scope),modelToAction:refs(/execute|invoke|args\.|toolCall|modelOutput/i),expected:sensitive?'Check permission and explicit human approval in trusted code before side effects.':'Bind reads to server-side identity.',enforcement:'not verified'});
+ }
+ for(const [tool,binding] of bindings){
+  const defs=definitions.get(tool)||[];
+  register(tool,binding,defs.length===1?defs[0]:null);
+ }
  const registries=new Set(rows.filter(r=>/tools\s*[:=]/.test(r.s)).map(r=>r.path));
  for(const r of rows){
   const name=r.s.match(/(?:@\w*tool\(name\s*=\s*['"]([\w.-]+)|(?:tools\s*[:=]\s*\{\s*)?(\w+)\s*:\s*\{[^{}]{0,300}execute\s*:)/i)||r.s.match(/(?:registerTool|defineTool|\.tool|tool)\s*\(\s*['"]([\w.-]+)|(?:name|functionName)\s*:\s*['"]([\w.-]+)['"]|(\w+)\s*:\s*tool\s*\(/);
   if(!name||(!/tool|agent|functionName/i.test(r.path+' '+r.s)&&!registries.has(r.path)))continue;
   const tool=name[1]||name[2]||name[3];
-  const body=rows.filter(x=>x.path===r.path&&x.line>=r.line&&x.line<r.line+15);
-  const next=body.findIndex((x,i)=>i>0&&/registerTool|defineTool|:\s*tool\(|\.tool\(/.test(x.s));
-  if(next>0)body.length=next;
-  const refs=re=>body.filter(x=>re.test(x.s)).map(loc);
-  const sensitive=/send|delete|remove|pay|transfer|charge|refund|publish|write|update|invite|export|grant/i.test(tool+' '+body.map(x=>x.s).join(' '));
-  tools.push({tool,location:loc(r),sensitive,permission:refs(/authorize|permission|canAccess|require_?Role/i),humanApproval:refs(/humanApproval|requireApproval|approvedBy|needsApproval/i),customerContext:refs(scope),modelToAction:refs(/execute|invoke|args\.|toolCall|modelOutput/i),expected:sensitive?'Check permission and explicit human approval in trusted code before side effects.':'Bind reads to server-side identity.',enforcement:'not verified'});
+  register(tool,r,r.s.startsWith('@')?(definitions.get(tool)?.[0]||r):r);
   if(tools.length>=20)break;
  }
  return {tools,retrieval:rows.filter(r=>kinds.retrieval.test(r.s)).slice(0,15).map(r=>({location:loc(r),scopeMention:scope.test(r.s)})),trustTransitions:rows.filter(r=>/modelOutput|toolCalls?|completion\.choices|response\.output|generateText/i.test(r.s)).slice(0,15).map(loc)};
@@ -110,12 +133,29 @@ export function investigate({files=[],pages=[],description='',resources=[],audie
   add('founder',rule,s=>words(s).some(t=>terms.includes(singular(t))),'Use disposable records satisfying and violating this rule. Assert the expected durable state and visible outcome for both. '+rule);
  }
  const delivery=[];
- const jobRows=rows.filter(row=>kinds.job.test(row.s));
- for(const r of rows.filter(r=>/\b(sent|delivered|successfully emailed)\b/i.test(r.s)&&/setBanner|toast|alert|status|message|<\w+|textContent/i.test(r.s)&&!/\b(not|isn.t|pending|queued|if)\b/i.test(r.s))){
-  const jobs=jobRows.filter(j=>j!==r&&[...names].some(n=>(r.tokens.includes(n)||r.fileTokens.includes(n))&&(j.tokens.includes(n)||j.fileTokens.includes(n))));
+ const jobRows=rows.filter(row=>kinds.job.test(row.s)&&!/^(?:import|from)\b/.test(row.s));
+ const handlers=rows.filter(row=>/^export (?:async )?function (?:GET|POST|PUT|PATCH|DELETE)\(/.test(row.s)||/(?:\b(?:app|router|server|api)\.(?:get|post|patch|put|delete|route)|@(?:get|post|route)|\[Http(?:Get|Post|Patch|Put))\s*\(/i.test(row.s));
+ for(const [i,r] of rows.entries()){
+  if(!/\b(sent|delivered|successfully emailed)\b/i.test(r.s)||!/setBanner|toast|alert|status|message|<\w+|textContent/i.test(r.s)||/\b(not|isn.t|pending|queued)\b/i.test(r.s))continue;
+  const nearby=rows.slice(Math.max(0,i-6),i+1).filter(x=>x.path===r.path);
+  if(nearby.some(x=>/\bif\s*\([^)]*(?:\.delivered\b|\.receipt\b|(?:===?|==)\s*['"](?:sent|delivered)['"])/i.test(x.s)))continue;
+  const request=nearby.reverse().find(x=>/\b(?:fetch|axios\.post|axios\.put)\s*\(/.test(x.s));
+  const prefix=request?.s.match(/['"]([/][\w/-]+)/)?.[1];
+  const handler=prefix&&handlers.find(x=>{
+   const target=x.s.match(/['"](\/[^'"]*)['"]/)?.[1];
+   if(!target){const path='/'+x.path.replace(/\.[jt]sx?$/,'').replace(/\/(?:route|index)$/,'');return path.endsWith(prefix)}
+   return target===prefix||(prefix.endsWith('/')&&target?.startsWith(prefix));
+  });
+  if(prefix&&!handler)continue;
+  const end=handler&&handlers.find(x=>x.path===handler.path&&x.line>handler.line);
+  const subjects=new Set([...r.tokens,...r.fileTokens,...(request?.tokens||[])].filter(n=>names.has(n)));
+  if(!subjects.size&&!handler)continue;
+  const jobs=jobRows.filter(j=>j!==r&&(handler?
+   j.path===handler.path&&j.line>=handler.line&&j.line<Math.min(end?.line??Infinity,handler.line+18):
+   [...subjects].some(n=>j.tokens.includes(n)||j.fileTokens.includes(n))));
   if(!jobs.length)continue;
   const screen=pages.filter(p=>p.status>=200&&p.status<400&&/\b(sent|delivered)\b/i.test((p.html||'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<[^>]+>/g,' '))).map(p=>new URL(p.url).pathname);
-  delivery.push({frontend:loc(r),backend:jobs.slice(0,4).map(loc),screen,confidence:'possible mismatch, ordering unverified',impact:'A customer may leave before delivery completes.',action:'Show queued until acknowledgment. Persist failure and offer idempotent retry.',acceptance:'Delay delivery, then fail once. Expect pending, recoverable failure, and one confirmed delivery on retry.'});
+  delivery.push({frontend:loc(r),request:request?loc(request):null,handler:handler?loc(handler):null,match:handler?'request path prefix':'shared resource',backend:jobs.slice(0,4).map(loc),screen,confidence:'possible mismatch, ordering unverified',impact:'A customer may leave before delivery completes.',action:'Show queued until acknowledgment. Persist failure and offer idempotent retry.',acceptance:'Delay delivery, then fail once. Expect pending, recoverable failure, and one confirmed delivery on retry.'});
   if(delivery.length===8)break;
  }
  const paths=[...goals,...audiences.filter(a=>!goals.some(g=>g.audience===a)).map((audience,i)=>({audience,goal:journeys[i]||journeys[0]||'start'}))].map(({audience,goal})=>{

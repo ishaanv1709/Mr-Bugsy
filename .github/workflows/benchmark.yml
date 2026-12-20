@@ -1,0 +1,38 @@
+name: Replay independent app labels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/benchmark.yml
+      - scripts/benchmark-apps.mjs
+      - benchmarks/fresh-apps*.json
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Fetch and verify the release before extraction
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.7.0/saas-audit-mcp-0.7.0.tgz -o frozen.tgz
+          echo '8edc252987bb29402f2ac4a1a5960e440fd346475d82a3a22fad6a8a05389510  frozen.tgz' | sha256sum -c -
+          tar -xzf frozen.tgz
+      - name: Reproduce all original observations including mismatches
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm install --prefix package --ignore-scripts --no-fund --no-audit
+          node scripts/benchmark-apps.mjs package/mcp.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labeled-apps
+          path: benchmarks/fresh-apps*.json

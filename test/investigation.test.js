@@ -53,3 +53,47 @@ test('no evidence of access from words in a comment or static UI alone',()=>{
  assert.deepEqual(result.map,[]);
  assert.deepEqual(result.agents.tools,[]);
 });
+
+test('delivery references connect the caller to the correct route and stop at the next handler',()=>{
+ const server={path:'server.ts',content:[
+  "app.post('/api/invoices/preview', preview)",
+  "app.post('/api/invoices', async () => {",
+  " await mailQueue.add('invoice')",
+  "})"
+ ].join('\n')};
+ const review=(url,guard)=>investigate({files:[server,{path:'client.ts',content:[
+  "const result=await fetch('"+url+"')",
+  "if(result."+guard+")alert('Invoice sent')"
+ ].join('\n')}]}).delivery;
+ const [finding]=review('/api/invoices','ok');
+ assert.equal(finding.request,'client.ts:1');
+ assert.equal(finding.handler,'server.ts:2');
+ assert.deepEqual(finding.backend,['server.ts:3']);
+ assert.deepEqual(review('/api/invoices/preview','ok'),[]);
+ assert.deepEqual(review('/api/invoice','ok'),[]);
+ assert.deepEqual(review('/api/invoices','delivered'),[]);
+});
+test('agent registrations resolve only uniquely named implementations',()=>{
+ const app={path:'bot.py',content:'tools=[function_tool(read_chart)]'};
+ const method={path:'chart.py',content:'def read_chart(ctx):\n    return authorize(ctx.userId)'};
+ const [tool]=investigate({files:[app,method]}).agents.tools;
+ assert.equal(tool.implementation,'chart.py:1');
+ assert.deepEqual(tool.permission,['chart.py:2']);
+ const duplicate=investigate({files:[app,method,{...method,path:'other.py'}]}).agents.tools;
+ assert.equal(duplicate[0].implementation,null);
+});
+
+test('multi-file delivery cases point to the actual caller, alert, endpoint and queue',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const apps=JSON.parse(await readFile(new URL('../benchmarks/fresh-apps.json',import.meta.url),'utf8'));
+ for(const [id,frontend,request,handler,job] of [
+  ['dispatch','client/Invoice.tsx:3','client/Invoice.tsx:2','server/invoices.ts:2','server/invoices.ts:3'],
+  ['studio','src/Invite.vue:4','src/Invite.vue:3','api/invitations.py:5','api/invitations.py:7']
+ ]){
+  const findings=investigate(apps.find(a=>a.id===id)).delivery;
+  assert.equal(findings.length,1);
+  const candidate=findings[0];
+  assert.deepEqual([candidate.frontend,candidate.request,candidate.handler],[frontend,request,handler]);
+  assert.ok(candidate.backend.includes(job));
+ }
+});

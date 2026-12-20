@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+Read Java, Kotlin and C# sources. Trace registered agent tools to unique definitions and connect delivery messages to matching route handlers. Expand ORM, storage and CSV evidence. Reproduce 60 new labels through the MCP client. See [original observations](benchmarks/fresh-apps-0.7.0.json).
+
 ## 0.7.0
 
 Added customer resource and AI tool maps, source-to-screen candidates, business_rules and audience goals, recovery simulations, workflow and manifest comparisons, regression generation and evidence-based release decisions. Run the synthetic proof in Codex with prove_fixture_improvement or locally with npm run proof. See [the guide](INVESTIGATION.md) for limitations.

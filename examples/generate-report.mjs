@@ -18,6 +18,6 @@ combined.launchPlan=launchPlan(input,['invoice']);
 combined.investigation=investigate(input);
 combined.coverage={files:files.coverage};
 combined.release=decision(combined);
-const report={version:'0.7.0',fixture:'examples/demo-app',scope:'Read-only source fixture; no user or attacker activity.',combined,security:reviewSecurity(input),fde:reviewFde(input),product:reviewProduct(input)};
+const report={version:'0.7.1',fixture:'examples/demo-app',scope:'Read-only source fixture; no user or attacker activity.',combined,security:reviewSecurity(input),fde:reviewFde(input),product:reviewProduct(input)};
 await writeFile(join(here,'sample-report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(`Wrote three-lens sample report with ${combined.summary.findings} combined findings.`);

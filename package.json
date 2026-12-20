@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -23,7 +23,7 @@
     "BENCHMARK.md",
     "CHANGELOG.md",
     "SECURITY.md",
-    "benchmarks/fixture-results-0.7.0.json",
+    "benchmarks/fixture-results-0.7.1.json",
     "plugin.json",
     "mcp.json",
     ".claude-plugin",
@@ -39,7 +39,9 @@
     "TRIAL.md",
     "scripts/investigation-benchmark.mjs",
     "benchmarks/investigation*.json",
-    "INVESTIGATION.md"
+    "INVESTIGATION.md",
+    "scripts/benchmark-apps.mjs",
+    "benchmarks/fresh-apps*.json"
   ],
   "engines": {
     "node": ">=20"
@@ -55,7 +57,8 @@
     "benchmark:independent": "node scripts/independent.mjs",
     "benchmark:holdout": "node scripts/independent.mjs --holdout",
     "proof": "node examples/try.mjs --proof",
-    "benchmark:investigation": "node scripts/investigation-benchmark.mjs"
+    "benchmark:investigation": "node scripts/investigation-benchmark.mjs",
+    "benchmark:apps": "node scripts/benchmark-apps.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",

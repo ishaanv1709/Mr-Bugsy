@@ -1,8 +1,8 @@
 # Controlled fixture benchmark
 
-Run `npm run benchmark:fixtures` from the source checkout. It evaluates seven small, labeled source fixtures across security, FDE, and product engineering and writes `benchmarks/fixture-results-0.7.0.json`.
+Run `npm run benchmark:fixtures` from the source checkout. It evaluates seven small, labeled source fixtures across security, FDE, and product engineering and writes `benchmarks/fixture-results-0.7.1.json`.
 
-Current result is 7/7 fixture expectations matched, zero expected signals missed, zero specified false signals. This is a small developer-authored corpus. It does not estimate real-world precision, recall, exploitability, browser reliability, or recommendation usefulness. The earlier public launch sample used an older package and was paused; it does not validate v0.7.0.
+Current result is 7/7 fixture expectations matched, zero expected signals missed, zero specified false signals. This is a small developer-authored corpus. It does not estimate real-world precision, recall, exploitability, browser reliability, or recommendation usefulness. The earlier public launch sample used an older package and was paused; it does not validate v0.7.1.
 
 The historical v0.6.0 full local test suite also passed 25/25 tests with Edge available, including the four browser fixture tests. This verifies fixture behavior on this machine; it is not an independent customer or scanner-accuracy study.
 
@@ -17,3 +17,16 @@ The fresh 32-case holdout matched 21 labels before further tuning, with 10 misse
 ## Investigation cases
 
 A separate AI critic authored 24 balanced and mixed synthetic examples without inspecting the implementation. The [blind run](benchmarks/investigation-first-run.json) matched 11 of 24, including errors from marketing copy and missed tool registrations. After tuning, [24 of 24](benchmarks/investigation-results.json) matched. Run `npm run benchmark:investigation`. These cases now measure regressions only. No independent customer accuracy estimate is available.
+
+## Multi-file applications
+
+An independent AI critic received only the label format and a brief to create synthetic applications. It prepared [12 projects, 30 files and 60 labels](benchmarks/fresh-apps.json) without inspecting the implementation or prior benchmarks. Each project has five labels including negative examples. The runner writes inert source strings into temporary folders. It calls review_saas_product over MCP with each folder and its brief, which can help identify the domain. It never executes the projects. A delivery label scores whether any premature-delivery candidate was reported. Source locations are evaluated separately.
+
+| Build | Matched | Missed positives | False positives | Unscored | All five matched |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [0.7.0 first run](benchmarks/fresh-apps-0.7.0.json) | 41 | 9 | 0 | 10 | 3/12 |
+| [0.7.1 after tuning](benchmarks/fresh-apps-0.7.1.json) | 60 | 0 | 0 | 0 | 12/12 |
+
+The original reader skipped Java and C# files. We left all ten labels from the two incomplete apps unscored. Among 50 scored labels, the original version matched 21 of 30 positives and 20 of 20 negatives. It missed both scored premature delivery messages and both registered agent tools. Matching the 60 labels after revising the code measures regression coverage only. The labels check individual classifications, without measuring unrelated output or actual user benefit.
+
+Run npm run benchmark:apps on the current version. The [frozen replay](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/benchmark.yml) verifies the original GitHub archive hash, runs the same input against 0.7.0 and compares every observation, including unscored rows, with the published baseline.

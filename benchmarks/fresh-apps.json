@@ -1,0 +1,278 @@
+[
+  {
+    "id": "folio",
+    "description": "A bookkeeping office keeps a register of client invoices and downloads the register as CSV.",
+    "files": [
+      {
+        "path": "db/schema.rb",
+        "content": "ActiveRecord::Schema.define do\n  create_table :invoices do |t|\n    t.string :client\n    t.integer :total_cents\n    t.date :due_on\n  end\nend\n"
+      },
+      {
+        "path": "app/models/invoice.rb",
+        "content": "class Invoice < ApplicationRecord\n  validates :client, presence: true\nend\n"
+      },
+      {
+        "path": "app/services/invoice_export.rb",
+        "content": "require \"csv\"\nclass InvoiceExport\n  def self.render\n    CSV.generate do |csv|\n      csv << %w[client total_cents due_on]\n      Invoice.order(:due_on).each { |i| csv << [i.client, i.total_cents, i.due_on] }\n    end\n  end\nend\n"
+      }
+    ],
+    "labels": {
+      "domain:invoicing": true,
+      "surface:invoice:database": true,
+      "surface:invoice:export": true,
+      "domain:subscription": false,
+      "surface:invoice:cache": false
+    }
+  },
+  {
+    "id": "kiln",
+    "description": "Independent potters sell their wares to buyers through a common storefront.",
+    "files": [
+      {
+        "path": "catalog/schema.sql",
+        "content": "CREATE TABLE listings (\n  id BIGSERIAL PRIMARY KEY, seller_id BIGINT NOT NULL,\n  title TEXT NOT NULL, price_cents INTEGER NOT NULL\n);\n"
+      },
+      {
+        "path": "catalog/routes.py",
+        "content": "from fastapi import APIRouter\nfrom .store import db\nrouter = APIRouter()\n\n@router.get(\"/api/listings/{listing_id}\")\nasync def listing(listing_id: int):\n    return await db.fetchrow(\"SELECT * FROM listings WHERE id = $1\", listing_id)\n"
+      },
+      {
+        "path": "ui/Listing.jsx",
+        "content": "export function Listing({listing, buyer, checkout}) {\n  return <article>{listing.title} by seller {listing.seller_id}\n    <button onClick={() => checkout(buyer.id, listing.id)}>Buy now</button>\n  </article>\n}\n"
+      }
+    ],
+    "labels": {
+      "domain:marketplace": true,
+      "surface:listing:database": true,
+      "surface:listing:api": true,
+      "domain:scheduling": false,
+      "surface:listing:export": false
+    }
+  },
+  {
+    "id": "chair",
+    "description": "A single barbershop publishes open appointment slots with a short cache lifetime.",
+    "files": [
+      {
+        "path": "slots.go",
+        "content": "package salon\nimport (\"context\"; \"time\")\nfunc openSlots(ctx context.Context, day string) string {\n    key := \"slots:\" + day\n    if data, err := redisClient.Get(ctx, key).Result(); err == nil { return data }\n    data := calendar.AvailableTimesJSON(day)\n    redisClient.Set(ctx, key, data, 2*time.Minute)\n    return data\n}\n"
+      },
+      {
+        "path": "routes.go",
+        "content": "package salon\nimport \"net/http\"\nfunc register(mux *http.ServeMux) {\n    mux.HandleFunc(\"GET /api/slots\", func(w http.ResponseWriter, r *http.Request) {\n        w.Header().Set(\"Content-Type\", \"application/json\")\n        w.Write([]byte(openSlots(r.Context(), r.URL.Query().Get(\"day\"))))\n    })\n}\n"
+      }
+    ],
+    "labels": {
+      "domain:scheduling": true,
+      "surface:slot:cache": true,
+      "surface:slot:api": true,
+      "domain:marketplace": false,
+      "surface:slot:storage": false
+    }
+  },
+  {
+    "id": "meter",
+    "description": "A paid analytics service maintains monthly recurring plans and submits renewals to a worker.",
+    "files": [
+      {
+        "path": "prisma/schema.prisma",
+        "content": "model Subscription {\n  id String @id\n  plan String\n  renewAt DateTime\n  active Boolean\n}\n"
+      },
+      {
+        "path": "src/renew.ts",
+        "content": "import { db, subscriptionsQueue } from \"./services\";\nexport async function enqueueDueSubscriptions() {\n  const due = await db.subscription.findMany({where:{active:true, renewAt:{lte:new Date()}}});\n  for (const s of due) await subscriptionsQueue.add(\"renew-subscription\", {subscriptionId:s.id});\n}\n"
+      },
+      {
+        "path": "src/worker.ts",
+        "content": "import { Worker } from \"bullmq\";\nimport { billing } from \"./services\";\nnew Worker(\"subscriptions\", async job => billing.renewMonthly(job.data.subscriptionId));\n"
+      }
+    ],
+    "labels": {
+      "domain:subscription": true,
+      "surface:subscription:database": true,
+      "surface:subscription:job": true,
+      "domain:invoicing": false,
+      "surface:subscription:export": false
+    }
+  },
+  {
+    "id": "proofroom",
+    "description": "A design team shares uploaded proofs and leaves comments for colleagues.",
+    "files": [
+      {
+        "path": "app/Http/Controllers/ProofController.php",
+        "content": "<?php\nnamespace App\\Http\\Controllers;\nuse Illuminate\\Http\\Request;\nuse Illuminate\\Support\\Facades\\Storage;\nclass ProofController {\n    public function upload(Request $request) {\n        return Storage::disk('s3')->putFile('proofs', $request->file('proof'));\n    }\n}\n"
+      },
+      {
+        "path": "database/schema.sql",
+        "content": "CREATE TABLE comments (\n  id BIGINT PRIMARY KEY, proof_key TEXT NOT NULL,\n  author_id BIGINT NOT NULL, body TEXT NOT NULL\n);\n"
+      },
+      {
+        "path": "resources/views/team.blade.php",
+        "content": "<h1>Shared team proofs</h1>\n@foreach ($comments as $comment)\n  <p>{{ $comment->author_id }} wrote {{ $comment->body }}</p>\n@endforeach\n"
+      }
+    ],
+    "labels": {
+      "domain:collaboration": true,
+      "surface:proof:storage": true,
+      "surface:comment:database": true,
+      "surface:proof:database": false,
+      "surface:comment:storage": false
+    }
+  },
+  {
+    "id": "fieldguide",
+    "description": "An AI assistant searches a collection of equipment manuals for answers.",
+    "files": [
+      {
+        "path": "manuals.py",
+        "content": "from services import vector_store, embed\ndef search_manuals(question: str) -> str:\n    \"\"\"Find relevant manual passages.\"\"\"\n    manuals = vector_store.get_collection(\"manuals\")\n    return str(manuals.query(query_embeddings=[embed(question)], n_results=4))\n\ndef reload_manuals():\n    vector_store.refresh(\"manuals\")\n"
+      },
+      {
+        "path": "helpdesk.py",
+        "content": "from agents import Agent, function_tool\nfrom manuals import search_manuals\nassistant = Agent(name=\"Equipment guide\", instructions=\"Answer from manuals.\",\n                  tools=[function_tool(search_manuals)])\n"
+      }
+    ],
+    "labels": {
+      "domain:ai": true,
+      "surface:manual:retrieval": true,
+      "authority:search_manuals": true,
+      "authority:reload_manuals": false,
+      "surface:manual:export": false
+    }
+  },
+  {
+    "id": "dispatch",
+    "description": "A freelancer emails individual invoices from a billing dashboard.",
+    "files": [
+      {
+        "path": "server/invoices.ts",
+        "content": "import { app, mailQueue } from \"./runtime\";\napp.post(\"/api/invoices/:id/send\", async (req, res) => {\n  await mailQueue.add(\"send-invoice\", {invoiceId:req.params.id});\n  res.status(202).json({status:\"queued\"});\n});\n"
+      },
+      {
+        "path": "client/Invoice.tsx",
+        "content": "export async function sendInvoice(id: string) {\n  const response = await fetch('/api/invoices/' + id + '/send', {method:'POST'});\n  if (response.ok) alert(\"Invoice sent!\");\n}\n"
+      }
+    ],
+    "labels": {
+      "domain:invoicing": true,
+      "surface:invoice:api": true,
+      "delivery:premature": true,
+      "surface:invoice:cache": false,
+      "domain:subscription": false
+    }
+  },
+  {
+    "id": "bell",
+    "description": "A music school lets students request a reminder for a booked lesson.",
+    "files": [
+      {
+        "path": "Controllers/Appointments.cs",
+        "content": "using Microsoft.AspNetCore.Mvc;\n[ApiController]\npublic class AppointmentsController(IReminderQueue queue) : ControllerBase {\n  [HttpPost(\"/api/appointments/{id}/remind\")]\n  public async Task<IActionResult> Remind(int id) {\n    await queue.EnqueueAsync(new AppointmentReminder(id));\n    return Accepted(new { status = \"queued\" });\n  }\n}\n"
+      },
+      {
+        "path": "wwwroot/bookings.js",
+        "content": "async function requestReminder(appointmentId) {\n  const r = await fetch('/api/appointments/' + appointmentId + '/remind', {method:'POST'});\n  if (r.status === 202) document.querySelector('#result').textContent = 'Reminder queued';\n}\n"
+      }
+    ],
+    "labels": {
+      "domain:scheduling": true,
+      "surface:appointment:api": true,
+      "surface:appointment:job": true,
+      "delivery:premature": false,
+      "surface:appointment:export": false
+    }
+  },
+  {
+    "id": "studio",
+    "description": "Colleagues invite new members into a shared project workspace.",
+    "files": [
+      {
+        "path": "api/invitations.py",
+        "content": "from flask import Blueprint, request\nfrom .tasks import send_invitation\napi = Blueprint(\"members\", __name__)\n\n@api.post(\"/api/invitations\")\ndef invite():\n    send_invitation.delay(request.json[\"email\"], request.json[\"workspace\"])\n    return {\"status\": \"queued\"}, 202\n"
+      },
+      {
+        "path": "api/tasks.py",
+        "content": "from celery import shared_task\nfrom .services import mail\n@shared_task\ndef send_invitation(email, workspace):\n    mail.send(email, \"Join our team workspace\", workspace)\n"
+      },
+      {
+        "path": "src/Invite.vue",
+        "content": "<script setup>\nasync function invite(email,workspace) {\n  const r = await fetch('/api/invitations', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,workspace})})\n  if (r.ok) window.alert('Invitation sent')\n}\n</script>\n"
+      }
+    ],
+    "labels": {
+      "domain:collaboration": true,
+      "surface:invitation:job": true,
+      "delivery:premature": true,
+      "surface:invitation:database": false,
+      "domain:marketplace": false
+    }
+  },
+  {
+    "id": "ledgerbot",
+    "description": "An AI billing assistant provides invoice totals to the accounts team.",
+    "files": [
+      {
+        "path": "actions.ts",
+        "content": "import { tool } from \"ai\";\nimport { z } from \"zod\";\nimport { ledger } from \"./services\";\nexport const invoice_total = tool({\n  description:\"Read an invoice total\",\n  inputSchema:z.object({id:z.string()}),\n  execute:async ({id})=>ledger.total(id)\n});\nexport function format_total(cents:number) { return (cents / 100).toFixed(2); }\n"
+      },
+      {
+        "path": "assistant.ts",
+        "content": "import { generateText } from \"ai\";\nimport { invoice_total } from \"./actions\";\nimport { model } from \"./services\";\nexport function ask(prompt:string) {\n  return generateText({model, prompt, tools:{invoice_total}});\n}\n"
+      }
+    ],
+    "labels": {
+      "domain:ai": true,
+      "domain:invoicing": true,
+      "authority:invoice_total": true,
+      "authority:format_total": false,
+      "surface:invoice:retrieval": false
+    }
+  },
+  {
+    "id": "orchard",
+    "description": "A farm exchange lets independent growers sell produce to buyers. Each seller can download a record of their orders.",
+    "files": [
+      {
+        "path": "Order.java",
+        "content": "import jakarta.persistence.*;\n@Entity\n@Table(name=\"orders\")\npublic class Order {\n  @Id public Long id;\n  public Long sellerId;\n  public Long buyerId;\n  public int quantity;\n}\n"
+      },
+      {
+        "path": "OrderExport.java",
+        "content": "import java.io.PrintWriter;\nclass OrderExport {\n  void writeCsv(long sellerId, Iterable<Order> orders, PrintWriter out) {\n    out.println(\"order_id,buyer_id,quantity\");\n    for (Order o : orders) {\n      if (o.sellerId == sellerId) out.println(o.id + \",\" + o.buyerId + \",\" + o.quantity);\n    }\n  }\n}\n"
+      }
+    ],
+    "labels": {
+      "domain:marketplace": true,
+      "surface:order:database": true,
+      "surface:order:export": true,
+      "surface:order:job": false,
+      "domain:subscription": false
+    }
+  },
+  {
+    "id": "presspass",
+    "description": "A journal offers readers monthly and annual subscriptions. The account screen displays their current subscription.",
+    "files": [
+      {
+        "path": "app/models.py",
+        "content": "from django.db import models\nclass Subscription(models.Model):\n    reader = models.OneToOneField(\"auth.User\", on_delete=models.CASCADE)\n    interval = models.CharField(max_length=12, choices=[(\"month\",\"Monthly\"),(\"year\",\"Annual\")])\n    auto_renew = models.BooleanField(default=True)\n"
+      },
+      {
+        "path": "app/views.py",
+        "content": "from django.core.cache import cache\nfrom django.shortcuts import render\nfrom .models import Subscription\ndef account(request):\n    key = f\"subscription:{request.user.pk}\"\n    sub = cache.get_or_set(key, lambda: Subscription.objects.get(reader=request.user), 120)\n    return render(request, \"account.html\", {\"subscription\": sub})\n"
+      },
+      {
+        "path": "templates/account.html",
+        "content": "<h2>Your subscription</h2>\n<p>{{ subscription.get_interval_display }}</p>\n"
+      }
+    ],
+    "labels": {
+      "domain:subscription": true,
+      "surface:subscription:cache": true,
+      "surface:subscription:database": true,
+      "domain:marketplace": false,
+      "surface:subscription:api": false
+    }
+  }
+]

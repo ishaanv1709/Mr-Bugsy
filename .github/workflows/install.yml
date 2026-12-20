@@ -46,6 +46,7 @@ jobs:
           npm run benchmark:independent
           npm run benchmark:holdout
           npm run benchmark:investigation
+          npm run benchmark:apps
           npx playwright install chromium
           npm run proof
           node -e "for(const [name,count] of [['independent',46],['holdout',32]]) {const rows=require('./benchmarks/'+name+'-results.json').results; if(rows.length!==count||rows.some(r=>r.outcome!=='matched'))throw Error(name)}"

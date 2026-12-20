@@ -2,9 +2,9 @@
 
 <p align="center">Review customer access, reliability and onboarding inside Codex or Claude Code.</p>
 
-<p align="center"><a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.7.0/saas-audit-mcp-0.7.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
+<p align="center"><a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.7.1/saas-audit-mcp-0.7.1.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
 
-<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.7.0">v0.7.0</a></p>
+<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.7.1">v0.7.1</a></p>
 
 <p align="center"><a href="#quick-install">Install</a> · <a href="https://saas-audit-mcp-demo.vercel.app/docs/">Docs</a> · <a href="https://saas-audit-mcp-demo.vercel.app/demo/">Live demo</a> · <a href="examples/sample-report.json">Sample report</a> · <a href="BENCHMARK.md">Benchmarks</a></p>
 
@@ -26,7 +26,7 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 
 An invoice reads "sent" while its email is still queued. Run one command with Node 20+ and a local Chrome, Edge or Playwright Chromium installation.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz mr-bugsy-proof
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.1.tgz mr-bugsy-proof
 
 Or ask your agent to call **prove_fixture_improvement** with **approved_local_fixture** set to true. The CLI saves the generated suite, screenshots and two release decisions. The MCP returns screenshots inline. The same synthetic suite passed 6 of 22 checks before the packaged fix and 22 of 22 after. [Watch the 24-second walkthrough](https://saas-audit-mcp-demo.vercel.app/proof.mp4). Production behavior remains unverified.
 
@@ -36,12 +36,12 @@ For your own app, pass **business_rules** and audience **goals** to **review_saa
 
 Run one of these from a terminal with Node 20+ and npm. The first start downloads the versioned package and dependencies. Windows users can use the local setup below if npx is unavailable to the client.
 
-    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz saas-audit-mcp
-    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz saas-audit-mcp
+    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.1.tgz saas-audit-mcp
+    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.1.tgz saas-audit-mcp
 
 Verify the executable with the offline fixture before registering it. The output must include the version, 22 tools, launch_audit and invoice review OK.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz saas-audit-doctor
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.1.tgz saas-audit-doctor
 
 ## Try the offline demo
 
@@ -51,7 +51,7 @@ Run `npm run demo:live` to add bounded HTTPS customer-isolation and role-matrix 
 
 ## Evidence and limitations
 
-[Check installation runs](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/install.yml) for the released package on Windows, macOS and Linux with Node 20 and 24. Each automated run checks both download sources, tool discovery, the bundled demo and 102 labeled signals. Human first-use trials are tracked separately.
+[Check installation runs](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/install.yml) for the released package on Windows, macOS and Linux with Node 20 and 24. Each automated run checks both download sources, tool discovery, the bundled demo and 162 labeled signals. Human first-use trials are tracked separately.
 
 The second blind set matched 21 of 32 labels before fixes. See [first-run evidence](benchmarks/holdout-first-run.json) and [current results](benchmarks/holdout-results.json).
 
@@ -87,7 +87,7 @@ Ask the coding agent to call `review_saas_product` on a local folder, or use its
   "mcpServers": {
     "saas-audit-mcp": {
       "command": "npx",
-      "args": ["-y", "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz", "saas-audit-mcp"]
+      "args": ["-y", "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.1.tgz", "saas-audit-mcp"]
     }
   }
 }
