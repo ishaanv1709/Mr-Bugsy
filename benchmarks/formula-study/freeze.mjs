@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {isDeepStrictEqual as equal} from 'node:util'
 import {repairFormula} from '../../src/formula-repair.js'
@@ -6,7 +6,7 @@ process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const dir='../../.migration-runs/formula/'
 const read=file=>JSON.parse(readFileSync(file))
 const log=[]
-for(const wave of [1,2,3])for(const r of read(dir+'wave'+wave+'.json')){
+for(const wave of [1,2,3,4])for(const r of read(dir+'wave'+wave+'.json')){
  const folder='submissions/'+r.name
  mkdirSync(folder,{recursive:true})
  for(const domain of ['billing','analytics','logistics']){
@@ -23,9 +23,10 @@ for(const wave of [1,2,3])for(const r of read(dir+'wave'+wave+'.json')){
       repairFormula(entry,{depth:0})
     }
   }catch(e){reason=e.message;rows=starter}
-  writeFileSync(folder+'/'+file,JSON.stringify(rows)+'\n',{flag:'wx'})
+  if(existsSync(folder+'/'+file)){if(!equal(read(folder+'/'+file),rows))throw Error('Changed file')}else writeFileSync(folder+'/'+file,JSON.stringify(rows)+'\n',{flag:'wx'})
   log.push({name:r.name,domain,seconds,reason})
  }
 }
-writeFileSync('submissions/timing.json',JSON.stringify(log,null,2)+'\n',{flag:'wx'})
+if(log.length!==36)throw Error('Missing submissions')
+writeFileSync('submissions/timing.json',JSON.stringify(log,null,2)+'\n')
 console.log(log.length,log.filter(r=>r.reason))
