@@ -1,0 +1,22 @@
+[
+  {
+    "arm": "plain",
+    "lastWrite": 113,
+    "late": false
+  },
+  {
+    "arm": "fast",
+    "lastWrite": 104,
+    "late": false
+  },
+  {
+    "arm": "bugsy",
+    "lastWrite": 123,
+    "late": false
+  },
+  {
+    "arm": "vitest",
+    "lastWrite": 60,
+    "late": false
+  }
+]
