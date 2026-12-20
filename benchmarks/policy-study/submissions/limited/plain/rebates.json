@@ -1,0 +1,802 @@
+[
+  {
+    "id": "R01",
+    "label": "event_volume",
+    "when": {
+      "product": [
+        "events"
+      ],
+      "units": [
+        100000,
+        750000
+      ],
+      "segment": [
+        "growth",
+        "corporate"
+      ]
+    }
+  },
+  {
+    "id": "R02",
+    "label": "reserved_compute",
+    "when": {
+      "product": [
+        "compute"
+      ],
+      "contract": [
+        "reserved",
+        "committed"
+      ],
+      "active_days": [
+        20,
+        31
+      ],
+      "spend_cents": [
+        50000,
+        3000000
+      ]
+    }
+  },
+  {
+    "id": "R03",
+    "label": "archive_loyalty",
+    "when": {
+      "product": [
+        "archive"
+      ],
+      "rollover": [
+        true
+      ],
+      "active_days": [
+        25,
+        31
+      ],
+      "segment": [
+        "growth",
+        "corporate",
+        "strategic"
+      ]
+    }
+  },
+  {
+    "id": "R04",
+    "label": "west_transfer",
+    "when": {
+      "pool": [
+        "west"
+      ],
+      "product": [
+        "egress"
+      ],
+      "units": [
+        1000,
+        100000
+      ],
+      "contract": [
+        "flex",
+        "prepaid"
+      ]
+    }
+  },
+  {
+    "id": "R05",
+    "label": "search_starter",
+    "when": {
+      "product": [
+        "search"
+      ],
+      "segment": [
+        "developer"
+      ],
+      "spend_cents": [
+        1000,
+        25000
+      ],
+      "autopay": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R06",
+    "label": "prepaid_bonus",
+    "when": {
+      "contract": [
+        "prepaid"
+      ],
+      "spend_cents": [
+        100000,
+        1000000
+      ],
+      "active_days": [
+        10,
+        31
+      ]
+    }
+  },
+  {
+    "id": "R07",
+    "label": "month_close",
+    "when": {
+      "active_days": [
+        30,
+        31
+      ],
+      "autopay": [
+        true
+      ],
+      "segment": [
+        "corporate",
+        "strategic"
+      ],
+      "contract": [
+        "reserved",
+        "committed"
+      ]
+    }
+  },
+  {
+    "id": "R08",
+    "label": "low_activity",
+    "when": {
+      "active_days": [
+        1,
+        5
+      ],
+      "units": [
+        1,
+        5000
+      ],
+      "segment": [
+        "developer",
+        "growth"
+      ]
+    }
+  },
+  {
+    "id": "R09",
+    "label": "central_burst",
+    "when": {
+      "pool": [
+        "central"
+      ],
+      "product": [
+        "events",
+        "compute"
+      ],
+      "units": [
+        800000,
+        1000000
+      ],
+      "rollover": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "R10",
+    "label": "strategic_match",
+    "when": {
+      "segment": [
+        "strategic"
+      ],
+      "spend_cents": [
+        500000,
+        5000000
+      ],
+      "contract": [
+        "committed",
+        "prepaid"
+      ],
+      "autopay": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R11",
+    "label": "weekend_pack",
+    "when": {
+      "active_days": [
+        6,
+        8
+      ],
+      "pool": [
+        "east",
+        "north"
+      ],
+      "product": [
+        "events",
+        "search"
+      ],
+      "units": [
+        100,
+        50000
+      ]
+    }
+  },
+  {
+    "id": "R12",
+    "label": "flex_credit",
+    "when": {
+      "contract": [
+        "flex"
+      ],
+      "autopay": [
+        true
+      ],
+      "spend_cents": [
+        25000,
+        150000
+      ],
+      "segment": [
+        "developer",
+        "growth"
+      ]
+    }
+  },
+  {
+    "id": "R13",
+    "label": "north_reserve",
+    "when": {
+      "pool": [
+        "north"
+      ],
+      "contract": [
+        "reserved"
+      ],
+      "product": [
+        "compute",
+        "archive"
+      ],
+      "active_days": [
+        15,
+        31
+      ]
+    }
+  },
+  {
+    "id": "R14",
+    "label": "rollover_cap",
+    "when": {
+      "rollover": [
+        true
+      ],
+      "units": [
+        499900,
+        500100
+      ],
+      "contract": [
+        "reserved",
+        "committed",
+        "prepaid"
+      ]
+    }
+  },
+  {
+    "id": "R15",
+    "label": "growth_bonus",
+    "when": {
+      "segment": [
+        "growth"
+      ],
+      "active_days": [
+        16,
+        30
+      ],
+      "spend_cents": [
+        20000,
+        200000
+      ],
+      "product": [
+        "events",
+        "compute",
+        "search"
+      ]
+    }
+  },
+  {
+    "id": "R16",
+    "label": "pool_balancing",
+    "when": {
+      "pool": [
+        "west",
+        "central",
+        "south"
+      ],
+      "units": [
+        300000,
+        900000
+      ],
+      "product": [
+        "compute",
+        "egress"
+      ],
+      "contract": [
+        "reserved",
+        "committed"
+      ]
+    }
+  },
+  {
+    "id": "R17",
+    "label": "commit_floor",
+    "when": {
+      "contract": [
+        "committed"
+      ],
+      "spend_cents": [
+        99900,
+        100099
+      ],
+      "autopay": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R18",
+    "label": "developer_lab",
+    "when": {
+      "segment": [
+        "developer"
+      ],
+      "product": [
+        "compute",
+        "search"
+      ],
+      "active_days": [
+        1,
+        14
+      ],
+      "units": [
+        1,
+        10000
+      ]
+    }
+  },
+  {
+    "id": "R19",
+    "label": "south_egress",
+    "when": {
+      "pool": [
+        "south"
+      ],
+      "product": [
+        "egress"
+      ],
+      "spend_cents": [
+        5000,
+        500000
+      ],
+      "rollover": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "R20",
+    "label": "sustained_load",
+    "when": {
+      "active_days": [
+        28,
+        31
+      ],
+      "units": [
+        600000,
+        1000000
+      ],
+      "segment": [
+        "corporate",
+        "strategic"
+      ]
+    }
+  },
+  {
+    "id": "R21",
+    "label": "archive_restore",
+    "when": {
+      "product": [
+        "archive"
+      ],
+      "units": [
+        10000,
+        50000
+      ],
+      "contract": [
+        "flex",
+        "prepaid"
+      ],
+      "autopay": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R22",
+    "label": "early_payment",
+    "when": {
+      "autopay": [
+        true
+      ],
+      "spend_cents": [
+        10000,
+        99999
+      ],
+      "active_days": [
+        1,
+        10
+      ]
+    }
+  },
+  {
+    "id": "R23",
+    "label": "small_search",
+    "when": {
+      "product": [
+        "search"
+      ],
+      "units": [
+        50,
+        999
+      ],
+      "segment": [
+        "developer",
+        "growth"
+      ],
+      "rollover": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "R24",
+    "label": "zero_spend",
+    "when": {
+      "spend_cents": [
+        0,
+        0
+      ],
+      "units": [
+        1,
+        10000
+      ],
+      "contract": [
+        "flex",
+        "prepaid"
+      ]
+    }
+  },
+  {
+    "id": "R25",
+    "label": "east_peak",
+    "when": {
+      "pool": [
+        "east"
+      ],
+      "units": [
+        200000,
+        500000
+      ],
+      "active_days": [
+        20,
+        31
+      ],
+      "product": [
+        "events",
+        "compute"
+      ]
+    }
+  },
+  {
+    "id": "R26",
+    "label": "idle_commit",
+    "when": {
+      "active_days": [
+        0,
+        2
+      ],
+      "contract": [
+        "reserved",
+        "committed"
+      ],
+      "spend_cents": [
+        50000,
+        500000
+      ]
+    }
+  },
+  {
+    "id": "R27",
+    "label": "volume_step",
+    "when": {
+      "units": [
+        99950,
+        100050
+      ],
+      "product": [
+        "events",
+        "egress",
+        "search"
+      ],
+      "autopay": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R28",
+    "label": "corporate_pool",
+    "when": {
+      "segment": [
+        "corporate"
+      ],
+      "pool": [
+        "east",
+        "west",
+        "central"
+      ],
+      "spend_cents": [
+        250000,
+        1500000
+      ],
+      "rollover": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R29",
+    "label": "transfer_pair",
+    "when": {
+      "product": [
+        "events",
+        "egress"
+      ],
+      "pool": [
+        "west",
+        "south"
+      ],
+      "active_days": [
+        12,
+        25
+      ],
+      "contract": [
+        "reserved",
+        "prepaid"
+      ]
+    }
+  },
+  {
+    "id": "R30",
+    "label": "monthly_roll",
+    "when": {
+      "rollover": [
+        true
+      ],
+      "active_days": [
+        29,
+        31
+      ],
+      "spend_cents": [
+        10000,
+        250000
+      ],
+      "contract": [
+        "committed",
+        "prepaid"
+      ]
+    }
+  },
+  {
+    "id": "R31",
+    "label": "elastic_tier",
+    "when": {
+      "contract": [
+        "flex"
+      ],
+      "product": [
+        "compute",
+        "search"
+      ],
+      "units": [
+        50001,
+        250000
+      ],
+      "segment": [
+        "growth",
+        "corporate"
+      ]
+    }
+  },
+  {
+    "id": "R32",
+    "label": "compute_trial",
+    "when": {
+      "product": [
+        "compute"
+      ],
+      "active_days": [
+        1,
+        7
+      ],
+      "spend_cents": [
+        1,
+        10000
+      ],
+      "autopay": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "R33",
+    "label": "cross_pool",
+    "when": {
+      "pool": [
+        "east",
+        "north",
+        "south"
+      ],
+      "segment": [
+        "corporate",
+        "strategic"
+      ],
+      "units": [
+        150000,
+        1000000
+      ],
+      "autopay": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R34",
+    "label": "retention_credit",
+    "when": {
+      "rollover": [
+        false
+      ],
+      "contract": [
+        "reserved",
+        "committed"
+      ],
+      "active_days": [
+        26,
+        31
+      ],
+      "segment": [
+        "growth",
+        "corporate"
+      ]
+    }
+  },
+  {
+    "id": "R35",
+    "label": "premium_search",
+    "when": {
+      "product": [
+        "search"
+      ],
+      "spend_cents": [
+        150000,
+        2000000
+      ],
+      "segment": [
+        "corporate",
+        "strategic"
+      ],
+      "active_days": [
+        21,
+        31
+      ]
+    }
+  },
+  {
+    "id": "R36",
+    "label": "high_watermark",
+    "when": {
+      "spend_cents": [
+        3999900,
+        4000100
+      ],
+      "contract": [
+        "committed",
+        "prepaid"
+      ],
+      "segment": [
+        "corporate",
+        "strategic"
+      ]
+    }
+  },
+  {
+    "id": "R37",
+    "label": "meter_adjustment",
+    "when": {
+      "units": [
+        1,
+        100
+      ],
+      "product": [
+        "events",
+        "archive",
+        "egress"
+      ],
+      "active_days": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "id": "R38",
+    "label": "growth_renewal",
+    "when": {
+      "segment": [
+        "growth"
+      ],
+      "contract": [
+        "committed",
+        "prepaid"
+      ],
+      "rollover": [
+        true
+      ],
+      "active_days": [
+        15,
+        31
+      ],
+      "autopay": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "R39",
+    "label": "data_bundle",
+    "when": {
+      "product": [
+        "archive",
+        "egress"
+      ],
+      "pool": [
+        "east",
+        "central",
+        "north"
+      ],
+      "units": [
+        25000,
+        200000
+      ],
+      "spend_cents": [
+        10000,
+        500000
+      ]
+    }
+  },
+  {
+    "id": "R40",
+    "label": "annual_trueup",
+    "when": {
+      "contract": [
+        "committed"
+      ],
+      "segment": [
+        "strategic"
+      ],
+      "spend_cents": [
+        2000000,
+        5000000
+      ],
+      "active_days": [
+        30,
+        31
+      ],
+      "rollover": [
+        true
+      ]
+    }
+  }
+]

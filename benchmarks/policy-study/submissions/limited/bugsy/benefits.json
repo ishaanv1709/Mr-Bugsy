@@ -1,0 +1,840 @@
+[
+  {
+    "id": "B01",
+    "label": "guided_setup",
+    "when": {
+      "tier": [
+        "trial",
+        "starter"
+      ],
+      "tenure_days": [
+        0,
+        30
+      ],
+      "seats": [
+        1,
+        10
+      ],
+      "channel": [
+        "direct",
+        "marketplace"
+      ]
+    }
+  },
+  {
+    "id": "B02",
+    "label": "team_chat",
+    "when": {
+      "tier": [
+        "team",
+        "business",
+        "scale"
+      ],
+      "seats": [
+        3,
+        250
+      ],
+      "verified": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B03",
+    "label": "audit_export",
+    "when": {
+      "tier": [
+        "business",
+        "scale"
+      ],
+      "industry": [
+        "software",
+        "finance"
+      ],
+      "verified": [
+        true
+      ],
+      "storage_gb": [
+        20,
+        10000
+      ]
+    }
+  },
+  {
+    "id": "B04",
+    "label": "education_grant",
+    "when": {
+      "industry": [
+        "education"
+      ],
+      "verified": [
+        true
+      ],
+      "seats": [
+        10,
+        500
+      ],
+      "region": [
+        "americas",
+        "emea",
+        "apac"
+      ]
+    }
+  },
+  {
+    "id": "B05",
+    "label": "partner_hours",
+    "when": {
+      "channel": [
+        "partner",
+        "reseller"
+      ],
+      "tier": [
+        "team",
+        "business",
+        "scale"
+      ],
+      "tenure_days": [
+        60,
+        730
+      ],
+      "annual": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B06",
+    "label": "trial_extension",
+    "when": {
+      "tier": [
+        "trial"
+      ],
+      "tenure_days": [
+        12,
+        15
+      ],
+      "seats": [
+        1,
+        25
+      ],
+      "verified": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B07",
+    "label": "storage_boost",
+    "when": {
+      "storage_gb": [
+        80,
+        500
+      ],
+      "tier": [
+        "starter",
+        "team"
+      ],
+      "annual": [
+        true
+      ],
+      "industry": [
+        "retail",
+        "software"
+      ]
+    }
+  },
+  {
+    "id": "B08",
+    "label": "nonprofit_rate",
+    "when": {
+      "industry": [
+        "nonprofit"
+      ],
+      "verified": [
+        true
+      ],
+      "tier": [
+        "starter",
+        "team",
+        "business"
+      ],
+      "seats": [
+        1,
+        200
+      ]
+    }
+  },
+  {
+    "id": "B09",
+    "label": "priority_review",
+    "when": {
+      "region": [
+        "emea",
+        "oceania"
+      ],
+      "tier": [
+        "business",
+        "scale"
+      ],
+      "tenure_days": [
+        90,
+        3650
+      ],
+      "seats": [
+        50,
+        2500
+      ]
+    }
+  },
+  {
+    "id": "B10",
+    "label": "marketplace_credit",
+    "when": {
+      "channel": [
+        "marketplace"
+      ],
+      "annual": [
+        true
+      ],
+      "tenure_days": [
+        0,
+        120
+      ],
+      "storage_gb": [
+        0,
+        250
+      ]
+    }
+  },
+  {
+    "id": "B11",
+    "label": "annual_gift",
+    "when": {
+      "annual": [
+        true
+      ],
+      "tenure_days": [
+        360,
+        370
+      ],
+      "tier": [
+        "starter",
+        "team",
+        "business",
+        "scale"
+      ]
+    }
+  },
+  {
+    "id": "B12",
+    "label": "training_bundle",
+    "when": {
+      "seats": [
+        25,
+        99
+      ],
+      "tier": [
+        "team",
+        "business"
+      ],
+      "channel": [
+        "direct",
+        "partner"
+      ],
+      "verified": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B13",
+    "label": "dedicated_manager",
+    "when": {
+      "tier": [
+        "scale"
+      ],
+      "seats": [
+        500,
+        2500
+      ],
+      "tenure_days": [
+        180,
+        3650
+      ]
+    }
+  },
+  {
+    "id": "B14",
+    "label": "sandbox_access",
+    "when": {
+      "industry": [
+        "software",
+        "finance"
+      ],
+      "tier": [
+        "team",
+        "business",
+        "scale"
+      ],
+      "verified": [
+        true
+      ],
+      "storage_gb": [
+        1,
+        2000
+      ]
+    }
+  },
+  {
+    "id": "B15",
+    "label": "reseller_demo",
+    "when": {
+      "channel": [
+        "reseller"
+      ],
+      "tenure_days": [
+        0,
+        45
+      ],
+      "tier": [
+        "trial",
+        "starter",
+        "team"
+      ],
+      "annual": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "B16",
+    "label": "regional_webinars",
+    "when": {
+      "region": [
+        "apac",
+        "oceania"
+      ],
+      "industry": [
+        "retail",
+        "education",
+        "nonprofit"
+      ],
+      "seats": [
+        2,
+        80
+      ]
+    }
+  },
+  {
+    "id": "B17",
+    "label": "migration_help",
+    "when": {
+      "storage_gb": [
+        500,
+        4000
+      ],
+      "tier": [
+        "business",
+        "scale"
+      ],
+      "channel": [
+        "direct",
+        "reseller"
+      ],
+      "tenure_days": [
+        0,
+        90
+      ]
+    }
+  },
+  {
+    "id": "B18",
+    "label": "small_team_pass",
+    "when": {
+      "seats": [
+        2,
+        5
+      ],
+      "tier": [
+        "starter",
+        "team"
+      ],
+      "annual": [
+        false
+      ],
+      "tenure_days": [
+        7,
+        180
+      ]
+    }
+  },
+  {
+    "id": "B19",
+    "label": "vault_trial",
+    "when": {
+      "storage_gb": [
+        950,
+        999
+      ],
+      "tier": [
+        "team",
+        "business"
+      ],
+      "industry": [
+        "retail",
+        "finance"
+      ],
+      "verified": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B20",
+    "label": "finance_retention",
+    "when": {
+      "industry": [
+        "finance"
+      ],
+      "tier": [
+        "business",
+        "scale"
+      ],
+      "annual": [
+        true
+      ],
+      "tenure_days": [
+        365,
+        3650
+      ]
+    }
+  },
+  {
+    "id": "B21",
+    "label": "archive_preview",
+    "when": {
+      "storage_gb": [
+        2000,
+        8000
+      ],
+      "region": [
+        "americas",
+        "emea"
+      ],
+      "verified": [
+        true
+      ],
+      "tier": [
+        "business",
+        "scale"
+      ]
+    }
+  },
+  {
+    "id": "B22",
+    "label": "founder_support",
+    "when": {
+      "channel": [
+        "direct"
+      ],
+      "tier": [
+        "starter",
+        "team"
+      ],
+      "seats": [
+        1,
+        15
+      ],
+      "tenure_days": [
+        0,
+        60
+      ]
+    }
+  },
+  {
+    "id": "B23",
+    "label": "retail_season",
+    "when": {
+      "industry": [
+        "retail"
+      ],
+      "region": [
+        "americas",
+        "apac",
+        "oceania"
+      ],
+      "seats": [
+        20,
+        300
+      ],
+      "annual": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B24",
+    "label": "renewal_session",
+    "when": {
+      "tenure_days": [
+        710,
+        730
+      ],
+      "annual": [
+        true
+      ],
+      "channel": [
+        "direct",
+        "partner",
+        "reseller"
+      ],
+      "seats": [
+        10,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "B25",
+    "label": "privacy_workshop",
+    "when": {
+      "region": [
+        "emea"
+      ],
+      "industry": [
+        "education",
+        "software",
+        "finance"
+      ],
+      "verified": [
+        true
+      ],
+      "seats": [
+        5,
+        500
+      ]
+    }
+  },
+  {
+    "id": "B26",
+    "label": "beta_workspace",
+    "when": {
+      "tier": [
+        "trial",
+        "team"
+      ],
+      "industry": [
+        "software"
+      ],
+      "channel": [
+        "direct",
+        "marketplace"
+      ],
+      "storage_gb": [
+        0,
+        100
+      ]
+    }
+  },
+  {
+    "id": "B27",
+    "label": "campus_license",
+    "when": {
+      "industry": [
+        "education"
+      ],
+      "seats": [
+        300,
+        2500
+      ],
+      "annual": [
+        true
+      ],
+      "tier": [
+        "business",
+        "scale"
+      ]
+    }
+  },
+  {
+    "id": "B28",
+    "label": "seat_bridge",
+    "when": {
+      "seats": [
+        49,
+        51
+      ],
+      "tier": [
+        "team",
+        "business"
+      ],
+      "tenure_days": [
+        30,
+        500
+      ],
+      "verified": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B29",
+    "label": "legacy_restore",
+    "when": {
+      "tenure_days": [
+        1095,
+        3650
+      ],
+      "storage_gb": [
+        100,
+        5000
+      ],
+      "tier": [
+        "starter",
+        "business",
+        "scale"
+      ]
+    }
+  },
+  {
+    "id": "B30",
+    "label": "agency_dashboard",
+    "when": {
+      "channel": [
+        "partner",
+        "reseller"
+      ],
+      "seats": [
+        10,
+        150
+      ],
+      "verified": [
+        true
+      ],
+      "tier": [
+        "team",
+        "business",
+        "scale"
+      ]
+    }
+  },
+  {
+    "id": "B31",
+    "label": "free_backup",
+    "when": {
+      "storage_gb": [
+        0,
+        50
+      ],
+      "annual": [
+        true
+      ],
+      "tier": [
+        "starter",
+        "team",
+        "business"
+      ],
+      "region": [
+        "americas",
+        "apac"
+      ]
+    }
+  },
+  {
+    "id": "B32",
+    "label": "regional_success",
+    "when": {
+      "region": [
+        "oceania"
+      ],
+      "tier": [
+        "business",
+        "scale"
+      ],
+      "seats": [
+        100,
+        2500
+      ],
+      "channel": [
+        "direct",
+        "partner"
+      ]
+    }
+  },
+  {
+    "id": "B33",
+    "label": "accelerator",
+    "when": {
+      "tenure_days": [
+        30,
+        89
+      ],
+      "industry": [
+        "retail",
+        "software"
+      ],
+      "seats": [
+        6,
+        40
+      ],
+      "channel": [
+        "direct",
+        "marketplace"
+      ]
+    }
+  },
+  {
+    "id": "B34",
+    "label": "guest_pack",
+    "when": {
+      "tier": [
+        "team",
+        "business"
+      ],
+      "seats": [
+        10,
+        49
+      ],
+      "storage_gb": [
+        10,
+        999
+      ],
+      "annual": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "B35",
+    "label": "quota_warning",
+    "when": {
+      "storage_gb": [
+        4990,
+        5000
+      ],
+      "verified": [
+        false
+      ],
+      "tier": [
+        "business",
+        "scale"
+      ]
+    }
+  },
+  {
+    "id": "B36",
+    "label": "community_office",
+    "when": {
+      "industry": [
+        "education",
+        "nonprofit"
+      ],
+      "channel": [
+        "direct",
+        "partner"
+      ],
+      "tenure_days": [
+        0,
+        365
+      ],
+      "tier": [
+        "trial",
+        "starter",
+        "team"
+      ]
+    }
+  },
+  {
+    "id": "B37",
+    "label": "enterprise_lab",
+    "when": {
+      "tier": [
+        "scale"
+      ],
+      "verified": [
+        true
+      ],
+      "storage_gb": [
+        1000,
+        10000
+      ],
+      "seats": [
+        200,
+        2000
+      ],
+      "annual": [
+        true
+      ]
+    }
+  },
+  {
+    "id": "B38",
+    "label": "annual_conversion",
+    "when": {
+      "annual": [
+        false
+      ],
+      "tenure_days": [
+        300,
+        359
+      ],
+      "tier": [
+        "starter",
+        "team",
+        "business"
+      ],
+      "channel": [
+        "direct",
+        "marketplace"
+      ]
+    }
+  },
+  {
+    "id": "B39",
+    "label": "trial_restore",
+    "when": {
+      "tier": [
+        "trial"
+      ],
+      "verified": [
+        true
+      ],
+      "storage_gb": [
+        1,
+        25
+      ],
+      "tenure_days": [
+        16,
+        21
+      ]
+    }
+  },
+  {
+    "id": "B40",
+    "label": "loyalty_pool",
+    "when": {
+      "tenure_days": [
+        1800,
+        3650
+      ],
+      "seats": [
+        25,
+        2500
+      ],
+      "tier": [
+        "team",
+        "business",
+        "scale"
+      ],
+      "region": [
+        "americas",
+        "emea",
+        "oceania"
+      ],
+      "annual": [
+        true
+      ]
+    }
+  }
+]

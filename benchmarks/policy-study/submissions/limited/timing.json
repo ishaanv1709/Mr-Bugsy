@@ -1,0 +1,86 @@
+[
+  {
+    "arm": "plain",
+    "domain": "shipping",
+    "lastWrite": 178,
+    "calls": 224,
+    "rejected": false
+  },
+  {
+    "arm": "plain",
+    "domain": "benefits",
+    "lastWrite": 179,
+    "calls": 225,
+    "rejected": false
+  },
+  {
+    "arm": "plain",
+    "domain": "rebates",
+    "lastWrite": 181,
+    "calls": 232,
+    "rejected": false
+  },
+  {
+    "arm": "fast",
+    "domain": "shipping",
+    "lastWrite": 102,
+    "calls": 179,
+    "rejected": false
+  },
+  {
+    "arm": "fast",
+    "domain": "benefits",
+    "lastWrite": 102,
+    "calls": 211,
+    "rejected": false
+  },
+  {
+    "arm": "fast",
+    "domain": "rebates",
+    "lastWrite": 102,
+    "calls": 167,
+    "rejected": false
+  },
+  {
+    "arm": "bugsy",
+    "domain": "shipping",
+    "lastWrite": 38,
+    "calls": 278,
+    "rejected": false
+  },
+  {
+    "arm": "bugsy",
+    "domain": "benefits",
+    "lastWrite": 38,
+    "calls": 259,
+    "rejected": false
+  },
+  {
+    "arm": "bugsy",
+    "domain": "rebates",
+    "lastWrite": 38,
+    "calls": 367,
+    "rejected": false
+  },
+  {
+    "arm": "vitest",
+    "domain": "shipping",
+    "lastWrite": 81,
+    "calls": 206,
+    "rejected": false
+  },
+  {
+    "arm": "vitest",
+    "domain": "benefits",
+    "lastWrite": 92,
+    "calls": 232,
+    "rejected": false
+  },
+  {
+    "arm": "vitest",
+    "domain": "rebates",
+    "lastWrite": 82,
+    "calls": 190,
+    "rejected": false
+  }
+]
