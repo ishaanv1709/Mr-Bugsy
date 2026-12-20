@@ -17,7 +17,13 @@ async function formulas(demo){
  console.log(JSON.stringify(report,null,2))
  return report
 }
-if(mode==='labels'){
+if(mode==='verify-formulas'){
+ const {verifyFiles}=await import('../src/formula-verify.js')
+ const result=verifyFiles(process.argv.slice(3))
+ console.log(JSON.stringify(result,null,2))
+ if(!result.passed)process.exitCode=1
+}
+else if(mode==='labels'){
  const {labelsLocal}=await import('../src/formula-labels.js')
  console.log(JSON.stringify(labelsLocal(process.argv.slice(3)),null,2))
 }

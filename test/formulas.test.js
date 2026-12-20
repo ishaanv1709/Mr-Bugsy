@@ -51,3 +51,42 @@ test('a validation miss is visible and cannot change the selected proposal',()=>
  assert.equal(r.summary.validation.regressed,1)
  assert.equal(r.candidates[0].formula,repairFormula(row).candidate)
 })
+
+import {maskCatalog,restoreCatalog} from '../src/formula-labels.js'
+test('labels round-trip without losing row identity, method names, constants or examples',()=>{
+ const original=read('catalog')
+ const {masked,mapping}=maskCatalog(original,()=>0)
+ assert.deepEqual(restoreCatalog(original,mapping,masked),original)
+ assert.ok(masked.some(r=>r.formula.includes('Math.ceil')))
+ assert.ok(!JSON.stringify(masked).includes('members'))
+ const index=masked.findIndex(r=>r.formula.includes('Math.min'))
+ masked[index].formula=masked[index].formula.replace('Math.min','Math.max')
+ const restored=restoreCatalog(original,mapping,masked)
+ assert.equal(restored[0].formula,original[0].formula.replace('Math.min','Math.max'))
+ masked[0].examples[0].expected++
+ assert.throws(()=>restoreCatalog(original,mapping,masked),/Changed examples/)
+})
+test('labels do not change Math method names when a field shares a name',()=>{
+ const rows=[{...row,formula:'Math.ceil(ceil / 10)',examples:examples.map(e=>({input:{ceil:e.input.x},expected:e.expected}))}]
+ const {masked,mapping}=maskCatalog(rows)
+ assert.equal(masked[0].formula,'Math.ceil(v0 / 10)')
+ assert.deepEqual(restoreCatalog(rows,mapping,masked),rows)
+})
+
+import {verifyFormulas} from '../src/formula-verify.js'
+test('independent verification checks the exact candidate and catches recycled examples',()=>{
+ const catalog=read('catalog'), validation=read('validation')
+ const {candidates}=formulaCatalog(catalog)
+ const result=verifyFormulas(catalog,candidates,validation)
+ assert.equal(result.passed,true)
+ assert.equal(result.totals.validation,44)
+ assert.equal(verifyFormulas(catalog,catalog,validation).passed,false)
+ assert.equal(verifyFormulas(catalog,candidates,catalog).totals.overlap,44)
+ const tamper=structuredClone(candidates)
+ tamper[0].examples.pop()
+ assert.throws(()=>verifyFormulas(catalog,tamper,validation),/metadata/)
+ for(const c of candidates)c.formula='-1'
+ const failed=verifyFormulas(catalog,candidates,validation)
+ assert.equal(failed.passed,false)
+ assert.equal(failed.totals.regressions,9)
+})

@@ -15,6 +15,16 @@ The CLI creates a separate review directory with the candidate catalog, proposed
 
 Use only numeric fields with consistent keys. Supported operations include arithmetic, comparisons, conditionals, min, max, floor, ceil, round and abs. Numeric equality follows JavaScript. The MCP accepts up to five formulas with 3–60 examples each. The CLI accepts up to 100 per file, 500 examples per row and 4 MiB per file. Synthetic data only.
 
+For CI or final review, run `mr-bugsy-repair verify-formulas catalog.json candidate.json validation.json`. This evaluates exactly the submitted formulas. It makes no changes and runs no repair search. It returns nonzero on mismatches, altered metadata, missing IDs, duplicate validation inputs within a calculation or overlap with training. A passing result covers these inputs only. A separate reviewer should supply validation examples before seeing the proposal.
+
+## Work with column aliases
+
+1. Run `mr-bugsy-repair labels catalog.json` in a local folder. It creates a separate folder with masked.json and mapping.json. Keep the mapping local.
+2. Review the masked data, then use `mr-bugsy-repair formulas path/to/masked.json` or pass the labeled examples to your agent. Save proposed changes in the same masked order.
+3. Run `mr-bugsy-repair labels catalog.json path/to/mapping.json path/to/candidate.json`. The result is a separate restored.json with the original IDs, field names and order. The command rejects changed IDs or examples. Review the formulas and verify their behavior before adopting changes.
+
+This replaces names and shuffles rows and columns. It keeps all numeric records, constants and business logic visible. It does not anonymize customer data. Use only approved synthetic data. The CLI accepts up to 100 rows in the format above, using plain decimal literals and ASCII identifiers. Aliases are randomized each time, so keep the matching mapping file.
+
 ## Estimate rates without an old billing service
 
 Run `mr-bugsy-repair invoices demo` or `mr-bugsy-repair invoices rates.json history.json holdout.json`. The optional third file contains independent examples and is first read after fitting. The command creates a new folder with candidate.json and report.json. Compare estimates and examine historical discrepancies, pending rows and holdout regressions. Never apply estimates directly to live billing.
