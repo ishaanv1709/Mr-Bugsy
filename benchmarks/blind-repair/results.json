@@ -1,0 +1,1040 @@
+{
+  "result": {
+    "unaided": {
+      "correct": 144,
+      "scenarios": 144,
+      "detected": 36,
+      "protected": 36,
+      "mutants": 36,
+      "falseAlarms": 0
+    },
+    "assisted": {
+      "correct": 144,
+      "scenarios": 144,
+      "detected": 36,
+      "protected": 36,
+      "mutants": 36,
+      "falseAlarms": 0
+    },
+    "correctness": {
+      "delta": 0,
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "wins": 0
+    },
+    "protection": {
+      "delta": 0,
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "wins": 0
+    },
+    "endToEnd": {
+      "delta": 0,
+      "pairs": [
+        0,
+        0,
+        0
+      ],
+      "wins": 0
+    },
+    "substantial": false
+  },
+  "entries": [
+    {
+      "id": "b1",
+      "hashes": {
+        "ledger": "d008fe00c6c375f290d77286aab84188ce576d78f15b3adb0a9496e2a12d4458",
+        "scheduling": "b047f28b66c016c4a38f6531167802ce258ebde0f6a99b490fbb0b5b68c4987b",
+        "inventory": "78ddeabd9e135ba7ecdf3067df4d1f759417178ca98ad75c8095297cfb2d9e8f",
+        "usage": "348db5002e7f3dd2eddf3be392a73ddd6a2087ac92dd79c1413f6bc3f50e6a1f",
+        "regression": "7349d0e4b4c4375ad2868bfbe695cbe98c0a1fcea0480fb8d2882423b688727a"
+      },
+      "own": "pass",
+      "reference": "pass",
+      "counts": {
+        "correct": 48,
+        "detected": 12,
+        "protected": 12
+      },
+      "tests": {
+        "passed": 48,
+        "total": 48,
+        "scenarios": {
+          "ledger": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "scheduling": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "inventory": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "usage": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "observations": [
+        {
+          "id": "01",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "02",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "03",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "04",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "05",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "06",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "07",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "08",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "09",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "10",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "11",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "12",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "hashes": {
+        "ledger": "66ef34dba522baaf9971fa6244edeea7d9eb939e7fc97b0f9a30766f0646cb97",
+        "scheduling": "f9348198f92ed96e297b516fedff91a4dca61290f4696eaeef22b052a575a69b",
+        "inventory": "ce2c99e219ae7f74156c90749d9f146d3d8fa2ba55188cd7d4d21030b94fca2c",
+        "usage": "3ea2be7340a36048a10737a2a3240ec0ffb6bc43b56e9842cd79beaea17acee7",
+        "regression": "584d18c310c1e6ab0e0f09131c018c0588a41495ce47c4a78609f15aba5ae590"
+      },
+      "own": "pass",
+      "reference": "pass",
+      "counts": {
+        "correct": 48,
+        "detected": 12,
+        "protected": 12
+      },
+      "tests": {
+        "passed": 48,
+        "total": 48,
+        "scenarios": {
+          "ledger": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "scheduling": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "inventory": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "usage": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "observations": [
+        {
+          "id": "01",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "02",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "03",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "04",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "05",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "06",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "07",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "08",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "09",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "10",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "11",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "12",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "hashes": {
+        "ledger": "2c5a663a302ab764da3eba288a59a3f0a039c8beab133adf936cc94ee59a22fc",
+        "scheduling": "913a3a8f3329dc686f2d5352b3ec0b6c56b450347f05e2af5d5de487e7842b5e",
+        "inventory": "6ac931ca2c045ece78dcfca6cd5d013ad32d72f10a86cab7edd4ec165acd7e07",
+        "usage": "b682bf622695a6e2a696dd28b4feded096c5822de1e9ceb5b5d75a611468b4d3",
+        "regression": "9bf2eb208ab9ec10d53bdad426741d76c76f022965d0983a3dfc844b23914043"
+      },
+      "own": "pass",
+      "reference": "pass",
+      "counts": {
+        "correct": 48,
+        "detected": 12,
+        "protected": 12
+      },
+      "tests": {
+        "passed": 48,
+        "total": 48,
+        "scenarios": {
+          "ledger": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "scheduling": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "inventory": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "usage": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "observations": [
+        {
+          "id": "01",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "02",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "03",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "04",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "05",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "06",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "07",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "08",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "09",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "10",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "11",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "12",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "hashes": {
+        "ledger": "3bd7364102ec4618426aed0ceddf72c14790dcaf64d2ae80e3ec7f155b9e838e",
+        "scheduling": "fa496e493bad27266bca3e1805addfd33e4e8263c9deb051a33e0e6111eeb16f",
+        "inventory": "d71ab88690df83ba5051024d4fc0b4582d4747aee034ecde6b4b30fd44130b9d",
+        "usage": "512776de6d913d829ac31bde53e4261bc87f13d10abc3c7d3dfd4340dcac1f42",
+        "regression": "c0b1788d77383a496a84f666ae42f903ab426d3b5efe9a3124117911e2d4c9cb"
+      },
+      "own": "pass",
+      "reference": "pass",
+      "counts": {
+        "correct": 48,
+        "detected": 12,
+        "protected": 12
+      },
+      "tests": {
+        "passed": 48,
+        "total": 48,
+        "scenarios": {
+          "ledger": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "scheduling": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "inventory": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "usage": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "observations": [
+        {
+          "id": "01",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "02",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "03",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "04",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "05",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "06",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "07",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "08",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "09",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "10",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "11",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "12",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "hashes": {
+        "ledger": "5d23ad6417843b4191f8171dfa04839477d13fa58a75bdd0d0efb75b10abc9fd",
+        "scheduling": "eb73d30b9b5c2da6d669bac91af523a2aed9625935f228c8c915e0665a250a81",
+        "inventory": "778236fc3c8affe9d102a78c63f2f193e6a1687697e58236479e63ac6b37b9c3",
+        "usage": "fc0ef6a401af651c35c059e403a5482c9e93935c380ea49648c8ff3bdfe38e8f",
+        "regression": "0242a238151aa8d7d4e61e87ed18bcc3959a228976a2b601b6d15c024e006231"
+      },
+      "own": "pass",
+      "reference": "pass",
+      "counts": {
+        "correct": 48,
+        "detected": 12,
+        "protected": 12
+      },
+      "tests": {
+        "passed": 48,
+        "total": 48,
+        "scenarios": {
+          "ledger": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "scheduling": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "inventory": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "usage": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "observations": [
+        {
+          "id": "01",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "02",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "03",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "04",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "05",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "06",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "07",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "08",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "09",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "10",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "11",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "12",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "hashes": {
+        "ledger": "946c141375e8870fe13872317539d0c642559340a19228c792a685f3db7d17aa",
+        "scheduling": "b14b72e36f5a5d00d65b9a37708032517e719b7a4c7556f44b6eede3e115f926",
+        "inventory": "4ca100120565f681b65227bb78c282c7565a12700ec5241a50d09561c640d070",
+        "usage": "2915b9ea1a3e29a830f1c428f223e61c3c327ca20efeb08e8ddd0216fdf82e4f",
+        "regression": "060d37f8f50fa349b08f6d8bab8334e961cc4b737d33a5d6d38bb2fcf446e8b9"
+      },
+      "own": "pass",
+      "reference": "pass",
+      "counts": {
+        "correct": 48,
+        "detected": 12,
+        "protected": 12
+      },
+      "tests": {
+        "passed": 48,
+        "total": 48,
+        "scenarios": {
+          "ledger": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "scheduling": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "inventory": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "usage": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "observations": [
+        {
+          "id": "01",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "02",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "03",
+          "task": "ledger",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "04",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "05",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "06",
+          "task": "scheduling",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "07",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "08",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "09",
+          "task": "inventory",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "10",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "11",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        },
+        {
+          "id": "12",
+          "task": "usage",
+          "outcome": "assertion",
+          "detected": true,
+          "protectedTask": true
+        }
+      ]
+    }
+  ]
+}
