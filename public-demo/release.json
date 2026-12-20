@@ -1,6 +1,6 @@
 {
   "version": "0.10.0",
-  "sha256": "64d20d90cd0a872acf6aad1701922afc3713553c40a689d12b09f71889716344",
+  "sha256": "49e27021062234e26c5b0d92c3632b109a8585c0d90684719acb06c7879e0df1",
   "package": "/saas-audit-mcp-0.10.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
@@ -35,5 +35,17 @@
       "tunedDetected": 13
     }
   },
-  "limitations": "AI-labeled fixtures. No measured founder outcomes."
+  "limitations": "AI-labeled fixtures. No measured founder outcomes.",
+  "repairStudy": {
+    "synthetic": true,
+    "correctPerArm": 144,
+    "scenarioRunsPerArm": 144,
+    "distinctChanges": 40,
+    "suites": 3,
+    "unaided": 91,
+    "withGuard": 114,
+    "total": 120,
+    "neutralAlerts": 0,
+    "neutralRuns": 24
+  }
 }
