@@ -6,6 +6,7 @@
   "bin": {
     "saas-audit-mcp": "./mcp.js",
     "saas-audit-doctor": "./bin/doctor.mjs",
+    "mr-bugsy-repair": "./bin/repair.mjs",
     "mr-bugsy-proof": "./bin/proof.mjs"
   },
   "files": [

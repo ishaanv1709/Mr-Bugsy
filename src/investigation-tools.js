@@ -1,3 +1,4 @@
+import {compileSuite,repairPlan} from './repair-kit.js';
 import {assess,history,forget,record,fingerprint} from './releases.js';
 import {proveFixture} from './local-proof.js';
 import * as z from 'zod/v4';
@@ -11,6 +12,14 @@ const evidence=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/).optional(),
 export function registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review}){
  const tool=(name,description,inputSchema,fn)=>server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true}},async args=>result(await fn(args)));
  const inspect=async args=>investigate({...args,...await loadInput(args)});
+ tool('prepare_repair','Turn a business brief into trace suggestions. Optionally compile reviewed event traces to standalone Node assertions without executing project code.',
+  z.object({brief:z.string().min(1).max(50000),traces:z.array(z.object({
+   module:z.string().max(100),name:z.string().max(150).optional(),input:z.record(z.string(),z.unknown()),expect:z.unknown().optional(),
+   checkpoints:z.array(z.tuple([z.number().int(),z.unknown()])).max(50).optional(),
+   relations:z.array(z.enum(['timeOrder','firstWins','orderedLog','prefixLog','deterministic','atomicRejection'])).max(6).optional(),
+   idIndex:z.number().int().nonnegative().optional(),timeIndex:z.number().int().nonnegative().optional(),logKey:z.string().max(100).optional(),rejections:z.array(z.string()).optional()
+  }).strict()).min(1).max(200).optional()}).strict(),
+  async ({brief,traces})=>({...repairPlan(brief),...(traces?compileSuite(traces):{})}));
  tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits,graph}=await inspect(args);return {map,limits,graph}});
  tool('map_agent_authority','Trace tool registrations, permission and approval hints, retrieval and model output.',reviewSchema,async args=>(await inspect(args)).agents);
  tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>({rules:(await inspect(args)).invariants}));

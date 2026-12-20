@@ -10,7 +10,7 @@ test('official MCP client connects, validates inputs, and receives structured re
   try{
     await client.connect(transport);
     const {tools}=await client.listTools();
-    assert.deepEqual(tools.map(tool=>tool.name),['review_saas_product','probe_staging_resilience','check_tenant_isolation','run_staging_journey','inspect_public_experience','explore_public_interactions','inspect_public_security','audit_public_launch','review_dependency_risk','check_access_matrix','compare_audit_reports','review_security','review_fde','review_product_engineering','map_customer_data','map_agent_authority','review_business_rules','generate_regression_tests','simulate_recovery','decide_release','review_audience_journey','prove_fixture_improvement','record_release','forget_release_history','release_history']);
+    assert.deepEqual(tools.map(tool=>tool.name),['review_saas_product','probe_staging_resilience','check_tenant_isolation','run_staging_journey','inspect_public_experience','explore_public_interactions','inspect_public_security','audit_public_launch','review_dependency_risk','check_access_matrix','compare_audit_reports','review_security','review_fde','review_product_engineering','prepare_repair','map_customer_data','map_agent_authority','review_business_rules','generate_regression_tests','simulate_recovery','decide_release','review_audience_journey','prove_fixture_improvement','record_release','forget_release_history','release_history']);
     const {prompts}=await client.listPrompts();
     assert.ok(prompts.some(prompt=>prompt.name==='launch_audit'));
     const prompt=await client.getPrompt({name:'launch_audit',arguments:{source:'examples/demo-app',source_type:'folder',description:'Invoices for freelancers and agencies'}});
