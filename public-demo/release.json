@@ -1,11 +1,11 @@
 {
-  "version": "0.10.1",
-  "sha256": "cca56e4e684260db5de730086014a3ad0387e78200e203e7a03d670fc926dd62",
-  "package": "/saas-audit-mcp-0.10.1.tgz",
+  "version": "0.11.0",
+  "sha256": "91a132e81f5705cb57e84fed74c739914b0356c11293cdc2a4878c0b2b83cf05",
+  "package": "/saas-audit-mcp-0.11.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows x64, Node 24, Chromium-family browser",
-    "passed": 57,
+    "passed": 67,
     "skipped": 0
   },
   "synthetic": {
@@ -47,5 +47,180 @@
     "total": 120,
     "neutralAlerts": 0,
     "neutralRuns": 24
+  },
+  "firstSubmission": {
+    "synthetic": true,
+    "protocol": "https://github.com/ishaanv1709/Mr-Bugsy/blob/main/REPAIR-TRIALS.md",
+    "migration": {
+      "starter": {
+        "ledger": 17,
+        "subscriptions": 16,
+        "warehouse": 16,
+        "passed": 49,
+        "total": 216,
+        "full": 0,
+        "gained": 0,
+        "regressed": 0
+      },
+      "plain": {
+        "ledger": 72,
+        "subscriptions": 58,
+        "warehouse": 72,
+        "passed": 202,
+        "total": 216,
+        "full": 2,
+        "gained": 153,
+        "regressed": 0
+      },
+      "fast": {
+        "ledger": 72,
+        "subscriptions": 72,
+        "warehouse": 72,
+        "passed": 216,
+        "total": 216,
+        "full": 3,
+        "gained": 167,
+        "regressed": 0
+      },
+      "vitest": {
+        "ledger": 72,
+        "subscriptions": 72,
+        "warehouse": 72,
+        "passed": 216,
+        "total": 216,
+        "full": 3,
+        "gained": 167,
+        "regressed": 0
+      },
+      "bugsy": {
+        "ledger": 72,
+        "subscriptions": 72,
+        "warehouse": 72,
+        "passed": 216,
+        "total": 216,
+        "full": 3,
+        "gained": 167,
+        "regressed": 0
+      }
+    },
+    "policy": {
+      "starter": {
+        "passed": 2272,
+        "total": 7009,
+        "gained": 0,
+        "regressed": 0,
+        "shipping": 707,
+        "benefits": 555,
+        "rebates": 1010
+      },
+      "policy": {
+        "plain": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        },
+        "fast": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        },
+        "vitest": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        },
+        "bugsy": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        }
+      },
+      "limited": {
+        "plain": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        },
+        "fast": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        },
+        "vitest": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        },
+        "bugsy": {
+          "passed": 7009,
+          "total": 7009,
+          "gained": 4737,
+          "regressed": 0,
+          "shipping": 2358,
+          "benefits": 2398,
+          "rebates": 2253
+        }
+      }
+    },
+    "invoices": {
+      "starter": {
+        "total": 1112,
+        "exact": 181,
+        "gained": 0,
+        "regressed": 0
+      },
+      "plain": {
+        "total": 1112,
+        "exact": 1112,
+        "gained": 931,
+        "regressed": 0
+      },
+      "fast": {
+        "total": 1112,
+        "exact": 1112,
+        "gained": 931,
+        "regressed": 0
+      },
+      "vitest": {
+        "total": 1112,
+        "exact": 1112,
+        "gained": 931,
+        "regressed": 0
+      },
+      "bugsy": {
+        "total": 1112,
+        "exact": 1112,
+        "gained": 931,
+        "regressed": 0
+      }
+    }
   }
 }
