@@ -2,7 +2,7 @@
 
 ## 0.13.1
 
-Add 60 launch controls, evidence links, suggested fixes and synthetic outcome comparisons to review_security. Keep caller reports separate from related signals and mismatches.
+Add 60 launch controls, evidence links, suggested fixes and synthetic outcome comparisons to review_security. Include sampled source paths and the GitHub revision. Separate caller-reported retests from changes applied. Generate missing response-header defaults in a new review file.
 
 ## 0.13.0
 

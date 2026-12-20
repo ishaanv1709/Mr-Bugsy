@@ -30,3 +30,31 @@ test('a mismatch outranks a reported pass and passing samples cannot certify a c
  assert.deepEqual(item.mismatches,[2])
  assert.equal(launchControls([],{},examples.slice(0,1)).items.find(x=>x.id===item.id).status,'needs evidence')
 })
+
+import {controls} from '../src/security/launch-controls.js'
+import {metrics,headerCandidate} from '../src/security/control-report.js'
+for(const [id] of controls)test('report failure, retest and regression for '+id,()=>{
+ const baseline={id,trial:'local',samples:3,failures:1}
+ const result=launchControls([],{},[],[baseline,{...baseline,trial:'fixed',remaining:0},{...baseline,trial:'regressed',failures:0,remaining:2}])
+ const item=result.items.find(i=>i.id===id)
+ assert.ok(metrics[id])
+ assert.equal(item.measurement.metric,metrics[id])
+ assert.deepEqual(item.mismatches,[1,3])
+ assert.equal(item.corrected,1)
+ assert.equal(item.cases[2].outcome,'regressed')
+ assert.equal(item.cases[1].after,0)
+ assert.equal(item.cases[0].samples,3)
+ assert.deepEqual(result.reviewFirst,[id])
+ assert.equal(result.summary.withoutExamples,59)
+})
+test('header proposals are additive, idempotent and preserve existing custom headers',()=>{
+ const existing={'referrer-policy':'no-referrer'}
+ const result=headerCandidate(existing)
+ assert.deepEqual(result.manual,['Referrer-Policy'])
+ assert.equal(result.candidate['referrer-policy'],'no-referrer')
+ assert.equal(result.changed.length,2)
+ assert.equal(result.applied,false)
+ assert.ok(result.previewMatches)
+ assert.equal(headerCandidate(result.candidate).changed.length,0)
+ assert.deepEqual(Object.keys(existing),['referrer-policy'])
+})

@@ -43,8 +43,13 @@ test('official MCP client connects, validates inputs, and receives structured re
     assert.equal(review.structuredContent.launchPlan.boundaries[0].resource,'invoice');
     assert.equal(review.structuredContent.launchPlan.activation[1].steps.length,3);
     assert.equal(review.structuredContent.coverage.files.analyzed,2);
-    const security=await client.callTool({name:'review_security',arguments:{control_examples:[{id:'payment-confirmation',expected:1,actual:2}],control_checks:{'reset-lifecycle':'failed','record-ownership':'passed'},source_type:'folder',source:resolve('examples/demo-app'),description:'AI invoicing SaaS'}});
+    const security=await client.callTool({name:'review_security',arguments:{measurements:[{id:'coupon-budget',trial:'cart',samples:3,failures:1,remaining:0}],header_policy:{},control_examples:[{id:'payment-confirmation',expected:1,actual:2}],control_checks:{'reset-lifecycle':'failed','record-ownership':'passed'},source_type:'folder',source:resolve('examples/demo-app'),description:'AI invoicing SaaS'}});
+    assert.ok(security.structuredContent.sourceInventory.paths.length>0)
+    assert.equal(security.structuredContent.sourceInventory.paths.length,security.structuredContent.sourceInventory.coverage.analyzed)
     const plan=security.structuredContent.launchControls
+    assert.equal(plan.summary.correctedCases,1)
+    assert.equal(plan.headerProposal.changed.length,3)
+    assert.equal(plan.headerProposal.applied,false)
     assert.deepEqual(plan.items.find(x=>x.id==='payment-confirmation').mismatches,[1])
     assert.ok(plan.reviewFirst.includes('reset-lifecycle'))
     assert.ok(plan.reviewFirst.includes('record-ownership'))

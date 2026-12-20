@@ -1,0 +1,1245 @@
+{
+  "scope": "Sampled demo-app files. Three illustrative caller measurements, not executed app tests. Empty supplied header policy. No edits.",
+  "sourceInventory": {
+    "type": "folder",
+    "paths": [
+      "src/api/invoice.js",
+      "src/app/page.tsx"
+    ],
+    "coverage": {
+      "analyzed": 2,
+      "excludedEntries": 0,
+      "failedEntries": 0,
+      "truncated": false
+    },
+    "note": "Sampled files only. Exclusions include environment files, dependencies and generated output. Limit 250 files, 100000 bytes each."
+  },
+  "launchControls": {
+    "items": [
+      {
+        "id": "password-storage",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "legacy hashes remaining after migration login",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Use a maintained password library with Argon2id and per-password salts. Migrate legacy hashes at sign-in.",
+        "verify": "A synthetic account upgrades once and subsequent login works.",
+        "change": "No change applied."
+      },
+      {
+        "id": "login-limits",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "attempts accepted during configured cooldown",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Bound login attempts by account and source. Add backoff and a recovery path.",
+        "verify": "A fake clock and a stub limiter exercise cooldown, recovery and unrelated accounts.",
+        "change": "No change applied."
+      },
+      {
+        "id": "signing-key",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "retired keys accepted after cutoff",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Load signing keys from managed secrets. Rotate exposed keys and review token invalidation.",
+        "verify": "Startup fails safely without a configured key. Rotation tests cover retired keys.",
+        "change": "No change applied."
+      },
+      {
+        "id": "token-lifetime",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "expired sessions accepted",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Require expiry, issuer, audience and a fixed signature policy through the identity library.",
+        "verify": "Clock-based tests accept current tokens and reject expired or incomplete claims.",
+        "change": "No change applied."
+      },
+      {
+        "id": "record-ownership",
+        "status": "review related evidence",
+        "reported": "unknown",
+        "signals": [
+          "unscoped-record-read"
+        ],
+        "evidence": [
+          {
+            "signal": "unscoped-record-read",
+            "confidence": "hypothesis",
+            "location": "src/api/invoice.js:4"
+          }
+        ],
+        "examples": 1,
+        "mismatches": [],
+        "corrected": 1,
+        "cases": [
+          {
+            "number": 1,
+            "trial": "team-export",
+            "samples": 8,
+            "expected": 0,
+            "actual": 2,
+            "after": 0,
+            "outcome": "corrected in supplied retest"
+          }
+        ],
+        "measurement": {
+          "metric": "foreign records returned or modified",
+          "expectedFailures": 0,
+          "provided": 1
+        },
+        "fix": "Scope each read and write to the authenticated tenant and role, including exports and jobs.",
+        "verify": "Two synthetic tenants see only their own fixtures. Denials leave data unchanged.",
+        "change": "Caller supplied a matching retest. No source edit verified."
+      },
+      {
+        "id": "input-schema",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "invalid requests reaching business logic",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Parse request data against explicit types, bounds and writable fields before business logic.",
+        "verify": "Invalid input never reaches the mock repository. A valid request succeeds.",
+        "change": "No change applied."
+      },
+      {
+        "id": "query-binding",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "values interpolated into SQL text",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Bind values through the database driver. Map sort keys to an allowlist.",
+        "verify": "A driver spy shows separate parameters and a stable query shape.",
+        "change": "No change applied."
+      },
+      {
+        "id": "body-budget",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "oversized requests reaching the handler",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Bound request and upload sizes at both gateway and parser. Include decompressed limits.",
+        "verify": "A stub parser accepts the configured boundary and declines the next size.",
+        "change": "No change applied."
+      },
+      {
+        "id": "origin-policy",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unapproved origins granted access",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Restrict browser origins to reviewed exact values and enable credentials only where necessary.",
+        "verify": "Local response tests cover approved, unlisted and absent origins.",
+        "change": "No change applied."
+      },
+      {
+        "id": "response-fields",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unexpected response fields",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Serialize only explicitly public fields for each role. Keep internal records separate.",
+        "verify": "Snapshot the exact response keys for each synthetic role, including errors.",
+        "change": "No change applied."
+      },
+      {
+        "id": "database-secret",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "credential markers in build output",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Inject database credentials at runtime. Rotate exposed values and review access history.",
+        "verify": "A dummy credential stays out of built assets, logs and committed examples.",
+        "change": "No change applied."
+      },
+      {
+        "id": "database-role",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unapproved runtime privileges",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Use separate runtime and migration identities with narrow grants.",
+        "verify": "A reviewed privilege snapshot allows required operations and excludes schema administration.",
+        "change": "No change applied."
+      },
+      {
+        "id": "data-protection",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unprotected stores or backup copies",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Inventory sensitive fields, require verified transport and protect stored data and backups with managed keys.",
+        "verify": "Check storage settings and a synthetic restore with authorized key access.",
+        "change": "No change applied."
+      },
+      {
+        "id": "session-renewal",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "pre-login session identifiers retained",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Regenerate the session identifier at login and privilege changes. Discard the previous session.",
+        "verify": "A mock session store shows a new identifier and invalidated prior state.",
+        "change": "No change applied."
+      },
+      {
+        "id": "refresh-lifecycle",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "revoked grants accepted",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Use provider-supported refresh rotation and revocation on sign-out or compromise.",
+        "verify": "A mock provider retires the prior grant and invalidates revoked sessions.",
+        "change": "No change applied."
+      },
+      {
+        "id": "production-debug",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "production debug surfaces enabled",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Disable diagnostic routes and debug output in production configuration.",
+        "verify": "Production-mode startup tests assert debug is disabled.",
+        "change": "No change applied."
+      },
+      {
+        "id": "error-boundary",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "internal details in public errors",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Return stable error codes with a correlation ID. Keep sanitized diagnostics internal.",
+        "verify": "A simulated service exception yields no stack, query text or credentials in the response.",
+        "change": "No change applied."
+      },
+      {
+        "id": "browser-headers",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "responses missing required header policy",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Review CSP against actual resources. Stage in report-only mode and enable HSTS only after HTTPS readiness.",
+        "verify": "Inspect representative HTML and error responses in a local production build.",
+        "change": "No change applied."
+      },
+      {
+        "id": "dependency-health",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unresolved advisories above team threshold",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Inventory locked direct and transitive versions. Review advisories and test supported upgrades.",
+        "verify": "Record the advisory snapshot date and rerun compatibility tests after each update.",
+        "change": "No change applied."
+      },
+      {
+        "id": "audit-trail",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "sensitive actions missing a sanitized event",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Record actor, tenant, action, outcome and request ID for sensitive changes. Restrict access and retention.",
+        "verify": "Success and denial emit a sanitized event with no credentials or private payload.",
+        "change": "No change applied."
+      },
+      {
+        "id": "client-secrets",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "server-only markers in client assets",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Keep privileged calls on the server. Replace exposed credentials and rebuild distributed assets.",
+        "verify": "A fake server-only marker is absent from the browser build and source maps.",
+        "change": "No change applied."
+      },
+      {
+        "id": "retired-builds",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "active versions lacking an owner",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Inventory duplicate implementations, deployed versions, previews and old integrations. Trace which version serves traffic. Retire unused deployments and credentials after owner review.",
+        "verify": "Match every active release to an owner, support window and rollback decision.",
+        "change": "No change applied."
+      },
+      {
+        "id": "untrusted-templates",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unapproved actions from imported content",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Treat imported templates and package instructions as untrusted data. Review scripts and require approval for privileged actions.",
+        "verify": "A synthetic instruction in a template cannot authorize a tool action.",
+        "change": "No change applied."
+      },
+      {
+        "id": "age-and-consent",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "flows inconsistent with approved age policy",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Map audience, region and age-related duties with counsel. Minimize age data and provide required guardian flows.",
+        "verify": "Synthetic age bands follow the reviewed policy including unknown age and withdrawal.",
+        "change": "No change applied."
+      },
+      {
+        "id": "font-privacy",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unapproved font origins contacted",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Inventory third-party font requests. Self-host licensed assets or use system fonts where appropriate.",
+        "verify": "A clean browser trace matches the approved font origin list.",
+        "change": "No change applied."
+      },
+      {
+        "id": "replay-privacy",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "recordings outside the approved policy",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Keep replay off until policy permits it. Mask private fields, exclude sensitive screens and honor withdrawal.",
+        "verify": "A mocked recorder stays off before approval and after withdrawal. Synthetic private text never appears.",
+        "change": "No change applied."
+      },
+      {
+        "id": "marketing-opt-out",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "messages sent after marketing suppression",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Separate promotional and service email. Provide a working opt-out and enforce suppression across queues.",
+        "verify": "A synthetic opt-out suppresses scheduled marketing while required service messages follow their own policy.",
+        "change": "No change applied."
+      },
+      {
+        "id": "admin-access",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "privileged actions by non-admins",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Enforce privileged roles on the server for every admin operation. Default new accounts to the least privileged role.",
+        "verify": "Anonymous and ordinary synthetic accounts receive no admin data. Approved administrators succeed.",
+        "change": "No change applied."
+      },
+      {
+        "id": "price-integrity",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "orders differing from authoritative totals",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Recalculate prices, discounts and currency from the trusted catalog before charging.",
+        "verify": "Changing a local display total leaves the server fixture total unchanged.",
+        "change": "No change applied."
+      },
+      {
+        "id": "order-idempotency",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "duplicate order effects",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Assign a unique operation key and commit the order and its effects transactionally.",
+        "verify": "Concurrent duplicate fixture events produce one order and one fulfillment.",
+        "change": "No change applied."
+      },
+      {
+        "id": "payment-confirmation",
+        "status": "fixture mismatch",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 1,
+        "mismatches": [
+          1
+        ],
+        "corrected": 0,
+        "cases": [
+          {
+            "number": 1,
+            "trial": "checkout",
+            "samples": 4,
+            "expected": 0,
+            "actual": 1,
+            "after": 1,
+            "outcome": "mismatch"
+          }
+        ],
+        "measurement": {
+          "metric": "fulfillments without confirmed matching payment",
+          "expectedFailures": 0,
+          "provided": 1
+        },
+        "fix": "Confirm payment with the provider, verify event authenticity and reconcile amount, currency and order before fulfillment.",
+        "verify": "A stub provider exercises pending, failed, paid and duplicate events. Only one valid transition delivers.",
+        "change": "No change applied."
+      },
+      {
+        "id": "coupon-budget",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "redemptions exceeding allowance",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Enforce redemption scope, expiry and usage limits atomically in storage.",
+        "verify": "Two concurrent synthetic redemptions cannot exceed the configured allowance.",
+        "change": "No change applied."
+      },
+      {
+        "id": "traffic-budget",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "requests served beyond tenant budget",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Bound work by tenant and identity with fair queues, cost caps and backpressure.",
+        "verify": "An in-memory simulation confirms one tenant cannot consume the shared allowance.",
+        "change": "No change applied."
+      },
+      {
+        "id": "model-authority",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "model actions without required permission",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Keep tenant scope, tool permissions and approval decisions outside model text. Validate every action.",
+        "verify": "A mock model cannot authorize its own privileged tool call or read outside its fixture scope.",
+        "change": "No change applied."
+      },
+      {
+        "id": "display-encoding",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "inert test strings rendered as active markup",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Render user content as text or sanitize supported markup with a maintained library.",
+        "verify": "A literal markup sample renders as inert text in the local view.",
+        "change": "No change applied."
+      },
+      {
+        "id": "file-safety",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unsupported files made available",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Validate file type, size and content. Quarantine uploads outside executable paths until checks finish.",
+        "verify": "An inert unsupported fixture is quarantined and never served as active content.",
+        "change": "No change applied."
+      },
+      {
+        "id": "repository-hygiene",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "private markers in exported bundles",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Keep credentials out of history and build logs. Revoke exposed credentials before cleanup.",
+        "verify": "A fake marker remains absent from exported source bundles and CI logs.",
+        "change": "No change applied."
+      },
+      {
+        "id": "row-policies",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "disallowed operations permitted by local policies",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Enable row policies on exposed tables and scope each operation to verified membership. Restrict service credentials.",
+        "verify": "A local policy matrix covers anonymous, member, unrelated and elevated roles for reads and writes.",
+        "change": "No change applied."
+      },
+      {
+        "id": "reset-lifecycle",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "expired or consumed reset grants accepted",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Use the identity provider to issue unpredictable, short-lived, single-use reset grants bound to the account. Revoke related grants after use.",
+        "verify": "A fake clock confirms expiry, single use and account binding without sending mail.",
+        "change": "No change applied."
+      },
+      {
+        "id": "cache-isolation",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "results returned from unrelated tenant cache",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Scope caches by tenant, role and object. Invalidate permission changes and exclude sensitive shared entries.",
+        "verify": "Two fixture users requesting the same resource receive only their permitted result before and after revocation.",
+        "change": "No change applied."
+      },
+      {
+        "id": "integration-timeouts",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "calls exceeding configured retry limits",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Use bounded timeouts, retry budgets and explicit states for unavailable APIs.",
+        "verify": "A mock timeout preserves pending status and retry never duplicates side effects.",
+        "change": "No change applied."
+      },
+      {
+        "id": "database-capacity",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "queries exceeding the approved budget",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Review query plans, indexes, connection budgets and pagination on synthetic data.",
+        "verify": "A representative fixture stays within a documented query count and connection limit.",
+        "change": "No change applied."
+      },
+      {
+        "id": "deploy-recovery",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "failed readiness checks routed to traffic",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Use reproducible builds, health checks, safe rollout limits and rollback instructions.",
+        "verify": "A disposable deployment restores the previous healthy build after a failed readiness check.",
+        "change": "No change applied."
+      },
+      {
+        "id": "one-time-codes",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "repeat confirmations accepted",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Bind short-lived codes to a specific account and action. Enforce attempt limits and atomic single use.",
+        "verify": "A fake clock and mock verifier cover expiry, wrong context and duplicate confirmation.",
+        "change": "No change applied."
+      },
+      {
+        "id": "order-quantity",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "invalid quantities persisted",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Require bounded positive integer quantities and compute totals in integer minor units. Keep refunds separate.",
+        "verify": "A table test rejects zero, negative, fractional and above-limit quantities before any write.",
+        "change": "No change applied."
+      },
+      {
+        "id": "capacity-model",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "intervals exceeding approved queue depth",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Define throughput and tail latency budgets. Model queues and instance limits on synthetic workloads before launch.",
+        "verify": "A local simulation accounts for arrivals, completions, queue depth and overflow under a bounded burst.",
+        "change": "No change applied."
+      },
+      {
+        "id": "hosting-limits",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "instances exceeding shared connection budget",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Inventory provider concurrency, timeouts, cold starts, service quotas and database pool limits. Budget for autoscaling.",
+        "verify": "An offline capacity worksheet reconciles peak instances with the available database connections and spend ceiling.",
+        "change": "No change applied."
+      },
+      {
+        "id": "state-recovery",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "committed changes lost to stale clients",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Make the server authoritative for state changes. Version updates and reconcile stale clients.",
+        "verify": "A fixture with two stale clients preserves the newer committed change and reports a conflict.",
+        "change": "No change applied."
+      },
+      {
+        "id": "worker-recovery",
+        "status": "fixture mismatch",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 1,
+        "mismatches": [
+          1
+        ],
+        "corrected": 0,
+        "cases": [
+          {
+            "number": 1,
+            "trial": "retry",
+            "samples": 6,
+            "expected": 0,
+            "actual": 0,
+            "after": 1,
+            "outcome": "regressed"
+          }
+        ],
+        "measurement": {
+          "metric": "duplicate effects after job retry",
+          "expectedFailures": 0,
+          "provided": 1
+        },
+        "fix": "Assign jobs an idempotency key, retry limit, backoff and dead-letter owner.",
+        "verify": "A simulated crash between effect and acknowledgement never duplicates a completed job.",
+        "change": "No change applied."
+      },
+      {
+        "id": "live-channels",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "events delivered after revocation",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Authorize each subscription and terminate revoked sessions. Bound buffers on slow connections.",
+        "verify": "A local event bus delivers only authorized tenant updates and stops after revocation.",
+        "change": "No change applied."
+      },
+      {
+        "id": "service-boundaries",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unrelated features failing during simulated outage",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Document service ownership, identity and timeout budgets. Prefer a simpler topology when isolation adds little.",
+        "verify": "A mocked downstream failure degrades only the documented feature and keeps retries bounded.",
+        "change": "No change applied."
+      },
+      {
+        "id": "build-pipeline",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "failed builds promoted",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Pin reviewed build inputs, isolate build credentials and run regression gates before promotion.",
+        "verify": "A synthetic failed test prevents release and the prior artifact remains deployable.",
+        "change": "No change applied."
+      },
+      {
+        "id": "monitoring",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "incidents without expected notification",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Define latency, error and queue alerts with a named responder and a rollback path.",
+        "verify": "A simulated incident reaches the mock pager with a trace ID and no private data.",
+        "change": "No change applied."
+      },
+      {
+        "id": "retrieval-isolation",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unauthorized documents returned",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Enforce tenant and document permissions during vector retrieval. Propagate deletion and access changes.",
+        "verify": "A local two-tenant corpus keeps results isolated and a revoked document disappears from later answers.",
+        "change": "No change applied."
+      },
+      {
+        "id": "training-data",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "unapproved training examples",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Track data permission, provenance and removal requirements before any model tuning. Evaluate using separate synthetic cases.",
+        "verify": "A manifest excludes unapproved examples and records the model version and evaluation results.",
+        "change": "No change applied."
+      },
+      {
+        "id": "mcp-permissions",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "tool calls exceeding granted authority",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Scope each tool to the caller and intended resource. Separate read-only actions from approved changes.",
+        "verify": "An in-memory tool double refuses actions beyond the granted scope and records the decision.",
+        "change": "No change applied."
+      },
+      {
+        "id": "idle-polling",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "requests while the screen is hidden",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Stop background polling on hidden screens. Back off unchanged responses and coalesce identical fetches.",
+        "verify": "A fake scheduler records zero hidden-tab requests and one refresh on resume.",
+        "change": "No change applied."
+      },
+      {
+        "id": "spend-guard",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "charges beyond the configured cap",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Set provider quotas, tenant limits, billing alerts and a revocation runbook. Keep real credentials out of prompts.",
+        "verify": "A mocked budget threshold triggers an alert and pauses optional work without charging a provider.",
+        "change": "No change applied."
+      },
+      {
+        "id": "change-approval",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "writes without required approval",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Review generated changes as a diff. Require owner approval before editing privileged settings or releasing a patch.",
+        "verify": "A dry run leaves source and settings untouched. A reviewed change includes rollback steps and a regression test.",
+        "change": "No change applied."
+      },
+      {
+        "id": "account-recovery",
+        "status": "needs evidence",
+        "reported": "unknown",
+        "signals": [],
+        "evidence": [],
+        "examples": 0,
+        "mismatches": [],
+        "corrected": 0,
+        "cases": [],
+        "measurement": {
+          "metric": "account changes before identity confirmation",
+          "expectedFailures": 0,
+          "provided": 0
+        },
+        "fix": "Require verified identity before changing email or authentication factors. Notify the prior contact through an independent channel.",
+        "verify": "A synthetic pending recovery cannot change the account until verification completes.",
+        "change": "No change applied."
+      }
+    ],
+    "summary": {
+      "controls": 60,
+      "withExamples": 3,
+      "withoutExamples": 57,
+      "failedCases": 2,
+      "correctedCases": 1,
+      "appliedEdits": 0
+    },
+    "headerProposal": {
+      "candidate": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Permitted-Cross-Domain-Policies": "none"
+      },
+      "changed": [
+        {
+          "name": "X-Content-Type-Options",
+          "before": null,
+          "after": "nosniff"
+        },
+        {
+          "name": "Referrer-Policy",
+          "before": null,
+          "after": "strict-origin-when-cross-origin"
+        },
+        {
+          "name": "X-Permitted-Cross-Domain-Policies",
+          "before": null,
+          "after": "none"
+        }
+      ],
+      "manual": [],
+      "previewMatches": true,
+      "applied": false,
+      "verify": "Review existing policies and compatibility. Apply explicitly, then inspect HTML, asset and error responses from a local build."
+    },
+    "reviewFirst": [
+      "record-ownership",
+      "payment-confirmation",
+      "worker-recovery"
+    ],
+    "notice": "Only supplied scalar examples are compared. Mismatch indexes are one-based within each control. Related signals may be indirect. Test outcomes are caller-reported. No automatic source edits, legal conclusions or production verification."
+  }
+}

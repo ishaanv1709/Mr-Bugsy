@@ -24,7 +24,15 @@ async function formulas(demo){
  console.log(JSON.stringify(report,null,2))
  return report
 }
-if(mode==='verify-carriers'){
+if(mode==='headers'&&file&&output){
+ const {headerCandidate}=await import('../src/security/control-report.js')
+ const policy=JSON.parse(readFileSync(file,'utf8'))
+ if(!policy||Array.isArray(policy)||typeof policy!=='object')throw Error('Provide a response header object')
+ const proposal=headerCandidate(policy)
+ writeFileSync(output,JSON.stringify(proposal.candidate,null,2)+'\n',{flag:'wx',mode:0o600})
+ console.log(JSON.stringify({...proposal,output},null,2))
+}
+else if(mode==='verify-carriers'){
  const {verifyCarriers}=await import('../src/carrier-local.js')
  const result=verifyCarriers(process.argv.slice(3))
  console.log(JSON.stringify(result,null,2))
@@ -90,5 +98,5 @@ else if(mode==='measure'&&file==='--approved-local-fixture'){
 }
 else {
  if(mode&&!['-h','--help','help'].includes(mode))process.exitCode=2
- console.log("Mr Bugsy repair kit · use local synthetic fixtures\n  mr-bugsy-repair showcase                         Run all five examples on Node 24+\n  mr-bugsy-repair verify-carriers rates.json candidate.json checks.json\n  mr-bugsy-repair carriers demo\n  mr-bugsy-repair carriers rates.json [checks.json]\n  mr-bugsy-repair formulas demo                    Try a catalog with separate validation\n  mr-bugsy-repair formulas catalog.json [validation.json]\n  mr-bugsy-repair verify-formulas catalog.json candidate.json validation.json\n  mr-bugsy-repair labels catalog.json [mapping.json candidate.json]\n  mr-bugsy-repair invoices rates.json history.json [holdout.json]\n  mr-bugsy-repair plan brief.md\n  mr-bugsy-repair build traces.json regression.mjs\n  mr-bugsy-repair demo                             Replay the original regression study\n\nOnly run these on reviewed trusted fixtures, Node 24+\n  mr-bugsy-repair reconcile --approved-local-fixture current.mjs approved.mjs seeds.json [normalize.mjs]\n  mr-bugsy-repair recover --approved-local-fixture schema.json rules.json approved.mjs [budget]\n  mr-bugsy-repair measure --approved-local-fixture regression.mjs module.mjs [...]\n  mr-bugsy-repair protect --approved-local-fixture regression.mjs module.mjs [...]\n\nReview candidates before use. Label substitution preserves numeric data.\nhttps://github.com/ishaanv1709/Mr-Bugsy/blob/main/REPAIR.md")
+ console.log("Mr Bugsy repair kit · use local synthetic fixtures\n  mr-bugsy-repair showcase                         Run all five examples on Node 24+\n  mr-bugsy-repair headers policy.json candidate.json\n  mr-bugsy-repair verify-carriers rates.json candidate.json checks.json\n  mr-bugsy-repair carriers demo\n  mr-bugsy-repair carriers rates.json [checks.json]\n  mr-bugsy-repair formulas demo                    Try a catalog with separate validation\n  mr-bugsy-repair formulas catalog.json [validation.json]\n  mr-bugsy-repair verify-formulas catalog.json candidate.json validation.json\n  mr-bugsy-repair labels catalog.json [mapping.json candidate.json]\n  mr-bugsy-repair invoices rates.json history.json [holdout.json]\n  mr-bugsy-repair plan brief.md\n  mr-bugsy-repair build traces.json regression.mjs\n  mr-bugsy-repair demo                             Replay the original regression study\n\nOnly run these on reviewed trusted fixtures, Node 24+\n  mr-bugsy-repair reconcile --approved-local-fixture current.mjs approved.mjs seeds.json [normalize.mjs]\n  mr-bugsy-repair recover --approved-local-fixture schema.json rules.json approved.mjs [budget]\n  mr-bugsy-repair measure --approved-local-fixture regression.mjs module.mjs [...]\n  mr-bugsy-repair protect --approved-local-fixture regression.mjs module.mjs [...]\n\nReview candidates before use. Label substitution preserves numeric data.\nhttps://github.com/ishaanv1709/Mr-Bugsy/blob/main/REPAIR.md")
 }

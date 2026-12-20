@@ -30,7 +30,7 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 
 ## What should I fix first?
 
-Run **review_security** and ask for **launchControls.reviewFirst**. [60 controls with fixes and acceptance checks](LAUNCH-CONTROLS.md) cover tenant isolation, payment integrity, identity, AI permissions, privacy and scaling. Compare supplied synthetic outcomes with expectations. A code signal, a caller report and an example mismatch carry different evidence. The MCP never silently edits your app.
+Run **review_security** and ask for **launchControls.reviewFirst**. [60 controls with fixes and acceptance checks](LAUNCH-CONTROLS.md) cover tenant isolation, payment integrity, identity, AI permissions, privacy and scaling. Compare supplied synthetic outcomes with expectations. A code signal, a caller report and an example mismatch carry different evidence. Local folders and public GitHub repositories include a sampled file inventory. Compare named before-and-after measurements and generate a response-header candidate. The MCP remains read-only.
 
 ## What if two repairs pass every test?
 

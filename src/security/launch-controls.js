@@ -1,3 +1,4 @@
+import {assessCases,headerCandidate} from './control-report.js'
 // Defensive review guidance. IDs link only to existing signals, never inferred passes.
 export const controls=[
  ['password-storage','Use a maintained password library with Argon2id and per-password salts. Migrate legacy hashes at sign-in.','A synthetic account upgrades once and subsequent login works.','weak-password-hash'],
@@ -62,18 +63,25 @@ export const controls=[
  ['account-recovery','Require verified identity before changing email or authentication factors. Notify the prior contact through an independent channel.','A synthetic pending recovery cannot change the account until verification completes.']
 ]
 
-export function launchControls(findings,checks={},observations=[]){
+export function launchControls(findings,checks={},observations=[],measurements=[],headers){
  const known=new Set(controls.map(([id])=>id))
  for(const id of Object.keys(checks))if(!known.has(id))throw Error('Unknown launch control ID')
- for(const o of observations)if(!known.has(o.id))throw Error('Unknown launch control ID')
+ for(const o of [...observations,...measurements])if(!known.has(o.id))throw Error('Unknown launch control ID')
  const items=controls.map(([id,fix,verify,links=''])=>{
   const signals=[...new Set(findings.filter(f=>links.split(' ').includes(f.id)).map(f=>f.id))]
   const reported=Object.hasOwn(checks,id)?checks[id]:'unknown'
-  const cases=observations.filter(o=>o.id===id)
-  const mismatches=cases.flatMap((o,i)=>o.actual===o.expected?[]:[i+1])
-  const status=mismatches.length?'fixture mismatch':reported==='failed'?'reported failure':signals.length?'review related evidence':reported==='passed'?'reported pass':'needs evidence'
-  return {id,status,reported,signals,examples:cases.length,mismatches,fix,verify}
+  const inputs=observations.filter(o=>o.id===id)
+  const measured=measurements.filter(o=>o.id===id).map(({trial,samples,failures,remaining})=>({trial,samples,expected:0,actual:failures,after:remaining}))
+  const {cases,metric,mismatches,corrected}=assessCases(id,[...inputs,...measured])
+  const evidence=findings.filter(f=>signals.includes(f.id)).slice(0,10).map(f=>({signal:f.id,confidence:f.confidence,location:f.evidence?.location}))
+  const status=mismatches.length?'fixture mismatch':reported==='failed'?'reported failure':signals.length?'review related evidence':corrected?'corrected in supplied retest':measured.length?'sample matched':reported==='passed'?'reported pass':'needs evidence'
+  return {id,status,reported,signals,evidence,examples:cases.length,mismatches,corrected,cases,
+   measurement:{metric,expectedFailures:0,provided:measured.length},fix,verify,
+   change:corrected?'Caller supplied a matching retest. No source edit verified.':'No change applied.'}
  })
- return {items,reviewFirst:items.filter(x=>x.mismatches.length||x.reported==='failed'||x.signals.length).map(x=>x.id),
+ return {items,summary:{controls:items.length,withExamples:items.filter(i=>i.examples).length,
+  withoutExamples:items.filter(i=>!i.examples).length,failedCases:items.reduce((n,i)=>n+i.mismatches.length,0),
+  correctedCases:items.reduce((n,i)=>n+i.corrected,0),appliedEdits:0},
+  ...(headers?{headerProposal:headerCandidate(headers)}:{}),reviewFirst:items.filter(x=>x.mismatches.length||x.reported==='failed'||x.signals.length).map(x=>x.id),
   notice:'Only supplied scalar examples are compared. Mismatch indexes are one-based within each control. Related signals may be indirect. Test outcomes are caller-reported. No automatic source edits, legal conclusions or production verification.'}
 }
