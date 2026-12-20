@@ -11,6 +11,9 @@ test('official MCP client connects, validates inputs, and receives structured re
     await client.connect(transport);
     const {tools}=await client.listTools();
     assert.deepEqual(tools.map(tool=>tool.name),['review_saas_product','probe_staging_resilience','check_tenant_isolation','run_staging_journey','inspect_public_experience','explore_public_interactions','inspect_public_security','audit_public_launch','review_dependency_risk','check_access_matrix','compare_audit_reports','review_security','review_fde','review_product_engineering','prepare_repair','map_customer_data','map_agent_authority','review_business_rules','generate_regression_tests','simulate_recovery','decide_release','review_audience_journey','prove_fixture_improvement','record_release','forget_release_history','release_history']);
+    const replayed=await client.callTool({name:'prepare_repair',arguments:{brief:'Match old billing',captures:[{input:{seats:6},approved:1,current:0}]}})
+    assert.equal(replayed.structuredContent.comparison.mismatches,1)
+    assert.match(replayed.structuredContent.comparison.regression,/deepStrictEqual/)
     const kit=await client.callTool({name:'prepare_repair',arguments:{brief:'Keep the first event per ID on retry.',traces:[{module:'example.mjs',input:{events:[['add',0,'send']]},relations:['firstWins']}]}})
     assert.equal(kit.isError,undefined)
     assert.match(kit.structuredContent.code,/same ID changed payload/)
