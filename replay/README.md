@@ -24,6 +24,6 @@ From the repository root with Node 20+ and Chrome or Edge available, install wit
 npm run demo:team
 ```
 
-The command runs browser journeys offline and writes fresh reports, JSON, the generated suite and screenshots under replay/evidence-*. It never edits a customer project. The v0.8.0 packaged proof remains a separate 22-check example. [See automated runs](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/team-replay.yml).
+The command runs browser journeys offline and writes fresh reports, JSON, the generated suite and screenshots under mr-bugsy-evidence-*. It never edits a customer project. The v0.9.0 package includes the same replay. [See automated runs](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/team-replay.yml).
 
 This is an in-memory model with simulated identities, an injected clock, mocked services and a browser-local invitation. No real email, third-party service or production authorization system participates. A pass applies to the covered fixture behaviors. It does not establish real-world detection accuracy, production readiness or customer outcomes.

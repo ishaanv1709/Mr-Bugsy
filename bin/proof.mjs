@@ -1,3 +1,3 @@
 #!/usr/bin/env node
-process.argv=['node','try.mjs','--proof'];
-await import('../examples/try.mjs');
+process.argv.push('--approved-local-fixture');
+await import('../replay/replay.mjs');

@@ -1,6 +1,7 @@
+import {coverageManifest} from './receipts.js';
 import {createHash,randomUUID} from 'node:crypto';
 import {homedir} from 'node:os';
-import {mkdir,readdir,readFile,lstat,writeFile} from 'node:fs/promises';
+import {mkdir,readdir,readFile,lstat,writeFile,unlink} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {compareReports} from './compare.js';
 import {generate} from './regression.js';
@@ -30,7 +31,7 @@ export function assess(report,input){
   const status=match?.status||(candidates.some(t=>t.status==='failed'&&!t.revision)?'failed':'unknown');
   tests.push({id,status,critical:!!p?.critical||candidates.some(t=>t.critical),reference:match?.reference,revision:match?.revision});
  }
- return {...decision(report,tests),revision:report.revision,tests,unbound,
+ return {...decision(report,tests),manifest:coverageManifest(report,tests),revision:report.revision,tests,unbound,
   provenance:'A pass requires a matching revision of sampled files, pages and brief. Evidence remains caller-supplied. Mismatched records are listed in unbound.'};
 }
 
@@ -104,6 +105,21 @@ function markdown(r,comparison){
   'Caller-supplied evidence. Stored reference hashes cannot verify artifact contents or execution.',
   r.release.blockers.length+' blockers and '+r.release.verify.length+' items requiring verification.',
   r.coverage.files.analyzed+' files sampled.',
+  'Unknown critical checks: '+r.release.tests.filter(t=>t.critical&&t.status==='unknown').length+' · Unknown optional checks: '+r.release.tests.filter(t=>!t.critical&&t.status==='unknown').length,
+  'Production and uninspected surfaces remain unverified. Simulations use synthetic state.',
   ...(comparison?['',comparison.changes.severity.escalated.length+' severity increases, '+comparison.changes.severity.deescalated.length+' decreases.',comparison.changes.tests.regressed.length+' test regressions, '+comparison.changes.tests.lostEvidence.length+' missing test results.',comparison.unverified.length+' findings without comparable coverage.']:[]),
   '','Results apply to the sampled revision. Review evidence locally before shipping.'].join('\n');
+}
+
+export async function forget(source,expectedId){
+ const [row]=await entries(source);
+ if(!row||row.id!==expectedId)throw Error('Review current history and confirm the latest release ID.');
+ const dir=directory(source);
+ let deleted=0;
+ for(const name of await readdir(dir)){
+  if(!/^\d{13}-[a-f0-9-]{36}\.json$/.test(name))continue;
+  const path=join(dir,name),stat=await lstat(path);
+  if(stat.isFile()&&!stat.isSymbolicLink()&&Number(name.slice(0,13))<=Date.parse(row.recordedAt)){await unlink(path);deleted++}
+ }
+ return {deleted};
 }

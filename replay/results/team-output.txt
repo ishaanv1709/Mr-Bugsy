@@ -1,0 +1,59 @@
+BUGSY {"id":"ownership:invoice","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"approval:send_invoice","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Invoice totals","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Payment reconciliation","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Invoice ownership","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Usage metering","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Tool permissions","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Scoped retrieval","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Payment must never exceed invoice total","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+✔ ownership:invoice (2.2536ms)
+✔ approval:send_invoice (1.0516ms)
+✔ rule:Invoice totals (0.4387ms)
+✔ rule:Payment reconciliation (0.4083ms)
+✔ rule:Invoice ownership (0.2621ms)
+✔ rule:Usage metering (0.2153ms)
+✔ rule:Tool permissions (0.2145ms)
+✔ rule:Scoped retrieval (0.3337ms)
+✔ rule:Payment must never exceed invoice total (0.5525ms)
+BUGSY {"id":"journey:Freelancer","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+✔ journey:Freelancer (999.4762ms)
+BUGSY {"id":"journey:Agency","critical":false,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+✔ journey:Agency (274.5461ms)
+BUGSY {"id":"accessibility:Freelancer","critical":false,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+✔ accessibility:Freelancer (704.1265ms)
+BUGSY {"id":"accessibility:Agency","critical":false,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+✔ accessibility:Agency (689.6383ms)
+Observed pending screen = queued
+BUGSY {"id":"delivery","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:payment","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:job","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:email","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:onboarding","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:database","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:integration","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:ai","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"recovery:partial","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Invitation expiry","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Membership and roles","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+BUGSY {"id":"rule:Document ownership","critical":true,"status":"passed","revision":"ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c","reference":"regression.mjs"}
+✔ delivery (522.9648ms)
+✔ recovery:payment (2.4968ms)
+✔ recovery:job (0.7282ms)
+✔ recovery:email (1.9638ms)
+✔ recovery:onboarding (0.8379ms)
+✔ recovery:database (0.7689ms)
+✔ recovery:integration (0.8065ms)
+✔ recovery:ai (0.8279ms)
+✔ recovery:partial (0.7177ms)
+✔ rule:Invitation expiry (4.1184ms)
+✔ rule:Membership and roles (1.6681ms)
+✔ rule:Document ownership (1.1931ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3975.7573

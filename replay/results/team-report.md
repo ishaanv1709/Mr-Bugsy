@@ -2,12 +2,14 @@
 
 Supplied checks passed
 
-Revision 9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1
+Revision ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c
 
 25 of 25 checks reported passing for this sampled revision.
 Caller-supplied evidence. Stored reference hashes cannot verify artifact contents or execution.
 0 blockers and 0 items requiring verification.
-5 files sampled.
+7 files sampled.
+Unknown critical checks: 0 · Unknown optional checks: 0
+Production and uninspected surfaces remain unverified. Simulations use synthetic state.
 
 0 severity increases, 0 decreases.
 0 test regressions, 0 missing test results.

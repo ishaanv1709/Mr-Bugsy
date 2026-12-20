@@ -13,4 +13,4 @@ const count=k=>results.flatMap(r=>r[k]).length
 const tp=count('hit'),fp=count('falseAlarm'),fn=count('miss')
 const summary={cases:results.length,tp,fp,fn,tn:count('correctNegative'),unlabeled:count('unlabeled'),precision:tp+fp?tp/(tp+fp):null,recall:tp+fn?tp/(tp+fn):null}
 console.log(summary)
-writeFileSync('benchmarks/feature-outcomes.json',JSON.stringify({sha256:createHash('sha256').update(input).digest('hex'),summary,results},null,2)+'\n',{flag:'wx'})
+writeFileSync(process.argv.includes('--tuned')?'benchmarks/feature-tuned.json':'benchmarks/feature-outcomes.json',JSON.stringify({sha256:createHash('sha256').update(input).digest('hex'),summary,results},null,2)+'\n',{flag:'wx'})

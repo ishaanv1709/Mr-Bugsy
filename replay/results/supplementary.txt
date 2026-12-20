@@ -1,0 +1,18 @@
+✔ integer cents, invoice-level rounding, discount, cumulative payments (1.4378ms)
+✔ reject mutated accounting behavior +5000n (3.6617ms)
+✔ reject mutated accounting behavior 10000-discountBps (1.0108ms)
+✔ reject mutated accounting behavior *BigInt(units) (1.1933ms)
+✔ reject mutated accounting behavior total-paid (1.0351ms)
+✔ reject mutated accounting behavior amount>0 (0.808ms)
+✔ reject mutated accounting behavior amount<= (0.7504ms)
+✔ Invitation expiry (1.1597ms)
+✔ Membership and roles (0.3632ms)
+✔ Document ownership (0.3715ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.943

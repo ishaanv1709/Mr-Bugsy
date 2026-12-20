@@ -1,3 +1,4 @@
+import {observeFixture,fixtureInputs} from '../src/receipts.js';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {cp,writeFile} from 'node:fs/promises';
@@ -13,6 +14,7 @@ import { dirname,join } from 'node:path';
 import { createInterface } from 'node:readline';
 
 const here=dirname(fileURLToPath(import.meta.url));
+const outputRoot=process.cwd();
 process.chdir(here);
 assert.ok(process.argv.includes('--approved-local-fixture'),'Review this synthetic patch before opting in.');
 const digest=f=>createHash('sha256').update(readFileSync(f)).digest('hex');
@@ -32,7 +34,7 @@ try{
   await request('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'zero-credential-demo',version:'1.0'}});
   child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
 
- const dir=work,receipts=mkdtempSync(join(here,'evidence-')),source=join(dir,'app');
+ const dir=work,receipts=mkdtempSync(join(outputRoot,'mr-bugsy-evidence-')),source=join(dir,'app');
  await cp('regression.mjs',join(dir,'regression.mjs'));
  await cp('../examples/proof/fixture.mjs',join(dir,'fixture.mjs'));
  let suite={filename:'regression.mjs'};
@@ -43,10 +45,10 @@ try{
   const {policy}=await import('./'+dir.slice(here.length+1)+'/app/invoice.mjs?'+revision);
   const recovery=await call('simulate_recovery',{policy:{default:policy}});
   console.log(revision,'model failures:',recovery.results.filter(r=>r.status==='model failed').map(r=>r.name).join(', ')||'none');
-  let log,exit=0;
-  try{log=(await promisify(execFile)(process.execPath,[suite.filename,'--approved-local-fixture'],{cwd:dir,env:{...process.env,MR_BUGSY_REVISION:review.revision},windowsHide:true,timeout:90000})).stdout}
-  catch(e){log=e.stdout||'';exit=e.code}
-  const tests=log.split(/\r?\n/).filter(l=>l.includes('BUGSY {')).map(l=>({...JSON.parse(l.slice(l.indexOf('BUGSY ')+6)),reference:suite.filename}));
+  const {log,exit,receipt,status}=await observeFixture(dir,suite.filename,review.revision,()=>fixtureInputs(dir,suite.filename,review.revision));
+  await writeFile(join(receipts,revision+'-output.txt'),log);
+  await writeFile(join(receipts,revision+'-receipt.json'),JSON.stringify(receipt,null,2));
+  const tests=receipt.tests.map(t=>({...t,reference:suite.filename}));
   if(tests.some(t=>t.status==='unknown')||tests.length!==(revision==='team'?25:22)||!log.includes('Observed pending screen')||revision!=='before'&&exit!==0)throw Error('Browser, fixture or harness failure. Check Chromium installation. '+JSON.stringify(tests.filter(t=>t.status==='unknown'))+' '+log.slice(0,2200));
   console.log(log.match(/Observed pending screen[^\r\n]*/)[0]);
   console.log(revision,'suite '+hash,tests.filter(t=>t.status==='passed').length+'/'+tests.length,'fixture tests passed. Failed:',tests.filter(t=>t.status==='failed').map(t=>t.id).join(', ')||'none');
@@ -57,7 +59,7 @@ try{
   await writeFile(join(receipts,revision+'-report.md'),saved.report);
   console.log(decision.verdict,'| Unverified:',decision.verify.join(', ')||'none in supplied scope');
   await cp(join(dir,'pending.png'),join(receipts,revision+'-pending.png'));
-  await writeFile(join(receipts,revision+'.json'),JSON.stringify({tests,decision,recovery},null,2));
+  await writeFile(join(receipts,revision+'.json'),JSON.stringify({tests,decision,recovery,receipt,status},null,2));
   return {tests,decision};
  }
 
@@ -67,8 +69,12 @@ try{
   if(revision!=='before')await cp(join(here,'invoice.mjs'),join(source,'invoice.mjs'));
   if(revision==='team'){
    await cp('team',source,{recursive:true});
+   const accounting=await promisify(execFile)(process.execPath,['--test','amounts.test.mjs','workspace.test.mjs'],{cwd:source,windowsHide:true});
+   await writeFile(join(receipts,'supplementary.txt'),accounting.stdout);
    const invoice=join(source,'invoice.mjs');
    const app=readFileSync(invoice,'utf8')
+     .replace(/^export function paymentAccepted.*$/m, "export {paymentAccepted,total} from './amounts.mjs'")
+     .replace(/^export function total.*$/m, "")
      .replace('const invitations=new Set();', '${workspace.toString()} const team=workspace("lead");')
      .replace('if(invitations.has(email))return;', 'const invite=team.invite("lead", email, "reader", 60000); if(!invite)return;')
      .replace('invitations.add(email);', '');
@@ -102,7 +108,7 @@ try{
  const delta=await call('compare_audit_reports',{before:compare.before,after:compare.agent});
  const final=await call('compare_audit_reports',{before:compare.agent,after:compare.team});
  await writeFile(join(receipts,'comparison.json'),JSON.stringify({delta,final,history},null,2));
- console.log('Evidence',receipts);
+ console.log('Evidence saved in',receipts);
  const previous=compare.agent.release.tests;
  assert.deepEqual(previous.filter(t=>t.status==='unknown').map(t=>t.id).sort(),
    ['rule:Document ownership','rule:Invitation expiry','rule:Membership and roles']);

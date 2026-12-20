@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -15,7 +15,12 @@
     "bin",
     "src",
     "examples",
+    "replay/*.mjs",
+    "replay/team",
+    "replay/README.md",
+    "replay/results",
     "README.md",
+    "VERIFICATION.md",
     "RESEARCH.md",
     "SECURITY_RESEARCH.md",
     "PRODUCT_FDE_RESEARCH.md",
@@ -23,7 +28,9 @@
     "BENCHMARK.md",
     "CHANGELOG.md",
     "SECURITY.md",
-    "benchmarks/fixture-results-0.8.0.json",
+    "benchmarks/fixture-results-0.9.0.json",
+    "benchmarks/feature-*.json",
+    "scripts/feature-holdout.mjs",
     "plugin.json",
     "mcp.json",
     ".claude-plugin",
@@ -50,6 +57,7 @@
   "scripts": {
     "mcp": "node mcp.js",
     "demo": "node examples/try.mjs",
+    "demo:restart": "node replay/restart.mjs",
     "demo:team": "node replay/replay.mjs --approved-local-fixture",
     "demo:live": "node examples/try.mjs --live",
     "test": "node --test",
@@ -57,16 +65,17 @@
     "doctor": "node bin/doctor.mjs",
     "benchmark:independent": "node scripts/independent.mjs",
     "benchmark:holdout": "node scripts/independent.mjs --holdout",
-    "proof": "node examples/try.mjs --proof",
+    "proof": "node bin/proof.mjs",
     "benchmark:investigation": "node scripts/investigation-benchmark.mjs",
     "benchmark:apps": "node scripts/benchmark-apps.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@modelcontextprotocol/client": "^2.6.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "playwright": "^1.66.1",
-    "zod": "^4.6.7",
-    "@modelcontextprotocol/client": "^2.6.0"
+    "typescript": "5.9.3",
+    "zod": "^4.6.7"
   },
   "homepage": "https://saas-audit-mcp-demo.vercel.app/",
   "repository": {

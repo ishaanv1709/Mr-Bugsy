@@ -44,3 +44,7 @@ The strongest evidence for choosing Mr Bugsy is its ability to keep a source clu
 ## What a head-to-head comparison would need
 
 Use the same approved local applications, inputs, time limits and success criteria. Before testing, record known behaviors and have reviewers who did not author the tools check the evidence. Measure setup time, useful findings confirmed by owners, misleading recommendations, implementation effort and passing regression tests. Record unsupported workflows separately. A product description alone cannot establish whether another tool can complete this workflow or how well it does it.
+
+## Name and discoverability
+
+[Mobb Bugsy](https://github.com/mobb-dev/bugsy) is a separate code remediation product. Mr Bugsy uses the full two-word name, owl icon, publisher ishaanv1709 and the description “SaaS release verification for coding agents.” The package retains the saas-audit-mcp identifier. On December 20, 2026 public registry lookups for mr-bugsy and mr-bugsy-mcp and the Verisign RDAP record for mrbugsy.com returned HTTP 404. This does not establish name availability or legal clearance. No domain or package name was registered.

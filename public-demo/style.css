@@ -65,3 +65,22 @@ footer{background:var(--ink);color:#eeeae1}.footer-inner{min-height:160px;displa
 .trial-actions a:not(.button){color:#f5f0e8;text-underline-offset:4px}
 @media(min-width:900px){.trial-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:end}}
 @media(min-width:761px) and (max-width:1050px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.86fr);min-height:480px}.hero h1{white-space:normal;font-size:clamp(40px,5vw,54px)}.hero-copy{min-width:0}.hero-actions{flex-wrap:wrap;gap:16px}.hero-bottom{align-items:center}}
+
+.hero-grid{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:3vw;min-height:0}
+.hero-copy{min-width:0;container-type:inline-size}
+.hero h1,.hero h1 span{font-size:11.25cqw;white-space:normal;text-transform:none;line-height:1;letter-spacing:-.065em}
+.hero-copy>p{font-size:clamp(16px,1.5vw,21px);margin:22px 0}
+.hero-art{height:clamp(380px,36vw,505px)}
+.scoreline{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:15px 0;text-decoration:none}
+.scoreline span{font-size:clamp(11px,2.6cqw,15px);display:grid;gap:4px}
+.scoreline b{font:7cqw ArchivoBlack,Arial,sans-serif;letter-spacing:-.055em}
+.scoreline span:last-child b{color:#ad380e}
+.scope-caption{display:block;margin-top:10px;color:#534f4a;font:12px monospace}
+.scope-note{padding-block:32px;font:15px/1.6 Arial}
+.replay-live{padding-block:18px;font:16px/1.5 Arial}
+.replay-live a{color:inherit}
+.hero .demo-install pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.hero-actions{flex-wrap:wrap;gap:18px;margin-top:22px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-copy{max-width:650px}.hero h1,.hero h1 span{font-size:11cqw}.hero-art{height:360px}.site-header{gap:10px}.site-header nav{gap:12px}}
+@media(max-width:540px){.site-header .brand small{display:none}.site-header .brand{font-size:16px}.site-header .brand img{width:27px;height:auto}.site-header nav a{font-size:12px}.hero-art{height:305px}.hero{padding-top:32px}.site-header{padding-inline:12px}.site-header nav{gap:9px}}
+@media(max-width:370px){.site-header .brand img{display:none}.site-header nav{gap:5px}}

@@ -3,3 +3,4 @@ bin/*.mjs text eol=lf
 replay/**/*.mjs text eol=lf
 replay/*.mjs text eol=lf
 benchmarks/feature-holdout.json -text
+replay/results/*-output.txt -text

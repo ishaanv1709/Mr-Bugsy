@@ -18,7 +18,7 @@ function sheetTexture(label,index){
   const sheet=document.createElement('canvas');sheet.width=512;sheet.height=600;
   const c=sheet.getContext('2d');c.fillStyle='#f3f0e8';c.fillRect(0,0,512,600);
   c.fillStyle='#111a17';c.fillRect(0,0,512,10);
-  c.font='bold 31px Arial';c.fillText('SAAS AUDIT / MCP',33,58);
+  c.font='bold 31px Arial';c.fillText('MR BUGSY / MCP',33,58);
   c.font='bold 49px Arial';c.fillText(label,33,144);
   c.strokeStyle='#667069';c.lineWidth=2;
   for(let n=0;n<4;n++){const y=220+n*68;c.beginPath();c.moveTo(33,y);c.lineTo(475,y);c.stroke();c.fillStyle=n===index%4?'#f3653e':'#bcc5b9';c.fillRect(34,y+17,24,24);c.fillStyle='#5f6c64';c.fillRect(80,y+20,250-(n*28),6)}

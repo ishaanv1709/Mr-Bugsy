@@ -1,0 +1,23 @@
+name: Public site timing
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify public HTML and record end-to-end request time
+        run: |
+          set -euo pipefail
+          for path in / /docs/ /demo/; do
+            seconds=$(curl -fsS --max-time 12 -o page -w '%{time_total}' "https://saas-audit-mcp-demo.vercel.app$path")
+            grep -qi 'Mr Bugsy' page
+            echo "$path $seconds seconds" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$path" = / ]; then awk -v elapsed="$seconds" 'BEGIN { exit !(elapsed < 2) }'; fi
+          done
+          curl -fsS --max-time 12 https://saas-audit-mcp-demo.vercel.app/api/replay > live.json
+          node -e "const d=require('./live.json');if(!d.live.repaired.otherDenied||d.recorded.at(-1).counts.passed!==25)process.exit(1)"

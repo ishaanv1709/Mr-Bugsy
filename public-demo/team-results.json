@@ -4,175 +4,175 @@
       "id": "ownership:invoice",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "approval:send_invoice",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Invoice totals",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Payment reconciliation",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Invoice ownership",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Usage metering",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Tool permissions",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Scoped retrieval",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Payment must never exceed invoice total",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "journey:Freelancer",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "journey:Agency",
       "critical": false,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "accessibility:Freelancer",
       "critical": false,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "accessibility:Agency",
       "critical": false,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "delivery",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:payment",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:job",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:email",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:onboarding",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:database",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:integration",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:ai",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "recovery:partial",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Invitation expiry",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Membership and roles",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     },
     {
       "id": "rule:Document ownership",
       "critical": true,
       "status": "passed",
-      "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
       "reference": "expanded.mjs"
     }
   ],
@@ -182,182 +182,372 @@
     "verify": [],
     "improve": [],
     "scope": "Applies only to supplied fixtures and evidence. A model result never establishes production readiness.",
-    "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1",
+    "manifest": {
+      "checks": [
+        {
+          "id": "ownership:invoice",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "approval:send_invoice",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Invoice totals",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Payment reconciliation",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Invoice ownership",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Invitation expiry",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Membership and roles",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Document ownership",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Usage metering",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Tool permissions",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Scoped retrieval",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Payment must never exceed invoice total",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "journey:Freelancer",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "journey:Agency",
+          "critical": false,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "accessibility:Freelancer",
+          "critical": false,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "accessibility:Agency",
+          "critical": false,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:payment",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:job",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:email",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:onboarding",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:database",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:integration",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:ai",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:partial",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "delivery",
+          "critical": true,
+          "status": "passed",
+          "scope": "retained or supplied"
+        }
+      ],
+      "counts": {
+        "passed": 25,
+        "failed": 0,
+        "unknown": 0,
+        "out of scope": 0
+      },
+      "missingOptional": [],
+      "sample": {
+        "files": {
+          "analyzed": 7,
+          "excludedEntries": 0,
+          "failedEntries": 0,
+          "truncated": false
+        },
+        "pages": 0,
+        "failedPages": 0,
+        "behavior": "not executed"
+      },
+      "framework": {
+        "unsupportedOrSkipped": [
+          "package.json"
+        ],
+        "skippedCount": 1,
+        "partial": false,
+        "method": "Bounded JS/TS syntax and named import graph. Dynamic dispatch, middleware effects, identity and policy enforcement remain unverified."
+      },
+      "partial": false,
+      "uninspected": "Unknown outside sampled inputs",
+      "exclusions": [
+        "Production deployment",
+        "Customer outcomes",
+        "Unobserved paths"
+      ],
+      "production": "unverified",
+      "recovery": "Policy simulations alone establish no application behavior",
+      "origin": "caller declaration"
+    },
+    "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
     "tests": [
       {
         "id": "ownership:invoice",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "approval:send_invoice",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Invoice totals",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Payment reconciliation",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Invoice ownership",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Invitation expiry",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Membership and roles",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Document ownership",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Usage metering",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Tool permissions",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Scoped retrieval",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "rule:Payment must never exceed invoice total",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "journey:Freelancer",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "journey:Agency",
         "status": "passed",
         "critical": false,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "accessibility:Freelancer",
         "status": "passed",
         "critical": false,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "accessibility:Agency",
         "status": "passed",
         "critical": false,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:payment",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:job",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:email",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:onboarding",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:database",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:integration",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:ai",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "recovery:partial",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       },
       {
         "id": "delivery",
         "status": "passed",
         "critical": true,
         "reference": "expanded.mjs",
-        "revision": "9d06ca39ed0b2be8627ca04fe0f2cbec3d41cea2522911c1c455d3a89f93b5e1"
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c"
       }
     ],
     "unbound": [],
@@ -571,5 +761,199 @@
         "action": "Resume from a checkpoint without repeating the first effect."
       }
     ]
-  }
+  },
+  "receipt": {
+    "runner": "Mr Bugsy 0.9.0",
+    "node": "v24.14.1",
+    "platform": "win32",
+    "origin": "local runner",
+    "time": "2026-12-20T16:56:32.514Z",
+    "inputs": {
+      "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+      "suite": "7c5279c182a78a5fd9b608d637623294ef38e944b59ca6dd5e963db61c6c7cf5",
+      "adapter": "276187feee1c1848db19424e2242cbc8c7578cf7e2abdc2c943a69326c214cef",
+      "dependencies": "c0d2df815d9fc9795e6ba11fcc1d3bcfcfdf46b1e530b04ff8068192ee38c317",
+      "source": "030b036a812c4aca1ea064a1eb6f6514601515d018dba70e3e90d52b60aa4c3e"
+    },
+    "output": "7f01010c9015c002655aab1bb51e7a895c4edf742d35be94bdabab44499d5854",
+    "exit": 0,
+    "tests": [
+      {
+        "id": "ownership:invoice",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "approval:send_invoice",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Invoice totals",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Payment reconciliation",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Invoice ownership",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Usage metering",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Tool permissions",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Scoped retrieval",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Payment must never exceed invoice total",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "journey:Freelancer",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "journey:Agency",
+        "critical": false,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "accessibility:Freelancer",
+        "critical": false,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "accessibility:Agency",
+        "critical": false,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "delivery",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:payment",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:job",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:email",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:onboarding",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:database",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:integration",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:ai",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:partial",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Invitation expiry",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Membership and roles",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Document ownership",
+        "critical": true,
+        "status": "passed",
+        "revision": "ad183dc04f2a37eb014fe0eedd343635d54ddad09f7f9befd7eecd24618bfe3c",
+        "reference": "regression.mjs"
+      }
+    ]
+  },
+  "status": "passed"
 }

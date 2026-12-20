@@ -1,4 +1,4 @@
-import {assess,history,record,fingerprint} from './releases.js';
+import {assess,history,forget,record,fingerprint} from './releases.js';
 import {proveFixture} from './local-proof.js';
 import * as z from 'zod/v4';
 import {generate} from './regression.js';
@@ -11,12 +11,12 @@ const evidence=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/).optional(),
 export function registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review}){
  const tool=(name,description,inputSchema,fn)=>server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true}},async args=>result(await fn(args)));
  const inspect=async args=>investigate({...args,...await loadInput(args)});
- tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits}=await inspect(args);return {map,limits}});
+ tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits,graph}=await inspect(args);return {map,limits,graph}});
  tool('map_agent_authority','Trace tool registrations, permission and approval hints, retrieval and model output.',reviewSchema,async args=>(await inspect(args)).agents);
  tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>({rules:(await inspect(args)).invariants}));
  tool('generate_regression_tests','Generate a local Node and Playwright contract suite and adapter instructions. No execution.',reviewSchema,async args=>{
   const input=await loadInput(args);
-  return {...generate(investigate({...args,...input})),revision:fingerprint(input,args).revision};
+  const investigation=investigate({...args,...input});return {...generate(investigation),bindings:investigation.graph.adapters,limits:investigation.graph.limits,revision:fingerprint(input,args).revision};
  });
  tool('simulate_recovery','Exercise an in-memory model with eight disposable failure scenarios. No connections to the app.',z.object({policy,scenarios:z.array(z.enum(Object.keys(failures))).min(1).max(8).optional()}).strict(),args=>({scope:'policy model only',results:simulate(args.policy,args.scenarios)}));
  tool('decide_release','Combine current review and caller-supplied local test evidence. Evidence is not independently authenticated.',reviewSchema.extend({tests:z.array(evidence).max(150)}),async args=>{
@@ -43,6 +43,7 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
   const report=(await review(args,{offline:true})).structuredContent;
   return result(await record(args.source,args.label,report,assess(report,args.tests)));
  });
+ server.registerTool('forget_release_history',{description:'Delete saved release metadata for this project after confirming its latest release ID.',inputSchema:z.object({source:z.string().min(1),confirm_latest_id:z.string().uuid()}).strict(),annotations:{readOnlyHint:false,destructiveHint:true,openWorldHint:false}},async args=>result(await forget(args.source,args.confirm_latest_id)));
  tool('release_history','Read up to 30 recent saved releases for a folder. Compare two IDs, defaulting to the latest pair. Returns a portable Markdown summary.',
   z.object({source:z.string().min(1),before_id:z.string().uuid().optional(),after_id:z.string().uuid().optional()}).strict(),
   args=>history(args.source,args.before_id,args.after_id));

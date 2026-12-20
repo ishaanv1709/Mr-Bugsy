@@ -1,3 +1,4 @@
+import {contracts} from './contracts.js';
 import {createHash} from 'node:crypto';
 const digest=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
 const words=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
@@ -12,12 +13,12 @@ const kinds={
  retrieval:/embedding|retriev|similarity|vector|pinecone|semanticSearch|rag\.|nearestNeighbor/i
 };
 const rules={
- invoicing:[/invoic|receivable/i,['Invoice totals','lineItems|subtotal|tax|total','Recompute totals in minor units including discounts and rounding.'],['Payment reconciliation','payment|reconcil|webhook','Replay a synthetic receipt twice. The balance changes once.'],['Invoice ownership','tenant|owner|accountId','Only the assigned customer may see an invoice.']],
+ invoicing:[/invoic|receivable/i,['Invoice totals','lineItems|subtotal|tax|total|items.*reduce','Recompute totals in minor units including discounts and rounding.'],['Payment reconciliation','payment|reconcil|webhook','Replay a synthetic receipt twice. The balance changes once.'],['Invoice ownership','tenant|owner|accountId|customerId','Only the assigned customer may see an invoice.']],
  marketplace:[/marketplace|inventory|seller|shopping cart/i,['Order transitions','order|checkout','A cancelled order cannot ship.'],['Refund cap','refund','Cumulative refunds cannot exceed paid value.'],['Inventory consistency','stock|inventory','Two local reservations for one unit produce one sale.']],
  scheduling:[/booking|schedul|calendar|appointment/i,['Exclusive booking','reservation|slot|booking','Concurrent local bookings yield one reservation.'],['Cancellations','cancel','A repeated cancellation frees one slot.'],['Time zones','timezone|time_zone|utc','A daylight saving change preserves the intended local time.']],
  subscription:[/subscription|entitlement|trial expiry|recurring[ _](billing|paid|contract)/i,['Plan access','plan|entitlement','Downgrades remove premium permissions.'],['Trial expiry','trial|expires','Advance the fixture clock past expiry and verify limits.'],['Billing sync','webhook|subscription','An older event cannot undo cancellation.']],
- collaboration:[/collabora|workspace|teammate|memberships\b|invitation|team chat|shared team|team shares|comments for colleagues/i,['Invitation expiry','invite|invitation','Expired invites cannot create membership.'],['Membership and roles','role|member','Removing a member revokes inherited permissions.'],['Document ownership','document|owner','Moving a document replaces prior grants.']],
- ai:[/\bai\b|llm|agent|embedding|openai|language ?model|vector|generateText/i,['Usage metering','token|usage|quota','Bill only completed requests once.'],['Tool permissions','approve|tool|permission','A sensitive tool waits for a human decision.'],['Scoped retrieval','retriev|vector|namespace','Only the active workspace contributes context.']]
+ collaboration:[/collabora|workspace|teammate|memberships\b|invitation|team chat|shared team|team shares|comments for colleagues/i,['Invitation expiry','invite|invitation','Expired invites cannot create membership.'],['Membership and roles','role|member','Removing a member revokes inherited permissions.'],['Document ownership','document|owner|author','Moving a document replaces prior grants.']],
+ ai:[/\bai\b|llm|agent|tokensUsed|allowedTools|retrieve.*chunks|embedding|openai|language ?model|vector|generateText/i,['Usage metering','token|usage|quota','Bill only completed requests once.'],['Tool permissions','approve|tool|permission','A sensitive tool waits for a human decision.'],['Scoped retrieval','retriev|vector|namespace','Only the active workspace contributes context.']]
 };
 const loc=r=>r.path+':'+r.line;
 const scope=/tenant|workspace|organization|orgId|accountId|ownerId|userId|namespace/i;
@@ -171,5 +172,11 @@ export function investigate({files=[],pages=[],description='',resources=[],audie
  }));
  const recoverySignals={payment:/payment|checkout/i,job:/queue|worker|job/i,email:/email|mail|deliver/i,onboarding:/signup|onboarding|welcome/i,database:kinds.database,integration:/event|integration|webhook/i,ai:rules.ai[0],partial:/checkpoint|transaction|partial/i};
  const recovery=Object.entries(recoverySignals).filter(([,re])=>re.test(corpus)).map(([name])=>name);
- return {map,agents,invariants,delivery,paths,recovery,snapshot:{routes,dependencies,workflows},limits:{partial:clipped||all.length>20,indexedLines:rows.length,resourcesDiscovered:all.length,method:'Lexical associations only. No runtime flow or enforcement inferred. Up to 20 resources, 4 references per surface.'}};
+ const graph=contracts(files);
+ Object.assign(routes,graph.routes);
+ const obligations=Object.fromEntries(invariants.filter(i=>i.applicability!=='suggested only').map(i=>['rule:'+i.rule,digest(JSON.stringify([i.domain,i.rule,i.acceptance]))]));
+ for(const f of graph.features)obligations['candidate:'+f.name+'@'+f.at.split(':')[0]]=f.signature;
+ graph.relationships=invariants.map(i=>({check:'rule:'+i.rule,domain:i.domain,grounding:i.applicability,evidence:i.evidence,
+  resources:map.filter(m=>i.rule.toLowerCase().includes(m.resource)).map(m=>m.resource),expected:i.acceptance}));
+ return {map,agents,invariants,delivery,paths,recovery,graph,snapshot:{routes,dependencies,workflows,obligations},limits:{partial:clipped||all.length>20,indexedLines:rows.length,resourcesDiscovered:all.length,method:'Lexical associations only. No runtime flow or enforcement inferred. Up to 20 resources, 4 references per surface.'}};
 }

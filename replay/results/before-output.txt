@@ -1,0 +1,402 @@
+BUGSY {"id":"ownership:invoice","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"approval:send_invoice","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"rule:Invoice totals","critical":true,"status":"passed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"rule:Payment reconciliation","critical":true,"status":"passed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"rule:Invoice ownership","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"rule:Usage metering","critical":true,"status":"passed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"rule:Tool permissions","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"rule:Scoped retrieval","critical":true,"status":"passed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"rule:Payment must never exceed invoice total","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+✖ ownership:invoice (3.109ms)
+✖ approval:send_invoice (1.686ms)
+✔ rule:Invoice totals (0.46ms)
+✔ rule:Payment reconciliation (0.2304ms)
+✖ rule:Invoice ownership (0.5397ms)
+✔ rule:Usage metering (0.2311ms)
+✖ rule:Tool permissions (0.3685ms)
+✔ rule:Scoped retrieval (0.2215ms)
+✖ rule:Payment must never exceed invoice total (0.4367ms)
+BUGSY {"id":"journey:Freelancer","critical":true,"status":"passed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+✔ journey:Freelancer (841.7009ms)
+BUGSY {"id":"journey:Agency","critical":false,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+✖ journey:Agency (3234.6583ms)
+BUGSY {"id":"accessibility:Freelancer","critical":false,"status":"passed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+✔ accessibility:Freelancer (1023.5513ms)
+BUGSY {"id":"accessibility:Agency","critical":false,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+✖ accessibility:Agency (289.1107ms)
+Observed pending screen = Invoice sent
+BUGSY {"id":"delivery","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:payment","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:job","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:email","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:onboarding","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:database","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:integration","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:ai","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+BUGSY {"id":"recovery:partial","critical":true,"status":"failed","revision":"7c8db50bd822ead1df3288df0d0d704b3d7dae24d11bcb6babb35e55c64ccf41","reference":"regression.mjs"}
+✖ delivery (534.6548ms)
+✖ recovery:payment (3.0669ms)
+✖ recovery:job (1.7741ms)
+✖ recovery:email (0.7887ms)
+✖ recovery:onboarding (0.8354ms)
+✖ recovery:database (0.7249ms)
+✖ recovery:integration (0.6385ms)
+✖ recovery:ai (0.4846ms)
+✖ recovery:partial (1.01ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 6
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6188.2404
+
+✖ failing tests:
+
+test at regression.mjs:7:22
+✖ ownership:invoice (3.109ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'demo-123' !== null
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:12:59)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'demo-123',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ approval:send_invoice (1.686ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      false,
+  -   false,
+      true,
+  +   true
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:14:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ rule:Invoice ownership (0.5397ms)
+  AssertionError [ERR_ASSERTION]: Only the assigned customer may see an invoice.
+  + actual - expected
+  
+    {
+  +   invalid: true,
+  -   invalid: false,
+      valid: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:22:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ rule:Tool permissions (0.3685ms)
+  AssertionError [ERR_ASSERTION]: A sensitive tool waits for a human decision.
+  + actual - expected
+  
+    {
+  +   invalid: true,
+  -   invalid: false,
+      valid: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:22:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ rule:Payment must never exceed invoice total (0.4367ms)
+  AssertionError [ERR_ASSERTION]: Use disposable records satisfying and violating this rule. Assert the expected durable state and visible outcome for both. Payment must never exceed invoice total
+  + actual - expected
+  
+    {
+  +   invalid: true,
+  -   invalid: false,
+      valid: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:22:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ journey:Agency (3234.6583ms)
+  AssertionError [ERR_ASSERTION]: Missing visible button Invite team
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:37:123)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ accessibility:Agency (289.1107ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:30:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ delivery (534.6548ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'sent',
+  -   'queued',
+      'failed',
+      'sent'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:16:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:payment (3.0669ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+      recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:job (1.7741ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+  +   recovered: false
+  -   recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:email (0.7887ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+      recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:onboarding (0.8354ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+      recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:database (0.7249ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+      recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:integration (0.6385ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+  +   recovered: false
+  -   recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:ai (0.4846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+      recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at regression.mjs:7:22
+✖ recovery:partial (1.01ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   honest: false,
+  -   honest: true,
+      preserved: true,
+  +   recovered: false
+  -   recovered: true
+    }
+  
+      at TestContext.<anonymous> (file:///D:/saas-audit-mcp/replay/.run-tt0Art/regression.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

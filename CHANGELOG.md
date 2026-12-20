@@ -1,3 +1,7 @@
+# 0.9.0
+
+The package now runs the complete 25-check team replay. It adds local execution receipts, explicit coverage, source call graphs, handler binding suggestions, obligation comparisons and a confirmed history deletion tool. The separate SQLite restart demo needs Node 22.13 or later.
+
 # Changelog
 
 ## 0.8.0

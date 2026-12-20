@@ -21,7 +21,7 @@ export function compareReports(before,after){
   const direction=!order.includes(from)||!order.includes(to)?'unranked':order.indexOf(to)>order.indexOf(from)?'escalated':'deescalated';
   changes.severity[direction].push({id:current.id,location:location(current),from,to});
  }
- for(const field of ['routes','dependencies','workflows','files']){
+ for(const field of ['routes','dependencies','workflows','files','obligations']){
   changes[field]=changesIn(before.investigation?.snapshot?.[field],after.investigation?.snapshot?.[field]);
  }
  const risks=r=>new Set([...(r.release?.verify||[]),...(r.release?.blockers||[])]);

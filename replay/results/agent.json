@@ -166,6 +166,196 @@
     ],
     "improve": [],
     "scope": "Applies only to supplied fixtures and evidence. A model result never establishes production readiness.",
+    "manifest": {
+      "checks": [
+        {
+          "id": "ownership:invoice",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "approval:send_invoice",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Invoice totals",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Payment reconciliation",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Invoice ownership",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Invitation expiry",
+          "critical": true,
+          "status": "unknown",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Membership and roles",
+          "critical": true,
+          "status": "unknown",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Document ownership",
+          "critical": true,
+          "status": "unknown",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Usage metering",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Tool permissions",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Scoped retrieval",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "rule:Payment must never exceed invoice total",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "journey:Freelancer",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "journey:Agency",
+          "critical": false,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "accessibility:Freelancer",
+          "critical": false,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "accessibility:Agency",
+          "critical": false,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:payment",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:job",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:email",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:onboarding",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:database",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:integration",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:ai",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "recovery:partial",
+          "critical": true,
+          "status": "passed",
+          "scope": "current"
+        },
+        {
+          "id": "delivery",
+          "critical": true,
+          "status": "passed",
+          "scope": "retained or supplied"
+        }
+      ],
+      "counts": {
+        "passed": 22,
+        "failed": 0,
+        "unknown": 3,
+        "out of scope": 0
+      },
+      "missingOptional": [],
+      "sample": {
+        "files": {
+          "analyzed": 2,
+          "excludedEntries": 0,
+          "failedEntries": 0,
+          "truncated": false
+        },
+        "pages": 0,
+        "failedPages": 0,
+        "behavior": "not executed"
+      },
+      "framework": {
+        "unsupportedOrSkipped": [
+          "package.json"
+        ],
+        "skippedCount": 1,
+        "partial": false,
+        "method": "Bounded JS/TS syntax and named import graph. Dynamic dispatch, middleware effects, identity and policy enforcement remain unverified."
+      },
+      "partial": false,
+      "uninspected": "Unknown outside sampled inputs",
+      "exclusions": [
+        "Production deployment",
+        "Customer outcomes",
+        "Unobserved paths"
+      ],
+      "production": "unverified",
+      "recovery": "Policy simulations alone establish no application behavior",
+      "origin": "caller declaration"
+    },
     "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
     "tests": [
       {
@@ -549,5 +739,178 @@
         "action": "Resume from a checkpoint without repeating the first effect."
       }
     ]
-  }
+  },
+  "receipt": {
+    "runner": "Mr Bugsy 0.9.0",
+    "node": "v24.14.1",
+    "platform": "win32",
+    "origin": "local runner",
+    "time": "2026-12-20T16:56:27.025Z",
+    "inputs": {
+      "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+      "suite": "de9854abee57c179cf691d0aaa2ae6478ae871e3712c9306b181c2d688360ef7",
+      "adapter": "8f4b583a7deb6024cc5562141b51378e19625579e413d20dcd8cdb524be55745",
+      "dependencies": "c0d2df815d9fc9795e6ba11fcc1d3bcfcfdf46b1e530b04ff8068192ee38c317",
+      "source": "777106b293ee7980037cd1df26e843fece29e5baba47cbc50e706c3a86c218e8"
+    },
+    "output": "76bcae02eef15f67b981d5bb33da1581c505cb9a9733f02b47ed844326a69b38",
+    "exit": 0,
+    "tests": [
+      {
+        "id": "ownership:invoice",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "approval:send_invoice",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Invoice totals",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Payment reconciliation",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Invoice ownership",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Usage metering",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Tool permissions",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Scoped retrieval",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "rule:Payment must never exceed invoice total",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "journey:Freelancer",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "journey:Agency",
+        "critical": false,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "accessibility:Freelancer",
+        "critical": false,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "accessibility:Agency",
+        "critical": false,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "delivery",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:payment",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:job",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:email",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:onboarding",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:database",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:integration",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:ai",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      },
+      {
+        "id": "recovery:partial",
+        "critical": true,
+        "status": "passed",
+        "revision": "415b3bfabc222f8018f8e66b3fc7f9469506f8be3138f9b9853a3b95fcc8567c",
+        "reference": "regression.mjs"
+      }
+    ]
+  },
+  "status": "passed"
 }
