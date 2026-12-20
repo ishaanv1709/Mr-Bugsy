@@ -1,0 +1,4 @@
+[
+  {"accounts":[{"id":"a","balance":5000}],"rates":{"usd":10000,"eur":11000},"minimum":5,"feeBps":200,"daily":2500,"events":[{"day":1,"type":"pay","id":"p","account":"a","amount":1000,"currency":"usd"},{"day":1,"type":"reverse","ref":"p"}]},
+  {"accounts":[{"id":"b","balance":1200},{"id":"a","balance":50}],"rates":{"usd":10000,"eur":11000},"minimum":10,"feeBps":100,"daily":2000,"events":[{"day":1,"type":"pay","id":"x","account":"b","amount":1000,"currency":"eur"},{"day":2,"type":"pay","id":"y","account":"a","amount":100,"currency":"usd"}]}
+]

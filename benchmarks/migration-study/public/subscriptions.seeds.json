@@ -1,0 +1,4 @@
+[
+  {"days":30,"plan":"basic","seats":2,"percent":10,"limit":500,"taxBps":800,"credit":0,"events":[{"day":10,"type":"use","units":110}]},
+  {"days":30,"plan":"basic","seats":1,"percent":0,"limit":0,"taxBps":0,"credit":300,"events":[{"day":16,"type":"change","plan":"pro","seats":4},{"day":25,"type":"use","units":650}]}
+]

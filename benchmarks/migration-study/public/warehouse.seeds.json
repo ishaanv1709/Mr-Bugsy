@@ -1,0 +1,4 @@
+[
+  {"lots":[{"id":"b","qty":9,"expires":20},{"id":"a","qty":7,"expires":10}],"today":5,"pack":4,"events":[{"type":"hold","order":"r","day":1,"unit":"case","qty":2,"partial":false},{"type":"ship","order":"r","day":3}]},
+  {"lots":[{"id":"x","qty":10,"expires":10}],"today":6,"pack":5,"events":[{"type":"hold","order":"p","day":2,"unit":"each","qty":3,"partial":true},{"type":"cancel","order":"p","day":4}]}
+]
