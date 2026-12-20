@@ -1,0 +1,20 @@
+{
+  "generator": "028728237c123e1130db34d5a6bbae44f48627ac55abfc9198e4c09cd446a17b",
+  "files": [
+    {
+      "id": "a1",
+      "guard": "559d68f269a4da6af1b72c441defa4ff8928c21df13f686ba05b06e69bbc7495",
+      "rows": 5156
+    },
+    {
+      "id": "a2",
+      "guard": "76b53eec90bcbce8e67d9d8fdc56796192b50e78ade2222e746a3e407528ebb8",
+      "rows": 4983
+    },
+    {
+      "id": "a3",
+      "guard": "4527e37007ee3fbf1b32a7b752df551d2e85de95f849b6c22a802a826720f9d6",
+      "rows": 6400
+    }
+  ]
+}
