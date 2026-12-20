@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { reviewSecurity } from '../src/security/review.js';
 import { reviewFde } from '../src/fde.js';
 import { reviewProduct } from '../src/product.js';
@@ -22,7 +22,8 @@ const results = cases.map(item => {
   const falseSignals=item.absent.filter(value=>observed.includes(value));
   return {id:item.id,lens:item.lens,expected:item.expected,absent:item.absent,observed:observed.filter(value=>item.expected.includes(value)||item.absent.includes(value)),missed,falseSignals,passed:!missed.length&&!falseSignals.length};
 });
-const report={version:'0.6.1',method:'Controlled source fixtures only; no live target or attack activity.',cases:results,summary:{cases:results.length,passed:results.filter(x=>x.passed).length,missed:results.reduce((n,x)=>n+x.missed.length,0),falseSignals:results.reduce((n,x)=>n+x.falseSignals.length,0),browserSkipped:'not measured by this fixture corpus'}};
-await writeFile(new URL('../benchmarks/fixture-results-0.6.1.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+const {version}=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
+const report={version,method:'Controlled source fixtures only; no live target or attack activity.',cases:results,summary:{cases:results.length,passed:results.filter(x=>x.passed).length,missed:results.reduce((n,x)=>n+x.missed.length,0),falseSignals:results.reduce((n,x)=>n+x.falseSignals.length,0),browserSkipped:'not measured by this fixture corpus'}};
+await writeFile(new URL('../benchmarks/fixture-results-'+version+'.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
 process.stdout.write(JSON.stringify(report.summary)+'\n');
 if(results.some(x=>!x.passed))process.exitCode=1;

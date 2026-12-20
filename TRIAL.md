@@ -2,7 +2,7 @@
 
 Start a timer. Record the operating system, Node version and client. Stop at the first blocker if you need help. Negative results are useful.
 
-1. Download the [release](https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.6.2), extract it and open a terminal inside package.
+1. Download the [release](https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.7.0), extract it and open a terminal inside package.
 2. Run npm install --ignore-scripts and npm run doctor. Record elapsed time. You should see tool discovery and an invoice review.
 3. Run npm run demo. Find which audience the page missed and which data access question needs further evidence.
 4. Register one client using node bin/connect.mjs codex or node bin/connect.mjs claude. Restart the client.

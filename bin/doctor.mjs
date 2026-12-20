@@ -13,7 +13,7 @@ try{
     const {tools}=await client.listTools();
     const {prompts}=await client.listPrompts();
     const report=await client.callTool({name:'review_saas_product',arguments:{source_type:'folder',source:local('../examples/demo-app'),resources:['invoices']}});
-    if(tools.length!==14||!prompts.some(p=>p.name==='launch_audit')||!report.structuredContent?.launchPlan?.boundaries.length)throw Error('Unexpected tool, prompt or fixture response.');
+    if(tools.length!==22||!prompts.some(p=>p.name==='launch_audit')||!report.structuredContent?.launchPlan?.boundaries.length)throw Error('Unexpected tool, prompt or fixture response.');
     console.log('Connected',client.getServerVersion(),tools.length,'tools, launch_audit, invoice review OK');
     console.log('Browser path (launch untested)',browserExecutable()||'Install Chrome or Edge or set MCP_BROWSER_PATH.');
   }finally{await client.close()}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "inv-domain-positive",
+    "files": [{"path": "src/billing/invoice-service.ts", "content": "export async function issueInvoice(customerId, lines) { const invoice = await db.invoice.create({customerId, lines, dueDate: nextMonth()}); await enqueuePdf(invoice.id); return invoice; }"}],
+    "description": "Application issues customer invoices with line items and due dates.",
+    "check": "domain:invoicing",
+    "expected": true
+  },
+  {
+    "id": "inv-domain-negative-file-name",
+    "files": [{"path": "src/invoice-theme.css", "content": ".invoice-blue { color: #2361aa; } .invoice-panel { border-radius: 8px; }"}],
+    "description": "Only invoice-named presentation styles exist; there is no invoice workflow.",
+    "check": "domain:invoicing",
+    "expected": false
+  },
+  {
+    "id": "market-domain-positive",
+    "files": [{"path": "app/listings.py", "content": "def publish_listing(seller_id, title, price):\n    return listings.insert(seller_id=seller_id, title=title, asking_price=price, status='live')\n\ndef accept_offer(buyer_id, listing_id):\n    return orders.create(buyer_id=buyer_id, seller_id=listings.get(listing_id).seller_id, listing_id=listing_id)"}],
+    "description": "Separate sellers publish priced listings and buyers place orders.",
+    "check": "domain:marketplace",
+    "expected": true
+  },
+  {
+    "id": "market-domain-negative-single-vendor",
+    "files": [{"path": "src/catalog.ts", "content": "export const products = [{sku:'MUG-1', name:'Ceramic mug', price:18}]; export function checkout(cart){ return ownStore.createOrder(cart); }"}],
+    "description": "A single merchant sells its own catalog without outside sellers or listings.",
+    "check": "domain:marketplace",
+    "expected": false
+  },
+  {
+    "id": "schedule-domain-positive",
+    "files": [{"path": "routes/appointments.go", "content": "func ReserveSlot(providerID string, patientID string, start time.Time) error { if !calendar.IsAvailable(providerID,start) { return ErrSlotTaken }; return calendar.Book(providerID,patientID,start) }"}],
+    "description": "Patients reserve available appointment slots with a provider.",
+    "check": "domain:scheduling",
+    "expected": true
+  },
+  {
+    "id": "schedule-domain-negative-static-date",
+    "files": [{"path": "site/events.html", "content": "<h1>Annual conference</h1><p>Saturday, October 3 at 10:00 AM.</p><p>Doors open at 9:30.</p>"}],
+    "description": "A static event date is published, with no booking or schedule management.",
+    "check": "domain:scheduling",
+    "expected": false
+  },
+  {
+    "id": "subscription-domain-positive",
+    "files": [{"path": "billing/memberships.rb", "content": "def start_membership(account, plan)\n  provider.create_recurring_contract(account: account.id, plan: plan, interval: :month)\nend\ndef cancel_membership(account)\n  provider.end_recurring_contract(account.contract_id, at_period_end: true)\nend"}],
+    "description": "Accounts start and cancel a recurring paid membership.",
+    "check": "domain:subscription",
+    "expected": true
+  },
+  {
+    "id": "subscription-domain-negative-newsletter",
+    "files": [{"path": "components/Newsletter.jsx", "content": "function Subscribe(){return <form action='/newsletter'><input name='email' type='email'/><button>Subscribe to updates</button></form>}"}],
+    "description": "A newsletter signup uses subscribe wording but has no recurring product entitlement or billing.",
+    "check": "domain:subscription",
+    "expected": false
+  },
+  {
+    "id": "collaboration-domain-positive",
+    "files": [{"path": "src/workspaces/notes.ts", "content": "export async function addComment(documentId, memberId, body) { await memberships.require(documentId,memberId); const comment=await comments.insert({documentId,memberId,body}); await publishToDocumentMembers(documentId,comment); return comment; }"}],
+    "description": "Members collaborate on shared documents through comments and member updates.",
+    "check": "domain:collaboration",
+    "expected": true
+  },
+  {
+    "id": "collaboration-domain-negative-copy",
+    "files": [{"path": "public/index.html", "content": "<h1>Collaborate with confidence</h1><p>Our personal calculator helps you plan your own budget.</p><script src='/calculator.js'></script>"}],
+    "description": "Marketing copy says collaborate, but the product is a single-user calculator.",
+    "check": "domain:collaboration",
+    "expected": false
+  },
+  {
+    "id": "ai-domain-positive",
+    "files": [{"path": "services/summary.ts", "content": "export async function summarizeTranscript(transcript){ const response=await languageModel.generate({model:'brief-v2',messages:[{role:'user',content:'Summarize this meeting: '+transcript}]}); return response.text; }"}],
+    "description": "A model generates summaries from customer transcripts.",
+    "check": "domain:ai",
+    "expected": true
+  },
+  {
+    "id": "ai-domain-negative-prefix",
+    "files": [{"path": "src/air-quality.ts", "content": "export function airQualityIndex(pm25){return Math.round(pm25 * 1.6)}; export const alertThreshold = 100;"}],
+    "description": "The letters 'ai' occur in air-quality code, without any model feature.",
+    "check": "domain:ai",
+    "expected": false
+  },
+  {
+    "id": "surface-invoice-database-positive",
+    "files": [{"path": "db/schema.sql", "content": "CREATE TABLE invoices (id UUID PRIMARY KEY, account_id UUID NOT NULL, amount_cents INTEGER NOT NULL, issued_at TIMESTAMP NOT NULL); CREATE INDEX invoice_account ON invoices(account_id);"}],
+    "description": "Invoice records are persisted in a database table.",
+    "check": "surface:invoice:database",
+    "expected": true
+  },
+  {
+    "id": "surface-invoice-database-negative-ui",
+    "files": [{"path": "ui/InvoicePreview.tsx", "content": "export const InvoicePreview=()=> <article><h1>Sample invoice</h1><p>Amount: $25</p></article>;"}],
+    "description": "A sample invoice is rendered in the interface, with no invoice database storage.",
+    "check": "surface:invoice:database",
+    "expected": false
+  },
+  {
+    "id": "surface-profile-api-positive",
+    "files": [{"path": "api/profile.ts", "content": "router.get('/profiles/:id', authenticate, async(req,res)=>res.json(await profileStore.get(req.params.id))); router.patch('/profiles/:id',authenticate,updateProfile);"}],
+    "description": "Profiles are exposed through authenticated HTTP read and update routes.",
+    "check": "surface:profile:api",
+    "expected": true
+  },
+  {
+    "id": "surface-report-storage-positive",
+    "files": [{"path": "workers/report-upload.py", "content": "def archive_report(report_id, pdf):\n    object_store.put(key=f'reports/{report_id}.pdf', body=pdf, content_type='application/pdf')"}],
+    "description": "Generated reports are stored as objects.",
+    "check": "surface:report:storage",
+    "expected": true
+  },
+  {
+    "id": "surface-message-cache-negative",
+    "files": [{"path": "src/messages.ts", "content": "export const messageCacheHint='Caching messages could reduce load'; export async function readMessages(){return db.message.findMany()}"}],
+    "description": "A hint mentions caching, but messages are read directly from the database.",
+    "check": "surface:message:cache",
+    "expected": false
+  },
+  {
+    "id": "surface-order-export-positive",
+    "files": [{"path": "routes/export-orders.ts", "content": "app.get('/orders/export',requireAccount,async(req,res)=>{const rows=await orders.forAccount(req.account.id);res.type('text/csv').send(toCsv(rows));});"}],
+    "description": "An authenticated endpoint exports account orders as CSV.",
+    "check": "surface:order:export",
+    "expected": true
+  },
+  {
+    "id": "authority-send-email-positive",
+    "files": [{"path": "agent/tools.ts", "content": "export const tools={send_email:{description:'Send a message from the connected mailbox',execute:async({to,body},ctx)=>{await ctx.permissions.require('mail.send');return mailer.send({to,body,account:ctx.accountId})}}};"}],
+    "description": "The agent has an executable send_email tool with a permission check.",
+    "check": "authority:send_email",
+    "expected": true
+  },
+  {
+    "id": "authority-send-email-negative-doc",
+    "files": [{"path": "docs/roadmap.md", "content": "Planned agent commands: send_email, schedule_followup. The email command has not shipped."}],
+    "description": "A tool name is mentioned only in a future roadmap.",
+    "check": "authority:send_email",
+    "expected": false
+  },
+  {
+    "id": "authority-delete-project-positive",
+    "files": [{"path": "agents/registry.py", "content": "@agent_tool(name='delete_project')\nasync def delete_project(project_id, context):\n    await context.require_role('owner')\n    return await projects.soft_delete(project_id)"}],
+    "description": "The agent registry exposes an executable project deletion tool.",
+    "check": "authority:delete_project",
+    "expected": true
+  },
+  {
+    "id": "authority-delete-project-negative-unrelated",
+    "files": [{"path": "api/projects.ts", "content": "router.delete('/projects/:id',requireOwner,async(req,res)=>{await projects.remove(req.params.id);res.sendStatus(204)});"}],
+    "description": "A human-facing API can delete projects, but no agent tool is registered.",
+    "check": "authority:delete_project",
+    "expected": false
+  },
+  {
+    "id": "delivery-premature-queued-as-sent",
+    "files": [{"path": "ui/SendReceipt.tsx", "content": "async function send(){await fetch('/api/dispatch',{method:'POST'});setBanner('Email sent successfully');}"}, {"path": "api/dispatch.ts", "content": "export async function POST(req){await queue.add('deliver-email',await req.json());return Response.json({status:'queued'});}"}],
+    "description": "The UI claims delivery even though the server has only queued the email job.",
+    "check": "delivery:premature",
+    "expected": true
+  },
+  {
+    "id": "delivery-premature-honest-queued",
+    "files": [{"path": "ui/SendReceipt.tsx", "content": "async function send(){const result=await fetch('/api/dispatch',{method:'POST'}).then(r=>r.json());if(result.status==='queued')setBanner('Your email is queued. We will notify you when delivery is confirmed.');}"}, {"path": "api/dispatch.ts", "content": "export async function POST(req){await queue.add('deliver-email',await req.json());return Response.json({status:'queued'});}"}],
+    "description": "The interface accurately describes a queued message as pending delivery.",
+    "check": "delivery:premature",
+    "expected": false
+  }
+]

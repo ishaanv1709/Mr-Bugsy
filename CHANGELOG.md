@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+Added customer resource and AI tool maps, source-to-screen candidates, business_rules and audience goals, recovery simulations, workflow and manifest comparisons, regression generation and evidence-based release decisions. Run the synthetic proof in Codex with prove_fixture_improvement or locally with npm run proof. See [the guide](INVESTIGATION.md) for limitations.
+
 ## 0.6.2
 
 Introduce Mr Bugsy as the display name while preserving installed identifiers. Fix the standalone doctor executable on npm installs. Verify tool discovery and an invoice review before accepting setup.

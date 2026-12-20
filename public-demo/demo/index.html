@@ -2,11 +2,14 @@
 <html lang="en">
 <head><link rel="icon" href="/owl.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ecebe5"><meta name="description" content="Run a public, reproducible Mr Bugsy MCP demo with source review and disposable HTTPS tenant checks."><title>Demo — Mr Bugsy MCP</title><link rel="stylesheet" href="/style.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><a class="brand" href="/" aria-label="Mr Bugsy MCP home"><img src="/owl.png" width="36" height="36" alt=""><span>Mr Bugsy <small>MCP</small></span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/demo/" aria-current="page">Demo</a></nav><a class="header-download" href="/saas-audit-mcp-0.6.2.tgz" download>Download <span aria-hidden="true">↗</span></a></header>
+<header class="site-header"><a class="brand" href="/" aria-label="Mr Bugsy MCP home"><img src="/owl.png" width="36" height="36" alt=""><span>Mr Bugsy <small>MCP</small></span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/demo/" aria-current="page">Demo</a></nav><a class="header-download" href="/saas-audit-mcp-0.7.0.tgz" download>Download <span aria-hidden="true">↗</span></a></header>
 <main id="main"><section class="demo-section wrap" aria-labelledby="demo-title">
   <div class="section-heading"><span class="section-kicker">DEMO / REPRODUCIBLE</span><h1 id="demo-title">Watch the findings<br>change with the build.</h1><p>The package includes an intentionally incomplete invoicing SaaS and a fixed version. The demo calls the actual MCP server. No private credentials are needed.</p></div>
+  <div class="code-block demo-install"><div class="code-head"><span>One command · offline browser proof</span><span>Node 20+ and Chromium</span></div><pre><code>npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz mr-bugsy-proof</code></pre></div>
+  <video controls preload="metadata" width="100%" aria-label="Silent walkthrough of invoice delivery evidence" src="/proof.mp4"></video>
+  <div class="demo-grid"><div class="demo-result"><h2>Before · 6/22</h2><p>The app claims delivery before the mail provider acknowledges it.</p><img width="100%" src="/before-pending.png" alt="Invoice sent while the provider is queued"></div><div class="demo-result after"><h2>After · 22/22</h2><p>The same synthetic suite passes after the bundled patch. Production is unverified.</p><img width="100%" src="/fix-pending.png" alt="Invoice queued while the provider is queued"></div></div>
   <div class="demo-steps"><div><b>01</b><span>Download and extract the MCP</span></div><div><b>02</b><span>Run the offline source comparison</span></div><div><b>03</b><span>Run live boundary, role, site, and interaction checks</span></div></div>
-  <div class="code-block demo-install"><div class="code-head"><span>Reproduce the demo</span><span>NODE 20+</span></div><pre><code>tar -xf saas-audit-mcp-0.6.2.tgz
+  <div class="code-block demo-install"><div class="code-head"><span>Reproduce the demo</span><span>NODE 20+</span></div><pre><code>tar -xf saas-audit-mcp-0.7.0.tgz
 cd package
 npm install
 npm run demo
@@ -24,7 +27,7 @@ role matrix · 5 passed, 1 failed
 public experience · 3 pages, 0 findings
 public interactions · 6 safe click attempts, 0 confirmed no-effect findings</code></pre></div></div>
   <p><a href="/sample-report.json">Read the full three-review example</a> · <a href="/independent-results.json">Inspect benchmark results</a></p>
-  <div class="demo-cta"><div><h2>Try it with your own SaaS.</h2><p>Download the MCP, connect it to your AI client, and start with a folder, repo, or website. Staging tests are optional and explicitly authorized.</p></div><a class="button button-dark" href="/saas-audit-mcp-0.6.2.tgz" download>Download the MCP <span aria-hidden="true">↗</span></a></div>
+  <div class="demo-cta"><div><h2>Try it with your own SaaS.</h2><p>Download the MCP, connect it to your AI client, and start with a folder, repo, or website. Staging tests are optional and explicitly authorized.</p></div><a class="button button-dark" href="/saas-audit-mcp-0.7.0.tgz" download>Download the MCP <span aria-hidden="true">↗</span></a></div>
 </section></main>
 <footer><div class="wrap footer-inner"><div><b>Mr Bugsy MCP</b><span>Local MCP · MIT open source</span></div><div><a href="/">Home</a><a href="/docs/">Docs</a><a href="/demo/">Demo</a></div><span><a href="https://github.com/ishaanv1709/saas-audit-mcp">GitHub</a> · <a href="/release.json">Release</a> · MIT</span></div></footer>
 </body></html>

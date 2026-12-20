@@ -1,11 +1,8 @@
 name: Published installation
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - public-demo/release.json
-      - .github/workflows/install.yml
+  release:
+    types: [published]
 permissions:
   contents: read
 jobs:
@@ -39,7 +36,7 @@ jobs:
           cmp "$file" website.tgz
           node -e "require('node:assert/strict').equal(require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(process.argv[1])).digest('hex'),process.argv[2])" "$file" "$expected"
           npm exec --yes --package="./$file" -- saas-audit-doctor | tee doctor.log
-          grep -F '14 tools, launch_audit, invoice review OK' doctor.log
+          grep -F '22 tools, launch_audit, invoice review OK' doctor.log
           grep -F "$version" doctor.log
           tar -xzf "$file"
           cd package
@@ -48,4 +45,7 @@ jobs:
           grep -F 'Resolved finding IDs: tenant-scope-evidence, audience-gap' demo.log
           npm run benchmark:independent
           npm run benchmark:holdout
+          npm run benchmark:investigation
+          npx playwright install chromium
+          npm run proof
           node -e "for(const [name,count] of [['independent',46],['holdout',32]]) {const rows=require('./benchmarks/'+name+'-results.json').results; if(rows.length!==count||rows.some(r=>r.outcome!=='matched'))throw Error(name)}"

@@ -11,6 +11,10 @@ for(const path of ['index.html','docs/index.html','demo/index.html']){
  if(!page.includes(archive)||[...page.matchAll(/saas-audit-mcp-[\d.]+tgz/g)].some(m=>m[0]!==archive))throw Error(path+' stale release');
 }
 if(!fs.readFileSync('bin/doctor.mjs','utf8').startsWith('#!/usr/bin/env node\n'))throw Error('Broken npm launcher');
+for(const name of Object.values(read('package.json').bin)){
+ if(!fs.readFileSync(name,'utf8').startsWith('#!/usr/bin/env node\n'))throw Error('Broken launcher '+name);
+}
+if(fs.readFileSync('README.md','utf8').includes('\u2014'))throw Error('README typography');
 const manifest=read('public-demo/release.json');
 manifest.version=version;
 manifest.package='/'+archive;

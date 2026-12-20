@@ -2,9 +2,9 @@
 
 <p align="center">Review customer access, reliability and onboarding inside Codex or Claude Code.</p>
 
-<p align="center"><a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.6.2/saas-audit-mcp-0.6.2.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
+<p align="center"><a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/download/v0.7.0/saas-audit-mcp-0.7.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
 
-<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.6.2">v0.6.2</a></p>
+<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/saas-audit-mcp/releases/tag/v0.7.0">v0.7.0</a></p>
 
 <p align="center"><a href="#quick-install">Install</a> · <a href="https://saas-audit-mcp-demo.vercel.app/docs/">Docs</a> · <a href="https://saas-audit-mcp-demo.vercel.app/demo/">Live demo</a> · <a href="examples/sample-report.json">Sample report</a> · <a href="BENCHMARK.md">Benchmarks</a></p>
 
@@ -22,16 +22,26 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 
 [Try the first-use study](TRIAL.md) and report a useful finding or setup problem.
 
+## Watch the same tests fail and pass
+
+An invoice reads "sent" while its email is still queued. Run one command with Node 20+ and a local Chrome, Edge or Playwright Chromium installation.
+
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz mr-bugsy-proof
+
+Or ask your agent to call **prove_fixture_improvement** with **approved_local_fixture** set to true. The CLI saves the generated suite, screenshots and two release decisions. The MCP returns screenshots inline. The same synthetic suite passed 6 of 22 checks before the packaged fix and 22 of 22 after. [Watch the 24-second walkthrough](https://saas-audit-mcp-demo.vercel.app/proof.mp4). Production behavior remains unverified.
+
+For your own app, pass **business_rules** and audience **goals** to **review_saas_product**. Inspect **review_business_rules**, save the suite from **generate_regression_tests** and submit the results to **decide_release**. See the [investigation guide](INVESTIGATION.md) for examples and the adapter contract.
+
 ## Quick install
 
 Run one of these from a terminal with Node 20+ and npm. The first start downloads the versioned package and dependencies. Windows users can use the local setup below if npx is unavailable to the client.
 
-    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.2.tgz saas-audit-mcp
-    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.2.tgz saas-audit-mcp
+    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz saas-audit-mcp
+    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz saas-audit-mcp
 
-Verify the executable with the offline fixture before registering it. The output must include the version, 14 tools, launch_audit and invoice review OK.
+Verify the executable with the offline fixture before registering it. The output must include the version, 22 tools, launch_audit and invoice review OK.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.6.2.tgz saas-audit-doctor
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz saas-audit-doctor
 
 ## Try the offline demo
 
@@ -40,6 +50,8 @@ After installing dependencies, run `npm run demo`. This starts the real MCP serv
 Run `npm run demo:live` to add bounded HTTPS customer-isolation and role-matrix checks against the public [disposable demo fixture](https://saas-audit-mcp-demo.vercel.app/demo/). It uses invented records and the published `demo-owner` and `demo-other` test tokens: one route denies the second account, and one intentionally returns the same fixture record to both. With Chrome or Edge available, it also inspects the public Home, Docs, and Demo pages for navigation, mobile, and labeling issues, then clicks safe tabs on the homepage. These specific GET checks are authorized for visitors by the demo page. Use your own authorized staging accounts for any real product.
 
 ## Evidence and limitations
+
+[Check installation runs](https://github.com/ishaanv1709/saas-audit-mcp/actions/workflows/install.yml) for the released package on Windows, macOS and Linux with Node 20 and 24. Each automated run checks both download sources, tool discovery, the bundled demo and 102 labeled signals. Human first-use trials are tracked separately.
 
 The second blind set matched 21 of 32 labels before fixes. See [first-run evidence](benchmarks/holdout-first-run.json) and [current results](benchmarks/holdout-results.json).
 
@@ -74,8 +86,8 @@ Ask the coding agent to call `review_saas_product` on a local folder, or use its
 {
   "mcpServers": {
     "saas-audit-mcp": {
-      "command": "node",
-      "args": ["D:\\saas-audit-mcp\\mcp.js"]
+      "command": "npx",
+      "args": ["-y", "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.0.tgz", "saas-audit-mcp"]
     }
   }
 }
@@ -109,7 +121,7 @@ Every report distinguishes an observed issue from missing evidence and a hypothe
 
 Run `npm test` to check the MCP handshake, focused reviews, tenant logic, and browser fixture.
 
-## Fourteen MCP tools and one prompt
+## Twenty-two MCP tools and one prompt
 
 | Tool | Purpose |
 | --- | --- |
@@ -126,6 +138,14 @@ Run `npm test` to check the MCP handshake, focused reviews, tenant logic, and br
 | `review_dependency_risk` | Current npm advisory evidence for a local package lockfile |
 | `check_access_matrix` | Authorized GET checks across test roles and routes with explicit allow/deny expectations |
 | `probe_staging_resilience` | Bounded GET latency and error probe |
+| map_customer_data | Trace seven kinds of resource references and identify missing evidence |
+| map_agent_authority | Inspect tool permissions, approvals and model output transitions |
+| review_business_rules | Connect domain and founder invariants to implementation evidence |
+| review_audience_journey | Run a staged audience goal with optional screenshot and candidate source files |
+| generate_regression_tests | Generate a portable fixture contract with Node, Playwright and axe |
+| simulate_recovery | Model eight service faults entirely in memory |
+| decide_release | Separate blockers, required verification and improvements |
+| prove_fixture_improvement | Run a frozen suite on two disposable app revisions inside your client |
 | `compare_audit_reports` | Introduced, resolved, and persistent finding IDs |
 
 The `launch_audit` MCP prompt guides the complete three-lens workflow. The security review maps all 40 categories in the OWASP Web 2025, API 2023, LLM 2026, and Agentic 2026 Top 10 lists and the 17 ASVS 5.0 chapters. **A mapped category is not a verified control or a compliance certificate.** Findings identify observed patterns, hypotheses, and missing evidence; source and public-page review cannot prove absence of vulnerabilities. No exploit attempts, brute force, fuzzing, or red team activity are run. See the official [OWASP Web](https://top10.owasp.org/2025/0x00_2025-Introduction/), [API](https://api-security.owasp.org/editions/2023/en/0x11-t10/), [LLM](https://genai.owasp.org/top-10-for-llm-applications-2026/), [Agentic](https://genai.owasp.org/top-10-for-agentic-applications-2026/), and [ASVS](https://asvs.owasp.org/downloads/) references.

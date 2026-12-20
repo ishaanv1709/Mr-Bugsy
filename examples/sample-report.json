@@ -1,10 +1,10 @@
 {
-  "version": "0.6.2",
+  "version": "0.7.0",
   "fixture": "examples/demo-app",
   "scope": "Read-only source fixture; no user or attacker activity.",
   "combined": {
-    "id": "c5115fa9-849e-4d09-adf0-49d0634e8d42",
-    "createdAt": "2026-12-20T04:32:23.825Z",
+    "id": "30107eda-38b8-4529-af5c-f842f5e23434",
+    "createdAt": "2026-12-20T05:08:07.381Z",
     "mode": "folder",
     "description": "An invoicing SaaS for freelancers and agencies",
     "audiences": [
@@ -607,11 +607,164 @@
         "Runtime authorization, customer behavior and recovery time require independent evidence.",
         "Filename matches are leads only. Shared middleware, policies and external controls may be outside this sample."
       ]
+    },
+    "investigation": {
+      "map": [
+        {
+          "resource": "invoice",
+          "surfaces": [
+            {
+              "surface": "database",
+              "evidence": [
+                {
+                  "location": "src/api/invoice.js:2",
+                  "link": "same statement",
+                  "scopeMention": false
+                },
+                {
+                  "location": "src/api/invoice.js:4",
+                  "link": "same statement",
+                  "scopeMention": false
+                }
+              ],
+              "question": "Where does database bind invoice to the authenticated customer and recheck access?"
+            },
+            {
+              "surface": "api",
+              "evidence": [
+                {
+                  "location": "src/api/invoice.js:2",
+                  "link": "same statement",
+                  "scopeMention": false
+                }
+              ],
+              "question": "Where does api bind invoice to the authenticated customer and recheck access?"
+            }
+          ],
+          "unmapped": [
+            "storage",
+            "cache",
+            "job",
+            "export",
+            "retrieval"
+          ],
+          "expected": "Owner can access their invoice. Other customer receives no record, file or derived data.",
+          "status": "not verified"
+        }
+      ],
+      "agents": {
+        "tools": [],
+        "retrieval": [],
+        "trustTransitions": []
+      },
+      "invariants": [
+        {
+          "domain": "invoicing",
+          "rule": "Invoice totals",
+          "evidence": [],
+          "applicability": "suggested only",
+          "acceptance": "Recompute totals in minor units including discounts and rounding.",
+          "status": "not verified"
+        },
+        {
+          "domain": "invoicing",
+          "rule": "Payment reconciliation",
+          "evidence": [],
+          "applicability": "suggested only",
+          "acceptance": "Replay a synthetic receipt twice. The balance changes once.",
+          "status": "not verified"
+        },
+        {
+          "domain": "invoicing",
+          "rule": "Invoice ownership",
+          "evidence": [],
+          "applicability": "suggested only",
+          "acceptance": "Only the assigned customer may see an invoice.",
+          "status": "not verified"
+        }
+      ],
+      "delivery": [],
+      "paths": [
+        {
+          "audience": "freelancers",
+          "goal": "sign up",
+          "mode": "simulated",
+          "sources": [
+            "src/api/invoice.js:3",
+            "src/app/page.tsx:3"
+          ],
+          "obstacle": "No audience-specific action located",
+          "action": "Provide a visible entry for freelancers to sign up",
+          "criterion": "Reach sign up in three actions or fewer and retain the result after reload."
+        },
+        {
+          "audience": "agencies",
+          "goal": "create invoice",
+          "mode": "simulated",
+          "sources": [
+            "src/api/invoice.js:2",
+            "src/api/invoice.js:4",
+            "src/app/page.tsx:3",
+            "src/app/page.tsx:4"
+          ],
+          "obstacle": "No audience-specific action located",
+          "action": "Provide a visible entry for agencies to create invoice",
+          "criterion": "Reach create invoice in three actions or fewer and retain the result after reload."
+        }
+      ],
+      "recovery": [
+        "onboarding",
+        "database"
+      ],
+      "snapshot": {
+        "routes": {
+          "src/api/invoice.js": "fa4fe8ccd37c05e7"
+        },
+        "dependencies": {},
+        "workflows": {
+          "sign up": "c8ccaa4dd8c22800",
+          "create invoice": "bd54041d9f2d32b2",
+          "invite teammate": "e3b0c44298fc1c14",
+          "upgrade plan": "e3b0c44298fc1c14",
+          "Invoice totals": "bd54041d9f2d32b2",
+          "Payment reconciliation": "e3b0c44298fc1c14",
+          "Invoice ownership": "bd54041d9f2d32b2"
+        }
+      },
+      "limits": {
+        "partial": false,
+        "indexedLines": 11,
+        "resourcesDiscovered": 1,
+        "method": "Lexical associations only. No runtime flow or enforcement inferred. Up to 20 resources, 4 references per surface."
+      }
+    },
+    "coverage": {
+      "files": {
+        "analyzed": 2,
+        "excludedEntries": 0,
+        "failedEntries": 0,
+        "truncated": false
+      }
+    },
+    "release": {
+      "verdict": "Verification required",
+      "blockers": [],
+      "verify": [
+        "ownership:invoice",
+        "Tenant scoping was not found in sampled source",
+        "No tests found in reviewed files",
+        "execute local acceptance tests"
+      ],
+      "improve": [
+        "Provide a visible entry for freelancers to sign up",
+        "Provide a visible entry for agencies to create invoice"
+      ],
+      "scope": "Applies only to supplied fixtures and evidence. A model result never establishes production readiness."
     }
   },
   "security": {
     "kind": "focused_security_review",
-    "createdAt": "2026-12-20T04:32:23.838Z",
+    "createdAt": "2026-12-20T05:08:07.409Z",
     "sourceType": "folder",
     "scope": {
       "files": 2,
@@ -1142,7 +1295,7 @@
   },
   "fde": {
     "kind": "fde_review",
-    "createdAt": "2026-12-20T04:32:23.839Z",
+    "createdAt": "2026-12-20T05:08:07.409Z",
     "sourceType": "folder",
     "scope": {
       "files": 2,
@@ -1721,7 +1874,7 @@
   },
   "product": {
     "kind": "product_engineering_review",
-    "createdAt": "2026-12-20T04:32:23.839Z",
+    "createdAt": "2026-12-20T05:08:07.410Z",
     "sourceType": "folder",
     "brief": "An invoicing SaaS for freelancers and agencies",
     "scope": {

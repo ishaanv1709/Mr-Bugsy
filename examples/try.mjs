@@ -1,3 +1,4 @@
+import {proof} from './prove.mjs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname,join } from 'node:path';
@@ -33,6 +34,7 @@ try{
   console.log(`Resolved finding IDs: ${delta.resolved.map(f=>f.id).join(', ')||'none'}`);
   console.log(`Remaining finding IDs: ${delta.persistent.map(f=>f.id).join(', ')||'none'}`);
   console.log(process.argv.includes('--live')?'The source findings above are signals; the HTTPS boundary results below are executed tests.':'This demo reviews source. It does not claim a live tenant boundary passed.');
+  if(process.argv.includes('--proof'))await proof(call);
   if(process.argv.includes('--live')){
     const base_url=process.env.SAAS_AUDIT_DEMO_URL||'https://saas-audit-mcp-demo.vercel.app';
     const boundary=await call('check_tenant_isolation',{base_url,owner_token:'demo-owner',other_token:'demo-other',authorized:true,cases:[

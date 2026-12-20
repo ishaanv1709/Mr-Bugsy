@@ -1,11 +1,12 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
     "saas-audit-mcp": "./mcp.js",
-    "saas-audit-doctor": "./bin/doctor.mjs"
+    "saas-audit-doctor": "./bin/doctor.mjs",
+    "mr-bugsy-proof": "./bin/proof.mjs"
   },
   "files": [
     "mcp.js",
@@ -22,7 +23,7 @@
     "BENCHMARK.md",
     "CHANGELOG.md",
     "SECURITY.md",
-    "benchmarks/fixture-results-0.6.1.json",
+    "benchmarks/fixture-results-0.7.0.json",
     "plugin.json",
     "mcp.json",
     ".claude-plugin",
@@ -35,7 +36,10 @@
     "assets/banner.png",
     "CONTRIBUTING.md",
     "benchmarks/holdout*.json",
-    "TRIAL.md"
+    "TRIAL.md",
+    "scripts/investigation-benchmark.mjs",
+    "benchmarks/investigation*.json",
+    "INVESTIGATION.md"
   ],
   "engines": {
     "node": ">=20"
@@ -49,7 +53,9 @@
     "benchmark:fixtures": "node scripts/benchmark-fixtures.mjs",
     "doctor": "node bin/doctor.mjs",
     "benchmark:independent": "node scripts/independent.mjs",
-    "benchmark:holdout": "node scripts/independent.mjs --holdout"
+    "benchmark:holdout": "node scripts/independent.mjs --holdout",
+    "proof": "node examples/try.mjs --proof",
+    "benchmark:investigation": "node scripts/investigation-benchmark.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",

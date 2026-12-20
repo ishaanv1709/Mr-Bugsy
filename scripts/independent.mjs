@@ -8,11 +8,12 @@ const cases=load(blind?'holdout-product':'independent');
 cases.push(...load(blind?'holdout-security':'independent-security'));
 if(cases.length!==(blind?32:46)||new Set(cases.map(c=>c.id)).size!==(blind?32:46))throw Error('Incomplete corpus');
 const results=cases.map(c=>{
+  if(typeof c.expected!=='boolean'||!['security','product','fde'].includes(c.lens)||!c.check)throw Error('Invalid label '+c.id);
   let observed;
   if(c.lens==='product'){
     const p=reviewProduct(c);
-    observed=c.check==='audience'?p.audiencePaths[0]?.status==='visible path':p.checks.find(i=>i.id===c.check)?.status==='signal found';
-  }else if(c.lens==='fde')observed=reviewFde(c).controls.find(i=>i.id===c.check)?.status==='implementation signal';
+    observed=c.check==='audience'?p.audiencePaths[0]?.status==='visible path':p.checks.find(i=>i.id===c.check).status==='signal found';
+  }else if(c.lens==='fde')observed=reviewFde(c).controls.find(i=>i.id===c.check).status==='implementation signal';
   else observed=reviewSecurity(c).findings.some(f=>f.id===c.check);
   const outcome=observed===c.expected?'matched':observed?'falsePositive':'missed';
   if(outcome!=='matched')console.log(c.id,c.check,outcome,c.files[0].content.slice(0,110));
@@ -25,3 +26,5 @@ for(const r of results){
 }
 console.log(summary);
 fs.writeFileSync(blind?'benchmarks/holdout-results.json':'benchmarks/independent-results.json',JSON.stringify({summary,results},null,2)+'\n');
+
+if(results.some(row=>row.outcome!=='matched'))process.exitCode=1;

@@ -1,3 +1,5 @@
+import { investigate } from '../src/investigation.js';
+import {decision} from '../src/recovery.js';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname,join } from 'node:path';
@@ -13,6 +15,9 @@ const files=await filesFromFolder(join(here,'demo-app'));
 const input={pages:[],files,sourceType:'folder',description:'An invoicing SaaS for freelancers and agencies',audiences:['freelancers','agencies'],journeys:['sign up','create invoice','invite teammate','upgrade plan']};
 const combined=analyze({...input,mode:'folder'});
 combined.launchPlan=launchPlan(input,['invoice']);
-const report={version:'0.6.2',fixture:'examples/demo-app',scope:'Read-only source fixture; no user or attacker activity.',combined,security:reviewSecurity(input),fde:reviewFde(input),product:reviewProduct(input)};
+combined.investigation=investigate(input);
+combined.coverage={files:files.coverage};
+combined.release=decision(combined);
+const report={version:'0.7.0',fixture:'examples/demo-app',scope:'Read-only source fixture; no user or attacker activity.',combined,security:reviewSecurity(input),fde:reviewFde(input),product:reviewProduct(input)};
 await writeFile(join(here,'sample-report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(`Wrote three-lens sample report with ${combined.summary.findings} combined findings.`);

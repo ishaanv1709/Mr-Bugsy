@@ -1,11 +1,11 @@
 {
-  "version": "0.6.2",
-  "sha256": "d2b928b991b2d7e762d59de216d177a7d5abb77dd3cf2040217e446140bda599",
-  "package": "/saas-audit-mcp-0.6.2.tgz",
+  "version": "0.7.0",
+  "sha256": "8edc252987bb29402f2ac4a1a5960e440fd346475d82a3a22fad6a8a05389510",
+  "package": "/saas-audit-mcp-0.7.0.tgz",
   "repository": "https://github.com/ishaanv1709/saas-audit-mcp",
   "tests": {
     "platform": "Windows x64, Node 24, Chromium-family browser",
-    "passed": 25,
+    "passed": 31,
     "skipped": 0
   },
   "synthetic": {
@@ -17,9 +17,13 @@
       {
         "matched": 21,
         "total": 32
+      },
+      {
+        "matched": 11,
+        "total": 24
       }
     ],
-    "afterTuning": "78/78"
+    "afterTuning": "102/102"
   },
   "limitations": "AI-labeled fixtures. No measured founder outcomes."
 }

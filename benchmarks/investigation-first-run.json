@@ -1,0 +1,146 @@
+[
+  {
+    "id": "inv-domain-positive",
+    "check": "domain:invoicing",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "id": "inv-domain-negative-file-name",
+    "check": "domain:invoicing",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "id": "market-domain-positive",
+    "check": "domain:marketplace",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "id": "market-domain-negative-single-vendor",
+    "check": "domain:marketplace",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "id": "schedule-domain-positive",
+    "check": "domain:scheduling",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "id": "schedule-domain-negative-static-date",
+    "check": "domain:scheduling",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "id": "subscription-domain-positive",
+    "check": "domain:subscription",
+    "expected": true,
+    "observed": false
+  },
+  {
+    "id": "subscription-domain-negative-newsletter",
+    "check": "domain:subscription",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "id": "collaboration-domain-positive",
+    "check": "domain:collaboration",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "id": "collaboration-domain-negative-copy",
+    "check": "domain:collaboration",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "id": "ai-domain-positive",
+    "check": "domain:ai",
+    "expected": true,
+    "observed": false
+  },
+  {
+    "id": "ai-domain-negative-prefix",
+    "check": "domain:ai",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "id": "surface-invoice-database-positive",
+    "check": "surface:invoice:database",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "id": "surface-invoice-database-negative-ui",
+    "check": "surface:invoice:database",
+    "expected": false,
+    "observed": false
+  },
+  {
+    "id": "surface-profile-api-positive",
+    "check": "surface:profile:api",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "id": "surface-report-storage-positive",
+    "check": "surface:report:storage",
+    "expected": true,
+    "observed": false
+  },
+  {
+    "id": "surface-message-cache-negative",
+    "check": "surface:message:cache",
+    "expected": false,
+    "observed": true
+  },
+  {
+    "id": "surface-order-export-positive",
+    "check": "surface:order:export",
+    "expected": true,
+    "observed": true
+  },
+  {
+    "id": "authority-send-email-positive",
+    "check": "authority:send_email",
+    "expected": true,
+    "observed": false
+  },
+  {
+    "id": "authority-send-email-negative-doc",
+    "check": "authority:send_email",
+    "expected": false,
+    "observed": false
+  },
+  {
+    "id": "authority-delete-project-positive",
+    "check": "authority:delete_project",
+    "expected": true,
+    "observed": false
+  },
+  {
+    "id": "authority-delete-project-negative-unrelated",
+    "check": "authority:delete_project",
+    "expected": false,
+    "observed": false
+  },
+  {
+    "id": "delivery-premature-queued-as-sent",
+    "check": "delivery:premature",
+    "expected": true,
+    "observed": false
+  },
+  {
+    "id": "delivery-premature-honest-queued",
+    "check": "delivery:premature",
+    "expected": false,
+    "observed": false
+  }
+]
