@@ -1,0 +1,369 @@
+[
+  {
+    "id": "ledger-01",
+    "description": "Accounting workspace for contractors",
+    "before": {
+      "service.js": "export const invoiceLabel = invoice => invoice.number;"
+    },
+    "after": {
+      "service.js": "export const invoiceLabel = invoice => invoice.number;\nexport const invoiceTotal = invoice => invoice.lines.reduce((sum, line) => sum + line.quantity * line.unitCents, 0);"
+    },
+    "added": [
+      "Invoice totals"
+    ],
+    "absent": [
+      "Payment reconciliation",
+      "Invoice ownership"
+    ]
+  },
+  {
+    "id": "ledger-02",
+    "description": "Accounting workspace for contractors",
+    "before": {
+      "service.js": "export const invoiceLabel = invoice => invoice.number;"
+    },
+    "after": {
+      "service.js": "export const invoiceLabel = invoice => invoice.number;\nexport const listInvoices = (invoices, customer) => invoices.filter(invoice => invoice.customerId === customer.id);"
+    },
+    "added": [
+      "Invoice ownership"
+    ],
+    "absent": [
+      "Invoice totals",
+      "Payment reconciliation"
+    ]
+  },
+  {
+    "id": "ledger-03",
+    "description": "Accounting workspace for contractors",
+    "before": {
+      "service.js": "export const receipt = payment => payment.reference;"
+    },
+    "after": {
+      "service.js": "export function reconcilePayment(payment, invoice) { if (payment.reference !== invoice.number || payment.cents !== invoice.dueCents) return invoice; return {...invoice, paid: true}; }"
+    },
+    "added": [
+      "Payment reconciliation"
+    ],
+    "absent": [
+      "Invoice ownership",
+      "Invoice totals"
+    ]
+  },
+  {
+    "id": "ledger-04",
+    "description": "Accounting workspace for contractors",
+    "before": {
+      "invoice.js": "export const sum = invoice => invoice.items.reduce((n, item) => n + item.cents, 0);"
+    },
+    "after": {
+      "billing/invoice-totals.js": "export function invoiceTotal(invoice) { let cents = 0; for (const item of invoice.items) cents += item.cents; return cents; }"
+    },
+    "added": [],
+    "absent": [
+      "Invoice totals",
+      "Payment reconciliation",
+      "Invoice ownership"
+    ]
+  },
+  {
+    "id": "directory-01",
+    "description": "Team directory for small companies",
+    "before": {
+      "service.js": "export const invitation = email => ({email});"
+    },
+    "after": {
+      "service.js": "export const invitation = (email, now) => ({email, expiresAt: now + 3600000});\nexport const validInvite = (invite, now) => now < invite.expiresAt;"
+    },
+    "added": [
+      "Invitation expiry"
+    ],
+    "absent": [
+      "Membership and roles",
+      "Trial expiry"
+    ]
+  },
+  {
+    "id": "directory-02",
+    "description": "Team directory for small companies",
+    "before": {
+      "service.js": "export const displayName = user => user.name;"
+    },
+    "after": {
+      "service.js": "export const canEditTeam = (user, team) => team.members.some(member => member.id === user.id && member.role === \"admin\");"
+    },
+    "added": [
+      "Membership and roles"
+    ],
+    "absent": [
+      "Invitation expiry",
+      "Plan access"
+    ]
+  },
+  {
+    "id": "directory-03",
+    "description": "Team directory for small companies",
+    "before": {
+      "service.js": "export const invitation = email => ({email});"
+    },
+    "after": {
+      "service.js": "export const invitation = email => ({email});\n// Design discussion only: invitation expiry and membership roles."
+    },
+    "added": [],
+    "absent": [
+      "Membership and roles",
+      "Invitation expiry"
+    ]
+  },
+  {
+    "id": "writer-01",
+    "description": "Shared writing workspace",
+    "before": {
+      "service.js": "export const listDocuments = documents => documents;"
+    },
+    "after": {
+      "service.js": "export const listDocuments = (documents, user) => documents.filter(document => document.ownerId === user.id);"
+    },
+    "added": [
+      "Document ownership"
+    ],
+    "absent": [
+      "Membership and roles",
+      "Invoice ownership"
+    ]
+  },
+  {
+    "id": "writer-02",
+    "description": "Shared writing workspace",
+    "before": {
+      "service.js": "export const canEdit = (doc, user) => doc.author === user.id;"
+    },
+    "after": {
+      "document/ownership.js": "export function canEdit(document, user) { return document.author === user.id; }"
+    },
+    "added": [],
+    "absent": [
+      "Document ownership",
+      "Membership and roles"
+    ]
+  },
+  {
+    "id": "research-01",
+    "description": "Research assistant for analysts",
+    "before": {
+      "service.js": "export const summarize = text => text.slice(0, 120);"
+    },
+    "after": {
+      "service.js": "export const summarize = text => text.slice(0, 120);\nexport const recordUsage = (account, response) => ({...account, tokensUsed: account.tokensUsed + response.usage.totalTokens});"
+    },
+    "added": [
+      "Usage metering"
+    ],
+    "absent": [
+      "Scoped retrieval",
+      "Tool permissions"
+    ]
+  },
+  {
+    "id": "research-02",
+    "description": "Research assistant for analysts",
+    "before": {
+      "service.js": "export const summarize = text => text.slice(0, 120);"
+    },
+    "after": {
+      "service.js": "export const summarize = text => text.slice(0, 120);\nexport function invokeTool(user, tool, input) { if (!user.allowedTools.includes(tool.name)) throw new Error(\"Unavailable\"); return tool.run(input); }"
+    },
+    "added": [
+      "Tool permissions"
+    ],
+    "absent": [
+      "Usage metering",
+      "Scoped retrieval"
+    ]
+  },
+  {
+    "id": "research-03",
+    "description": "Research assistant for analysts",
+    "before": {
+      "service.js": "export const retrieve = (chunks, term) => chunks.filter(c => c.text.includes(term));"
+    },
+    "after": {
+      "service.js": "export const retrieve = (chunks, term, workspace) => chunks.filter(c => c.workspaceId === workspace.id && c.text.includes(term));"
+    },
+    "added": [
+      "Scoped retrieval"
+    ],
+    "absent": [
+      "Tool permissions",
+      "Usage metering"
+    ]
+  },
+  {
+    "id": "research-04",
+    "description": "Research assistant for analysts",
+    "before": {
+      "service.js": "export const summarize = text => text.slice(0, 120);"
+    },
+    "after": {
+      "service.js": "export const summarize = text => text.slice(0, 120);\nexport const labels = [\"Token usage\", \"Tool permissions\", \"Scoped retrieval\"];"
+    },
+    "added": [],
+    "absent": [
+      "Usage metering",
+      "Tool permissions",
+      "Scoped retrieval"
+    ]
+  },
+  {
+    "id": "studio-01",
+    "description": "Subscription dashboard for studios",
+    "before": {
+      "service.js": "export const accountName = account => account.name;"
+    },
+    "after": {
+      "service.js": "export const accountName = account => account.name;\nexport const canExport = account => [\"pro\", \"enterprise\"].includes(account.plan);"
+    },
+    "added": [
+      "Plan access"
+    ],
+    "absent": [
+      "Billing sync",
+      "Trial expiry"
+    ]
+  },
+  {
+    "id": "studio-02",
+    "description": "Subscription dashboard for studios",
+    "before": {
+      "service.js": "export const accountName = account => account.name;"
+    },
+    "after": {
+      "service.js": "export const accountName = account => account.name;\nexport const trialExpired = (account, now) => now >= account.trialEndsAt;"
+    },
+    "added": [
+      "Trial expiry"
+    ],
+    "absent": [
+      "Invitation expiry",
+      "Billing sync"
+    ]
+  },
+  {
+    "id": "studio-03",
+    "description": "Subscription dashboard for studios",
+    "before": {
+      "service.js": "export const accountName = account => account.name;"
+    },
+    "after": {
+      "service.js": "export const accountName = account => account.name;\nexport function syncSubscription(account, provider) { const remote = provider.getSubscription(account.subscriptionId); return {...account, billingStatus: remote.status}; }"
+    },
+    "added": [
+      "Billing sync"
+    ],
+    "absent": [
+      "Trial expiry",
+      "Plan access"
+    ]
+  },
+  {
+    "id": "studio-04",
+    "description": "Subscription dashboard for studios",
+    "before": {
+      "service.js": "export const canExport = a => a.plan === \"pro\";"
+    },
+    "after": {
+      "service.js": "export const canExport = a => a.plan === \"pro\" && a.active;\nexport const expireTrial = (a, now) => now >= a.trialEndsAt ? {...a, active: false} : a;"
+    },
+    "added": [
+      "Trial expiry"
+    ],
+    "absent": [
+      "Plan access",
+      "Billing sync"
+    ]
+  },
+  {
+    "id": "rooms-01",
+    "description": "Room scheduling for schools",
+    "before": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];"
+    },
+    "after": {
+      "service.js": "export function book(bookings, slot) { if (bookings.some(b => b.room === slot.room && b.start < slot.end && slot.start < b.end)) throw new Error(\"Room occupied\"); return [...bookings, slot]; }"
+    },
+    "added": [
+      "Exclusive booking"
+    ],
+    "absent": [
+      "Cancellations",
+      "Time zones"
+    ]
+  },
+  {
+    "id": "rooms-02",
+    "description": "Room scheduling for schools",
+    "before": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];"
+    },
+    "after": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];\nexport const cancelBooking = (bookings, id) => bookings.filter(booking => booking.id !== id);"
+    },
+    "added": [
+      "Cancellations"
+    ],
+    "absent": [
+      "Exclusive booking",
+      "Time zones"
+    ]
+  },
+  {
+    "id": "rooms-03",
+    "description": "Room scheduling for schools",
+    "before": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];"
+    },
+    "after": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];\nexport const formatBooking = (booking, timeZone) => new Intl.DateTimeFormat(\"en\", {timeZone, timeStyle: \"short\"}).format(booking.start);"
+    },
+    "added": [
+      "Time zones"
+    ],
+    "absent": [
+      "Exclusive booking",
+      "Cancellations"
+    ]
+  },
+  {
+    "id": "rooms-04",
+    "description": "Room scheduling for schools",
+    "before": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];"
+    },
+    "after": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];"
+    },
+    "added": [],
+    "absent": [
+      "Exclusive booking",
+      "Cancellations",
+      "Time zones"
+    ]
+  },
+  {
+    "id": "rooms-05",
+    "description": "Room scheduling for schools",
+    "before": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];"
+    },
+    "after": {
+      "service.js": "export const book = (bookings, slot) => [...bookings, slot];\nexport const cancelReservation = (rows, id) => rows.map(row => row.id === id ? {...row, cancelled: true} : row);\nexport const localTime = (slot, zone) => new Date(slot.start).toLocaleString(\"en\", {timeZone: zone});"
+    },
+    "added": [
+      "Cancellations",
+      "Time zones"
+    ],
+    "absent": [
+      "Exclusive booking"
+    ]
+  }
+]

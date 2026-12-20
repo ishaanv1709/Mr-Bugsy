@@ -1,0 +1,440 @@
+{
+  "sha256": "1efa6ea160c527ce55b1e6898b51306312c5663117f7cb21b8a9411ddb93a0ea",
+  "summary": {
+    "cases": 22,
+    "tp": 10,
+    "fp": 2,
+    "fn": 8,
+    "tn": 44,
+    "unlabeled": 0,
+    "precision": 0.8333333333333334,
+    "recall": 0.5555555555555556
+  },
+  "results": [
+    {
+      "id": "ledger-01",
+      "prior": [],
+      "current": [
+        "Invoice totals"
+      ],
+      "predicted": [
+        "Invoice totals"
+      ],
+      "hit": [
+        "Invoice totals"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Payment reconciliation",
+        "Invoice ownership"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "ledger-02",
+      "prior": [],
+      "current": [],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Invoice ownership"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Invoice totals",
+        "Payment reconciliation"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "ledger-03",
+      "prior": [],
+      "current": [
+        "Payment reconciliation"
+      ],
+      "predicted": [
+        "Payment reconciliation"
+      ],
+      "hit": [
+        "Payment reconciliation"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Invoice ownership",
+        "Invoice totals"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "ledger-04",
+      "prior": [],
+      "current": [
+        "Invoice totals"
+      ],
+      "predicted": [
+        "Invoice totals"
+      ],
+      "hit": [],
+      "miss": [],
+      "falseAlarm": [
+        "Invoice totals"
+      ],
+      "correctNegative": [
+        "Payment reconciliation",
+        "Invoice ownership"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "directory-01",
+      "prior": [
+        "Invitation expiry"
+      ],
+      "current": [
+        "Invitation expiry"
+      ],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Invitation expiry"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Membership and roles",
+        "Trial expiry"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "directory-02",
+      "prior": [],
+      "current": [],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Membership and roles"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Invitation expiry",
+        "Plan access"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "directory-03",
+      "prior": [
+        "Invitation expiry"
+      ],
+      "current": [
+        "Invitation expiry"
+      ],
+      "predicted": [],
+      "hit": [],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Membership and roles",
+        "Invitation expiry"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "writer-01",
+      "prior": [
+        "Document ownership"
+      ],
+      "current": [
+        "Document ownership"
+      ],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Document ownership"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Membership and roles",
+        "Invoice ownership"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "writer-02",
+      "prior": [],
+      "current": [
+        "Document ownership"
+      ],
+      "predicted": [
+        "Document ownership"
+      ],
+      "hit": [],
+      "miss": [],
+      "falseAlarm": [
+        "Document ownership"
+      ],
+      "correctNegative": [
+        "Membership and roles"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "research-01",
+      "prior": [],
+      "current": [],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Usage metering"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Scoped retrieval",
+        "Tool permissions"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "research-02",
+      "prior": [],
+      "current": [],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Tool permissions"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Usage metering",
+        "Scoped retrieval"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "research-03",
+      "prior": [],
+      "current": [],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Scoped retrieval"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Tool permissions",
+        "Usage metering"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "research-04",
+      "prior": [],
+      "current": [],
+      "predicted": [],
+      "hit": [],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Usage metering",
+        "Tool permissions",
+        "Scoped retrieval"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "studio-01",
+      "prior": [],
+      "current": [
+        "Plan access"
+      ],
+      "predicted": [
+        "Plan access"
+      ],
+      "hit": [
+        "Plan access"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Billing sync",
+        "Trial expiry"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "studio-02",
+      "prior": [],
+      "current": [
+        "Trial expiry"
+      ],
+      "predicted": [
+        "Trial expiry"
+      ],
+      "hit": [
+        "Trial expiry"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Invitation expiry",
+        "Billing sync"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "studio-03",
+      "prior": [],
+      "current": [
+        "Billing sync"
+      ],
+      "predicted": [
+        "Billing sync"
+      ],
+      "hit": [
+        "Billing sync"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Trial expiry",
+        "Plan access"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "studio-04",
+      "prior": [
+        "Plan access"
+      ],
+      "current": [
+        "Plan access",
+        "Trial expiry"
+      ],
+      "predicted": [
+        "Trial expiry"
+      ],
+      "hit": [
+        "Trial expiry"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Plan access",
+        "Billing sync"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "rooms-01",
+      "prior": [
+        "Exclusive booking"
+      ],
+      "current": [
+        "Exclusive booking"
+      ],
+      "predicted": [],
+      "hit": [],
+      "miss": [
+        "Exclusive booking"
+      ],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Cancellations",
+        "Time zones"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "rooms-02",
+      "prior": [
+        "Exclusive booking"
+      ],
+      "current": [
+        "Exclusive booking",
+        "Cancellations"
+      ],
+      "predicted": [
+        "Cancellations"
+      ],
+      "hit": [
+        "Cancellations"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Exclusive booking",
+        "Time zones"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "rooms-03",
+      "prior": [
+        "Exclusive booking"
+      ],
+      "current": [
+        "Exclusive booking",
+        "Time zones"
+      ],
+      "predicted": [
+        "Time zones"
+      ],
+      "hit": [
+        "Time zones"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Exclusive booking",
+        "Cancellations"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "rooms-04",
+      "prior": [
+        "Exclusive booking"
+      ],
+      "current": [
+        "Exclusive booking"
+      ],
+      "predicted": [],
+      "hit": [],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Exclusive booking",
+        "Cancellations",
+        "Time zones"
+      ],
+      "unlabeled": []
+    },
+    {
+      "id": "rooms-05",
+      "prior": [
+        "Exclusive booking"
+      ],
+      "current": [
+        "Exclusive booking",
+        "Cancellations",
+        "Time zones"
+      ],
+      "predicted": [
+        "Cancellations",
+        "Time zones"
+      ],
+      "hit": [
+        "Cancellations",
+        "Time zones"
+      ],
+      "miss": [],
+      "falseAlarm": [],
+      "correctNegative": [
+        "Exclusive booking"
+      ],
+      "unlabeled": []
+    }
+  ]
+}
