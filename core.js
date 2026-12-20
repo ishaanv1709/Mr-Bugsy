@@ -6,7 +6,7 @@ import dns from 'node:dns/promises';
 import net from 'node:net';
 
 const textExtensions = new Set(['.js','.mjs','.cjs','.cs','.java','.kt','.kts','.prisma','.jsx','.ts','.tsx','.json','.html','.css','.md','.mdx','.py','.rb','.go','.rs','.php','.vue','.svelte','.sql','.yml','.yaml','.toml','.env','.txt']);
-const skipped = new Set(['node_modules','.git','.next','dist','build','coverage','vendor','.venv']);
+const skipped = new Set(['node_modules','.git','.next','dist','build','coverage','vendor','.venv','.mr-bugsy']);
 
 function privateIp(ip) {
   if(net.isIP(ip)===4){

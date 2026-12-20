@@ -1,10 +1,10 @@
 {
-  "version": "0.7.1",
+  "version": "0.8.0",
   "fixture": "examples/demo-app",
   "scope": "Read-only source fixture; no user or attacker activity.",
   "combined": {
-    "id": "39301fda-3341-48fb-b272-f410d3aed0dd",
-    "createdAt": "2026-12-20T05:18:31.307Z",
+    "id": "ec16e93d-2ce7-4059-9359-17faafb26283",
+    "createdAt": "2026-12-20T14:33:45.515Z",
     "mode": "folder",
     "description": "An invoicing SaaS for freelancers and agencies",
     "audiences": [
@@ -729,6 +729,10 @@
           "Invoice totals": "bd54041d9f2d32b2",
           "Payment reconciliation": "e3b0c44298fc1c14",
           "Invoice ownership": "bd54041d9f2d32b2"
+        },
+        "files": {
+          "src/api/invoice.js": "fa4fe8ccd37c05e7d02cc28c349636c9e4cc11079ef7d1f3f0494ee4cef1420c",
+          "src/app/page.tsx": "8f9cd512f3e9d38e49c21bb1a60dd3d7690fb202d748eb8ffab35bb79c41dabc"
         }
       },
       "limits": {
@@ -738,6 +742,7 @@
         "method": "Lexical associations only. No runtime flow or enforcement inferred. Up to 20 resources, 4 references per surface."
       }
     },
+    "revision": "cf853eae3ce5285b39eaa26f86feb60d96cd5451bb8bb2376acd16651c140451",
     "coverage": {
       "files": {
         "analyzed": 2,
@@ -764,7 +769,7 @@
   },
   "security": {
     "kind": "focused_security_review",
-    "createdAt": "2026-12-20T05:18:31.332Z",
+    "createdAt": "2026-12-20T14:33:45.538Z",
     "sourceType": "folder",
     "scope": {
       "files": 2,
@@ -1295,7 +1300,7 @@
   },
   "fde": {
     "kind": "fde_review",
-    "createdAt": "2026-12-20T05:18:31.333Z",
+    "createdAt": "2026-12-20T14:33:45.538Z",
     "sourceType": "folder",
     "scope": {
       "files": 2,
@@ -1874,7 +1879,7 @@
   },
   "product": {
     "kind": "product_engineering_review",
-    "createdAt": "2026-12-20T05:18:31.334Z",
+    "createdAt": "2026-12-20T14:33:45.539Z",
     "sourceType": "folder",
     "brief": "An invoicing SaaS for freelancers and agencies",
     "scope": {

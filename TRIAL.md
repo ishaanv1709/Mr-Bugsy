@@ -11,13 +11,13 @@ Start a timer before running **one** of these commands. This registers the serve
 ### Codex
 
 ```sh
-codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.1.tgz saas-audit-mcp
+codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.8.0.tgz saas-audit-mcp
 ```
 
 ### Claude Code
 
 ```sh
-claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.7.1.tgz saas-audit-mcp
+claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.8.0.tgz saas-audit-mcp
 ```
 
 Start a new session with the project folder open. If the server does not appear, restart your client. Record any help you need. If Windows asks what to use to open a script, cancel the prompt and report the setup failure.

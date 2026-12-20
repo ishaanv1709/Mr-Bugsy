@@ -158,11 +158,11 @@ export function investigate({files=[],pages=[],description='',resources=[],audie
   delivery.push({frontend:loc(r),request:request?loc(request):null,handler:handler?loc(handler):null,match:handler?'request path prefix':'shared resource',backend:jobs.slice(0,4).map(loc),screen,confidence:'possible mismatch, ordering unverified',impact:'A customer may leave before delivery completes.',action:'Show queued until acknowledgment. Persist failure and offer idempotent retry.',acceptance:'Delay delivery, then fail once. Expect pending, recoverable failure, and one confirmed delivery on retry.'});
   if(delivery.length===8)break;
  }
- const paths=[...goals,...audiences.filter(a=>!goals.some(g=>g.audience===a)).map((audience,i)=>({audience,goal:journeys[i]||journeys[0]||'start'}))].map(({audience,goal})=>{
-  const terms=words(goal).map(singular);
+ const paths=[...goals,...audiences.filter(a=>!goals.some(g=>g.audience===a)).map((audience,i)=>({audience,goal:journeys[i]||journeys[0]||'start'}))].map(({audience,goal,actions,success_text,critical})=>{
+  const terms=words([goal,...(actions||[]).map(a=>a.name),success_text].join(' ')).map(singular);
   const matches=rows.filter(r=>r.s.toLowerCase().includes(audience.toLowerCase())||terms.some(t=>t.length>3&&r.tokens.includes(t)));
   const link=matches.find(r=>/href|button|onClick/i.test(r.s)&&r.s.toLowerCase().includes(audience.toLowerCase()));
-  return {audience,goal,mode:'simulated',sources:matches.slice(0,6).map(loc),obstacle:link?'Goal completion unverified':'No audience-specific action located',action:'Provide a visible entry for '+audience+' to '+goal,criterion:'Reach '+goal+' in three actions or fewer and retain the result after reload.'};
+  return {audience,goal,actions,success_text,critical,mode:'simulated',sources:matches.slice(0,6).map(loc),obstacle:link?'Goal completion unverified':'No audience-specific action located',action:'Provide a visible entry for '+audience+' to '+goal,criterion:success_text?'Display '+success_text+' after '+(actions?.length||1)+' actions.':'Reach '+goal+' in three actions or fewer and retain the result after reload.'};
  });
  const agents=authority(rows);
  const workflows=Object.fromEntries([...new Set([...journeys,...paths.map(p=>p.goal),...invariants.map(i=>i.rule)])].map(j=>{

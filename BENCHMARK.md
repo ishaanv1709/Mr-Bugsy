@@ -1,6 +1,6 @@
 # Controlled fixture benchmark
 
-Run `npm run benchmark:fixtures` from the source checkout. It evaluates seven small, labeled source fixtures across security, FDE, and product engineering and writes `benchmarks/fixture-results-0.7.1.json`.
+Run `npm run benchmark:fixtures` from the source checkout. It evaluates seven small, labeled source fixtures across security, FDE, and product engineering and writes `benchmarks/fixture-results-0.8.0.json`.
 
 Current result is 7/7 fixture expectations matched, zero expected signals missed, zero specified false signals. This is a small developer-authored corpus. It does not estimate real-world precision, recall, exploitability, browser reliability, or recommendation usefulness. The earlier public launch sample used an older package and was paused; it does not validate v0.7.1.
 

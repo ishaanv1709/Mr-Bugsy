@@ -28,7 +28,7 @@ test('interaction explorer observes working disclosure, finds no-op, and skips m
     throw error;
   }
   assert.equal(report.summary.actionsAttempted, 4);
-  assert.ok(report.actions.some(a => a.control === 'Show menu' && a.outcome === 'state changed'));
+  assert.ok(report.actions.some(a => a.control === 'Show menu' && a.outcome === 'state changed'),JSON.stringify(report.actions));
   assert.ok(report.actions.some(a => a.control === 'Features' && a.outcome === 'state changed'));
   assert.ok(report.findings.some(f => f.id === 'interaction-no-effect' && f.control === 'View details' && f.suggestedFix && f.acceptance && f.verdict.startsWith('confirmed')));
   assert.deepEqual(report.findings.find(f => f.control === 'View details').sourceHints, ['src/components/details.tsx']);

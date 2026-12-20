@@ -1,3 +1,4 @@
+import {fingerprint} from '../src/releases.js';
 import { investigate } from '../src/investigation.js';
 import {decision} from '../src/recovery.js';
 import { writeFile } from 'node:fs/promises';
@@ -16,8 +17,11 @@ const input={pages:[],files,sourceType:'folder',description:'An invoicing SaaS f
 const combined=analyze({...input,mode:'folder'});
 combined.launchPlan=launchPlan(input,['invoice']);
 combined.investigation=investigate(input);
+const {fileHashes,revision}=fingerprint(input,{...input,source_type:'folder'});
+combined.revision=revision;
+combined.investigation.snapshot.files=fileHashes;
 combined.coverage={files:files.coverage};
 combined.release=decision(combined);
-const report={version:'0.7.1',fixture:'examples/demo-app',scope:'Read-only source fixture; no user or attacker activity.',combined,security:reviewSecurity(input),fde:reviewFde(input),product:reviewProduct(input)};
+const report={version:'0.8.0',fixture:'examples/demo-app',scope:'Read-only source fixture; no user or attacker activity.',combined,security:reviewSecurity(input),fde:reviewFde(input),product:reviewProduct(input)};
 await writeFile(join(here,'sample-report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(`Wrote three-lens sample report with ${combined.summary.findings} combined findings.`);

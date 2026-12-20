@@ -1,0 +1,122 @@
+{
+  "version": "0.8.0",
+  "method": "Controlled source fixtures only; no live target or attack activity.",
+  "cases": [
+    {
+      "id": "jwt-expiry-disabled",
+      "lens": "security",
+      "expected": [
+        "jwt-expiry-bypass"
+      ],
+      "absent": [
+        "jwt-none-algorithm"
+      ],
+      "observed": [
+        "jwt-expiry-bypass"
+      ],
+      "missed": [],
+      "falseSignals": [],
+      "passed": true
+    },
+    {
+      "id": "jwt-expiry-enforced",
+      "lens": "security",
+      "expected": [],
+      "absent": [
+        "jwt-expiry-bypass",
+        "jwt-none-algorithm"
+      ],
+      "observed": [],
+      "missed": [],
+      "falseSignals": [],
+      "passed": true
+    },
+    {
+      "id": "model-network-destination",
+      "lens": "security",
+      "expected": [
+        "ai-network-sink"
+      ],
+      "absent": [
+        "jwt-expiry-bypass"
+      ],
+      "observed": [
+        "ai-network-sink"
+      ],
+      "missed": [],
+      "falseSignals": [],
+      "passed": true
+    },
+    {
+      "id": "fd-silent-integration",
+      "lens": "fde",
+      "expected": [
+        "integration-silence:not verified"
+      ],
+      "absent": [
+        "integration-silence:implementation signal"
+      ],
+      "observed": [
+        "integration-silence:not verified"
+      ],
+      "missed": [],
+      "falseSignals": [],
+      "passed": true
+    },
+    {
+      "id": "fd-integration-heartbeat",
+      "lens": "fde",
+      "expected": [
+        "integration-silence:implementation signal"
+      ],
+      "absent": [
+        "integration-silence:not verified"
+      ],
+      "observed": [
+        "integration-silence:implementation signal"
+      ],
+      "missed": [],
+      "falseSignals": [],
+      "passed": true
+    },
+    {
+      "id": "product-second-audience",
+      "lens": "product",
+      "expected": [
+        "agencies:path not found"
+      ],
+      "absent": [
+        "freelancers:path not found"
+      ],
+      "observed": [
+        "agencies:path not found"
+      ],
+      "missed": [],
+      "falseSignals": [],
+      "passed": true
+    },
+    {
+      "id": "product-both-audiences",
+      "lens": "product",
+      "expected": [
+        "agencies:visible path"
+      ],
+      "absent": [
+        "agencies:path not found"
+      ],
+      "observed": [
+        "agencies:visible path"
+      ],
+      "missed": [],
+      "falseSignals": [],
+      "passed": true
+    }
+  ],
+  "summary": {
+    "cases": 7,
+    "passed": 7,
+    "missed": 0,
+    "falseSignals": 0,
+    "browserSkipped": "not measured by this fixture corpus"
+  }
+}

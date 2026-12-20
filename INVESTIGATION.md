@@ -52,7 +52,7 @@ Use the packaged [adapter](examples/proof/fixture.mjs) and [app](examples/proof/
 | recovery(name) | Inject one mock failure. Return preserved, honest and recovered booleans from stored data, UI and committed effects. |
 | close() | Close remaining browser handles. |
 
-Run `node regression.mjs --approved-local-fixture` only after reviewing both files and isolating external services. It exits nonzero on assertion or harness failure. Missing adapters remain unknown. Each BUGSY record contains id, status and criticality. Attach a reference to a CI artifact for each test. For example, append this field to the original review arguments before calling decide_release.
+Run `node regression.mjs --approved-local-fixture` only after reviewing both files and isolating external services. It exits nonzero on assertion or harness failure. Missing adapters remain unknown. Each BUGSY record contains id, status and criticality. Attach the revision from the review of the exact build tested and a reference to a CI artifact for each test. For example, append this field to the original review arguments before calling decide_release.
 
 ```json
 {"tests":[{"id":"ownership:invoice","critical":true,"status":"failed","reference":"build-43/ownership.log"}]}
@@ -67,3 +67,30 @@ Expected verdict is **Release blocked**. Keep a separate list of unverified cont
 ```
 
 Override default per payment, job, email, onboarding, database, integration, ai or partial. An omitted policy is unmodeled. Inspect events, preserved intent, user-visible status and effect counts. A successful policy model only validates the choices supplied. No failure is induced on a remote system.
+
+## Release history
+
+1. Run review_saas_product on a local folder. Keep the returned revision. It fingerprints the sampled file names and contents, any reviewed pages and the review brief. It is separate from the test suite digest and Git commit. The fingerprint cannot cover excluded files.
+2. Generate a regression suite once. Review its code and fixture adapter. Keep the suite outside the sampled folder so writing it does not change the reviewed revision.
+3. Set MR_BUGSY_REVISION to the current review revision when running the approved local tests. Each BUGSY output line is a JSON record after the prefix. Pass those records as tests to decide_release. A missing or mismatched revision cannot establish a pass. A failure with no revision is treated conservatively. References are caller-supplied and must be checked.
+4. To retain evidence, call record_release using the same local input, label, tests and save_locally set to true. It reviews the folder again without external AI critique and compares the saved snapshot with its predecessor. This tool accepts no website option. Repeat after each approved change, using the new revision with the frozen suite.
+5. Call release_history with source set to the folder. Optional before_id and after_id select specific snapshots. The Markdown report contains counts and a revision without paths. The complete result contains private project metadata. Review it before sharing.
+
+For PowerShell use the following after replacing the placeholder with the exact revision.
+
+    $env:MR_BUGSY_REVISION = '<review revision>'
+    node regression.mjs --approved-local-fixture
+
+For macOS and Linux use the following.
+
+    MR_BUGSY_REVISION='<review revision>' node regression.mjs --approved-local-fixture
+
+History is stored under ~/.mr-bugsy/history in a directory keyed by absolute folder path. MR_BUGSY_HISTORY_DIR overrides the root. Keep it outside the source tree. The last 30 snapshots are available to the comparison tool. Older files remain until you remove them. The saved metadata includes labels, relative file paths and fingerprints, route names, package names, rules, finding IDs, control descriptions and check outcomes. Do not put secrets in any of these fields. Source bodies, screenshots and raw test references are excluded. The evidence array contains the matched revision and SHA-256 digest of each supplied reference string so you can associate it with a privately retained reference. This digest does not verify the artifact. The comparison includes increases and decreases in severity even for findings that persist.
+
+### Multi-step first use
+
+In the goals array, use this example with generate_regression_tests. The local adapter supplies an isolated page. Each action must resolve to one visible control with that accessible name. The final text must appear before success. Mark a journey critical if its failure should block release.
+
+    [{"audience":"Freelancer","goal":"Create invoice","actions":[{"role":"button","name":"Create invoice"},{"role":"button","name":"Save draft"}],"success_text":"Draft saved","critical":true}]
+
+The packaged proof uses this exact path and compares the two revisions in a temporary history directory. It does not add demo records to personal history.

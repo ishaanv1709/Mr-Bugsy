@@ -21,6 +21,11 @@ export function register(router,db,bucket,cache,vector){
 }
 export const policy={checkpoint:true,deduplicate:true,waitForReceipt:true,retry:true,rejectStale:true};
 export function render(audience){
+ if(audience==='Freelancer')return `<!doctype html><html lang="en"><title>Invoices</title><main>
+  <h1>Invoices</h1>
+  <button onclick="document.querySelector('section').hidden=false">Create invoice</button>
+  <section hidden><h2>New invoice</h2><button onclick="document.querySelector('output').textContent='Draft saved'">Save draft</button></section>
+  <output role="status"></output></main></html>`;
  const label=audience==='Freelancer'?'Create invoice':'Invite team';
  return '<!doctype html><html lang="en"><title>Invoices</title><main><h1>Invoices</h1><button onclick="document.querySelector(\'output\').textContent=this.textContent+\' complete\'">'+label+'</button><output role="status"></output></main></html>';
 }

@@ -1,30 +1,27 @@
+import {assess,history,record,fingerprint} from './releases.js';
 import {proveFixture} from './local-proof.js';
 import * as z from 'zod/v4';
 import {generate} from './regression.js';
-import {simulate,decision,failures} from './recovery.js';
+import {simulate,failures} from './recovery.js';
 import {runJourney} from '../browser.js';
 import {investigate} from './investigation.js';
 const controls=z.object({checkpoint:z.boolean(),deduplicate:z.boolean(),waitForReceipt:z.boolean(),retry:z.boolean(),rejectStale:z.boolean()});
 const policy=z.object(Object.fromEntries(['default',...Object.keys(failures)].map(k=>[k,controls.optional()]))).strict();
-const evidence=z.object({id:z.string().min(1).max(300),status:z.enum(['passed','failed','unknown']),critical:z.boolean(),reference:z.string().min(1).max(200)});
+const evidence=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/).optional(),id:z.string().min(1).max(300),status:z.enum(['passed','failed','unknown']),critical:z.boolean(),reference:z.string().min(1).max(200)});
 export function registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review}){
  const tool=(name,description,inputSchema,fn)=>server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true}},async args=>result(await fn(args)));
  const inspect=async args=>investigate({...args,...await loadInput(args)});
  tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits}=await inspect(args);return {map,limits}});
  tool('map_agent_authority','Trace tool registrations, permission and approval hints, retrieval and model output.',reviewSchema,async args=>(await inspect(args)).agents);
  tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>({rules:(await inspect(args)).invariants}));
- tool('generate_regression_tests','Generate a local Node and Playwright contract suite and adapter instructions. No execution.',reviewSchema,async args=>generate(await inspect(args)));
+ tool('generate_regression_tests','Generate a local Node and Playwright contract suite and adapter instructions. No execution.',reviewSchema,async args=>{
+  const input=await loadInput(args);
+  return {...generate(investigate({...args,...input})),revision:fingerprint(input,args).revision};
+ });
  tool('simulate_recovery','Exercise an in-memory model with eight disposable failure scenarios. No connections to the app.',z.object({policy,scenarios:z.array(z.enum(Object.keys(failures))).min(1).max(8).optional()}).strict(),args=>({scope:'policy model only',results:simulate(args.policy,args.scenarios)}));
  tool('decide_release','Combine current review and caller-supplied local test evidence. Evidence is not independently authenticated.',reviewSchema.extend({tests:z.array(evidence).max(150)}),async args=>{
   const report=(await review(args)).structuredContent;
-  const plans=generate(report.investigation).plans;
-  const tests=plans.map(p=>{
-   const matches=args.tests.filter(t=>t.id===p.id);
-   const match=matches.find(t=>t.status==='failed')||matches.find(t=>t.status==='unknown')||matches[0];
-   return {id:p.id,critical:p.critical||matches.some(t=>t.critical),status:match?.status||'unknown',reference:match?.reference};
-  });
-  tests.push(...args.tests.filter(t=>!plans.some(p=>p.id===t.id)));
-  return {...decision(report,tests),tests,provenance:'Caller-supplied evidence. Confirm revision and test scope before relying on it.'};
+  return assess(report,args.tests);
  });
  server.registerTool('review_audience_journey',{description:'Run approved staging steps for one audience. Connect the first failed step and optional screenshot to likely source files.',inputSchema:journeySchema.extend({audience:z.string().min(1),goal:z.string().min(1),folder:z.string().optional()}),annotations:{readOnlyHint:false,destructiveHint:true}},async args=>{
   const files=args.folder?(await loadInput({source_type:'folder',source:args.folder})).files:[];
@@ -36,4 +33,17 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
   return output;
  });
  server.registerTool('prove_fixture_improvement',{description:'Run the packaged synthetic invoice investigation and frozen tests in local Chromium. Returns both pending-state screenshots. No external app or input code.',inputSchema:z.object({approved_local_fixture:z.literal(true)}).strict(),annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false}},proveFixture);
+
+ const folder=reviewSchema.omit({website_url:true}).extend({source_type:z.literal('folder')});
+ server.registerTool('record_release',{
+  description:'With permission, save a local folder review to private history and compare to its predecessor. Persists file paths, rules, route names and check metadata. Never saves source bodies or request credentials.',
+  inputSchema:folder.extend({save_locally:z.literal(true),label:z.string().trim().min(1).max(80),tests:z.array(evidence).max(150).default([])}).strict(),
+  annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false}
+ },async args=>{
+  const report=(await review(args,{offline:true})).structuredContent;
+  return result(await record(args.source,args.label,report,assess(report,args.tests)));
+ });
+ tool('release_history','Read up to 30 recent saved releases for a folder. Compare two IDs, defaulting to the latest pair. Returns a portable Markdown summary.',
+  z.object({source:z.string().min(1),before_id:z.string().uuid().optional(),after_id:z.string().uuid().optional()}).strict(),
+  args=>history(args.source,args.before_id,args.after_id));
 }

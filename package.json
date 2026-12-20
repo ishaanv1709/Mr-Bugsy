@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -23,7 +23,7 @@
     "BENCHMARK.md",
     "CHANGELOG.md",
     "SECURITY.md",
-    "benchmarks/fixture-results-0.7.1.json",
+    "benchmarks/fixture-results-0.8.0.json",
     "plugin.json",
     "mcp.json",
     ".claude-plugin",

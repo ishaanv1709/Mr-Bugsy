@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+Add opt-in local release history, scope-aware comparisons and portable summaries. Require matching revision identifiers to credit passing checks. Generate audience journeys with multiple accessible interactions and explicit success text. Reuse the same test file after a change and detect lost evidence. The synthetic proof now records and compares both revisions in a disposable history directory.
+
 ## 0.7.1
 
 Read Java, Kotlin and C# sources. Trace registered agent tools to unique definitions and connect delivery messages to matching route handlers. Expand ORM, storage and CSV evidence. Reproduce 60 new labels through the MCP client. See [original observations](benchmarks/fresh-apps-0.7.0.json).

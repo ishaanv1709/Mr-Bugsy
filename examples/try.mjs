@@ -1,3 +1,5 @@
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {proof} from './prove.mjs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -6,7 +8,8 @@ import { createInterface } from 'node:readline';
 
 const here=dirname(fileURLToPath(import.meta.url));
 delete process.env.SAAS_AUDIT_AI;
-const child=spawn(process.execPath,[join(here,'..','mcp.js')],{stdio:['pipe','pipe','inherit'],windowsHide:true});
+const historyDir=mkdtempSync(join(tmpdir(),'bugsy-demo-history-'));
+const child=spawn(process.execPath,[join(here,'..','mcp.js')],{env:{...process.env,MR_BUGSY_HISTORY_DIR:historyDir},stdio:['pipe','pipe','inherit'],windowsHide:true});
 const pending=new Map();let nextId=0;
 const lines=createInterface({input:child.stdout});
 lines.on('line',line=>{try{const message=JSON.parse(line);const waiter=pending.get(message.id);if(waiter){pending.delete(message.id);waiter.resolve(message);}}catch{}});
@@ -60,4 +63,4 @@ try{
     }catch{console.log('Public interactions: not run (Chrome or Edge and a reachable public site required)');}
     console.log('These are invented public fixture records, never customer data.');
   }
-}finally{child.kill();lines.close();}
+}finally{child.kill();lines.close();rmSync(historyDir,{recursive:true,force:true});}

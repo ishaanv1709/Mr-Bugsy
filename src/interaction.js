@@ -63,6 +63,15 @@ async function markControl(page, candidate) {
   return { index, locator: page.locator(`[data-saas-audit-target="${token}"]`) };
 }
 
+// Only retry the actionability check. Replaying a real click could toggle a control twice.
+async function confirmActionable(locator) {
+ try { await locator.click({trial:true,timeout:2500}); }
+ catch(error) {
+  if(error.name!=='TimeoutError')throw error;
+  await locator.click({trial:true,timeout:4500});
+ }
+}
+
 async function replayNoEffect(browser, pageUrl, candidate, viewport, start, urlValidator) {
   const context = await browser.newContext({ serviceWorkers: 'block', viewport });
   const page = await context.newPage();
@@ -79,7 +88,7 @@ async function replayNoEffect(browser, pageUrl, candidate, viewport, start, urlV
     await page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
     const target = await markControl(page, candidate);
     if (target.index < 0) return { status: 'control absent in fresh session' };
-    await target.locator.click({ trial: true, timeout: 2500 });
+    await confirmActionable(target.locator);
     const before = await snapshot(page, target.index);
     await target.locator.click({ timeout: 4000 });
     await page.waitForTimeout(1400);
@@ -178,7 +187,7 @@ async function exploreOnce({ url, max_pages, max_actions }, { urlValidator, allo
         pageResult.interactionsAttempted++;
         activeClick = true; blockedRequest = null;
         try {
-          try { await locator.click({ trial: true, timeout: 2500 }); }
+          try { await confirmActionable(locator); }
           catch (error) { action.outcome = 'skipped'; action.reason = `Control was not actionable in this browser session: ${clean(error.message)}`; skips.push({ key: `${pageUrl}|${candidate.index}|not-actionable`, page: pageUrl, control: action.control, reason: action.reason }); actions.push(action); continue; }
           await locator.click({ timeout: 4000 });
           await page.waitForTimeout(700);
