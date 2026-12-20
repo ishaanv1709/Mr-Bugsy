@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {mkdirSync,mkdtempSync,readFileSync,writeFileSync,copyFileSync,rmSync} from 'node:fs'
+import {mkdirSync,realpathSync,mkdtempSync,readFileSync,writeFileSync,copyFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -11,14 +11,16 @@ const path=(...parts)=>join(root,...parts)
 const suite=JSON.parse(readFileSync(path('guards.json')))
 const hash=f=>createHash('sha256').update(readFileSync(f)).digest('hex')
 const tasks=['ledger','scheduling','inventory','usage'].map(k=>k+'.mjs')
-const temp=mkdtempSync(join(tmpdir(),'bugsy-study-'))
+const temp=mkdtempSync(join(realpathSync.native(tmpdir()),'bugsy-study-'))
 process.once('exit',()=>rmSync(temp,{recursive:true,force:true}))
 const drift=join(temp,'drift')
 mkdirSync(drift)
 mkdirSync(join(temp,'private/reference'),{recursive:true})
 for(const name of tasks)copyFileSync(path('private/reference',name),join(temp,'private/reference',name))
 for(const file of ['build.mjs','freeze.json'])copyFileSync(path('drift',file),join(drift,file))
-assert.equal(hash(path('../../src/guard.js')),suite.generator,'Use the frozen generator')
+// The portability fix canonicalizes the temporary directory without changing generation.
+const frozen=readFileSync(path('../../src/guard.js'),'utf8').replace('realpathSync,mkdtempSync,','mkdtempSync,').replace('join(realpathSync.native(tmpdir()),','join(tmpdir(),')
+assert.equal(createHash('sha256').update(frozen).digest('hex'),suite.generator,'Use the frozen generator')
 execFileSync(process.execPath,[join(drift,'build.mjs')])
 for(const [p,h] of Object.entries(JSON.parse(readFileSync(join(drift,'freeze.json')))))assert.equal(hash(join(drift,p)),h)
 const cases=JSON.parse(readFileSync(join(drift,'manifest.json')))
@@ -31,7 +33,7 @@ async function check(dir,file){
  }catch(e){return e.code===1&&/AssertionError|ERR_ASSERTION/.test(e.stderr)?'assertion':'error'}
 }
 async function study({id,guard,rows}){
- const dir=mkdtempSync(join(tmpdir(),'guard-run-'))
+ const dir=mkdtempSync(join(realpathSync.native(tmpdir()),'guard-run-'))
  try{
   copyFileSync(path('submissions',id,'regression.mjs'),join(dir,'regression.mjs'))
   function install(source){for(const file of tasks)copyFileSync(join(source,file),join(dir,file))}

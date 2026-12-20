@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdtempSync,rmSync,lstatSync} from 'node:fs'
+import {readFileSync,writeFileSync,realpathSync,mkdtempSync,rmSync,lstatSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
@@ -19,7 +19,7 @@ export function trial(dir,timeout=3500){
 export function measure(files,{limit=100}={}){
  if(Number(process.versions.node.split('.')[0])<24)throw Error('Use Node 24 or newer for the permission-limited runner')
  if(!Array.isArray(files)||files.length<2||files.length>20||new Set(files).size!==files.length||!files.includes('regression.mjs')||!files.every(x=>/^[\w-]+\.mjs$/.test(x)))throw Error('Name regression.mjs and one or more adjacent .mjs fixtures')
- const dir=mkdtempSync(join(tmpdir(),'bugsy-assertions-'))
+ const dir=mkdtempSync(join(realpathSync.native(tmpdir()),'bugsy-assertions-'))
  try{
   const digests={},edits=[],observations=[]
   for(const name of files){

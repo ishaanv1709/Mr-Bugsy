@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdtempSync,rmSync,lstatSync} from 'node:fs'
+import {readFileSync,writeFileSync,realpathSync,mkdtempSync,rmSync,lstatSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {spawnSync} from 'node:child_process'
@@ -90,7 +90,7 @@ function execute(dir,script){
 export function protect(files){
  if(Number(process.versions.node.split('.')[0])<24)throw Error('Use Node 24+')
  if(!Array.isArray(files)||files.length<2||files.length>12||new Set(files).size!==files.length||!files.includes('regression.mjs')||!files.every(x=>/^[\w-]+\.mjs$/.test(x)&&x!=='bugsy-guard.mjs'))throw Error('Supply regression.mjs and adjacent synthetic modules')
- const dir=mkdtempSync(join(tmpdir(),'approved-release-'))
+ const dir=mkdtempSync(join(realpathSync.native(tmpdir()),'approved-release-'))
  try{
   const modules=files.filter(x=>x!=='regression.mjs')
   const hashes={}

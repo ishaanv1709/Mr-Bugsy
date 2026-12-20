@@ -1,0 +1,27 @@
+name: Reproduce guard study
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/guard.js'
+      - 'benchmarks/blind-repair/drift-study.mjs'
+      - '.github/workflows/guard.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node bin/repair.mjs demo
