@@ -1,0 +1,52 @@
+{
+  "starter": {
+    "ledger": 17,
+    "subscriptions": 16,
+    "warehouse": 16,
+    "passed": 49,
+    "total": 216,
+    "full": 0,
+    "gained": 0,
+    "regressed": 0
+  },
+  "plain": {
+    "ledger": 72,
+    "subscriptions": 58,
+    "warehouse": 72,
+    "passed": 202,
+    "total": 216,
+    "full": 2,
+    "gained": 153,
+    "regressed": 0
+  },
+  "fast": {
+    "ledger": 72,
+    "subscriptions": 72,
+    "warehouse": 72,
+    "passed": 216,
+    "total": 216,
+    "full": 3,
+    "gained": 167,
+    "regressed": 0
+  },
+  "vitest": {
+    "ledger": 72,
+    "subscriptions": 72,
+    "warehouse": 72,
+    "passed": 216,
+    "total": 216,
+    "full": 3,
+    "gained": 167,
+    "regressed": 0
+  },
+  "bugsy": {
+    "ledger": 72,
+    "subscriptions": 72,
+    "warehouse": 72,
+    "passed": 216,
+    "total": 216,
+    "full": 3,
+    "gained": 167,
+    "regressed": 0
+  }
+}

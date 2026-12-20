@@ -1,0 +1,146 @@
+{
+  "shipping": {
+    "zone": [
+      "metro",
+      "regional",
+      "rural",
+      "island",
+      "cross_border"
+    ],
+    "service": [
+      "economy",
+      "standard",
+      "express",
+      "overnight"
+    ],
+    "parcel": [
+      "envelope",
+      "box",
+      "tube",
+      "crate",
+      "cooler"
+    ],
+    "account": [
+      "guest",
+      "member",
+      "merchant",
+      "enterprise"
+    ],
+    "signature": [
+      false,
+      true
+    ],
+    "weekend": [
+      false,
+      true
+    ],
+    "weight_g": {
+      "min": 1,
+      "max": 30000
+    },
+    "value_cents": {
+      "min": 0,
+      "max": 250000
+    },
+    "distance_km": {
+      "min": 0,
+      "max": 6000
+    }
+  },
+  "benefits": {
+    "tier": [
+      "trial",
+      "starter",
+      "team",
+      "business",
+      "scale"
+    ],
+    "region": [
+      "americas",
+      "emea",
+      "apac",
+      "oceania"
+    ],
+    "industry": [
+      "retail",
+      "education",
+      "nonprofit",
+      "software",
+      "finance"
+    ],
+    "channel": [
+      "direct",
+      "partner",
+      "marketplace",
+      "reseller"
+    ],
+    "annual": [
+      false,
+      true
+    ],
+    "verified": [
+      false,
+      true
+    ],
+    "seats": {
+      "min": 1,
+      "max": 2500
+    },
+    "tenure_days": {
+      "min": 0,
+      "max": 3650
+    },
+    "storage_gb": {
+      "min": 0,
+      "max": 10000
+    }
+  },
+  "rebates": {
+    "product": [
+      "events",
+      "compute",
+      "archive",
+      "egress",
+      "search"
+    ],
+    "segment": [
+      "developer",
+      "growth",
+      "corporate",
+      "strategic"
+    ],
+    "pool": [
+      "east",
+      "west",
+      "central",
+      "north",
+      "south"
+    ],
+    "contract": [
+      "flex",
+      "reserved",
+      "committed",
+      "prepaid"
+    ],
+    "autopay": [
+      false,
+      true
+    ],
+    "rollover": [
+      false,
+      true
+    ],
+    "units": {
+      "min": 0,
+      "max": 1000000
+    },
+    "spend_cents": {
+      "min": 0,
+      "max": 5000000
+    },
+    "active_days": {
+      "min": 0,
+      "max": 31
+    }
+  }
+}
