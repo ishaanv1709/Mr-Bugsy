@@ -57,15 +57,33 @@ function values(n,xs){
  return n.values=out
 }
 const families=[['+','-','*','/','%'],['<','<=','>','>=','===','!=='],['&&','||'],['min','max'],round]
-function* changes(n,keys,extended){
+// Field transpositions and allowance/threshold changes are common in bulk
+// conversions. Keep paired replacements as one edit so a bad intermediate
+// expression cannot hide an otherwise useful change.
+function* pairs(root,keys){
+ const leaves=[]
+ function walk(n){if(n.op==='leaf')leaves.push(n);else n.args.forEach(walk)}
+ walk(root)
+ function replace(n,left,right){
+   if(n===left)return right
+   if(n===right)return left
+   return n.op==='leaf'?n:call(n.op,...n.args.map(v=>replace(v,left,right)))
+ }
+ for(const [i,v] of leaves.entries()){
+   for(const w of leaves.slice(i+1))if(typeof v.value===typeof w.value&&v.value!==w.value)yield replace(root,v,w)
+ }
+}
+function* changes(n,keys,extended,compact){
  const {op,args,value}=n
  const [a,b,c]=args
  if(op==='leaf'){
    if(typeof value==='number'){
      const pool=new Set([0,1,2,3,4,5,7,10,12,15,20,24,25,30,50,60,100,365,1000,1024,3600,10000,60000,86400,value-1,value+1,value*10,value/10,value*2,value/2])
      if(extended)for(const x of [6,8,9,14,16,21,28,31,40,45,90,120,180,250,300,500,720,1440,360,100000,1000000,1000000000,2048,4096,8192,5000,6000,8000,100000000,262144,525600,604800,52,3650,144,2500,1500,3000,75,80,200,400,600,750,800,1048576,86400000])pool.add(x)
+     if(!compact)for(const offset of [2,3,4,5,7,10,15,20,25,30,50,100]){pool.add(value+offset);pool.add(value-offset)}
      for(const x of pool)if(x!==value&&x>=0&&Number.isFinite(x))yield leaf(x)
    }
+   if(!compact&&extended&&typeof value==='number'&&value>1)for(const k of keys)for(const op of ['+','-'])yield call(op,n,leaf(k))
    for(const k of keys)if(k!==value)yield leaf(k)
  }else{
    for(const family of families)if(family.includes(op))for(const alt of family)if(op!==alt)yield call(alt,...args)
@@ -89,7 +107,7 @@ function* changes(n,keys,extended){
      yield call(a.op,a.args[0],call(op,a.args[1]))
    }
    for(let i=0;i<args.length;i++){
-     for(const updated of changes(args[i],keys,extended)){
+     for(const updated of changes(args[i],keys,extended,compact)){
        const next=args.slice()
        next[i]=updated
        yield call(op,...next)
@@ -109,7 +127,7 @@ function* changes(n,keys,extended){
    }
  }
 }
-export function repairFormula({id,formula,examples},{width=26,depth=4,limit=45000}={}){
+export function repairFormula({id,formula,examples},{width=26,depth=4,limit=45000,compact=false}={}){
  if(!Array.isArray(examples)||!examples.length||examples.length>500)throw Error('Supply 1–500 examples')
  const keys=Object.keys(examples[0].input)
  if(!keys.length||keys.length>24||keys.some(k=>!/^[A-Za-z_$][\w$]*$/.test(k)||k==='Math')||
@@ -134,7 +152,11 @@ export function repairFormula({id,formula,examples},{width=26,depth=4,limit=4500
  for(let d=1;d<=depth&&best.matches<xs.length&&searched<limit;d++){
    const next=[], vectors=new Set()
    for(const parent of beam){
-     for(const n of changes(parent.n,keys,d===1||d===3)){
+     const variants=function*(){
+       if(!compact&&d<=2)yield* pairs(parent.n,keys)
+       yield* changes(parent.n,keys,d===1||d===3,compact)
+     }
+     for(const n of variants()){
        const text=render(n)
        if(text.length>240||seen.has(text))continue
        seen.add(text)
@@ -154,6 +176,11 @@ export function repairFormula({id,formula,examples},{width=26,depth=4,limit=4500
      if(searched>=limit)break
    }
    beam=next
+ }
+ if(!compact&&depth>=3&&best.matches<xs.length&&xs.length>=3){
+   const alternate=repairFormula({id,formula,examples},{width,depth,limit,compact:true})
+   if(alternate.matched>best.matches)return {...alternate,searched:alternate.searched+searched}
+   searched+=alternate.searched
  }
  let question
  const alternatives=found.filter(t=>t!==render(best.n)).slice(0,8)
