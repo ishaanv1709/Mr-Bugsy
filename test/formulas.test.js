@@ -45,8 +45,8 @@ test('input formulas are numeric expressions only',()=>{
  assert.throws(()=>formulaCatalog([row,row]),/unique/)
 })
 test('a validation miss is visible and cannot change the selected proposal',()=>{
- const {question}=repairFormula(row)
- const r=formulaCatalog([row],[{id:row.id,examples:[{input:question.input,expected:question.alternative}]}])
+ // The original ceil(35 / 10) returns 4. Both observed competing fits return 3.
+ const r=formulaCatalog([row],[{id:row.id,examples:[{input:{x:35},expected:4}]}])
  assert.equal(r.summary.validation.after,0)
  assert.equal(r.summary.validation.regressed,1)
  assert.equal(r.candidates[0].formula,repairFormula(row).candidate)

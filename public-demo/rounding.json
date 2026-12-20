@@ -1,0 +1,52 @@
+{
+  "row": {
+    "id": "fee",
+    "formula": "Math.ceil(x / 10)",
+    "examples": [
+      {
+        "input": {
+          "x": 13
+        },
+        "expected": 1
+      },
+      {
+        "input": {
+          "x": 22
+        },
+        "expected": 2
+      },
+      {
+        "input": {
+          "x": 34
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "x": 100
+        },
+        "expected": 10
+      }
+    ]
+  },
+  "q": {
+    "input": {
+      "x": 35
+    },
+    "proposed": 3,
+    "alternative": 4,
+    "other": "Math.round((x / 10))"
+  },
+  "decisions": [
+    {
+      "expected": 3,
+      "candidate": "Math.floor((x / 10))",
+      "matched": 5
+    },
+    {
+      "expected": 4,
+      "candidate": "Math.round((x / 10))",
+      "matched": 5
+    }
+  ]
+}

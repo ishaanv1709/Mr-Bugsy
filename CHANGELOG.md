@@ -1,3 +1,7 @@
+# 0.12.0
+
+Repair calculation catalogs from numeric examples. Review a separate candidate file, inspect ambiguous choices and check independent validation data. Includes a saved two-outcome demo and an offline formula study.
+
 # 0.11.0
 
 Recover billing rates from bundled histories, compare refactors against approved behavior and reconstruct eligibility rules from labels. Adds a three-part offline showcase, data-only MCP repair sessions and public first-submission comparisons.
