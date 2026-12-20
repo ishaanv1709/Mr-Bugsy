@@ -1,4 +1,37 @@
 # Mr Bugsy repair kit
+## Recover shipping terms from quoted prices
+
+Run **mr-bugsy-repair carriers demo**. Three synthetic contracts include one working control. Two need changes. In the third, four proposals agree on 160 quotes. The solver returns a shipment where two proposals charge $10.97 and $18.02. Add the approved price to the original quotes and rerun. The choice changes the minimum. More than one fit can still remain.
+
+    mr-bugsy-repair carriers rates.json checks.json
+    mr-bugsy-repair verify-carriers rates.json bugsy-carriers-XXXXXX/candidate.json checks.json
+
+Replace the directory with the one printed by the first command. It writes a candidate and report in a new local folder. The optional validation file never enters estimation. The second command checks the saved terms against validation only and exits nonzero on mismatches, altered examples or overlapping shipments. It reports the worst missed shipment per contract, previously correct quotes lost, and total absolute error in cents.
+
+For MCP, call **prepare_repair** with a brief and a single **carrier** object from [this array](examples/carriers.json). Use synthetic data only. Each object has a distinct string id, terms and quotes. A quote has shipment and expected (integer cents). [Checks](examples/carrier-check.json) contain just id and quotes. CLI limits are 100 contracts, 2,000 quotes each and 16 MiB per file. MCP accepts 240 quotes in one contract.
+
+Include at least eight no-fee quotes covering all zones. Sample the tier transition, minimum, individual fees, mixed parcels and dimensional weights. The search eliminates impossible rounding and weight combinations, estimates tier prices and fits fees. It keeps working terms intact. An incomplete search or missing data may leave a row pending. The search stops at 128 distinct fits or a bounded candidate check budget. A single proposal does not establish uniqueness. No taxes, discounts, negotiated exceptions or live carrier requests are modeled.
+
+Each shipment has {packages:[{grams,cm3}],zone,remote,residential}. There are 1–12 packages. Each mass and volume is an integer from 1 to 1,000,000. Zone is 0, 1, 2 or 3. Flags are booleans. See src/carrier-rate.js for the authoritative forward rule, exporting units(terms,shipment) and quote(terms,shipment).
+
+All monetary fields and counters are integers. Allowed contract settings follow.
+
+| Key | Range |
+| --- | --- |
+| divisor | 3000, 4000, 5000, 6000 or 7000 |
+| step | 100, 250, 500 or 1000 grams |
+| pool | Boolean. Round the combined chargeable mass if true, each piece otherwise |
+| included | 0 to 5 free steps |
+| threshold | 8 to 40 steps. The higher tier starts at threshold + 1 |
+| first, extra | Each 1 to 500 cents per step |
+| zones | Array of four independent starting prices, 0 to 5000 each |
+| minimum | 0 to 5000 cents before fees |
+| remote, residential | Each 0 to 3000 cents |
+| fuelBps | 0 to 3500 basis points |
+| fuelOnFees | Boolean |
+| rounding | One of round, floor or ceil |
+
+
 ## Repair calculations from examples
 
 Use `mr-bugsy-repair formulas demo` on a synthetic catalog or `mr-bugsy-repair formulas catalog.json validation.json` on your own reviewed examples. The second file is optional. Mr Bugsy reads both as JSON, searches only the training examples and checks the resulting proposal separately. It never executes the formula text as JavaScript. [Example catalog](examples/formula/catalog.json) and [validation format](examples/formula/validation.json).

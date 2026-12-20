@@ -2,9 +2,9 @@
 
 <p align="center">Review customer access, reliability and onboarding inside Codex or Claude Code.</p>
 
-<p align="center"><a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.12.0/saas-audit-mcp-0.12.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
+<p align="center"><a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.13.0/saas-audit-mcp-0.13.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
 
-<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.12.0">v0.12.0</a></p>
+<p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.13.0">v0.13.0</a></p>
 
 <p align="center"><a href="#quick-install">Install</a> · <a href="https://saas-audit-mcp-demo.vercel.app/docs/">Docs</a> · <a href="https://saas-audit-mcp-demo.vercel.app/demo/">Live demo</a> · <a href="examples/sample-report.json">Sample report</a> · <a href="BENCHMARK.md">Benchmarks</a></p>
 
@@ -32,9 +32,11 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 
 Mr Bugsy can find an input where they disagree. In this [interactive replay](https://saas-audit-mcp-demo.vercel.app/demo/#question), choose how many credits 35 requests should cost. See which rounding rule fits the answer. Ask your agent to use `prepare_repair` with a formulas array to try your own examples. [See the data format](REPAIR.md).
 
+Try the [live shipping solver](https://saas-audit-mcp-demo.vercel.app/demo/#shipping). Four configurations fit 160 quotes but disagree on a 100-gram shipment. Supply one price to refit the contract in your browser. The local showcase checks three shipping contracts against 300 separate quotes.
+
 ## Can you recover a billing system from invoices alone?
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz mr-bugsy-repair showcase
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.13.0.tgz mr-bugsy-repair showcase
 
 Node 24+. This offline showcase estimates 54 metered rates from 1,620 synthetic invoices, then checks the candidate against 1,112 separate invoices. It also checks four calculations on a separate validation set, repairs a rounding mistake and recovers eligibility rules from examples. Original files stay unchanged.
 
@@ -44,7 +46,7 @@ In a separate first-submission migration trial, the agent using Mr Bugsy passed 
 
 On a frozen synthetic benchmark, three unaided agent suites caught **91/120** regression runs. Adding Mr Bugsy's checks to the same suites caught **114/120**. No neutral refactor triggered an alert. First-pass coding correctness tied. [Inspect the exact trials](benchmarks/blind-repair/README.md) or reproduce the follow-up on Node 24+.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz mr-bugsy-repair demo
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.13.0.tgz mr-bugsy-repair demo
 
 ## Make the repair prove itself
 
@@ -58,7 +60,7 @@ Ask your coding agent to use **prepare_repair** with the business requirements. 
 
 An invoice reads "sent" while its email is still queued. Run one command with Node 20+ and a local Chrome, Edge or Playwright Chromium installation.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz mr-bugsy-proof
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.13.0.tgz mr-bugsy-proof
 
 Or ask your agent to call **prove_fixture_improvement** with **approved_local_fixture** set to true. The CLI saves the generated suite, screenshots, execution receipts and three release decisions. The MCP returns screenshots inline. The proof compares three disposable snapshots. Six of 22 checks passed before repair. All 22 passed after repair, but three new controls required verification. The extended app passed all 25. [Watch the 24-second walkthrough](https://saas-audit-mcp-demo.vercel.app/proof.mp4). Production behavior remains unverified.
 
@@ -72,12 +74,12 @@ Ask your agent to review the same folder and brief before and after an approved 
 
 Run one of these from a terminal with Node 20+ and npm. The first start downloads the versioned package and dependencies. Windows users can use the local setup below if npx is unavailable to the client.
 
-    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz saas-audit-mcp
-    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz saas-audit-mcp
+    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.13.0.tgz saas-audit-mcp
+    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.13.0.tgz saas-audit-mcp
 
 Verify the executable with the offline fixture before registering it. The output must include the version, 26 tools, launch_audit and invoice review OK.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz saas-audit-doctor
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.13.0.tgz saas-audit-doctor
 
 ## Try the offline demo
 
@@ -123,7 +125,7 @@ Ask the coding agent to call `review_saas_product` on a local folder, or use its
   "mcpServers": {
     "saas-audit-mcp": {
       "command": "npx",
-      "args": ["-y", "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.12.0.tgz", "saas-audit-mcp"]
+      "args": ["-y", "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.13.0.tgz", "saas-audit-mcp"]
     }
   }
 }

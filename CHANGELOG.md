@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.13.0
+
+Recover shipping settings from approved synthetic quotes through prepare_repair or the CLI. Ask a distinguishing question, run a separate validator and try both decisions in the browser. The Node 24 showcase now covers five workflows.
+
 Repair calculation catalogs from numeric examples. Review a separate candidate file, inspect ambiguous choices and check independent validation data. Includes a saved two-outcome demo and an offline formula study.
 
 # 0.11.0
