@@ -1,3 +1,7 @@
+# Incremental regression protection
+
+[Paired agent repairs and follow-up](benchmarks/blind-repair/README.md) kept first-pass coding results separate from regression detection. First-pass repairs tied. Adding the generated guards to the same unaided tests raised detection from 91/120 to 114/120 across three suites, each run against the same 40 synthetic changes. No alerts across 24 neutral checks.
+
 # Frozen feature changes
 
 Before changing the detector at e2014d3, a separate AI critic supplied [22 synthetic feature changes](benchmarks/feature-holdout.json) from six domains using the public vocabulary without inspecting the implementation. We scored newly applicable obligations, subtracting the prior revision from the new one. Five cases should add no obligations. [First run](benchmarks/feature-outcomes.json) found 10 of 18 required additions and missed 8. It correctly excluded 44 of 46 negative labels with 2 false alarms and no unlabeled predictions. Precision was 83.3% and recall 55.6% on the labeled subset. All inputs were supported JavaScript strings. Unsupported frameworks and unlisted requirements are outside this measurement. This is synthetic evidence. Reproduce with the original detector and scripts/feature-holdout.mjs in a clean copy without the output file.

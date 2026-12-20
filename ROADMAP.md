@@ -22,7 +22,8 @@ Daily public timing needs seven days of observations. The first repair compariso
 - [ ] Seven days of [public site measurements](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/site-health.yml). A daily observation measures one request.
 - [ ] Generalize from exported-handler wrappers to automatically wired framework fixtures. Database policies and dynamic call targets remain unresolved.
 - [ ] Extend the fresh feature study beyond its 13/18 tuned additions. Preserve historical first-run outputs.
-- [ ] Establish an advantage on larger repeated blind repairs. The first [comparison](benchmarks/repair-comparison) tied on all 14 checks.
+- [x] Demonstrate an incremental regression detection gain on [three independent suites](benchmarks/blind-repair/README.md).
+- [ ] A first-pass coding accuracy advantage is still unproven. Both arms reached the ceiling.
 - [ ] Full live browser execution on hosted infrastructure. The hosted API executes the invoice and team subset and labels the full counts as recorded.
 - [ ] Independent attestation beyond local process observations and public CI logs.
 

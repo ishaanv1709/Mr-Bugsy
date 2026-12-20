@@ -6,7 +6,7 @@ Act as a demanding Product Hunt launch critic and a senior SaaS product engineer
 
 Mr Bugsy is a free, MIT-licensed local MCP server for founders and teams building SaaS with coding agents. It works inside tools such as Codex and Claude Code. The user provides a folder, a public GitHub repository or a hosted URL and a brief describing their customers and goals. The main question is “What must I fix before my customers use this?”
 
-Its 25 MCP tools combine three perspectives.
+Its 26 MCP tools combine three perspectives.
 
 - **Defensive security** maps customer data across interfaces, storage, caches, queues, exports and AI retrieval. It reviews agent permissions, human approval and customer isolation. Source matches are leads. Observed behavior requires appropriate evidence.
 - **Forward-deployed engineering** examines recovery when dependencies fail, retries, delayed events and partial completion. It generates regression tests and compares revision-bound results across releases.
@@ -18,7 +18,11 @@ The workflow connects a browser symptom to source evidence, derives business rul
 
 A demo freelancer clicks Send invoice. The app says “Invoice sent” while the mock provider still reports “Queued / no receipt.” The first run passes 6 of 22 checks. A separate coding agent, given the original app, failing evidence and tests, repaired it. Its saved patch passes the original 22 checks. Adding team invitations raised three additional questions, so the release decision still required verification.
 
-The extended replay implements invitation expiry, membership revocation and document ownership transfer. It keeps the original 22 assertions and adds the three new checks. The final run passes 25 of 25 with zero blockers or remaining verification items in this fixture. The replay uses saved code and an in-memory team with simulated identities. It does not generate a new AI patch on each run. The v0.9.0 archive includes the full three-stage replay, local receipts and supplementary accounting assertions.
+The extended replay implements invitation expiry, membership revocation and document ownership transfer. It keeps the original 22 assertions and adds the three new checks. The final run passes 25 of 25 with zero blockers or remaining verification items in this fixture. The replay uses saved code and an in-memory team with simulated identities. It does not generate a new AI patch on each run. The v0.10.0 archive includes the full three-stage replay, local receipts and supplementary accounting assertions.
+
+## Controlled comparison
+
+First-pass correctness tied at 144/144 scenario runs per arm. On a separate [predeclared regression study](https://github.com/ishaanv1709/Mr-Bugsy/tree/main/benchmarks/blind-repair), the same three unaided agent suites improved from 91/120 detections to 114/120 after adding Mr Bugsy's automatically generated behavior checks. They used a trusted prior version, and the same 40 changes were tested with each suite. The increase was 19.2 percentage points with zero false alarms across 24 neutral runs. Judge this incremental protection separately from coding accuracy.
 
 ## Public evidence
 

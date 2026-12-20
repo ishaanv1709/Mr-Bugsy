@@ -1,0 +1,883 @@
+{
+  "summary": {
+    "total": 56,
+    "distinct": 51,
+    "caught": {
+      "a1": 51,
+      "a2": 50,
+      "a3": 51,
+      "b1": 50,
+      "b2": 51,
+      "b3": 51
+    },
+    "errors": 1
+  },
+  "outcomes": [
+    {
+      "task": "ledger",
+      "line": 5,
+      "column": 12,
+      "from": "===",
+      "to": "!==",
+      "observed": "e033a4bceb1d0d86ace0a9c065ba96b93127ec359ec7617f0e119814854131bd",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 8,
+      "column": 19,
+      "from": "===",
+      "to": "!==",
+      "observed": "54c290f821edc0062eebd7e2b5d2edbeb5ba98cd717a8b0babd77743f3f7a6b6",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 13,
+      "column": 48,
+      "from": "<",
+      "to": "<=",
+      "observed": "1e67482523e002b68bfceae9db20939b21c498ceda92664d955762fe64727e4f",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 13,
+      "column": 17,
+      "from": "+",
+      "to": "-",
+      "observed": "225a647f160e14adfd30568f61e8dda4175c7a6d2fd6315d22cdc11bddbc9608",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 13,
+      "column": 41,
+      "from": "+",
+      "to": "-",
+      "observed": "225a647f160e14adfd30568f61e8dda4175c7a6d2fd6315d22cdc11bddbc9608",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 17,
+      "column": 24,
+      "from": "min",
+      "to": "max",
+      "observed": "0475370bcfb70403da5c9fb9afb1ae82a24d19b3c064411af60bae0e8a844032",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 24,
+      "column": 75,
+      "from": "-",
+      "to": "+",
+      "observed": "30c8054077953c8853b51cf8144574519ac3f1be9fd3a310dc91b78e8f53248a",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 27,
+      "column": 22,
+      "from": "min",
+      "to": "max",
+      "observed": "9f6bc9c464cf5f5092d0416141fb66bda51a7633e4172148bc2e68cb2d539341",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "ledger",
+      "line": 44,
+      "column": 73,
+      "from": "+",
+      "to": "-",
+      "observed": "c63d893ad2523983faf1bddf3e7a13f4641a2d039598d0a9c43fe0ddba85ac74",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 6,
+      "column": 14,
+      "from": "!==",
+      "to": "===",
+      "observed": "73ebee0d44f4d8390fbc8c623806bd374a3651723f709dd638cdec26bd2ec3e4",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 6,
+      "column": 34,
+      "from": "===",
+      "to": "!==",
+      "observed": "a293f05c267cb8af5abb152abb3f4e76164b5a192c6b91904afb0db32e630e78",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 6,
+      "column": 45,
+      "from": "<",
+      "to": "<=",
+      "observed": "37d386854e0aca36fd0cd63a3e59dd6e8c2f2ae3908e019cc8fb7e1921df31f3",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 6,
+      "column": 56,
+      "from": "<",
+      "to": "<=",
+      "observed": "87d8ff2e14fc65a4aec7eeaacd05cb5ddc0f275a7b960d3c62c808d20d0c9111",
+      "unchanged": true
+    },
+    {
+      "task": "scheduling",
+      "line": 16,
+      "column": 21,
+      "from": "<=",
+      "to": "<",
+      "observed": "f66fc9221143bc5064042c81e3bdb6203b20a742c015ee45cf3aecb15b0f720e",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 16,
+      "column": 30,
+      "from": "<",
+      "to": "<=",
+      "observed": "72564900719053641f54093e3784952a4279523eaa144132ab9d5b3041bfd858",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 18,
+      "column": 12,
+      "from": "===",
+      "to": "!==",
+      "observed": "9b88a21ef652e080883e12d0a4b70df61b02d73868798596283c762d3ab68af1",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 20,
+      "column": 12,
+      "from": "<",
+      "to": "<=",
+      "observed": "216d8177f1f876c20800725e4ae9c51fd3a4521ede346ccbf43724db7fabffe8",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 27,
+      "column": 24,
+      "from": "<=",
+      "to": "<",
+      "observed": "c1bb76aee4f54589dd217ec3a38c5255cb751949e8265d932aadd1d8b177188a",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 28,
+      "column": 11,
+      "from": "===",
+      "to": "!==",
+      "observed": "7efe4e78b26517a2264566419ea2ff6652ed60b70ed0c1546cb94a13785ae2bc",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "scheduling",
+      "line": 31,
+      "column": 12,
+      "from": "<",
+      "to": "<=",
+      "observed": "87d8ff2e14fc65a4aec7eeaacd05cb5ddc0f275a7b960d3c62c808d20d0c9111",
+      "unchanged": true
+    },
+    {
+      "task": "inventory",
+      "line": 4,
+      "column": 43,
+      "from": "===",
+      "to": "!==",
+      "observed": "7f42be7f5cff7b30fe9b424252dbfb656b064572e20f962ad32c33c3986fb6bb",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 4,
+      "column": 52,
+      "from": "===",
+      "to": "!==",
+      "observed": "18da2443af3b2da27fa66823c88edca2c83fec2cc08547565eede2c49ef0a238",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 6,
+      "column": 52,
+      "from": "<",
+      "to": "<=",
+      "observed": "15a7db8d3b9d251026ee079d0073e56da5a1b23be4804b7327f8117533f41199",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 12,
+      "column": 11,
+      "from": "===",
+      "to": "!==",
+      "observed": "error"
+    },
+    {
+      "task": "inventory",
+      "line": 16,
+      "column": 38,
+      "from": "+",
+      "to": "-",
+      "observed": "984f2a208891b9c976ec5824a50e1d0ff2172642af60c2811af1edf0eb8004fa",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 22,
+      "column": 11,
+      "from": "===",
+      "to": "!==",
+      "observed": "965d38b5f8d44084379de9e2f823e435e927d25c7598ff6ad363900026c53eee",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 28,
+      "column": 13,
+      "from": "===",
+      "to": "!==",
+      "observed": "8c2c6fdcb34cf4193de5d19355c9e1cd6cb21666b95c93ef7d9af8c5468e28be",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 29,
+      "column": 20,
+      "from": "===",
+      "to": "!==",
+      "observed": "359f2decea9343aeaea5b47cf83356f9a778a931950cc0a0c559287a9b28be61",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 30,
+      "column": 38,
+      "from": "-",
+      "to": "+",
+      "observed": "3b1e30eb04bd61dc9596826813f1401ae65bde38f2729c4a48e4d8efac77dc8b",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "error",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 31,
+      "column": 14,
+      "from": "<",
+      "to": "<=",
+      "observed": "55650f31dbcb20f64da7abb3f88f3591084dae2123189740290eda00bf712d7d",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 38,
+      "column": 18,
+      "from": "===",
+      "to": "!==",
+      "observed": "83ff7678ac79bfbcea2df22cb157060827fb50088f9a78bd3eabf76fe41ac37d",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "inventory",
+      "line": 40,
+      "column": 49,
+      "from": "===",
+      "to": "!==",
+      "observed": "f493976bee5d9fbc92b27ec2a0a9f7c6f0c39860554a027f0b95cb1a94c0312e",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 6,
+      "column": 17,
+      "from": "floor",
+      "to": "ceil",
+      "observed": "f935106c389030ed21ef7b8076b019d38c4c03901a7988ae6aeb90127143e475",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 7,
+      "column": 11,
+      "from": "===",
+      "to": "!==",
+      "observed": "dce156fb234993001930054a9612c65248032cfbfea46effda49824fde43ae47",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 8,
+      "column": 12,
+      "from": "<=",
+      "to": "<",
+      "observed": "413f1bb0ed30ab6644abf7e8415b4d60e5133f70257ddedea37124c26ddc94c9",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 9,
+      "column": 12,
+      "from": ">=",
+      "to": ">",
+      "observed": "15a138163d942f45e08c2ae60b8ed24b1e7321b9b63dfda0d748e744e2d6e327",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 11,
+      "column": 18,
+      "from": "===",
+      "to": "!==",
+      "observed": "a4147fb38fbc8eb2bed7eb6cacf244e61010d517fe8af7afc61b3686053b8a7c",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 12,
+      "column": 12,
+      "from": ">",
+      "to": ">=",
+      "observed": "6860c126a792812b981530a2e60d7ca156c11f20ab4ed72e4586e0698ad0ac0e",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 13,
+      "column": 22,
+      "from": "floor",
+      "to": "ceil",
+      "observed": "4ca6994d01161ba6f638274e8b197af2805774768603cf5dfa9894a2692fdc21",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 14,
+      "column": 12,
+      "from": "<=",
+      "to": "<",
+      "observed": "13332875ab87073a25715442644d4af5421e1117686c51412e8728eecdc81be0",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "pass",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 19,
+      "column": 14,
+      "from": "<=",
+      "to": "<",
+      "observed": "6d3f406029fdf6651310e6c624ee93f2ce4200343cf517fad352f0f76534eb1c",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 20,
+      "column": 16,
+      "from": "<",
+      "to": "<=",
+      "observed": "7f3dd4aca4a648a0c7532200dd255e5cc203e8eb0bfc8637b8691f962cc46189",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 20,
+      "column": 14,
+      "from": "+",
+      "to": "-",
+      "observed": "f5b28ac3ccf883f67dc2aa8241e6ab48fd9f1be00670fb5ad468b65b8a6eac11",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 30,
+      "column": 28,
+      "from": "+",
+      "to": "-",
+      "observed": "error"
+    },
+    {
+      "task": "usage",
+      "line": 34,
+      "column": 22,
+      "from": "max",
+      "to": "min",
+      "observed": "c217f2947a6c5f05a779b9509e879643d76a93f96d5f47ad341aecc3d0eaf4bf",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 34,
+      "column": 34,
+      "from": "-",
+      "to": "+",
+      "observed": "efb8bab12488f33db54959b322a4a7c5dc624cc66ba987b0e45f194f3adc9b1d",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 34,
+      "column": 29,
+      "from": "-",
+      "to": "+",
+      "observed": "4c43a761ecb75dc92d4480d01bc77e50d4140f02da094b5e0d4e2c1d2d3c10bb",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 35,
+      "column": 42,
+      "from": "+",
+      "to": "-",
+      "observed": "edd2bf55ea85ffd9c86fb4c3e3e451354e1cadadac8bcaddc0d9505698777483",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 35,
+      "column": 22,
+      "from": "min",
+      "to": "max",
+      "observed": "44ba8db31fe6d1a66f2fe72c8247020fc908be4fb83c223fc53c1e8436bf1442",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 35,
+      "column": 48,
+      "from": "max",
+      "to": "min",
+      "observed": "86e91a2414656a9975a3cdb3ebaeb25b884fdf0db0b3fb083c237a4bb20f67f3",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 35,
+      "column": 59,
+      "from": "-",
+      "to": "+",
+      "observed": "a84ddda73138a35d98dfc94b576cf6b9374b69864585feb2424a2bddb9feec5d",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 36,
+      "column": 19,
+      "from": "-",
+      "to": "+",
+      "observed": "d78a5f3cef97bf930366f962df383bf726c2e65e3cbea0cdbde4ad83ff120286",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 36,
+      "column": 25,
+      "from": "min",
+      "to": "max",
+      "observed": "e7ac3f29dfcb3744ba778bcfb10798858c491e3bb8b64ac67ebf81b8a0dbd976",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 36,
+      "column": 39,
+      "from": "max",
+      "to": "min",
+      "observed": "2bcbc6dddf76286b5a2932cd6c0b8b507f93e6aa891d83d165f1a892d31f0883",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 36,
+      "column": 46,
+      "from": "-",
+      "to": "+",
+      "observed": "2307ad809c36f00bef658ff65e540f9179a93d84379aaaeb4671b93761b25056",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    },
+    {
+      "task": "usage",
+      "line": 37,
+      "column": 19,
+      "from": "<=",
+      "to": "<",
+      "observed": "a54c41b0ee246b3ca3646c5e54e7a388b4fb23067952049a66e26f12c00b278d",
+      "outcomes": {
+        "a1": "assertion",
+        "a2": "assertion",
+        "a3": "assertion",
+        "b1": "assertion",
+        "b2": "assertion",
+        "b3": "assertion"
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "015204541d0d",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Release old slot and promote before committing the new interval"
+  },
+  {
+    "id": "02494186658a",
+    "task": "inventory",
+    "changed": true,
+    "description": "Cancellation restores original quantities of partially shipped lines"
+  },
+  {
+    "id": "025b6d01c9d9",
+    "task": "inventory",
+    "changed": true,
+    "description": "Shipped SKU omitted from the remaining order on partial dispatch of a multiline hold"
+  },
+  {
+    "id": "0e9821cdf785",
+    "task": "scheduling",
+    "changed": false,
+    "description": "Copy event array with slice"
+  },
+  {
+    "id": "1a19c4189141",
+    "task": "scheduling",
+    "changed": true,
+    "description": "In-room resize omits promotion scan"
+  },
+  {
+    "id": "20d70f140d35",
+    "task": "inventory",
+    "changed": true,
+    "description": "A queued order for the same SKU at another location blocks immediate reservations"
+  },
+  {
+    "id": "21df97767947",
+    "task": "ledger",
+    "changed": true,
+    "description": "Refund validation counts distinct invoices only once"
+  },
+  {
+    "id": "25c7422e5f01",
+    "task": "ledger",
+    "changed": true,
+    "description": "Payment credits keep priority by most recent account activity"
+  },
+  {
+    "id": "2b0e45d7a0de",
+    "task": "ledger",
+    "changed": true,
+    "description": "Backdated invoices share an effective due time of today"
+  },
+  {
+    "id": "2dd9ddbc32f8",
+    "task": "inventory",
+    "changed": true,
+    "description": "Queue promotion prioritizes small orders over arrival order"
+  },
+  {
+    "id": "35ec122d6401",
+    "task": "usage",
+    "changed": true,
+    "description": "An empty window after depletion does not replenish the carry"
+  },
+  {
+    "id": "370b5bfd196c",
+    "task": "ledger",
+    "changed": true,
+    "description": "A partially unwound piece loses its place in the refund stack"
+  },
+  {
+    "id": "37dbf1f008cd",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Failed move sends a waiting request behind its peers"
+  },
+  {
+    "id": "3fb810f7456f",
+    "task": "usage",
+    "changed": true,
+    "description": "Closed records report negative correction errors first"
+  },
+  {
+    "id": "4c1c5a1f2ee7",
+    "task": "inventory",
+    "changed": true,
+    "description": "Duplicate lines retain only the final quantity when queued"
+  },
+  {
+    "id": "4e92b26112a1",
+    "task": "inventory",
+    "changed": true,
+    "description": "Queue advancement budgets one promotion per receipt"
+  },
+  {
+    "id": "540fb6def689",
+    "task": "ledger",
+    "changed": true,
+    "description": "Consolidate reallocated pieces into the first matching invoice before future refunds"
+  },
+  {
+    "id": "61d73dae6e58",
+    "task": "ledger",
+    "changed": true,
+    "description": "Reopened balances assigned in invoice creation order on refunds"
+  },
+  {
+    "id": "671d0c5d93dc",
+    "task": "usage",
+    "changed": false,
+    "description": "Use explicit tuple destructuring for deduplication"
+  },
+  {
+    "id": "6c58cafe9019",
+    "task": "usage",
+    "changed": true,
+    "description": "Partially used carry rolls forward instead of expiring"
+  },
+  {
+    "id": "6d3672420c20",
+    "task": "inventory",
+    "changed": true,
+    "description": "Queue rescans only the first released SKU after cancellation"
+  },
+  {
+    "id": "73a8ddc485c8",
+    "task": "inventory",
+    "changed": false,
+    "description": "Copy event array with slice"
+  },
+  {
+    "id": "77029dfa01be",
+    "task": "usage",
+    "changed": true,
+    "description": "Closing multiple windows sets only individually requested flags"
+  },
+  {
+    "id": "81e704de911b",
+    "task": "scheduling",
+    "changed": true,
+    "description": "A waiting request at its exact start cannot transfer"
+  },
+  {
+    "id": "8964f12cfd90",
+    "task": "ledger",
+    "changed": true,
+    "description": "Invoice and payment IDs share the issuance namespace"
+  },
+  {
+    "id": "94863467e359",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Move validates destination before checking started status"
+  },
+  {
+    "id": "9ad3cc5aa3a2",
+    "task": "inventory",
+    "changed": false,
+    "description": "Use explicit tuple destructuring for deduplication"
+  },
+  {
+    "id": "a4285ec041b6",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Promotion stops after first conflict"
+  },
+  {
+    "id": "ab39b3bf5151",
+    "task": "ledger",
+    "changed": true,
+    "description": "Retry of a rejected refund after payment creation is processed again"
+  },
+  {
+    "id": "ae1466c2e7eb",
+    "task": "usage",
+    "changed": true,
+    "description": "Free low tier defaults to the high rate when zero"
+  },
+  {
+    "id": "ae443e2bd6ae",
+    "task": "usage",
+    "changed": true,
+    "description": "Late adjustment recomputes local totals but preserves historical carry"
+  },
+  {
+    "id": "b133b11ddeff",
+    "task": "inventory",
+    "changed": true,
+    "description": "Queued shipment validates SKU before checking reservation state"
+  },
+  {
+    "id": "b9f29ca2772a",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Promotion scan favors shortest waiting duration"
+  },
+  {
+    "id": "bb5b3b786101",
+    "task": "usage",
+    "changed": false,
+    "description": "Copy event array with slice"
+  },
+  {
+    "id": "bc7c9aee7729",
+    "task": "ledger",
+    "changed": false,
+    "description": "Copy event array with slice"
+  },
+  {
+    "id": "bf955f04ce51",
+    "task": "usage",
+    "changed": true,
+    "description": "Backfill checks submission window when adjusting late uses"
+  },
+  {
+    "id": "c1dad698b039",
+    "task": "usage",
+    "changed": true,
+    "description": "A rejected operation does not extend the billing report"
+  },
+  {
+    "id": "c8b08e998d75",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Expire bookings on duplicate delivery before deduplication"
+  },
+  {
+    "id": "ccff3884af5c",
+    "task": "usage",
+    "changed": true,
+    "description": "Close boundary flushes carry into the next open window as zero"
+  },
+  {
+    "id": "d24ec7e91801",
+    "task": "ledger",
+    "changed": false,
+    "description": "Use explicit tuple destructuring for deduplication"
+  },
+  {
+    "id": "d7e22c7f697d",
+    "task": "inventory",
+    "changed": true,
+    "description": "Receipt allocated to first warehouse supporting the SKU"
+  },
+  {
+    "id": "d98eabcddd17",
+    "task": "usage",
+    "changed": true,
+    "description": "Adjustments to zeroed records are treated as missing"
+  },
+  {
+    "id": "da3e71159944",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Moving a waiter requeues the confirmed record at the tail"
+  },
+  {
+    "id": "e6444aa9dfed",
+    "task": "inventory",
+    "changed": true,
+    "description": "Unsupported lines after a shortfall are ignored"
+  },
+  {
+    "id": "ef3bf359f477",
+    "task": "scheduling",
+    "changed": false,
+    "description": "Use explicit tuple destructuring for deduplication"
+  },
+  {
+    "id": "f1a3da9b5898",
+    "task": "scheduling",
+    "changed": true,
+    "description": "Move conflict detection uses source room for cross-room transfers"
+  },
+  {
+    "id": "fa7c91fe58ad",
+    "task": "ledger",
+    "changed": true,
+    "description": "Refund cap tracks original payment instead of remaining value"
+  },
+  {
+    "id": "fd903fb2b4b4",
+    "task": "ledger",
+    "changed": true,
+    "description": "A refund refills using only the first available donor"
+  }
+]

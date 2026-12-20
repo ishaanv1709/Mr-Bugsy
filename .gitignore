@@ -14,3 +14,4 @@ mr-bugsy-evidence-*/
 examples/.proof-*/
 replay/evidence-*/
 replay/.run-*/
+benchmarks/blind-repair/drift/generated/

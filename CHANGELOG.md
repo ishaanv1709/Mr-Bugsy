@@ -1,3 +1,7 @@
+# 0.10.0
+
+Adds prepare_repair, a standalone event test builder and a local assertion sensitivity command for reviewed synthetic modules. Measurement requires Node 24.
+
 # 0.9.0
 
 The package now runs the complete 25-check team replay. It adds local execution receipts, explicit coverage, source call graphs, handler binding suggestions, obligation comparisons and a confirmed history deletion tool. The separate SQLite restart demo needs Node 22.13 or later.

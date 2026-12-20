@@ -7,3 +7,5 @@ replay/results/*-output.txt -text
 benchmarks/blind-repair/private/** -text
 benchmarks/blind-repair/private.sha256 -text
 benchmarks/blind-repair/submissions/** -text
+src/guard.js -text
+benchmarks/blind-repair/drift/** -text
