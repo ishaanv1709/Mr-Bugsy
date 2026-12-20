@@ -1,0 +1,4 @@
+[
+ {"id":"one","label":"concierge","when":{"plan":["team"],"annual":[true],"seats":[51,5000]}},
+ {"id":"two","label":"volume","when":{"seats":[100,999]}}
+]

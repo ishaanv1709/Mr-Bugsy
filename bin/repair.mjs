@@ -2,11 +2,41 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {repairPlan,compileSuite} from '../src/repair-kit.js'
 const [mode,file,output]=process.argv.slice(2)
-if(mode==='demo'){
+async function invoices(demo){
+ const {fitLocal}=await import('../src/invoice-local.js')
+ const files=demo?['rates','history'].map(f=>new URL('../benchmarks/invoice-study/public/'+f+'.json',import.meta.url)):process.argv.slice(3)
+ if(demo)files.push(new URL('../benchmarks/invoice-study/private/held.json',import.meta.url))
+ const result=fitLocal(files)
+ console.log(JSON.stringify(result,null,2))
+ return result
+}
+if(mode==='invoices')await invoices(file==='demo')
+else if(mode==='showcase'){
+ const {execFileSync}=await import('node:child_process')
+ const {runLocal,recoverLocal}=await import('../src/reconcile-runner.js')
+ const {resolve}=await import('node:path')
+ const billing=runLocal([],true)
+ const benefits=recoverLocal([],true)
+ if(billing.initial>=billing.checked||billing.matched!==billing.checked||!benefits.initialMisses||benefits.pending.length||benefits.remainingMisses)throw Error('Incomplete recovery')
+ for(const [name,r] of [['Billing',billing],['Benefits',benefits]]){
+   console.log(name+' | '+(r.initialMisses??r.checked-r.initial)+' sample mismatches before repair | '+r.directory)
+   const cwd=resolve(r.directory)
+   execFileSync(process.execPath,['--permission','--allow-fs-read='+cwd,'regression.mjs'],{cwd,stdio:'inherit',timeout:15000,windowsHide:true})
+ }
+ console.log('Restoring metered rates from synthetic invoice history')
+ const fitted=await invoices(true)
+ if(fitted.holdout.matched!==fitted.holdout.total||fitted.matched<=fitted.initial)throw Error('No improvement on historical records')
+ console.log('Review the reports and candidate files in the new directories. History agreement does not establish future accuracy.')
+}
+else if(mode==='demo'){
  if(Number(process.versions.node.split('.')[0])<24)throw Error('Use Node 24+ for the repair comparison')
  const {execFileSync}=await import('node:child_process')
  const {fileURLToPath}=await import('node:url')
  execFileSync(process.execPath,[fileURLToPath(new URL('../benchmarks/blind-repair/drift-study.mjs',import.meta.url))],{stdio:'inherit',windowsHide:true})
+}
+else if(mode==='recover'&&(file==='--approved-local-fixture'||file==='demo')){
+ const {recoverLocal}=await import('../src/reconcile-runner.js')
+ console.log(JSON.stringify(recoverLocal(process.argv.slice(4),file==='demo'),null,2))
 }
 else if(mode==='reconcile'&&(file==='--approved-local-fixture'||file==='demo')){
  const {runLocal}=await import('../src/reconcile-runner.js')

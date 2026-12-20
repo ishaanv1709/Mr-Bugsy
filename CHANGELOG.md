@@ -1,3 +1,7 @@
+# 0.11.0
+
+Recover billing rates from bundled histories, compare refactors against approved behavior and reconstruct eligibility rules from labels. Adds a three-part offline showcase, data-only MCP repair sessions and public first-submission comparisons.
+
 # 0.10.1
 
 Resolve macOS temporary directory aliases before launching the limited local runner. The replay checks the original generator and all three original guard hashes.

@@ -18,7 +18,7 @@ The workflow connects a browser symptom to source evidence, derives business rul
 
 A demo freelancer clicks Send invoice. The app says “Invoice sent” while the mock provider still reports “Queued / no receipt.” The first run passes 6 of 22 checks. A separate coding agent, given the original app, failing evidence and tests, repaired it. Its saved patch passes the original 22 checks. Adding team invitations raised three additional questions, so the release decision still required verification.
 
-The extended replay implements invitation expiry, membership revocation and document ownership transfer. It keeps the original 22 assertions and adds the three new checks. The final run passes 25 of 25 with zero blockers or remaining verification items in this fixture. The replay uses saved code and an in-memory team with simulated identities. It does not generate a new AI patch on each run. The v0.10.1 archive includes the full three-stage replay, local receipts and supplementary accounting assertions.
+The extended replay implements invitation expiry, membership revocation and document ownership transfer. It keeps the original 22 assertions and adds the three new checks. The final run passes 25 of 25 with zero blockers or remaining verification items in this fixture. The replay uses saved code and an in-memory team with simulated identities. It does not generate a new AI patch on each run. The v0.11.0 archive includes the full three-stage replay, local receipts and supplementary accounting assertions.
 
 ## Controlled comparison
 
@@ -48,3 +48,7 @@ Use these links directly. You need no local files. If you cannot browse a source
 5. Compare the workflow with at least three relevant alternatives using public primary sources if accessible. Name the strongest reason to switch and the strongest reason to stay with an existing tool. Identify which claims overreach the evidence.
 6. Give the five most consequential improvements in priority order. Include the exact change, affected user, effort, measurable acceptance test and expected launch impact. Distinguish blockers from optional polish.
 7. Write your best Product Hunt tagline under 60 characters and a 30-second demo script. End with the one change most likely to move your verdict or improve the launch.
+
+## First-submission evidence
+
+Review the [four first-submission comparisons](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/REPAIR-TRIALS.md). Distinguish changes the agent wrote from automatic output. Evaluate whether the one-command offline showcase is compelling despite the tool-assisted ties.

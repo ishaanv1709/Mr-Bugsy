@@ -1,3 +1,5 @@
+import {fitInvoices} from './invoice-fit.js';
+import {nextPolicy} from './policy-session.js';
 import {compareCaptures} from './repair-captures.js';
 import {compileSuite,repairPlan} from './repair-kit.js';
 import {assess,history,forget,record,fingerprint} from './releases.js';
@@ -13,14 +15,22 @@ const evidence=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/).optional(),
 export function registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review}){
  const tool=(name,description,inputSchema,fn)=>server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true}},async args=>result(await fn(args)));
  const inspect=async args=>investigate({...args,...await loadInput(args)});
- tool('prepare_repair','Turn a business brief into trace suggestions. Compare approved and current JSON captures, group differences and generate regression tests. Optionally compile reviewed event traces to standalone Node assertions without executing project code.',
-  z.object({brief:z.string().min(1).max(50000),captures:z.array(z.object({input:z.json(),approved:z.json(),current:z.json()}).strict()).min(1).max(250).optional(),traces:z.array(z.object({
+ tool('prepare_repair','Turn a business brief into trace suggestions. Estimate metered rates from synthetic invoices. Request the next rule example with policy or compare approved and current JSON captures, group differences and generate regression tests. Optionally compile reviewed event traces to standalone Node assertions without executing project code.',
+  z.object({brief:z.string().min(1).max(50000),billing:z.object({
+    rates:z.array(z.object({id:z.string().min(1).max(100),included:z.number().int(),block:z.number().int(),price:z.number().int()}).strict()).min(1).max(12),
+    history:z.array(z.object({lines:z.array(z.object({id:z.string().min(1).max(100),units:z.number().int()}).strict()).min(1).max(12),total:z.number().int()}).strict()).min(3).max(150)
+   }).strict().optional(),policy:z.object({
+    schema:z.record(z.string(),z.union([z.array(z.union([z.string(),z.boolean(),z.number()])).max(32),z.object({min:z.number().int(),max:z.number().int()})])),
+    rules:z.array(z.object({id:z.string(),label:z.string(),when:z.record(z.string(),z.array(z.union([z.string(),z.boolean(),z.number()])).max(32))}).strict()).min(1).max(60),
+    observations:z.array(z.tuple([z.record(z.string(),z.unknown()),z.array(z.string())])).max(1000).optional(),
+    budget:z.number().int().min(1).max(1000).optional()
+   }).strict().optional(),captures:z.array(z.object({input:z.json(),approved:z.json(),current:z.json()}).strict()).min(1).max(250).optional(),traces:z.array(z.object({
    module:z.string().max(100),name:z.string().max(150).optional(),input:z.record(z.string(),z.unknown()),expect:z.unknown().optional(),
    checkpoints:z.array(z.tuple([z.number().int(),z.unknown()])).max(50).optional(),
    relations:z.array(z.enum(['timeOrder','firstWins','orderedLog','prefixLog','deterministic','atomicRejection'])).max(6).optional(),
    idIndex:z.number().int().nonnegative().optional(),timeIndex:z.number().int().nonnegative().optional(),logKey:z.string().max(100).optional(),rejections:z.array(z.string()).optional()
   }).strict()).min(1).max(200).optional()}).strict(),
-  async ({brief,traces,captures})=>({...repairPlan(brief),...(captures?{comparison:compareCaptures(captures)}:{}),...(traces?compileSuite(traces):{})}));
+  async ({brief,traces,captures,policy,billing})=>({...repairPlan(brief),...(billing?{billing:fitInvoices(billing)}:{}),...(policy?{policy:nextPolicy(policy)}:{}),...(captures?{comparison:compareCaptures(captures)}:{}),...(traces?compileSuite(traces):{})}));
  tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits,graph}=await inspect(args);return {map,limits,graph}});
  tool('map_agent_authority','Trace tool registrations, permission and approval hints, retrieval and model output.',reviewSchema,async args=>(await inspect(args)).agents);
  tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>({rules:(await inspect(args)).invariants}));

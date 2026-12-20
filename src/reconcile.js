@@ -184,5 +184,5 @@ export function reconcile({source,seeds,oracle,prepare=x=>x,count=2400,rounds=6}
     corpus:inputs.map((input,i)=>[input,JSON.parse(expected[i])])}
 }
 export function regression(corpus){
-  return "import assert from 'node:assert/strict'\nimport {run} from './candidate.mjs'\nconst cases="+json(corpus)+"\nfor(const [input,want] of cases)assert.deepStrictEqual(run(input),want)\nconsole.log(cases.length,'checks passed')\n"
+  return "import assert from 'node:assert/strict'\nimport {run} from './candidate.mjs'\nconst cases=JSON.parse("+json(json(corpus))+")\nfor(const [input,want] of cases)assert.deepStrictEqual(run(input),want)\nconsole.log(cases.length,'checks passed')\n"
 }

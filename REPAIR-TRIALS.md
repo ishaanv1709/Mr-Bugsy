@@ -1,0 +1,36 @@
+# Could agents repair more on their first submission?
+
+**One lead against plain Node on migrations. No outright win against the assisted workflows.** These are first-submission scores after agents could test their own solutions. This is a small exploratory comparison on synthetic tasks, with one fresh coding agent per workflow per row. Exact output earns one point. A missed case earns zero.
+
+| Independent judge | Starter | Plain Node | fast-check | Vitest | Mr Bugsy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Migration, 216 cases | 49 | 202 | 216 | 216 | 216 |
+| Policy, 1,000 calls per catalog, 7,009 cases | 2,272 | 7,009 | 7,009 | 7,009 | 7,009 |
+| Same policy judge, 400 calls per catalog | 2,272 | 7,009 | 7,009 | 7,009 | 7,009 |
+| Invoice recovery, 1,112 cases | 181 | 1,112 | 1,112 | 1,112 | 1,112 |
+
+Every agent preserved all originally passing cases. All used their assigned tools, could write arbitrary offline Node helpers, and received no private score feedback before submission. Tool use is agent-reported. The comparisons measure the entire workflow including custom scripts. The two named testing libraries are general JS tools, with no built-in requirement to generate repairs. No commercial coding assistant, human or hosted SaaS competitor was measured. Each agent inherited the same model. The plain arm had built-ins only. Assisted arms added fast-check 4.3.0, Vitest 4.0.18 or the corresponding local repair engine. The tools were installed before offline work. Directory separation was by instruction. Dispatch times were recorded to approximate local seconds, enforced on final file timestamps. All submissions were early. No case was removed or weighted.
+
+## What happened
+
+- Migration used black-box access to the approved behavior. All agents passed 72/72 on both ledger and warehouse. On subscriptions, plain Node passed 58/72, every assisted agent 72/72. The plain solution treated zero coupon limit as no discount. The approved fixture used zero for an uncapped discount. The 14 extra passes reflect one rule. Mr Bugsy produced proposals and residual examples. Its agent also wrote logic and tests.
+- Every arm gained 4,737 policy cases at both budgets, including all shipping, benefits and rebates cases. The second run used a new planner and fresh agents on the same catalogs. We chose the tighter cap after seeing agent-reported usage. Under that cap, Mr Bugsy used 904 distinct examples across three catalogs. Plain Node used 681, fast-check 557 and Vitest 628. Mr Bugsy lost on call efficiency. See [recorded usage](benchmarks/policy-study/submissions/limited/timing.json).
+- Without an oracle, every invoice agent gained 931 clean cases. The frozen Mr Bugsy estimator alone matched only 42/1,620 historical rows. Its agent supplemented the tool with custom robust fitting. The shipped estimator incorporates a near-start search followed by unrestricted refinement, informed by the trial scripts. It matches 1,494/1,620 historical rows and 1,112/1,112 clean replay rows. This is a post-trial replay on a known fixture. Differences in the history remain unexplained by the model.
+
+The preregistered test requires more exact matches than every comparison workflow without additional regressions. No row clears that bar. No pooling, speed claims or general ranking. Earlier [regression detection results](benchmarks/blind-repair/README.md) measure a separate outcome.
+
+## Reproduce from a trusted repository checkout with Node 24
+
+    node benchmarks/migration-study/compare.mjs
+    node benchmarks/policy-study/compare.mjs
+    node benchmarks/invoice-study/compare.mjs
+
+These commands rescore submitted artifacts. They do not regenerate agent decisions. The migration scorer executes the included synthetic modules. Review code before running. The formerly hidden inputs are now public, so future replays are no longer blind.
+
+| Trial | Protocol | Freeze | Sealed submissions |
+| --- | --- | --- | --- |
+| [Migration](benchmarks/migration-study/results.json) | [8 minutes](benchmarks/migration-study/PROTOCOL.md) | 02f18f9 | ad1424e |
+| [Policy](benchmarks/policy-study/results.json) | [5 minutes](benchmarks/policy-study/PROTOCOL.md) and [follow-up](benchmarks/policy-study/LIMITED.md) | 40e0294 and c7ae3b7 | c7ae3b7 and d18a193 |
+| [Invoices](benchmarks/invoice-study/results.json) | [5 minutes](benchmarks/invoice-study/PROTOCOL.md) | 3bc9648 | 0701e9b |
+
+The product developer chose the families and broad shapes, including the invoicing equation. Separate critic agents authored the cases, reference configurations and judges. The engines saw public interfaces. Fixtures, submissions and judges are versioned in the repository. No production billing or customer data was used.

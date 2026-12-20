@@ -1,0 +1,32 @@
+{
+  "starter": {
+    "total": 1112,
+    "exact": 181,
+    "gained": 0,
+    "regressed": 0
+  },
+  "plain": {
+    "total": 1112,
+    "exact": 1112,
+    "gained": 931,
+    "regressed": 0
+  },
+  "fast": {
+    "total": 1112,
+    "exact": 1112,
+    "gained": 931,
+    "regressed": 0
+  },
+  "vitest": {
+    "total": 1112,
+    "exact": 1112,
+    "gained": 931,
+    "regressed": 0
+  },
+  "bugsy": {
+    "total": 1112,
+    "exact": 1112,
+    "gained": 931,
+    "regressed": 0
+  }
+}

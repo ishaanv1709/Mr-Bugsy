@@ -28,11 +28,10 @@ export function fitInvoices({rates,history,blocks=[1,5,10,20,25,50,100],maxInclu
  if(historySize*blocks.length*(maxIncluded+1)>1e8)throw Error('Reduce invoice count or parameter range')
  // Each pass holds other prices fixed, fits a weighted integer least-squares
  // price for every block and allowance, then updates the shared residuals.
- function update(j,scale,consensus=false){
+ function update(j,scale,consensus=false,near=false){
    const g=groups[j], r=candidate[j]
    if(g.length<3)return false
-   const bias=consensus||scale<100?0:(residual.reduce((a,v)=>a+v,0)-g.reduce((a,{i})=>a+residual[i],0))/Math.max(1,history.length-g.length)
-   const target=g.map(({i,units})=>residual[i]+price(units,r)-bias)
+   const target=g.map(({i,units})=>residual[i]+price(units,r))
    const weights=g.map(({i})=>1/(1+(residual[i]/scale)**2))
    let best=Infinity, chosen=r
    const consider=(p,a,b,value)=>{
@@ -50,7 +49,7 @@ export function fitInvoices({rates,history,blocks=[1,5,10,20,25,50,100],maxInclu
    if(consensus&&g.every(({i})=>!residual[i]))return false
    const votes=new Uint32Array(maxPrice+1)
    if(consensus)consider(r.price,r.included,r.block,loss(r.price,r.included,r.block))
-   for(const b of blocks){
+   for(const b of blocks){ if(near&&Math.abs(blocks.indexOf(b)-blocks.indexOf(rates[j].block))>1)continue
      // Moving the allowance up one unit only changes lines with one residue
      // class. Update sum(w*x*x) and sum(w*x*y) incrementally.
      const bins=Array.from({length:Math.min(b,maxIncluded+1)},()=>[])
@@ -61,11 +60,12 @@ export function fitInvoices({rates,history,blocks=[1,5,10,20,25,50,100],maxInclu
        if(units>0&&(units-1)%b<bins.length)bins[(units-1)%b].push(k)
      }
      for(let a=0;a<=maxIncluded;a++){
-       const p=xx>1e-7?clamp(Math.round(xy/xx),1,maxPrice):r.price
-       if(!consensus){
+       let p=xx>1e-7?clamp(Math.round(xy/xx),1,maxPrice):r.price
+       if(near)p=clamp(p,rates[j].price-32,rates[j].price+32)
+       if(!consensus&&(!near||Math.abs(a-rates[j].included)<=32)){
          const v=yy-2*p*xy+p*p*xx
          consider(p,a,b,v+(b===rates[j].block?0:.0001)+Math.abs(a-rates[j].included)*1e-7)
-       }else{
+       }else if(consensus){
          // Vote on exact unit prices. Historical adjustments need not have a
          // known distribution, and several other products may still be wrong.
          votes.fill(0)
@@ -94,18 +94,18 @@ export function fitInvoices({rates,history,blocks=[1,5,10,20,25,50,100],maxInclu
  }
  const rounds=[]
  const matched=arr=>arr.filter(v=>v===0).length
+ // Start near the migration values, then release all bounds for refinement.
  for(let t=0;t<70;t++){
-   const scale=t<16?Infinity:Math.max(.2,median(residual.map(Math.abs))*2.5)
+   const scale=t<6?Infinity:Math.max(.2,median(residual.map(Math.abs))*3)
    let changes=0
-   for(let i=0;i<groups.length;i++)if(update(t%2?groups.length-1-i:i,scale))changes++
+   for(let i=0;i<groups.length;i++)if(update(t%2?groups.length-1-i:i,scale,false,t<30))changes++
    rounds.push({phase:'fit',changes,matched:matched(residual)})
-   if((t>=16&&!changes)||matched(residual)===history.length)break
+   if((t>=31&&!changes)||matched(residual)===history.length)break
  }
- for(let t=0;t<4;t++){
+ {
    let changes=0
    for(let j=0;j<groups.length;j++)if(update(j,5,true))changes++
    rounds.push({phase:'consensus',changes,matched:matched(residual)})
-   if(!changes)break
  }
  const changed=[],pending=[]
  for(const [j,r] of candidate.entries()){
