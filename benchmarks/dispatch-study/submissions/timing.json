@@ -1,0 +1,74 @@
+[
+  {
+    "name": "east-bugsy",
+    "start": 1797794351811,
+    "received": 1797794368846,
+    "elapsed": 17035,
+    "file": "rates.json",
+    "seconds": 17.035,
+    "reason": null
+  },
+  {
+    "name": "east-fast",
+    "start": 1797794475691,
+    "received": 1797794522151,
+    "elapsed": 46460,
+    "file": "rates.json",
+    "seconds": 46.46,
+    "reason": null
+  },
+  {
+    "name": "east-plain",
+    "start": 1797794415534,
+    "received": 1797794461096,
+    "elapsed": 45562,
+    "file": "rates.json",
+    "seconds": 45.562,
+    "reason": null
+  },
+  {
+    "name": "east-vitest",
+    "start": 1797794537266,
+    "received": 1797794580540,
+    "elapsed": 43274,
+    "file": "rates.json",
+    "seconds": 43.274,
+    "reason": null
+  },
+  {
+    "name": "west-bugsy",
+    "start": 1797794420541,
+    "received": 1797794434549,
+    "elapsed": 14008,
+    "file": "rates.json",
+    "seconds": 14.008,
+    "reason": null
+  },
+  {
+    "name": "west-fast",
+    "start": 1797794356252,
+    "received": 1797794401197,
+    "elapsed": 44945,
+    "file": "rates.json",
+    "seconds": 44.945,
+    "reason": null
+  },
+  {
+    "name": "west-plain",
+    "start": 1797794541592,
+    "received": 1797794578609,
+    "elapsed": 37017,
+    "file": "rates.json",
+    "seconds": 37.017,
+    "reason": null
+  },
+  {
+    "name": "west-vitest",
+    "start": 1797794479766,
+    "received": 1797794521143,
+    "elapsed": 41377,
+    "file": "rates.json",
+    "seconds": 41.377,
+    "reason": null
+  }
+]
