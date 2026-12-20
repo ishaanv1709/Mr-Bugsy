@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/replay-repairs.mjs
       - run: npm ci --ignore-scripts
+      - run: node scripts/replay-repairs.mjs
       - run: node --test test/formulas.test.js
       - run: node scripts/formula-demo.mjs && git diff --exit-code public-demo/rounding.json

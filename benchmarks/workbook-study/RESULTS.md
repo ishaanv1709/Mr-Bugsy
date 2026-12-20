@@ -1,6 +1,6 @@
 # Workbook trials
 
-**Tie on both workbooks, with and without names.** Every workflow restored all 352 previously failing formulas and preserved the other 48 in each condition. Neither preregistered comparison produced a lead.
+**Tie on both workbooks, with and without names.** Every workflow repaired all 352 previously failing formulas and preserved the other 48 in each condition. Neither preregistered comparison produced a lead.
 
 | Workflow | Named finance | Named operations | Alias finance | Alias operations |
 | --- | ---: | ---: | ---: | ---: |
@@ -14,7 +14,7 @@ Each cell counts formulas passing 80 unseen outputs each. Finance started at 4,8
 
 ## How to audit
 
-Run from a trusted checkout with Node 24.
+Run from a trusted checkout with Node 24 after `npm ci --ignore-scripts`. The masked replay also reconstructs each mapping and verifies the raw-to-restored submissions.
 
     node benchmarks/workbook-study/compare.mjs
     node benchmarks/workbook-study/compare.mjs --masked

@@ -39,6 +39,21 @@ function judge(domain,path){
 }
 
 const masked=process.argv.includes('--masked')
+if(masked){
+ const {maskedData}=await import('./mask.mjs')
+ const {restoreCatalog}=await import('../../src/formula-labels.js')
+ const data=maskedData()
+ const hashes=read('mask-inputs.json')
+ for(const [id,{original,masked:input,mapping}] of Object.entries(data)){
+   const [domain,key]=id.split('-')
+   assert.equal(createHash('sha256').update(JSON.stringify(input)+String.fromCharCode(10)).digest('hex'),hashes[id],id)
+   for(const arm of ['plain','fast','vitest','bugsy']){
+     const dir='masked-submissions/'+domain+'-'+arm+'/'
+     const restored=restoreCatalog(original,mapping,read(dir+key+'.json'))
+     assert.deepEqual(restored,read(dir+'original-labels/'+key+'.json'),id+' '+arm)
+   }
+ }
+}
 const score={}
 const arms=['plain','fast','vitest','bugsy']
 const tasks=['finance','operations']
