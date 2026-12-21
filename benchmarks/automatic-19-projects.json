@@ -1,0 +1,72 @@
+[
+  {
+    "project": "vercel/commerce",
+    "revision": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+    "group": "original"
+  },
+  {
+    "project": "vercel/nextjs-subscription-payments",
+    "revision": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+    "group": "original"
+  },
+  {
+    "project": "vercel/platforms",
+    "revision": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+    "group": "original"
+  },
+  {
+    "project": "sindresorhus/pretty-ms",
+    "revision": "a0410bb189906b25000fc118ce06ba84c07971c6",
+    "group": "original"
+  },
+  {
+    "project": "sindresorhus/pretty-bytes",
+    "revision": "a35ed21bb4169c0bf40942ffa2987a06b8cd2854",
+    "group": "original"
+  },
+  {
+    "project": "you-dont-need/You-Dont-Need-Lodash-Underscore",
+    "revision": "c1e3335b09dd16513873e7bee7dd43063bd64b28",
+    "group": "original"
+  },
+  {
+    "project": "vercel/nextjs-postgres-auth-starter",
+    "revision": "fde8ecf1da9337223081f70cf88b420060039d6e",
+    "group": "held-out"
+  },
+  {
+    "project": "nextjs/saas-starter",
+    "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+    "group": "held-out"
+  },
+  {
+    "project": "supabase-community/nextjs-openai-doc-search",
+    "revision": "50d6bb71706b50a83c2a52dc4a7d3e426ac34adf",
+    "group": "held-out"
+  },
+  {
+    "project": "calcom/cal.diy",
+    "revision": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+    "group": "held-out"
+  },
+  {
+    "project": "remix-run/indie-stack",
+    "revision": "56abb93bf81f635b574d9ca23eed05602699458a",
+    "group": "held-out"
+  },
+  {
+    "project": "sindresorhus/slugify",
+    "revision": "99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7",
+    "group": "held-out"
+  },
+  {
+    "project": "lukeed/clsx",
+    "revision": "925494cf31bcd97d3337aacd34e659e80cae7fe2",
+    "group": "held-out"
+  },
+  {
+    "project": "ai/nanoid",
+    "revision": "194748e3074ecf4252bde95afabf28141b83aade",
+    "group": "held-out"
+  }
+]

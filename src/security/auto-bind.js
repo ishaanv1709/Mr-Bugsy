@@ -1,3 +1,4 @@
+import {bindProject} from '../bind-project.js'
 import {infer,lineModel} from './infer.js'
 import ts from 'typescript'
 import {scenarios} from './scenarios.js'
@@ -91,5 +92,5 @@ export function bindings(files){
   }catch{}
  }
  const items=Array.from(byId,([id,options])=>({id,status:options.length===1?'matched':options.length?'ambiguous':'unmatched',options}))
- return {modeled:items.filter(i=>i.status==='matched'&&i.options[0].style==='decimal-line').length,partial:items.filter(i=>i.status==='matched'&&i.options[0].partial).length,matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
+ return {project:bindProject(files),modeled:items.filter(i=>i.status==='matched'&&i.options[0].style==='decimal-line').length,partial:items.filter(i=>i.status==='matched'&&i.options[0].partial).length,matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
 }

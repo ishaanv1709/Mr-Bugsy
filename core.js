@@ -32,7 +32,7 @@ export async function filesFromFolder(directory){
   const coverage={analyzed:0,excludedEntries:0,failedEntries:0,truncated:false};
   Object.defineProperty(output,'coverage',{value:coverage});
   async function walk(dir){
-    for(const name of await readdir(dir)){
+    for(const name of (await readdir(dir)).sort((a,b)=>Number(['package.json','tsconfig.json','jsconfig.json','readme.md'].includes(b.toLowerCase()))-Number(['package.json','tsconfig.json','jsconfig.json','readme.md'].includes(a.toLowerCase())))){
       if(output.length>=250){coverage.truncated=true;return;}
       if(skipped.has(name)||/^\.env(?:\.|$)/i.test(name)){coverage.excludedEntries++;continue;}
       const path=join(dir,name);

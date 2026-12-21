@@ -136,6 +136,6 @@ export function customerChecks(files,input={},previous){
  const introduced=previous?.promises?obligations.filter(o=>!previous.promises.includes(o.name)):[]
  const outcome=checks.map(({key,status})=>({key,status}))
  const summary=Object.fromEntries(['consistent','different','unresolved'].map(k=>[k,checks.filter(c=>c.status===k).length]))
- const {candidates,...existing}=projectExamples(files)
+ const {candidates,...existing}=projectExamples(files,true)
  return {existing,summary,checks,audience,obligations,changed,unseen,introduced,parsed,skipped,snapshot:{outcomes:outcome.slice(0,2000),promises:obligations.map(o=>o.name)},scope:'Source-derived examples only. No application, live service or browser was exercised.'}
 }

@@ -1,0 +1,69 @@
+import {getQuickJS} from 'quickjs-emscripten'
+import ts from 'typescript'
+import {isDeepStrictEqual} from 'node:util'
+import {projectExamples} from './project-examples.js'
+
+// Only an isolated guest sees the module. No host functions, module loader, DOM,
+// storage, network, process, environment variables or filesystem are provided.
+function prepare(file){
+ if(!file||file.content.length>100000)return null
+ const source=ts.createSourceFile(file.path,file.content,ts.ScriptTarget.Latest,true)
+ if(source.parseDiagnostics.length)return null
+ let allowed=true
+ function visit(n){
+  if(ts.isImportDeclaration(n)&&!n.importClause?.isTypeOnly||ts.isExportDeclaration(n)&&n.moduleSpecifier||ts.isImportEqualsDeclaration(n)||n.kind===ts.SyntaxKind.ImportKeyword||ts.isIdentifier(n)&&['require','process','fetch','globalThis','eval','Function','WebAssembly'].includes(n.text))allowed=false
+  ts.forEachChild(n,visit)
+ }
+ visit(source)
+ if(!allowed)return null
+ return ts.transpileModule(file.content,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,removeComments:true}}).outputText
+}
+function encode(v){
+ return JSON.stringify(v).replaceAll('<','\\u003c')
+}
+function invoke(engine,program,item,end){
+ const vm=engine.newContext()
+ vm.runtime.setMemoryLimit(16*1024*1024)
+ vm.runtime.setMaxStackSize(512*1024)
+ const deadline=Math.min(end,Date.now()+150)
+ vm.runtime.setInterruptHandler(()=>Date.now()>=deadline)
+ let handle
+ try{
+  const code='(()=>{const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;const result=module.exports['+encode(item.symbol)+'](...'+encode(item.args)+'); if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=format(result);return output.length<=4096?output:""})()'
+  const answer=vm.evalCode(code,'case.js',{type:'global'})
+  handle=answer.error||answer.value
+  if(answer.error||vm.typeof(handle)!=='string')return {status:'unknown',reason:Date.now()>=deadline?'deadline':'unsupported runtime or exception'}
+  const raw=vm.getString(handle)
+  if(!raw)return {status:'unknown',reason:'output too large'}
+  const actual=JSON.parse(raw)
+  return {status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
+ }catch{return {status:'unknown',reason:'guest failure'}}
+ finally{handle?.dispose();vm.dispose()}
+}
+export async function replayExamples(files){
+ const {candidates,skipped}=projectExamples(files,true)
+ const engine=candidates.length?await getQuickJS():null
+ const data=new Map(files.map(f=>[f.path,f]))
+ const programs=new Map(),rows=[]
+ const end=Date.now()+15000
+ for(const candidate of candidates){
+  const {id,path,site,symbol,args}=candidate
+  const row={id,path,site,symbol,origin:candidate.origin??'assertion'}
+  const k=candidate.unit??path
+  if(!programs.has(k))programs.set(k,prepare(candidate.unit?{path:'example.ts',content:candidate.unit}:data.get(path)))
+  const program=programs.get(k)
+  if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
+  if(args.some(x=>x&&typeof x==='object'&&(x.locale||x.locales))){rows.push({...row,status:'unknown',reason:'locale-dependent result'});continue}
+  if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
+  const result=invoke(engine,program,candidate,end)
+  rows.push({...row,attempted:true,...result})
+ }
+ const count=status=>rows.filter(r=>r.status===status).length
+ return {summary:{linked:candidates.length,attempted:rows.filter(r=>r.attempted).length,compared:count('consistent')+count('different'),consistent:count('consistent'),different:count('different'),unknown:count('unknown'),skipped},rows,scope:'Selected literal calls in independent QuickJS contexts. No project installation or test harness. A difference may reflect extraction or runtime behavior. Reproduce in the original environment before reporting a defect.'}
+}
+export async function addReplay(report,files){
+ const replay=await replayExamples(files)
+ report.sandboxReplay=replay
+ if(replay.summary.different&&report.decision==='No blocker in this sample')report.decision='Verify before launch'
+ return replay
+}

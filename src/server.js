@@ -60,6 +60,7 @@ async function review(args,options={}){
   report.scope='Sampled evidence only. A simulated outcome does not establish production readiness.';
   report.ai=options.offline?null:await aiReview(report,args.description||'');
   report.founder=founderReview({...args,sourceType:args.source_type,files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},report,args.previous_snapshot)
+  if(args.replay_examples)await (await import('./example-replay.js')).addReplay(report.founder,files)
   if(args.rewind){
     if(args.source_type==='website')throw Error('Rewind needs a Git folder or GitHub repository.')
     report.founder.rewind=files.rewind??rewind(args.source,{depth:args.history_depth,complaint:args.complaint,working:files})
@@ -71,6 +72,7 @@ const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).m
 const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewSchema=z.object({
   role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
+  replay_examples:z.literal(true).optional().describe('Only with user approval, replay extracted self-contained calls in a bounded QuickJS guest. No Node project execution.'),
   rehearse:z.boolean().optional().describe('Include eight synthetic customer recovery comparisons and duplicate effect tests.'),
   ownership:z.object({aOwn:z.boolean(),bOwn:z.boolean(),aOther:z.boolean().nullable(),bOther:z.boolean().nullable()}).strict().optional().describe('Existing disposable test marker observations only. No credentials.'),
   receipts:z.array(z.object({id:z.string().regex(/^[a-zA-Z0-9_.-]{1,72}$/),provider:z.enum(['pending','failed','confirmed','unknown']),visible:z.enum(['pending','failed','completed']),effects:z.number().int().min(0).max(100000)}).strict()).max(100).optional(),

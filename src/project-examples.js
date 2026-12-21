@@ -1,5 +1,7 @@
+import {additionalExamples} from './extra-examples.js'
+import {moduleIndex} from './bind-project.js'
 import ts from 'typescript'
-import {posix} from 'node:path'
+
 import {createHash} from 'node:crypto'
 
 // Lift a conservative literal subset of existing project tests. No eval or imports.
@@ -31,8 +33,8 @@ function literal(n,level=0){
  if(ts.isArrayLiteralExpression(n)&&n.elements.length<=12)return n.elements.map(next)
  fail()
 }
-export function projectExamples(files){
- const candidates=[],seen=new Set(),paths=new Set(files.map(f=>f.path))
+export function projectExamples(files,extra=false){
+ const candidates=[],seen=new Set(),{locate}=moduleIndex(files)
  let skipped=0
  for(const f of files){
   if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
@@ -40,10 +42,9 @@ export function projectExamples(files){
   if(s.parseDiagnostics.length)continue
   const refs=new Map(),tables=new Map()
   for(const n of s.statements){
-   if(!ts.isImportDeclaration(n)||!n.importClause||!n.moduleSpecifier.text?.startsWith('.'))continue
-   const base=posix.join(posix.dirname(f.path),n.moduleSpecifier.text)
-   const matches=[base,base+'.js',base+'.ts',base+'/index.js',base+'/index.ts'].filter(p=>paths.has(p))
-   if(matches.length!==1)continue
+   if(!ts.isImportDeclaration(n)||!n.importClause||!n.moduleSpecifier.text)continue
+   const matches=locate(f.path,n.moduleSpecifier.text)
+   if(matches?.length!==1)continue
    const {name,namedBindings}=n.importClause
    if(name)refs.set(name.text,{path:matches[0],symbol:'default'})
    if(namedBindings&&ts.isNamedImports(namedBindings))for(const x of namedBindings.elements)refs.set(x.name.text,{path:matches[0],symbol:(x.propertyName??x.name).text})
@@ -91,6 +92,11 @@ export function projectExamples(files){
    ts.forEachChild(n,visit)
   }
   visit(s)
+ }
+ if(extra){
+  const other=additionalExamples(files,literal)
+  candidates.push(...other.entries)
+  skipped+=other.skipped
  }
  return {count:candidates.length,skipped,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}
 }
