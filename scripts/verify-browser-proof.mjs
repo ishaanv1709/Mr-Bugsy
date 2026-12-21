@@ -41,6 +41,28 @@ for(const width of [390,1440]){
  assert.equal(JSON.parse(readFileSync(await guard.path())).expected,0)
  assert.ok(await page.locator('#rewind').evaluate(e=>e.scrollWidth<=e.clientWidth+1))
  assert.deepEqual(errors,[])
+ await page.click('#run-ownership')
+ assert.match(await page.innerText('#run-invoice-before'),/A sees B . YES/)
+ assert.match(await page.innerText('#run-invoice-scoped'),/A sees B . NO/)
+ for(let i=0;i<8;i++){
+  await page.selectOption('#run-failure',{index:i})
+  assert.match(await page.innerText('#run-recovered-count'),/lost receipt . 1 effects/)
+  await page.click('#run-next')
+  assert.match(await page.innerText('#run-phase'),/Step 2/)
+ }
+ for(let i=0;i<3;i++){
+  await page.selectOption('#run-lens',{index:i})
+  await page.locator('#run-answers button').last().click()
+  assert.match(await page.innerText('#run-decision'),/Keep B/)
+ }
+ const [run]=await Promise.all([page.waitForEvent('download'),page.click('#run-save')])
+ const summary=JSON.parse(readFileSync(await run.path()))
+ assert.equal(summary.failures.length,8)
+ assert.equal(Object.keys(summary.decisions).length,3)
+ assert.equal(summary.invoice.scoped.aSeesB,'NO')
+ assert.ok(await page.locator('#rehearse').evaluate(e=>e.scrollWidth<=e.clientWidth+1))
+ assert.deepEqual(errors,[])
+ console.log('Release rehearsal verified',width)
  await page.close()
 }
 }finally{await browser.close()}

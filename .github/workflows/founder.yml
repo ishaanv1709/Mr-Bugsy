@@ -41,7 +41,7 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npx playwright install chromium
-      - run: node --test --test-concurrency=1 test/founder.test.js test/mcp.test.js test/measure.test.js test/rewind.test.js test/project-examples.test.js test/releases.test.js test/sdk.test.js
+      - run: node --test --test-concurrency=1 test/founder.test.js test/mcp.test.js test/measure.test.js test/rehearsal.test.js test/rewind.test.js test/project-examples.test.js test/releases.test.js test/sdk.test.js
       - run: node bin/review.mjs --demo --rewind
       - run: node scripts/verify-browser-proof.mjs
 

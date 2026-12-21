@@ -1,3 +1,6 @@
+import {ownershipScreens} from './proof-screens.js'
+import {replayJourneys} from './journey-replay.js'
+import {movie} from './rehearsal.js'
 import {nextExample} from './next-example.js'
 import {fitCarrier} from './carrier-fit.js';
 import {fitInvoices} from './invoice-fit.js';
@@ -43,21 +46,23 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
   const input=await loadInput(args);
   const investigation=investigate({...args,...input});return {...generate(investigation),bindings:investigation.graph.adapters,limits:investigation.graph.limits,revision:fingerprint(input,args).revision};
  });
- tool('simulate_recovery','Exercise an in-memory model with eight disposable failure scenarios. No connections to the app.',z.object({policy,scenarios:z.array(z.enum(Object.keys(failures))).min(1).max(8).optional()}).strict(),args=>({scope:'policy model only',results:simulate(args.policy,args.scenarios)}));
+ tool('simulate_recovery','Exercise an in-memory model with eight disposable failure scenarios. No connections to the app.',z.object({policy,scenarios:z.array(z.enum(Object.keys(failures))).min(1).max(8).optional()}).strict(),args=>({scope:'policy model only',results:simulate(args.policy,args.scenarios),movie:movie(args.policy,args.scenarios)}));
  tool('decide_release','Combine current review and caller-supplied local test evidence. Evidence is not independently authenticated.',reviewSchema.extend({tests:z.array(evidence).max(150)}),async args=>{
   const report=(await review(args)).structuredContent;
   return assess(report,args.tests);
  });
- server.registerTool('review_audience_journey',{description:'Run approved staging steps for one audience. Connect the first failed step and optional screenshot to likely source files.',inputSchema:journeySchema.extend({audience:z.string().min(1),goal:z.string().min(1),folder:z.string().optional()}),annotations:{readOnlyHint:false,destructiveHint:true}},async args=>{
+ server.registerTool('review_audience_journey',{description:'Run authorized staging steps. Supply also for up to four more journeys. Pass the last snapshot as previous_journeys to see only changed outcomes. Connect the first failed step and optional screenshot to likely source files.',inputSchema:journeySchema.extend({also:z.array(z.object({audience:z.string().min(1).max(80),goal:z.string().min(1).max(140),steps:journeySchema.shape.steps})).max(4).optional(),previous_journeys:z.array(z.object({id:z.string().length(64),signature:z.string().length(64),script:z.string().length(64),outcome:z.enum(['reached','stopped','unverified'])})).max(5).optional(),audience:z.string().min(1),goal:z.string().min(1),folder:z.string().optional()}),annotations:{readOnlyHint:false,destructiveHint:true}},async args=>{
   const files=args.folder?(await loadInput({source_type:'folder',source:args.folder})).files:[];
   const path=investigate({files,goals:[args]}).paths[0];
-  const {screenshot,...journey}=await runJourney(args);
+  const {data,images}=await replayJourneys(args)
+  if(args.also||args.previous_journeys){const out=result(data);out.content.push(...images);return out}
+  const journey=data.changes[0].journey,screenshot=images[0]?.data;
   const asserted=args.steps.some(s=>s.type.startsWith('expect_'));
-  const output=result({...path,mode:'observed staging steps',obstacle:journey.passed?(asserted?'No failed assertion':'No goal assertion supplied'):'Step '+journey.failedAt+' failed',journey});
+  const output=result({...path,snapshot:data.snapshot,friction:data.changes[0].obstacle,mode:'observed staging steps',obstacle:journey.passed?(asserted?'No failed assertion':'No goal assertion supplied'):'Step '+journey.failedAt+' failed',journey});
   if(screenshot)output.content.push({type:'image',mimeType:'image/png',data:screenshot});
   return output;
  });
- server.registerTool('prove_fixture_improvement',{description:'Run the packaged synthetic invoice investigation and frozen tests in local Chromium. Returns both pending-state screenshots. No external app or input code.',inputSchema:z.object({approved_local_fixture:z.literal(true)}).strict(),annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false}},proveFixture);
+ server.registerTool('prove_fixture_improvement',{description:'Set ownership=true for a two-customer synthetic read proof with rendered evidence screenshots. Otherwise run the packaged synthetic invoice investigation and frozen tests in local Chromium. Returns both pending-state screenshots. No external app or input code.',inputSchema:z.object({approved_local_fixture:z.literal(true),ownership:z.boolean().optional()}).strict(),annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false}},args=>args.ownership?ownershipScreens():proveFixture());
 
  const folder=reviewSchema.omit({website_url:true}).extend({source_type:z.literal('folder')});
  server.registerTool('record_release',{

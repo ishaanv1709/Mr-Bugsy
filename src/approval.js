@@ -1,0 +1,47 @@
+import {randomUUID} from 'node:crypto'
+import {isDeepStrictEqual} from 'node:util'
+
+// Trusted host supplies the approval UI. No MCP argument can grant approval.
+export function gateTools(registry,ask,{ttl=60000}={}){
+ if(typeof ask!=='function'||!Number.isSafeInteger(ttl)||ttl<1||ttl>300000)throw Error('Install a trusted approval function and bounded timeout')
+ const frozen=new Map(Object.entries(registry).map(([name,fn])=>{
+  if(typeof fn!=='function')throw Error('Expected a callable tool')
+  return [name,fn]
+ }))
+ const history=[]
+ async function call(name,args,context={}){
+  if(!frozen.has(name))throw Error('Unregistered tool')
+  const fn=frozen.get(name)
+  const base={id:randomUUID(),name,args:structuredClone(args),context:structuredClone(context),expires:Date.now()+ttl}
+  const event={id:base.id,name,status:'denied'}
+  history.push(event)
+  if(history.length>500)history.shift()
+  let timer
+  try{
+   const answer=await Promise.race([ask(structuredClone(base)),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),ttl)})])
+   if(Date.now()>=base.expires||!isDeepStrictEqual(answer,base))throw Error('Approval missing, changed or expired')
+   event.status='started'
+   try{const result=await fn(base.args,base.context);event.status='completed';return result}
+   catch(error){event.status='failed';throw error}
+  }finally{clearTimeout(timer)}
+ }
+ return {call,inventory:[...frozen.keys()],audit:()=>structuredClone(history)}
+}
+
+export function freezeServer(server,hostApproval){
+ const register=server.registerTool.bind(server)
+ server.registerTool=(name,config,handler)=>register(name,config,async(args,ctx)=>{
+  const ask=hostApproval??(async request=>{
+   if(!ctx?.mcpReq?.elicitInput)return null
+   const input=request.args
+   let target='local or supplied evidence'
+   try{target=new URL(input.url??input.source??input.resource_url??input.base_url).origin}catch{}
+   const count=(input.steps?.length??0)+(input.also??[]).reduce((n,j)=>n+j.steps.length,0)
+   const response=await ctx.mcpReq.elicitInput({mode:'form',message:'Approve one Mr Bugsy call to '+name+'? Target '+target+'. '+count+' browser steps. Review the tool arguments in your client. Request '+request.id,
+    requestedSchema:{type:'object',properties:{approve:{type:'boolean',title:'Approve this one call'}},required:['approve']}})
+   return response.action==='accept'&&response.content?.approve===true?request:null
+  })
+  const gate=gateTools({[name]:payload=>handler(payload,ctx)},ask)
+  return gate.call(name,args)
+ })
+}

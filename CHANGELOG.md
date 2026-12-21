@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.18.0
+
+Interactive fault rehearsals, receipt checks, scoped approval gates, policy questions, disposable invoice proof, journey replay, change obligations and audience activation plans.
+
 ## 0.17.1
 
 Resolve trusted local project paths before granting worker read permission. Report incomplete calls with a redacted reason and verify linked folders on macOS.

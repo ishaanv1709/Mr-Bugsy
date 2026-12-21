@@ -90,22 +90,38 @@ export function customerChecks(files,input={},previous){
    checks.push({area:'Product',kind:'local destination',location:l.location,input:{label:l.label},expected:l.href,observed:known?l.href:'route absent from sample',status:known?'consistent':'unresolved',fix:'Connect the action to a page or document the external rewrite.',verify:'Follow the action and confirm the next page loads.'})
   }
  }
+ for(const page of (input.pages??[]).slice(0,1)){
+  const html=String(page.html??'').slice(0,250000)
+  const text=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
+  if(text)claims.push(text.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,3000))
+  for(const m of text.matchAll(/<(a|button)\b([^>]*)>([^<]{1,90})<\/\1>/gi)){
+   const href=m[2].match(/href=["'](\/[^"?#']*)["']/)?.[1]
+   actions.push({label:clean(m[3]),href,location:'homepage'})
+  }
+ }
  const promiseText=[input.description,...claims].join(' ')
  for(const [name,claim,cta,copy,accept] of rules){
   const match=promiseText.match(claim)
   if(!match)continue
   const action=actions.find(a=>cta.test(a.label+' '+(a.href??'')))
   const route=[...routes].find(p=>cta.test(p))
-  obligations.push({name,claim:match[0],action:action?.location,route,copy,accept,missing:[...(!action?['homepage action']:[]),...(!route?['matching route']:[])]})
+  const related=files.filter(f=>cta.test(f.path)&&/\.[jt]sx?$/.test(f.path))
+  const permission=related.find(f=>/requireRole|hasPermission|canAccess|allowedRoles|authorize\(/i.test(f.content))?.path
+  const emptyState=related.find(f=>/EmptyState|nothing here|no (?:items|invoices|members|results)|start by|create your first/i.test(f.content))?.path
+  obligations.push({name,permission,emptyState,claim:match[0],action:action?.location,route,copy,accept,missing:[...(!action?['homepage action']:[]),...(!route?['matching route']:[])]})
  }
  const audience=(input.audiences??[]).slice(0,30).map(name=>{
-  const entry=actions.find(a=>a.label.toLowerCase().includes(name.toLowerCase()))??actions[0]
-  const target=obligations[0]
+  const goal=input.goals?.find(g=>g.audience===name)?.goal
+  const target=obligations.find(o=>goal?.toLowerCase().includes(o.name))??obligations[0]
+  const named=actions.find(a=>(a.label+' '+(a.href??'')).toLowerCase().includes(name.toLowerCase()))
+  const entry=named??actions.find(a=>target?.action===a.location)??actions[0]
+  const benefit=claims.find(s=>s.toLowerCase().includes(name.toLowerCase()))
+  const clear=(named||benefit)&&entry?.label&&!/^(start|go|click here|next|learn more|continue|submit)$/i.test(entry.label)
   return {name,steps:[
-   {step:'Find a benefit for '+name,evidence:claims.find(s=>s.toLowerCase().includes(name.toLowerCase()))??'Missing from sampled homepage'},
-   {step:'Choose '+(entry?.label||target?.copy||'Get started'),evidence:entry?.location??'No visible entry action found'},
-   {step:'Reach '+(entry?.href??'the next screen'),evidence:routes.has(entry?.href)?'Route found, browser outcome unknown':'Destination needs verification'},
-   {step:target?.accept??'Save the first result and reopen it.',evidence:'Requires a completed journey'}]}
+   {status:benefit?'found':'missing',step:'Find a benefit for '+name,evidence:benefit?.slice(0,140)??'Missing from sampled homepage'},
+   {status:!entry?'missing':clear?'found':'unclear',step:'Choose '+(clear?entry.label:(target?.copy??'Get started')+' for '+name),evidence:entry?entry.location+' · '+(entry.label||'Unlabeled'):'No visible entry action found'},
+   {status:routes.has(entry?.href)?'found':'unverified',step:'Reach '+(entry?.href??'the next screen'),evidence:routes.has(entry?.href)?'Route found, browser outcome unknown':'Destination needs verification'},
+   {status:'unverified',step:goal??target?.accept??'Save the first result and reopen it.',evidence:'Requires a completed journey'}]}
  })
  const instances=new Map()
  for(const c of checks){

@@ -10,7 +10,7 @@ import {realpathSync,readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const [source,...args]=process.argv.slice(2)
 if(!source||source==='--help'){
- console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--brief description] [--audiences a,b] [--previous report.json] [--rewind --depth 5 --complaint text] [--check example.json] [--trusted-examples]')
+ console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--brief description] [--audiences a,b] [--previous report.json] [--rewind --depth 5 --complaint text] [--check example.json] [--trusted-examples] [--rehearse]')
 }else{
  const opt=flag=>args.includes(flag)?args[args.indexOf(flag)+1]:null
  const demo=source==='--demo',github=source.startsWith('https://github.com/')
@@ -24,7 +24,7 @@ if(!source||source==='--help'){
  }else{
  const previous=opt('--previous')?JSON.parse(readFileSync(opt('--previous'),'utf8')).snapshot:null
  if(opt('--previous')&&!Array.isArray(previous?.issueKeys))throw Error('Expected a prior founder report')
- const report=reviewFolder(files,{sourceType:github?'github':'folder',description:opt('--brief')||(demo?'Invoicing software for freelancers and agencies':''),audiences:(opt('--audiences')||(demo?'freelancers,agencies':'')).split(',').map(x=>x.trim()).filter(Boolean)},previous)
+ const report=reviewFolder(files,{rehearse:demo||args.includes('--rehearse'),sourceType:github?'github':'folder',description:opt('--brief')||(demo?'Invoicing software for freelancers and agencies':''),audiences:(opt('--audiences')||(demo?'freelancers,agencies':'')).split(',').map(x=>x.trim()).filter(Boolean)},previous)
  if(demo)await (await import('../src/invoice-example.js')).invoiceExample(report)
  if(args.includes('--rewind')){
 

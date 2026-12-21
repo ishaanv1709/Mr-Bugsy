@@ -36,9 +36,17 @@ export async function runJourney({url,steps,authorized,capture_screenshot=false}
     });
     await page.goto(start.href,{waitUntil:'domcontentloaded',timeout:15000});
     for(let i=0;i<steps.length;i++){
-      const step=steps[i],began=Date.now();
+      const step=steps[i],began=Date.now();let control;
       try{
         if(!step||typeof step!=='object')throw new Error('Step must be an object.');
+        if(step.selector&&['click','expect_visible'].includes(step.type)){
+          const loc=page.locator(step.selector).first()
+          if(await loc.count()){
+           const tree=await loc.ariaSnapshot({timeout:1200}).catch(()=> '')
+           const match=/^- ([a-z]+)(?: "([^"\n]+)")?/.exec(tree)
+           if(match)control={role:match[1],name:(match[2]??'').slice(0,100)}
+          }
+        }
         if(step.type==='goto'){
           const target=new URL(step.url,start);
           if(target.origin!==start.origin)throw new Error('Navigation must stay on the starting origin.');
@@ -59,15 +67,15 @@ export async function runJourney({url,steps,authorized,capture_screenshot=false}
           if(!step.url)throw new Error('expect_url requires url.');
           await page.waitForURL(new URL(step.url,start).href);
         }else throw new Error('Unsupported step type.');
-        results.push({step:i+1,type:step.type,status:'passed',durationMs:Date.now()-began,url:page.url()});
+        results.push({...(control?{control}:{}),step:i+1,type:step.type,status:'passed',durationMs:Date.now()-began,url:page.url()});
       }catch(error){
         failedAt=i+1;
         const raw=String(error.message||error);
-        results.push({step:i+1,type:step?.type||'unknown',status:'failed',durationMs:Date.now()-began,url:page.url(),error:(typeof step?.value==='string'?raw.replaceAll(step.value,'[redacted]'):raw).slice(0,300)});
+        results.push({...(control?{control}:{}),step:i+1,type:step?.type||'unknown',status:'failed',durationMs:Date.now()-began,url:page.url(),error:(typeof step?.value==='string'?raw.replaceAll(step.value,'[redacted]'):raw).slice(0,300)});
         break;
       }
     }
-    const screenshot=capture_screenshot===true?(await page.screenshot({type:'png',fullPage:false})).toString('base64'):null;
+    const screenshot=capture_screenshot===true?(await page.screenshot({type:'png',fullPage:false,mask:[page.locator('input,textarea,[contenteditable=true]')]})).toString('base64'):null;
     return {startUrl:start.href,passed:failedAt===null,failedAt,steps:results,pageTitle:await page.title(),finalUrl:page.url(),screenshot,scope:'Headless browser journey on an authorized staging app. Field values are omitted from the text result.'};
   }finally{await context.close();await browser.close();}
 }

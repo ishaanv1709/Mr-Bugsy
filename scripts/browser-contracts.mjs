@@ -15,3 +15,7 @@ writeFileSync(base+'evaluate.js',"import {scenarios} from './scenarios.js'\ncons
 writeFileSync(base+'fixture.json',JSON.stringify(plan)+'\n')
 
 writeFileSync('public-demo/rewind.json',JSON.stringify(rewindDemo(),null,2)+'\n')
+
+for(const file of ['recovery.js','rehearsal.js'])copyFileSync('src/'+file,base+file)
+copyFileSync('examples/demo-app/src/api/invoice.js',base+'invoice-fixture.js')
+writeFileSync(base+'ownership.js',readFileSync('src/ownership.js','utf8').replace('../examples/demo-app/src/api/invoice.js','./invoice-fixture.js'))

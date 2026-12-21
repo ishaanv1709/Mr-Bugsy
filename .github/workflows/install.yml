@@ -50,5 +50,5 @@ jobs:
           npx playwright install chromium
           node --test test/releases.test.js
           npm run proof
-          if [ "$(node -p "process.versions.node.split('.')[0]")" = 24 ]; then node bin/repair.mjs demo; node bin/repair.mjs showcase; node bin/repair.mjs contracts demo; node bin/repair.mjs contracts auto-demo; node bin/review.mjs --demo --rewind; node --test test/rewind.test.js test/project-examples.test.js; node --test test/founder.test.js test/next-example.test.js test/paths-to-value.test.js; node --test test/contracts.test.js test/auto-bind.test.js; fi
+          if [ "$(node -p "process.versions.node.split('.')[0]")" = 24 ]; then node bin/repair.mjs demo; node bin/repair.mjs showcase; node bin/repair.mjs contracts demo; node bin/repair.mjs contracts auto-demo; node bin/review.mjs --demo --rewind; node --test test/rewind.test.js test/project-examples.test.js test/rehearsal.test.js; node --test test/founder.test.js test/next-example.test.js test/paths-to-value.test.js; node --test test/contracts.test.js test/auto-bind.test.js; fi
           node -e "for(const [name,count] of [['independent',46],['holdout',32]]) {const rows=require('./benchmarks/'+name+'-results.json').results; if(rows.length!==count||rows.some(r=>r.outcome!=='matched'))throw Error(name)}"

@@ -1,3 +1,4 @@
+import {freezeServer} from './approval.js'
 import {rewind,rewindText} from './rewind.js'
 import {founderReview,renderFounder} from './founder.js'
 import {assess,fingerprint} from './releases.js';
@@ -23,7 +24,7 @@ import { reviewDependencyRisk } from './dependencies.js';
 import { crawl, fetchPublic, filesFromFolder, sourceFromGithub, aiReview, probeStaging, checkTenantIsolation, checkTenantBoundary } from '../core.js';
 import { crawlRendered, runJourney } from '../browser.js';
 
-const description='Start here. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const description='Start here. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
 
 async function websitePages(url){
@@ -66,9 +67,16 @@ async function review(args,options={}){
   return {content:[{type:'text',text:(report.founder.rewind?rewindText(report.founder.rewind)+'\n\n':'')+renderFounder(report.founder)}],structuredContent:report};
 }
 
+const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).min(1).max(8)
+const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewSchema=z.object({
+  role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
+  rehearse:z.boolean().optional().describe('Include eight synthetic customer recovery comparisons and duplicate effect tests.'),
+  ownership:z.object({aOwn:z.boolean(),bOwn:z.boolean(),aOther:z.boolean().nullable(),bOther:z.boolean().nullable()}).strict().optional().describe('Existing disposable test marker observations only. No credentials.'),
+  receipts:z.array(z.object({id:z.string().regex(/^[a-zA-Z0-9_.-]{1,72}$/),provider:z.enum(['pending','failed','confirmed','unknown']),visible:z.enum(['pending','failed','completed']),effects:z.number().int().min(0).max(100000)}).strict()).max(100).optional(),
+  choices:z.object({cases:z.array(z.object({id:z.string().min(1).max(60),question:z.string().min(1).max(250)})).min(1).max(100),candidates:z.array(z.object({name:z.string().min(1).max(60),results:z.record(z.string().max(60),choiceValue)})).min(2).max(30),answers:z.record(z.string().max(60),choiceValue).optional()}).optional(),
   rewind:z.boolean().optional(),history_depth:z.number().int().min(2).max(12).optional(),complaint:z.string().max(2000).optional(),
-  previous_snapshot:z.object({outcomes:z.array(z.object({key:z.string().max(24),status:z.enum(['consistent','different','unresolved'])})).max(2000).optional(),promises:z.array(z.string().max(80)).max(30).optional(),revision:z.string().max(128),issueKeys:z.array(z.string().max(24)).max(5000)}).optional(),
+  previous_snapshot:z.object({activation:z.array(z.string().max(20)).max(100).optional(),surfaces:z.array(z.object({path:z.string().max(1024),hash:z.string().max(20),labels:z.array(z.string().max(60)).max(12)})).max(250).optional(),outcomes:z.array(z.object({key:z.string().max(24),status:z.enum(['consistent','different','unresolved'])})).max(2000).optional(),promises:z.array(z.string().max(80)).max(30).optional(),revision:z.string().max(128),issueKeys:z.array(z.string().max(24)).max(5000)}).optional(),
   business_rules:z.array(z.string().trim().min(1).max(240)).max(12).optional(),
   goals:z.array(z.object({
     audience:z.string().trim().min(1).max(80),goal:z.string().trim().min(1).max(120),
@@ -160,8 +168,9 @@ const findingSchema=z.object({id:z.string()}).passthrough();
 const reportSchema=z.object({id:z.string().optional(),findings:z.array(findingSchema).max(500)}).passthrough();
 const compareSchema=z.object({before:reportSchema,after:reportSchema});
 
-export function createServer({publicAuditDeps={}}={}){
-  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.17.1'},{maxToolInputElements:80_000});
+export function createServer({publicAuditDeps={},approve,freeze=process.argv.includes('--freeze')}={}){
+  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.18.0'},{maxToolInputElements:80_000});
+  if(freeze)freezeServer(server,approve)
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
   if(process.argv.includes('--simple'))return server;
   server.registerTool('probe_staging_resilience',{title:'Probe staging resilience',description:'Run up to 30 GET requests with at most 3 workers against an authorized public staging site. Report errors and latency percentiles; this is not a capacity benchmark.',inputSchema:probeSchema,annotations:{readOnlyHint:true}},async args=>result(await probeStaging(args.url,args.authorized,args.requests,args.concurrency)));
