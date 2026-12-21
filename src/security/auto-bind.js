@@ -2,15 +2,15 @@ import ts from 'typescript'
 import {scenarios} from './scenarios.js'
 import {createHash} from 'node:crypto'
 const aliases={
- 'price-integrity':['calculateTotal','calculateOrderTotal','computeTotal','calculateTotalCents','lineTotalCents','computeOrderTotal'],
- 'order-quantity':['isValidQuantity','validateQuantity'],
+ 'price-integrity':['calculateTotal','calculateOrderTotal','computeTotal','calculateTotalCents','lineTotalCents','computeOrderTotal','calculateSubtotal','getTotalCents','subtotalCents'],
+ 'order-quantity':['isValidQuantity','validateQuantity','isQuantityAllowed'],
  'order-idempotency':['processOrders'],
  'coupon-budget':['countRedemptions'],
- 'capacity-model':['simulateQueue'],
+ 'capacity-model':['simulateQueue','queueCapacity'],
  'hosting-limits':['withinConnectionBudget'],
  'idle-polling':['countPolls'],
- 'spend-guard':['withinBudget','canSpend'],
- 'integration-timeouts':['countAttempts'],
+ 'spend-guard':['withinBudget','canSpend','fitsBudget'],
+ 'integration-timeouts':['countAttempts','retryCount'],
  'database-capacity':['paginate'],
  'state-recovery':['canCommit'],
  'payment-confirmation':['countDeliveries']
@@ -34,7 +34,7 @@ function candidates(file,add){
  const source=ts.createSourceFile(file.path,file.content,ts.ScriptTarget.Latest,true)
  if(source.parseDiagnostics.length)return
  const fixture=/(^|\/)(fixtures?|mocks?|test-support|test-doubles)\//i.test(file.path)
- function match(name,node,group){
+ function match(name,node,group,exportName){
   const factory=fixture&&node&&ts.isCallExpression(node)
   if(!name||(!factory&&!node?.parameters)||node.asteriskToken)return
   for(const [id,tests] of Object.entries(scenarios)){
@@ -42,11 +42,19 @@ function candidates(file,add){
    if(![...names,...aliases[id]??[]].includes(name))continue
    const call=factory?{style:'object',factory:true}:shape(node,Object.keys(tests[0].input),id)
    if(call)add(id,{path:file.path,line:source.getLineAndCharacterOfPosition(node.getStart()).line+1,
-    export:group??name,member:group?name:undefined,...call,digest:hash(file.content)})
+    export:exportName??group??name,member:group?name:undefined,...call,digest:hash(file.content)})
   }
  }
  for(const node of source.statements){
-  if(!node.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword)||node.modifiers.some(m=>m.kind===ts.SyntaxKind.DefaultKeyword))continue
+  if(ts.isExpressionStatement(node)&&ts.isBinaryExpression(node.expression)&&node.expression.operatorToken.kind===ts.SyntaxKind.EqualsToken){
+   const m=/^(?:module\.)?exports\.(\w+)$/.exec(node.expression.left.getText())
+   if(m)match(m[1],node.expression.right)
+  }
+  if(!node.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword))continue
+  if(node.modifiers.some(m=>m.kind===ts.SyntaxKind.DefaultKeyword)){
+    if(ts.isFunctionDeclaration(node)&&node.body)match(node.name?.text,node,undefined,'default')
+    continue
+  }
   if(ts.isFunctionDeclaration(node)&&node.body)match(node.name?.text,node)
   if(!ts.isVariableStatement(node))continue
   for(const decl of node.declarationList.declarations){
@@ -63,7 +71,7 @@ function candidates(file,add){
 export function bindings(files){
  const byId=new Map(Object.keys(scenarios).map(id=>[id,[]]))
  for(const file of files){
-  if(!/\.(js|mjs|ts)$/.test(file.path)||/\.d\.ts$|(?:^|\/)(?:bugsy-contracts-|node_modules\/)|\.(?:test|spec)\./.test(file.path))continue
+  if(!/\.(js|mjs|cjs|ts)$/.test(file.path)||/\.d\.ts$|(?:^|\/)(?:bugsy-contracts-|node_modules\/)|\.(?:test|spec)\./.test(file.path))continue
   candidates(file,(id,c)=>byId.get(id).push(c))
  }
  const config=files.find(f=>f.path==='vercel.json')
@@ -75,5 +83,5 @@ export function bindings(files){
   }catch{}
  }
  const items=Array.from(byId,([id,options])=>({id,status:options.length===1?'matched':options.length?'ambiguous':'unmatched',options}))
- return {matched:items.filter(i=>i.status==='matched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
+ return {matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
 }

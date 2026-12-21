@@ -1,11 +1,12 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
     "saas-audit-mcp": "./mcp.js",
     "saas-audit-doctor": "./bin/doctor.mjs",
+    "mr-bugsy-review": "bin/review.mjs",
     "mr-bugsy-repair": "./bin/repair.mjs",
     "mr-bugsy-proof": "./bin/proof.mjs"
   },
@@ -32,6 +33,7 @@
     "SECURITY.md",
     "LAUNCH-CONTROLS.md",
     "CONTRACTS.md",
+    "FOUNDER.md",
     "benchmarks/fixture-results-0.10.0.json",
     "benchmarks/feature-*.json",
     "benchmarks/blind-repair",

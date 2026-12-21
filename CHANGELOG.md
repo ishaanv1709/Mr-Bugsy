@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.16.0
+
+One customer-first review, optional simple mode, read-only local CLI, linked source paths, coverage totals, cross-domain rule comparisons, an approved header bundle, and a browser-only contract replay with downloadable results.
+
 ## 0.15.0
 
 Generate bindings from supported local and GitHub source without writing adapter files. Preview the mapping without importing code. Run the trusted checkout, retest an approved header change, and compare per-case evidence.

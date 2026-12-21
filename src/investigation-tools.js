@@ -1,3 +1,4 @@
+import {nextExample} from './next-example.js'
 import {fitCarrier} from './carrier-fit.js';
 import {fitInvoices} from './invoice-fit.js';
 import {nextPolicy} from './policy-session.js';
@@ -16,8 +17,8 @@ const evidence=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/).optional(),
 export function registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review}){
  const tool=(name,description,inputSchema,fn)=>server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true}},async args=>result(await fn(args)));
  const inspect=async args=>investigate({...args,...await loadInput(args)});
- tool('prepare_repair','Recover one shipping contract from approved quotes using carrier. Repair calculations from approved examples using the formulas array. Turn a business brief into trace suggestions. Estimate metered rates from synthetic invoices. Request the next rule example with policy or compare approved and current JSON captures, group differences and generate regression tests. Optionally compile reviewed event traces to standalone Node assertions without executing project code.',
-  z.object({brief:z.string().min(1).max(50000),carrier:z.object({id:z.string().min(1).max(128),terms:z.record(z.string(),z.json()),quotes:z.array(z.json()).min(1).max(240)}).optional(),formulas:z.array(z.object({
+ tool('prepare_repair','Use alternatives to compare two or more integer pricing, refund, quota or eligibility policies over a given range and find the best question. Recover one shipping contract from approved quotes using carrier. Repair calculations from approved examples using the formulas array. Turn a business brief into trace suggestions. Estimate metered rates from synthetic invoices. Request the next rule example with policy or compare approved and current JSON captures, group differences and generate regression tests. Optionally compile reviewed event traces to standalone Node assertions without executing project code.',
+  z.object({brief:z.string().min(1).max(50000),alternatives:z.object({rules:z.array(z.object({id:z.string(),free:z.number().optional(),unit:z.number().optional(),price:z.number().optional(),base:z.number().optional(),round:z.enum(['floor','round','ceil']).optional(),cap:z.number().optional()}).strict()).min(2).max(40),min:z.number().optional(),max:z.number().optional(),examples:z.array(z.object({input:z.number(),expected:z.number()})).max(1000).optional()}).optional(),carrier:z.object({id:z.string().min(1).max(128),terms:z.record(z.string(),z.json()),quotes:z.array(z.json()).min(1).max(240)}).optional(),formulas:z.array(z.object({
     id:z.string().min(1).max(128),formula:z.string().min(1).max(240),
     examples:z.array(z.object({input:z.record(z.string(),z.number()),expected:z.number()}).strict()).min(3).max(60)
    }).strict()).min(1).max(5).optional(),billing:z.object({
@@ -34,7 +35,7 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
    relations:z.array(z.enum(['timeOrder','firstWins','orderedLog','prefixLog','deterministic','atomicRejection'])).max(6).optional(),
    idIndex:z.number().int().nonnegative().optional(),timeIndex:z.number().int().nonnegative().optional(),logKey:z.string().max(100).optional(),rejections:z.array(z.string()).optional()
   }).strict()).min(1).max(200).optional()}).strict(),
-  async ({brief,traces,captures,policy,billing,formulas,carrier})=>({...repairPlan(brief),...(carrier?{carrier:fitCarrier(carrier)}:{}),...(formulas?{formulas:(await import("./formula-catalog.js")).formulaCatalog(formulas).details}:{}),...(billing?{billing:fitInvoices(billing)}:{}),...(policy?{policy:nextPolicy(policy)}:{}),...(captures?{comparison:compareCaptures(captures)}:{}),...(traces?compileSuite(traces):{})}));
+  async ({brief,traces,captures,policy,billing,formulas,carrier,alternatives})=>({...repairPlan(brief),...(alternatives?{alternatives:nextExample(alternatives)}:{}),...(carrier?{carrier:fitCarrier(carrier)}:{}),...(formulas?{formulas:(await import("./formula-catalog.js")).formulaCatalog(formulas).details}:{}),...(billing?{billing:fitInvoices(billing)}:{}),...(policy?{policy:nextPolicy(policy)}:{}),...(captures?{comparison:compareCaptures(captures)}:{}),...(traces?compileSuite(traces):{})}));
  tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits,graph}=await inspect(args);return {map,limits,graph}});
  tool('map_agent_authority','Trace tool registrations, permission and approval hints, retrieval and model output.',reviewSchema,async args=>(await inspect(args)).agents);
  tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>({rules:(await inspect(args)).invariants}));

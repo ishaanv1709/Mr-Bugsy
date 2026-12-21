@@ -55,10 +55,12 @@ export const handlers = {
     mr-bugsy-repair contracts ./checkout --trusted-local --plan
     mr-bugsy-repair contracts ./checkout --trusted-local --apply DIGEST
 
-Only use the digest after reviewing the path, proposed change and adapter including its dependencies. It identifies this exact checkout path, config, adapter entry file and suite. It is a stale-plan guard, not an authorization system or a digest of transitive imports. No agent should approve its own change. The only write supported outside the demo adds a global X-Content-Type-Options rule in an existing plain vercel.json without headers or routes. Existing overrides require manual review. The rewrite normalizes JSON formatting. Confirm MIME types before rollout.
+Only use the digest after reviewing the path, proposed change and adapter including its dependencies. It identifies this exact checkout path, config, adapter entry file and suite. It is a stale-plan guard, not an authorization system or a digest of transitive imports. No agent should approve its own change. The default repair adds a global X-Content-Type-Options rule in an existing plain vercel.json without headers or routes. Existing overrides require manual review. The rewrite normalizes JSON formatting. Confirm MIME types before rollout.
 
 The runner requires a reproduced header mismatch, saves the original configuration in the report folder, then starts a fresh worker. It restores the config if the header checks still fail, another passing case regresses or the retest fails to execute. It refuses to overwrite an intervening edit. Inspect rejected.json and report.json after rollback. Preserve backups privately. No deployment, account action, secret rotation or Git push is performed. Verify actual responses separately.
 
 ## Interpret results
 
 Each control includes its inputs, expected output, observed fields, differing keys, changes and follow-up steps. Unexpected text is withheld. A passing case means the supplied adapter returned the required fields. It does not establish complete access control, privacy compliance, production capacity or absence of vulnerabilities. The sample uses in-memory models and configuration checks, not a browser, payment provider or production database.
+
+For the optional three-header proposal use **--plan-headers** then **--apply-headers DIGEST** instead. It also adds Referrer-Policy and X-Permitted-Cross-Domain-Policies. The latter two are verified by configuration readback only. Review compatibility before approval. The digest for the smaller change cannot authorize this bundle.

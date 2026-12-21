@@ -1,3 +1,4 @@
+import {founderReview,renderFounder} from './founder.js'
 import {assess,fingerprint} from './releases.js';
 import {registerInvestigations} from './investigation-tools.js';
 import {investigate} from './investigation.js';
@@ -21,7 +22,7 @@ import { reviewDependencyRisk } from './dependencies.js';
 import { crawl, fetchPublic, filesFromFolder, sourceFromGithub, aiReview, probeStaging, checkTenantIsolation, checkTenantBoundary } from '../core.js';
 import { crawlRendered, runJourney } from '../browser.js';
 
-const description='Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const description='Start here. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
 
 async function websitePages(url){
@@ -56,10 +57,12 @@ async function review(args,options={}){
   report.nextActions=[...report.release.blockers.map(id=>'Resolve '+id),...report.release.verify.map(id=>'Verify '+id),...report.release.improve].slice(0,5);
   report.scope='Sampled evidence only. A simulated outcome does not establish production readiness.';
   report.ai=options.offline?null:await aiReview(report,args.description||'');
-  return result(report);
+  report.founder=founderReview({...args,sourceType:args.source_type,files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},report,args.previous_snapshot)
+  return {content:[{type:'text',text:renderFounder(report.founder)}],structuredContent:report};
 }
 
 const reviewSchema=z.object({
+  previous_snapshot:z.object({revision:z.string().max(128),issueKeys:z.array(z.string().max(24)).max(5000)}).optional(),
   business_rules:z.array(z.string().trim().min(1).max(240)).max(12).optional(),
   goals:z.array(z.object({
     audience:z.string().trim().min(1).max(80),goal:z.string().trim().min(1).max(120),
@@ -152,8 +155,9 @@ const reportSchema=z.object({id:z.string().optional(),findings:z.array(findingSc
 const compareSchema=z.object({before:reportSchema,after:reportSchema});
 
 export function createServer({publicAuditDeps={}}={}){
-  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.15.0'},{maxToolInputElements:80_000});
+  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.16.0'},{maxToolInputElements:80_000});
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
+  if(process.argv.includes('--simple'))return server;
   server.registerTool('probe_staging_resilience',{title:'Probe staging resilience',description:'Run up to 30 GET requests with at most 3 workers against an authorized public staging site. Report errors and latency percentiles; this is not a capacity benchmark.',inputSchema:probeSchema,annotations:{readOnlyHint:true}},async args=>result(await probeStaging(args.url,args.authorized,args.requests,args.concurrency)));
   server.registerTool('check_tenant_isolation',{title:'Check customer data isolation',description:'Test two authorized staging customers across up to 12 detail, list, search, export, file, AI retrieval, and controlled write cases. With resource_url alone, run the simple single-resource GET check. Never returns credentials or response bodies.',inputSchema:isolationSchema,annotations:{readOnlyHint:false,destructiveHint:true}},async args=>result(args.cases?await checkTenantBoundary(args):await checkTenantIsolation(args)));
   server.registerTool('run_staging_journey',{title:'Run staging journey',description:'Execute explicit browser steps on an authorized staging app and report the first failure. Can click and submit forms, changing staging data.',inputSchema:journeySchema,annotations:{readOnlyHint:false,destructiveHint:true}},async args=>{
@@ -216,7 +220,7 @@ export function createServer({publicAuditDeps={}}={}){
       audiences:z.string().optional().describe('Comma-separated buyer or user groups.'),
       staging_url:z.string().optional().describe('Optional authorized staging URL for hands-on tests.')
     })
-  },({source,source_type,description,audiences,staging_url})=>({messages:[{role:'user',content:{type:'text',text:`Act as an FDE, product engineer, and security tester. Audit this SaaS for launch readiness.\nSource (${source_type}): ${source}\nBrief: ${description}\nAudiences: ${audiences||'Infer from the brief and mark assumptions.'}\nStaging URL: ${staging_url||'Not supplied.'}\n\nFor a public website, call audit_public_launch first to combine source-free FDE, product, security, desktop/mobile interaction, and passive browser evidence. For a local folder or GitHub source, call review_saas_product, review_security, review_fde, and review_product_engineering; for a local Node.js lockfile also call review_dependency_risk. Review investigation.map, agents, paths, delivery and invariants. Ask for founder rules. Use release_history to recall prior evidence if available. With permission use record_release on local projects. Match test revisions to review.revision. Generate regression tests and adapt them only to approved disposable fixtures. Never execute code from an arbitrary reviewed repository. Compare releases and use decide_release with actual test evidence. Inspect evidence, confidence, the OWASP matrix, architecture and failure modes, audience paths, and execution plans. The public audit can confirm only observed facts and independently reproduced interaction behavior; use skipped controls to identify unverified paths. If a staging site is supplied, propose concrete browser steps and use run_staging_journey only with authorization and disposable accounts. If the user supplies two authorized customer accounts and an owned test resource, use check_tenant_isolation with a unique marker. For role boundaries, use check_access_matrix with explicit expectations and disposable markers. Use probe_staging_resilience only on an authorized staging site. Distinguish completed tests from source signals and hypotheses. Deliver ranked launch blockers, exact evidence and reproduction steps, implementation tasks, acceptance criteria, and remaining unknowns. Never claim a customer boundary or flow passed without an executed test.`}}]}));
+  },({source,source_type,description,audiences,staging_url})=>({messages:[{role:'user',content:{type:'text',text:`First call review_saas_product once. Present founder.first in plain language, then every security, reliability and product issue with impact, evidence, change and retest. Distinguish untested and observed behavior. Keep source edits approval-gated. Only use specialist follow-ups for outstanding questions.\nSource (${source_type}): ${source}\nBrief: ${description}\nAudiences: ${audiences||'Infer from the brief and mark assumptions.'}\nStaging URL: ${staging_url||'Not supplied.'}\n\nFor a public website, call audit_public_launch first to combine source-free FDE, product, security, desktop/mobile interaction, and passive browser evidence. For a local folder or GitHub source, call review_saas_product, review_security, review_fde, and review_product_engineering; for a local Node.js lockfile also call review_dependency_risk. Review investigation.map, agents, paths, delivery and invariants. Ask for founder rules. Use release_history to recall prior evidence if available. With permission use record_release on local projects. Match test revisions to review.revision. Generate regression tests and adapt them only to approved disposable fixtures. Never execute code from an arbitrary reviewed repository. Compare releases and use decide_release with actual test evidence. Inspect evidence, confidence, the OWASP matrix, architecture and failure modes, audience paths, and execution plans. The public audit can confirm only observed facts and independently reproduced interaction behavior; use skipped controls to identify unverified paths. If a staging site is supplied, propose concrete browser steps and use run_staging_journey only with authorization and disposable accounts. If the user supplies two authorized customer accounts and an owned test resource, use check_tenant_isolation with a unique marker. For role boundaries, use check_access_matrix with explicit expectations and disposable markers. Use probe_staging_resilience only on an authorized staging site. Distinguish completed tests from source signals and hypotheses. Deliver ranked launch blockers, exact evidence and reproduction steps, implementation tasks, acceptance criteria, and remaining unknowns. Never claim a customer boundary or flow passed without an executed test.`}}]}));
   return server;
 }
 

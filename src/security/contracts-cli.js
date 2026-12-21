@@ -21,12 +21,13 @@ function run(root,output,auto){
  {cwd:root,timeout:45000,windowsHide:true,input:auto?JSON.stringify(auto):'',stdio:['pipe','ignore','ignore'],env:{NODE_ENV:'test',TZ:'UTC',SystemRoot:process.env.SystemRoot}})
  return JSON.parse(readFileSync(dest))
 }
-export function plan(root,auto){
+export function plan(root,auto,bundle=false){
  const path=safeFile(root,'vercel.json')
  const original=readFileSync(path,'utf8')
  const config=JSON.parse(original)
  if(!config||Array.isArray(config)||typeof config!=='object'||'routes' in config||'headers' in config)throw Error('Manual review required for existing headers or routes')
  const addition={source:'/(.*)',headers:[{key:'X-Content-Type-Options',value:'nosniff'}]}
+ if(bundle)addition.headers.push({key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},{key:'X-Permitted-Cross-Domain-Policies',value:'none'})
  const next=JSON.stringify({...config,headers:[addition]},null,2)+'\n'
  return {path,original,next,addition,approval:hash(JSON.stringify([root,original,next,suite,auto??readFileSync(safeFile(root,'bugsy.adapter.mjs'),'utf8')]))}
 }
@@ -71,12 +72,12 @@ export async function contracts(args,demo=false){
   for(const item of auto.items)if(item.status==='matched')safeFile(root,item.options[0].path)
  }
  if(inspect){console.log(JSON.stringify(auto??{adapter:'bugsy.adapter.mjs'},null,2));return}
- if(option&&!['--plan','--apply','--compare'].includes(option))throw Error('Unknown option')
- if(option==='--plan'){
-  const {path,addition,approval}=plan(root,auto)
+ if(option&&!['--plan','--apply','--compare','--plan-headers','--apply-headers'].includes(option))throw Error('Unknown option')
+ if(option==='--plan'||option==='--plan-headers'){
+  const {path,addition,approval}=plan(root,auto,option==='--plan-headers')
   console.log(JSON.stringify({path,addition,approval,applied:false},null,2));return
  }
- const patch=option==='--apply'?plan(root,auto):null
+ const patch=['--apply','--apply-headers'].includes(option)?plan(root,auto,option==='--apply-headers'):null
  if(patch&&!demo&&patch.approval!==args[3])throw Error('Approval does not match this checkout and proposal')
  const directory=mkdtempSync('bugsy-contracts-')
  const prior=option==='--compare'?JSON.parse(readFileSync(args[3])):null
@@ -92,17 +93,18 @@ export async function contracts(args,demo=false){
   try{
    const after=run(root,join(directory,'attempt.json'),auto)
    report=evaluate(observed,after)
-   keep=report.items.find(i=>i.id==='browser-headers').status==='passed'&&
+   const saved=JSON.parse(readFileSync(patch.path,'utf8'))
+   keep=JSON.stringify(saved.headers)===JSON.stringify([patch.addition])&&report.items.find(i=>i.id==='browser-headers').status==='passed'&&
     report.items.every(i=>i.cases.every(c=>c.before.status==='untested'?c.after.status==='untested':
       ['passed','failed'].includes(c.after.status)&&c.change!=='regressed'))
   }catch{attemptError=true}finally{if(!keep)replace(patch.path,patch.next,patch.original)}
-  changes.push({file:'vercel.json',addition:patch.addition,applied:keep,rolledBack:!keep,attemptError})
+  changes.push({verification:keep?'Configuration read back and nosniff cases passed. Additional headers checked as configuration only.':'Restored',file:'vercel.json',addition:patch.addition,applied:keep,rolledBack:!keep,attemptError})
   if(!keep){
    write(join(directory,'rejected.json'),attemptError?{error:'Retest failed to execute'}:report)
    try{report=evaluate(observed,run(root,join(directory,'restored.json'),auto))}catch{report={...evaluate(observed),error:'Original configuration restored. Verification could not run.'}}
   }
  }
- write(join(directory,'report.json'),{...report,changes,bindingPlan:auto})
+ write(join(directory,'report.json'),{coverage:auto?{matched:auto.matched,ambiguous:auto.ambiguous,unmatched:auto.unmatched}:undefined,scope:report.scope,...report,changes,bindingPlan:auto})
  console.log(JSON.stringify({directory,...report.summary,changes},null,2))
  if(report.summary.passed!==report.summary.controls||changes.some(c=>c.rolledBack))process.exitCode=1
 }
