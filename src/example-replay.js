@@ -114,6 +114,7 @@ export async function addReplay(report,files,options){
     suggestedFix:row.fix??(row.origin==='email compatibility'?'Align server and form validation with the supported address policy.':'Use integer minor units and verify the displayed amount.'),
     acceptance:'Replay this input after the change and confirm the approved result in the application.',confidence:'Observed in an isolated function with synthetic inputs. Customer impact remains unverified.'}
  })
+ if(issues.length)report.measuredFinding=issues[0]
  if(issues.length&&report.decision!=='Hold for review'&&!['critical','high'].includes(report.first?.priority))report.first=issues[0]
  if((replay.summary.different||replay.forms.conflicts)&&report.decision==='No blocker in this sample')report.decision='Verify before launch'
  return replay
