@@ -20,11 +20,17 @@ test('local measurement separates incomplete, caught and surviving edits',{skip:
  const body="import assert from 'node:assert/strict'; import {price} from './price.mjs';"
  writeFileSync(join(cwd,'regression.mjs'),body+'assert.equal(price(0),4)')
  assert.notEqual(cmd().status,0)
- const first=JSON.parse(cmd('--approved-local-fixture').stdout)
+ function observed(){
+  const run=cmd('--approved-local-fixture')
+  assert.equal(run.status,0,run.error?.message||run.stderr||'Local measurement did not finish')
+  assert.ok(run.stdout.trim(),'No evidence returned by local measurement')
+  return JSON.parse(run.stdout)
+ }
+ const first=observed()
  assert.equal(first.unknown,1)
  assert.equal(first.survived,1)
  writeFileSync(join(cwd,'regression.mjs'),body+'assert.equal(price(10),4)')
- assert.equal(JSON.parse(cmd('--approved-local-fixture').stdout).caught,1)
+ assert.equal(observed().caught,1)
  writeFileSync(join(cwd,'regression.mjs'),body+'assert.equal(price(10),99)')
  assert.notEqual(cmd('--approved-local-fixture').status,0)
  assert.equal(readFileSync(join(cwd,'price.mjs'),'utf8'),source)
