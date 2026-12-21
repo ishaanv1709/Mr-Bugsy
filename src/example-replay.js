@@ -1,3 +1,6 @@
+import {api,answerRequest} from './runtime-bridge.js'
+import {applicationLink,needsBrowser} from './application-link.js'
+import {runComponents,componentCases,componentText} from './component-execution.js'
 import {fixedCases,fixedResults} from './security/catalog-runtime.js'
 import {bundle,formatRequest} from './guest-imports.js'
 import {replayFields} from './field-replay.js'
@@ -48,14 +51,15 @@ function invoke(engine,program,item,end,answers=[]){
  vm.runtime.setInterruptHandler(()=>Date.now()>=deadline)
  let handle
  try{
-  const code='(()=>{const replies='+encode(answers)+';let cursor=0;Number.prototype.toLocaleString=function(locale,options){return request(Number(this),locale,options)};String.prototype.toLocaleLowerCase=function(locale){return request(String(this),locale,"lower")};function request(number,locale,options){const key=JSON.stringify([number,locale,options]);if(replies[cursor]?.[0]===key)return replies[cursor++][1];throw key};const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;const result=module.exports['+encode(item.symbol)+'](...'+encode(item.args)+'); if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=format(result);return output.length<=4096?output:""})()'
+  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;const result=module.exports['+encode(item.symbol)+'](...'+encode(item.args)+'); if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?output:""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
-  if(answer.error&&vm.typeof(handle)==='string'&&answers.length<4&&Date.now()<deadline){const request=vm.getString(handle);return invoke(engine,program,item,deadline,[...answers,[request,formatRequest(request)]])}
+  if(answer.error&&vm.typeof(handle)==='string'&&answers.length<24&&Date.now()<deadline){const request=vm.getString(handle);return invoke(engine,program,item,deadline,[...answers,[request,answerRequest(request,formatRequest)]])}
   if(answer.error||vm.typeof(handle)!=='string')return {status:'unknown',reason:Date.now()>=deadline?'deadline':'unsupported runtime or exception'}
   const raw=vm.getString(handle)
   if(!raw)return {status:'unknown',reason:'output too large'}
   const actual=JSON.parse(raw)
+  if(item.html)return {htmlText:componentText(actual)}
   return {preview:raw.length<=200?actual:'withheld',status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
@@ -64,9 +68,10 @@ export async function replayExamples(files,{browser=true}={}){
  const {candidates,skipped}=projectExamples(files,true)
  const fixed=fixedCases(files)
  candidates.unshift(...fixed.entries)
- const engine=candidates.length?await getQuickJS():null
+ const engine=candidates.length||componentCases(files).length?await getQuickJS():null
+ const link=applicationLink(files)
  const data=new Map(files.map(f=>[f.path,f]))
- const programs=new Map(),bundles=new Map(),rows=[]
+ const blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
  const end=Date.now()+60000
  for(const candidate of candidates){
   const {id,path,site,symbol,args}=candidate
@@ -88,6 +93,23 @@ export async function replayExamples(files,{browser=true}={}){
    program=programs.get(key)
    if(program)row.extracted=true
   }
+  if(!program&&!candidate.unit&&data.has(path)){
+   const key='linked:'+JSON.stringify([path,symbol])
+   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol))
+   const linked=bundles.get(key)
+   if(linked){program=linked.program;row.sourceModules=linked.used}
+  }
+  if(program&&!blocked.has(program))blocked.set(program,/\b(?:document|navigator|window|chrome|browser)\b/.test(program)&&needsBrowser(program))
+  if(program&&blocked.get(program)&&!candidate.unit&&data.has(path)){
+   const local=link(data.get(path),symbol)
+   if(local&&!needsBrowser(local.program)){program=local.program;row.sourceModules=local.used;blocked.set(program,false)}
+  }
+  if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
+  if(program?.includes('__fixtureEnv')){
+   const test=data.get(site.replace(/:\d+$/,''))?.content??''
+   if(/stubEnv\(|process\.env/.test(test)){rows.push({...row,status:'unknown',reason:'requires per-test environment setup'});continue}
+   row.environment='Empty synthetic environment'
+  }
   if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
 
   if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
@@ -97,6 +119,8 @@ export async function replayExamples(files,{browser=true}={}){
   if(row.origin==='email compatibility'&&result.status!=='unknown'&&typeof result.observed!=='boolean')rows.push({...row,attempted:true,status:'unknown',reason:'not a boolean predicate'})
   else rows.push({...row,attempted:true,...result})
  }
+ const render=fixed.entries.some(c=>c.catalogId==="display-encoding")||fixed.ambiguous.includes("display-encoding")?{rows:[]}:runComponents(files,engine,invoke,end)
+ rows.push(...render.rows)
  const count=status=>rows.filter(r=>r.status===status).length
  const families=new Map()
  for(const row of rows){
@@ -106,10 +130,12 @@ export async function replayExamples(files,{browser=true}={}){
  }
  const contracts=[...families.values()].map(c=>({...c,executed:c.consistent+c.different>0}))
  const forms=browser?await replayFields(files):{checked:0,unknown:0,conflicts:0,rows:[],scope:'Native browser checks omitted by caller.'}
- return {fixed:fixedResults(rows,fixed.ambiguous),forms,contracts,summary:{executedContracts:contracts.filter(c=>c.executed).length,linked:candidates.length,attempted:rows.filter(r=>r.attempted).length,compared:count('consistent')+count('different'),consistent:count('consistent'),different:count('different'),unknown:count('unknown'),skipped},rows,scope:'Selected literal calls in independent QuickJS contexts. No project installation or test harness. A difference may reflect extraction or runtime behavior. Reproduce in the original environment before reporting a defect.'}
+ return {render,fixed:fixedResults(rows,fixed.ambiguous),forms,contracts,summary:{executedContracts:contracts.filter(c=>c.executed).length,linked:rows.length,attempted:rows.filter(r=>r.attempted).length,compared:count('consistent')+count('different'),consistent:count('consistent'),different:count('different'),unknown:count('unknown'),skipped},rows,scope:'Selected literal calls in independent QuickJS contexts. No project installation or test harness. A difference may reflect extraction or runtime behavior. Reproduce in the original environment before reporting a defect.'}
 }
 export async function addReplay(report,files,options){
- const replay=await replayExamples(files,options)
+ const sample=files.replayFiles??files
+ const replay=await replayExamples(sample,options)
+ replay.files=sample.length
  report.sandboxReplay=replay
  const symptoms={
   'relative-time-copy':['Singular activity times use plural words','Activity history may read awkwardly to customers.'],

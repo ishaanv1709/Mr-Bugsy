@@ -15,7 +15,8 @@ if(!source||source==='--help'){
  const opt=flag=>args.includes(flag)?args[args.indexOf(flag)+1]:null
  const demo=source==='--demo',github=source.startsWith('https://github.com/')
  const folder=demo?fileURLToPath(new URL('../examples/demo-app',import.meta.url)):resolve(source)
- const files=github?await sourceFromGithub(source,args.includes('--rewind')?{depth:Number(opt('--depth')??5),complaint:opt('--complaint')??''}:undefined):await filesFromFolder(folder)
+ const replay=args.includes('--functions')||args.includes('--replay-examples')
+ const files=github?await sourceFromGithub(source,args.includes('--rewind')?{depth:Number(opt('--depth')??5),complaint:opt('--complaint')??''}:undefined,replay):await filesFromFolder(folder,replay)
  if(!files.length)throw Error('No eligible project files were found.')
  if(opt('--check')){
   const check=verifyGuard(demo?demoFrames().at(-1).files:files,JSON.parse(readFileSync(opt('--check'),'utf8')))

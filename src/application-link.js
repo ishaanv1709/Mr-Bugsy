@@ -1,0 +1,105 @@
+import {buildSync} from 'esbuild'
+import ts from 'typescript'
+import {posix} from 'node:path'
+import {moduleIndex} from './bind-project.js'
+
+// Extract the transitive declaration set, leaving dependencies lazy. Missing
+// providers only disqualify paths that actually read them, including inside catch.
+export function needsBrowser(code){
+ const tree=ts.createSourceFile('body.js',code,ts.ScriptTarget.Latest,true)
+ let missing=false
+ function visit(n){
+  if(ts.isIdentifier(n)&&['document','navigator','window','chrome','browser'].includes(n.text)&&!(ts.isPropertyAccessExpression(n.parent)&&n.parent.name===n))missing=true
+  if(!missing)ts.forEachChild(n,visit)
+ }
+ visit(tree)
+ return missing
+}
+export function applicationLink(files){
+ const allowed=new Set(['colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const {map,locate,ast}=moduleIndex(files),cache=new Map()
+ function resolve(path,spec){
+  const direct=locate(path,spec)
+  if(direct?.length)return direct.length===1?direct[0]:null
+  const roots=[]
+  if(/^[@~]\//.test(spec)){
+   const parts=posix.dirname(path).split('/')
+   for(let i=parts.length;i>=0;i--){
+    const dir=parts.slice(0,i).join('/')
+    for(const rel of [spec.slice(2),'src/'+spec.slice(2)])roots.push(posix.join(dir,rel))
+   }
+  }else if(spec.startsWith('@')){
+   const [,pkg,...rest]=spec.split('/')
+   if(pkg)for(const dir of ['','src'])roots.push(posix.join('packages',pkg,dir,...rest))
+  }
+  if(/^@[a-zA-Z0-9_-]+\//.test(spec)){const tail=spec.slice(spec.indexOf('/')+1);for(const p of map.keys())if(p.endsWith('/src/'+tail+'.ts')||p.endsWith('/src/'+tail+'.tsx'))roots.push(p)}
+  const hits=new Set(roots.flatMap(r=>['','.js','.ts','.jsx','.tsx','/index.ts','/index.tsx'].map(e=>r+e)).filter(p=>map.has(p)))
+  if(hits.size===1)return [...hits][0]
+ }
+ function compiled(path,requested){
+  const key=JSON.stringify([path,requested])
+  if(cache.has(key))return cache.get(key)
+  if(allowed.has(path)){
+   const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
+   if(names.length!==requested.length)throw Error()
+   const code=buildSync({stdin:{contents:'export {'+names.join(',')+'} from '+JSON.stringify(path),resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   cache.set(key,code)
+   return code
+  }
+  const tree=ast(path)
+  if(!tree||tree.parseDiagnostics.length)throw Error()
+  if(tree.statements.length===1&&ts.isExportDeclaration(tree.statements[0])&&!tree.statements[0].exportClause&&tree.statements[0].moduleSpecifier&&requested.every(k=>/^[a-zA-Z_$][\w$]*$/.test(k))){
+   const spec=tree.statements[0].moduleSpecifier.text
+   return 'const barrel = require('+JSON.stringify(spec)+');'+requested.map(k=>'exports.'+k+'=barrel.'+k+';').join('')
+  }
+  const defs=new Map(),keep=new Set(),names=new Set(requested)
+  for(const n of tree.statements){
+   if(ts.isImportDeclaration(n)||ts.isExportDeclaration(n)){if(ts.isExportDeclaration(n)&&!n.moduleSpecifier&&n.exportClause?.elements&&!n.exportClause.elements.some(x=>requested.includes(x.name.text)))continue;keep.add(n);continue}
+   if(ts.isVariableStatement(n))for(const d of n.declarationList.declarations)if(ts.isIdentifier(d.name))defs.set(d.name.text,n)
+   if(n.name?.text)defs.set(n.name.text,n)
+   if(ts.isExportAssignment(n)||n.modifiers?.some(m=>m.kind===ts.SyntaxKind.DefaultKeyword))defs.set('default',n)
+  }
+  function visit(n){
+   if(ts.isTypeNode(n))return
+   if(ts.isIdentifier(n)&&!names.has(n.text))names.add(n.text)
+   ts.forEachChild(n,visit)
+  }
+  for(const n of keep)if(ts.isExportDeclaration(n))visit(n)
+  for(const name of names){
+   const n=defs.get(name)
+   if(n&&!keep.has(n)){keep.add(n);visit(n)}
+  }
+  const source=tree.statements.filter(n=>keep.has(n)).map(n=>n.getText()).join('\n')
+  const code=ts.transpileModule(source,{fileName:path,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,removeComments:true}}).outputText
+  if(/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(code))throw Error()
+  const result=/\bprocess\.env\b/.test(code)?'const process={env:__fixtureEnv};\n'+code:code
+  if(result===code&&/\bprocess\b/.test(code))throw Error()
+  cache.set(key,result)
+  return result
+ }
+ return (file,symbol)=>{
+  const ids=new Map(),parts=[],used=[]
+  let size=0
+  function add(path,requested){
+   const key=JSON.stringify([path,requested])
+   if(ids.has(key))return ids.get(key)
+   if(parts.length>=15)return -1
+   let code
+   try{code=compiled(path,requested)}catch{return -1}
+   if(!code||(size+=code.length)>650000)return -1
+   const id=parts.length
+   ids.set(key,id);parts.push('');used.push(path)
+   const refs=[]
+   for(const m of code.matchAll(/\b(?:var|const|let) (\w+) = require\("([^"\n]+)"\)/g)){
+    const [,local,spec]=m
+    const next=allowed.has(spec)?spec:resolve(path,spec)
+    const props=[...new Set([...code.matchAll(new RegExp('\\b'+local.replaceAll('$','\\$')+'\\.(\\w+)','g'))].map(z=>z[1]))]
+    if(next&&props.length)refs.push('if(s==='+JSON.stringify(spec)+')return load('+add(next,props)+');')
+   }
+   parts[id]='function(exports,load){const module={exports};function require(s){'+refs.join('')+'return load(-1)}\n'+code+'\n;if(module.exports!==exports)Object.assign(exports,module.exports)}'
+   return id
+  }
+  if(add(file.path,[symbol])!==0)return
+  return {used,program:'module.exports=(()=>{const parts=['+parts.join(',')+'],cache=[];function load(i){if(!cache[i]){const out={};cache[i]=new Proxy(out,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});if(i>=0)parts[i](out,load)}return cache[i]}return load(0)})();'}
+ }
+}

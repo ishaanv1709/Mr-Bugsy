@@ -37,8 +37,8 @@ async function loadInput(args){
   if(args.source_type==='folder'){
     const path=resolve(args.source);
     if(!(await stat(path)).isDirectory())throw new Error('Source must be a folder.');
-    files=await filesFromFolder(path);
-  }else if(args.source_type==='github')files=await sourceFromGithub(args.source,args.rewind?{depth:args.history_depth??5,complaint:args.complaint}:undefined);
+    files=await filesFromFolder(path,!!args.replay_examples);
+  }else if(args.source_type==='github')files=await sourceFromGithub(args.source,args.rewind?{depth:args.history_depth??5,complaint:args.complaint}:undefined,!!args.replay_examples);
   else pages=await websitePages(args.source);
   if(args.website_url&&args.source_type!=='website')pages=await websitePages(args.website_url);
   if(!files.length&&!pages.length)throw new Error('No reviewable pages or files found.');
@@ -72,7 +72,7 @@ const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).m
 const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewSchema=z.object({
   role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
-  replay_examples:z.union([z.literal(true),z.literal('functions')]).optional().describe('With user approval use functions for isolated calls only or true to replay extracted self-contained calls in a bounded QuickJS guest and native field constraints in offline Chromium. No Node project execution.'),
+  replay_examples:z.union([z.literal(true),z.literal('functions')]).optional().describe('With approval, functions replays linked project code and React text rendering in bounded QuickJS. True adds offline Chromium field checks. No project install, host code execution or live requests.'),
   rehearse:z.boolean().optional().describe('Include eight synthetic customer recovery comparisons and duplicate effect tests.'),
   ownership:z.object({aOwn:z.boolean(),bOwn:z.boolean(),aOther:z.boolean().nullable(),bOther:z.boolean().nullable()}).strict().optional().describe('Existing disposable test marker observations only. No credentials.'),
   receipts:z.array(z.object({id:z.string().regex(/^[a-zA-Z0-9_.-]{1,72}$/),provider:z.enum(['pending','failed','confirmed','unknown']),visible:z.enum(['pending','failed','completed']),effects:z.number().int().min(0).max(100000)}).strict()).max(100).optional(),

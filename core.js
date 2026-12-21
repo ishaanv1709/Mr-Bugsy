@@ -27,7 +27,7 @@ async function limitedText(response,limit){const chunks=[];let size=0;for await(
 export async function fetchPublic(value,redirects=0) { if(redirects>5)throw new Error('Too many redirects.');const u=await safeUrl(value); const controller=new AbortController(); const timer=setTimeout(()=>controller.abort(),8000); const started=Date.now();try { const response=await fetch(u,{redirect:'manual',signal:controller.signal,headers:{'user-agent':'SaaS Audit MCP/0.1 (+local audit)'}}); if(response.status>=300&&response.status<400) { const location=response.headers.get('location'); if(!location) throw new Error('Redirect with no destination'); return fetchPublic(new URL(location,u).href,redirects+1); } const type=response.headers.get('content-type')||''; if(!type.includes('text/html')) throw new Error('URL did not return HTML.'); const length=Number(response.headers.get('content-length')||0); if(length>1_000_000) throw new Error('Page exceeds 1 MB.'); const html=await limitedText(response,1_000_000); return {url:u.href,status:response.status,headers:Object.fromEntries(response.headers),html,durationMs:Date.now()-started}; } finally { clearTimeout(timer); } }
 function links(html,base) { const out=[]; for(const match of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["']/gi)){ try { const u=new URL(match[1],base); if(u.origin===new URL(base).origin && /^https?:$/.test(u.protocol) && !out.includes(u.href)) out.push(u.href); } catch {} } return out; }
 export async function crawl(url) { const start=await safeUrl(url); const queue=[start.href], seen=new Set(), pages=[]; while(queue.length&&pages.length<8){ const next=queue.shift(); if(seen.has(next))continue; seen.add(next); try { const page=await fetchPublic(next); if(new URL(page.url).origin!==start.origin)continue; pages.push(page); for(const link of links(page.html,page.url)) if(!seen.has(link)&&queue.length<25)queue.push(link); }catch(error){pages.push({url:next,status:0,error:error.message,headers:{},html:''});} } return pages; }
-export async function filesFromFolder(directory){
+export async function filesFromFolder(directory,replay=false){
   const output=[];
   const coverage={analyzed:0,excludedEntries:0,failedEntries:0,truncated:false};
   Object.defineProperty(output,'coverage',{value:coverage});
@@ -47,6 +47,7 @@ export async function filesFromFolder(directory){
     }
   }
   await walk(directory);
+  if(replay)Object.defineProperty(output,"replayFiles",{value:await (await import("./src/replay-sources.js")).replaySources(directory,skipped)})
   return output;
 }
 function cloneGithub(url,directory,depth=1){return new Promise((ok,bad)=>{const child=spawn('git',['clone','--depth',String(depth),...(depth===1?['--filter=blob:none']:[]),url,directory],{windowsHide:true,stdio:['ignore','ignore','pipe']});let err='';child.stderr.on('data',c=>err+=c.toString().slice(0,2000)); const timer=setTimeout(()=>child.kill(),25000);child.on('exit',code=>{clearTimeout(timer);code===0?ok():bad(new Error('GitHub import failed. Check that the repository is public. '+err.slice(-300)))});child.on('error',bad);});}
@@ -58,8 +59,8 @@ export async function checkoutGithub(value){
  await cloneGithub(u.href,target)
  return {target,revision:execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',windowsHide:true}).trim(),executed:false}
 }
-export async function sourceFromGithub(value,history){const u=githubUrl(value);const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');if(history&&(!Number.isInteger(history.depth)||history.depth<2||history.depth>12))throw Error('Choose 2 to 12 revisions');await cloneGithub(u.href,target,history?.depth);
- const files=await filesFromFolder(target);
+export async function sourceFromGithub(value,history,replay=false){const u=githubUrl(value);const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');if(history&&(!Number.isInteger(history.depth)||history.depth<2||history.depth>12))throw Error('Choose 2 to 12 revisions');await cloneGithub(u.href,target,history?.depth);
+ const files=await filesFromFolder(target,replay);
  files.coverage.revision=execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',timeout:8000,windowsHide:true}).trim();
  if(history){const {rewind}=await import('./src/rewind.js');files.rewind=rewind(target,history)}
  return files;}finally{await rm(base,{recursive:true,force:true});}}

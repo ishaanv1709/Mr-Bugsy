@@ -1,0 +1,42 @@
+[
+  {
+    "project": "langfuse/langfuse",
+    "revision": "a0d8479b35101abe8214061345a8a6b88df5d711"
+  },
+  {
+    "project": "novuhq/novu",
+    "revision": "d1a6461381d56fa3f5e532df9b5f8bf6de48c412"
+  },
+  {
+    "project": "docmost/docmost",
+    "revision": "b0185ffecb9af59892fe617c32def3530f1a9d8b"
+  },
+  {
+    "project": "outline/outline",
+    "revision": "4cfd20ef180b1c80301667266802e3ccaf9c0264"
+  },
+  {
+    "project": "makeplane/plane",
+    "revision": "190755823bd96cac79bae49c07cc09b3234fb70b"
+  },
+  {
+    "project": "gitroomhq/postiz-app",
+    "revision": "98d02c140d00eb98e40072879f2a9d1bd5aa265c"
+  },
+  {
+    "project": "activepieces/activepieces",
+    "revision": "9fac8f00cee4e3d70ead17c06ee7f75b0cff6db3"
+  },
+  {
+    "project": "hoppscotch/hoppscotch",
+    "revision": "f690151d3f262c97305f87ddf141c6c39699b21e"
+  },
+  {
+    "project": "appsmithorg/appsmith",
+    "revision": "5af68d14a35ae259c2d94c8d8a6ac9e873a5f693"
+  },
+  {
+    "project": "toeverything/AFFiNE",
+    "revision": "168c75c38729bb73abfbfbdeee5a1148ff34b978"
+  }
+]
