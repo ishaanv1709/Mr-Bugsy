@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process'
 import {projectExamples} from '../src/project-examples.js'
 import {rewind,rewindText,verifyGuard} from '../src/rewind.js'
-import {rewindDemo} from '../src/rewind-demo.js'
+import {rewindDemo,demoFrames} from '../src/rewind-demo.js'
 import {filesFromFolder,sourceFromGithub} from '../core.js'
 import {reviewFolder,renderFounder} from '../src/founder.js'
 import {resolve,join} from 'node:path'
@@ -18,7 +18,7 @@ if(!source||source==='--help'){
  const files=github?await sourceFromGithub(source,args.includes('--rewind')?{depth:Number(opt('--depth')??5),complaint:opt('--complaint')??''}:undefined):await filesFromFolder(folder)
  if(!files.length)throw Error('No eligible project files were found.')
  if(opt('--check')){
-  const check=verifyGuard(files,JSON.parse(readFileSync(opt('--check'),'utf8')))
+  const check=verifyGuard(demo?demoFrames().at(-1).files:files,JSON.parse(readFileSync(opt('--check'),'utf8')))
   console.log(JSON.stringify(check))
   process.exitCode=check.status==='consistent'?0:check.status==='different'?1:2
  }else{

@@ -8,7 +8,7 @@ import {compareFrames,rewind,verifyGuard} from '../src/rewind.js'
 import {customerChecks} from '../src/customer-checks.js'
 import {bindings} from '../src/security/auto-bind.js'
 import {filesFromFolder} from '../core.js'
-import {rewindDemo} from '../src/rewind-demo.js'
+import {rewindDemo,demoFrames} from '../src/rewind-demo.js'
 import {Client} from '@modelcontextprotocol/client'
 import {StdioClientTransport} from '@modelcontextprotocol/client/stdio'
 
@@ -72,6 +72,9 @@ test('timer equations, unsupported calls and zero caps stay distinct',()=>{
 test('revert and collateral checkout change distinguish intent, omission and unsupported expressions',()=>{
  const r=rewindDemo()
  assert.equal(r.changes.length,2)
+ const rule=r.changes.find(c=>c.name==='shipping').guard
+ assert.equal(verifyGuard(demoFrames().at(-1).files,rule).status,'consistent')
+ assert.equal(verifyGuard(demoFrames().at(-1).files,{...rule,expected:7}).status,'different')
  assert.equal(r.changes.find(c=>c.name==='shipping').input.cart,50)
  assert.equal(r.changes.find(c=>c.name==='shipping').classification,'reverted')
  const frames=['export const cost=x=>x+2','export const cost=x=>unknown(x)'].map((content,i)=>({revision:String(i),files:[f('a.js',content)]}))

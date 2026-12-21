@@ -16,6 +16,8 @@ The folder printed by the CLI contains report.md, report.json and candidate chec
 
     mr-bugsy-review . --check path/to/candidate-file.json
 
+For the demo download, run mr-bugsy-review --demo --check shipping-rule.json to compare your chosen rule with the final synthetic revision.
+
 Exit code 0 means the modeled result matches, 1 means it differs and 2 means it was unresolved. Report files can include project-specific paths and labels. Keep them private until reviewed. A check can be rerun in CI. Rewind never commits a candidate or decides business policy on its own.
 
 ## What it can establish

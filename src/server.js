@@ -63,7 +63,7 @@ async function review(args,options={}){
     if(args.source_type==='website')throw Error('Rewind needs a Git folder or GitHub repository.')
     report.founder.rewind=files.rewind??rewind(args.source,{depth:args.history_depth,complaint:args.complaint,working:files})
   }
-  return {content:[{type:'text',text:renderFounder(report.founder)+(report.founder.rewind?'\n\n'+rewindText(report.founder.rewind):'')}],structuredContent:report};
+  return {content:[{type:'text',text:(report.founder.rewind?rewindText(report.founder.rewind)+'\n\n':'')+renderFounder(report.founder)}],structuredContent:report};
 }
 
 const reviewSchema=z.object({
