@@ -6,7 +6,7 @@ import {rewindDemo,demoFrames} from '../src/rewind-demo.js'
 import {filesFromFolder,sourceFromGithub} from '../core.js'
 import {reviewFolder,renderFounder} from '../src/founder.js'
 import {resolve,join} from 'node:path'
-import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
+import {realpathSync,readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const [source,...args]=process.argv.slice(2)
 if(!source||source==='--help'){
@@ -32,9 +32,10 @@ if(!source||source==='--help'){
  }
  if(args.includes('--trusted-examples')){
   if(github||parseInt(process.versions.node)<24)throw Error('Use Node 24+ with a reviewed trusted local fixture only.')
-  const worker=fileURLToPath(new URL('../src/project-worker.mjs',import.meta.url))
+  const worker=realpathSync(fileURLToPath(new URL('../src/project-worker.mjs',import.meta.url)))
+  const trustedRoot=realpathSync(folder)
   const {candidates}=projectExamples(files)
-  const raw=execFileSync(process.execPath,['--permission','--allow-fs-read='+resolve(folder),'--allow-fs-read='+worker,worker],{cwd:folder,timeout:45000,windowsHide:true,input:JSON.stringify(candidates),env:{NODE_ENV:'test',SystemRoot:process.env.SystemRoot},stdio:['pipe','pipe','ignore']})
+  const raw=execFileSync(process.execPath,['--permission','--allow-fs-read='+trustedRoot,'--allow-fs-read='+worker,worker],{cwd:trustedRoot,timeout:45000,windowsHide:true,input:JSON.stringify(candidates),env:{NODE_ENV:'test',SystemRoot:process.env.SystemRoot},stdio:['pipe','pipe','ignore']})
   const rows=JSON.parse(raw)
   if(rows.length!==candidates.length||rows.some((r,i)=>r.id!==candidates[i].id))throw Error('Incomplete example results')
   report.examplesRun=rows

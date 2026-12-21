@@ -4,7 +4,7 @@ import {projectExamples} from '../src/project-examples.js'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {resolve,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {readFileSync,writeFileSync,rmSync,mkdtempSync,mkdirSync} from 'node:fs'
+import {symlinkSync,readFileSync,writeFileSync,rmSync,mkdtempSync,mkdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {sourceFromGithub} from '../core.js'
 import {bindings} from '../src/security/auto-bind.js'
@@ -26,14 +26,17 @@ test('local trusted examples execute only after opt-in and distinguish a broken 
  const root=fixture(t),p=join(root,'shop')
  mkdirSync(p)
  for(const f of files)writeFileSync(join(p,f.path),f.content)
+ const entry=process.platform==='win32'?p:join(root,'linked-shop')
+ if(entry!==p)symlinkSync(p,entry,'dir')
  const run=(...args)=>{
-  const r=spawnSync(process.execPath,[resolve('bin/review.mjs'),p,...args],{cwd:root,windowsHide:true,encoding:'utf8'})
+  const r=spawnSync(process.execPath,[resolve('bin/review.mjs'),entry,...args],{cwd:root,windowsHide:true,encoding:'utf8'})
   const dir=r.stdout.trim().split('Full review saved to ').at(-1)
   assert.ok(dir,r.stderr)
   return {status:r.status,...JSON.parse(readFileSync(join(dir,'report.json')))}
  }
  assert.equal(run().examplesRun,undefined)
- assert.equal(run('--trusted-examples').status,0)
+ const first=run('--trusted-examples')
+ assert.equal(first.status,0,JSON.stringify(first.examplesRun))
  writeFileSync(join(p,'prices.mjs'),'export default n=>n*3')
  const broken=run('--trusted-examples')
  assert.equal(broken.status,1)

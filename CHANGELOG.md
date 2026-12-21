@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.17.1
+
+Resolve trusted local project paths before granting worker read permission. Report incomplete calls with a redacted reason and verify linked folders on macOS.
+
 ## 0.17.0
 
 Rewind compares customer examples across revisions, saves candidate checks and detects reverted behavior. Added project assertion links, localized navigation, delay models, partial read coverage, scoped invoice comparison and a browser replay.
