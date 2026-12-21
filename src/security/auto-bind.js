@@ -1,3 +1,4 @@
+import {fixedCases} from './catalog-runtime.js'
 import {runtimePlan} from '../runtime-catalog.js'
 import {projectExamples} from '../project-examples.js'
 import {gates,gateCases} from '../workflow-gate.js'
@@ -96,6 +97,7 @@ export function bindings(files){
     byId.get('browser-headers').push({path:'vercel.json',style:'headers',digest:hash(config.content)})
   }catch{}
  }
- const items=Array.from(byId,([id,options])=>({id,status:options.length===1?'matched':options.length?'ambiguous':'unmatched',options}))
- return {runtime:runtimePlan(projectExamples(files,true).candidates),project:bindProject(files),modeled:items.filter(i=>i.status==='matched'&&['decimal-line','job-needs'].includes(i.options[0].style)).length,partial:items.filter(i=>i.status==='matched'&&i.options[0].partial).length,matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
+ const direct=fixedCases(files)
+ const items=Array.from(byId,([id,options])=>({id,isolated:direct.ambiguous.includes(id)?'ambiguous':direct.entries.some(c=>c.catalogId===id)?'candidate':'unmatched',status:options.length===1?'matched':options.length?'ambiguous':'unmatched',options}))
+ return {executableCatalog:{candidates:runtimePlan(direct.entries),ambiguous:direct.ambiguous},runtime:runtimePlan(projectExamples(files,true).candidates),project:bindProject(files),modeled:items.filter(i=>i.status==='matched'&&['decimal-line','job-needs'].includes(i.options[0].style)).length,partial:items.filter(i=>i.status==='matched'&&i.options[0].partial).length,matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
 }

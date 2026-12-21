@@ -1,0 +1,42 @@
+[
+  {
+    "project": "formbricks/formbricks",
+    "revision": "5f7615d6dd86d19152bd7e440c60ae26d4e84578"
+  },
+  {
+    "project": "documenso/documenso",
+    "revision": "9ffe6f6dddc080e511b3dfac22e9de7f7d1f28b5"
+  },
+  {
+    "project": "umami-software/umami",
+    "revision": "71b7be542490e6b7b342e4cf6873af592fbc1833"
+  },
+  {
+    "project": "dubinc/dub",
+    "revision": "d491d094ff6d0285916338ce9df27a21690df4e8"
+  },
+  {
+    "project": "linkwarden/linkwarden",
+    "revision": "9c83eff065611f237ea8f433106fdd312768d32e"
+  },
+  {
+    "project": "openstatusHQ/openstatus",
+    "revision": "c0ce1e0ebddf452fd8c45e31b529fecf08e03c3e"
+  },
+  {
+    "project": "midday-ai/midday",
+    "revision": "51587319f26a0ffaa9dfccab1920373cb65689b7"
+  },
+  {
+    "project": "useplunk/plunk",
+    "revision": "c67cafd29ec9ff72a11bd602ef01dbe5d8079313"
+  },
+  {
+    "project": "twentyhq/twenty",
+    "revision": "c05093567e5697e37963452454c75b2ea3ecd912"
+  },
+  {
+    "project": "nocodb/nocodb",
+    "revision": "0a7ef2153282a24d0eb72dd97329552f0d07fa8c"
+  }
+]
