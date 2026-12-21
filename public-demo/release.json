@@ -1,11 +1,11 @@
 {
-  "version": "0.17.1",
-  "sha256": "54065c004d9483094a24e68d807e1c87520c041dee5bbdf4c98f5214facf9722",
-  "package": "/saas-audit-mcp-0.17.1.tgz",
+  "version": "0.18.0",
+  "sha256": "4be3701a4a9e0503a7c03dcdfd4f4e8eb65bec9856a9136f0664d890a48cd48f",
+  "package": "/saas-audit-mcp-0.18.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Ubuntu, Node 24, Chromium",
-    "passed": 168,
+    "passed": 177,
     "skipped": 0
   },
   "synthetic": {
@@ -1062,18 +1062,25 @@
     "proof": "/demo/#proof",
     "corrected": 3,
     "syntheticCases": 190,
-    "preflight": "https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50835165704",
+    "preflight": "https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50861024159",
     "regressed": 0
+  },
+  "rehearsal": {
+    "repeatScenarios": 3,
+    "proof": "/demo/#rehearse",
+    "faults": 8,
+    "scope": "Local synthetic receipts, policy decisions and in-memory reads only. Supplied observations are labeled.",
+    "policyExamples": 3
   },
   "rewind": {
     "retrospectiveExamples": 4,
-    "invoiceWriteStatus": "untested",
-    "report": "/rewind.json",
     "retrospectiveFixes": 3,
+    "proof": "/demo/#rewind",
+    "invoiceReadMismatchesBefore": 2,
+    "invoiceReadMismatchesAfter": 0,
     "invoicePartial": 1,
     "scope": "Source models on selected upstream fixes. Invoice reads use an in-memory fixture only.",
-    "proof": "/demo/#rewind",
-    "invoiceReadMismatchesAfter": 0,
-    "invoiceReadMismatchesBefore": 2
+    "invoiceWriteStatus": "untested",
+    "report": "/rewind.json"
   }
 }
