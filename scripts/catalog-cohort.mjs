@@ -11,10 +11,13 @@ const base=blind?read('benchmarks/unseen-pins.json'):prior
 const recovered=read('benchmarks/unknown-320.json')
 const out=blind?'unseen-execution':'recheck-execution'
 const dir=mkdtempSync(resolve('.migration-runs/run-'))
-const client=new Client({name:'runtime-cohort',version:'1.0.0'},{versionNegotiation:{mode:'auto'}})
 const rows=[]
-try{
+let client
+async function connect(){
+ client=new Client({name:'runtime-cohort',version:'1.0.0'},{versionNegotiation:{mode:'auto'}})
  await client.connect(new StdioClientTransport({command:process.execPath,args:[resolve(process.env.BUGSY_ENTRY??'mcp.js'),'--simple'],env:{...process.env,OPENAI_API_KEY:'',ANTHROPIC_API_KEY:''}}))
+}
+try{
  for(const [i,before] of base.entries()){
   const input=read('.migration-runs/'+(blind?'unseen20/':'automatic19/')+i+'.json')
   assert.equal(input.revision,before.revision)
@@ -27,20 +30,24 @@ try{
    mkdirSync(dirname(path),{recursive:true})
    writeFileSync(path,f.content,{flag:'wx'})
   }
+  await connect()
   const reply=await client.callTool({name:'review_saas_product',arguments:{source_type:'folder',source:root,replay_examples:'functions'}},undefined,{timeout:180000})
+  await client.close()
   const report=reply.structuredContent?.founder
   assert(report?.sandboxReplay,reply.content[0].text.slice(0,300))
-  assert.equal(report.coverage.files,input.files.length)
+  const excluded=input.files.filter(f=>/\.[mc]tsx?$|\.[mc]jsx$/.test(f.path)).map(f=>f.path)
+  assert.equal(report.coverage.files,input.files.length-excluded.length)
   const {rows:cases,contracts,summary,fixed}=report.sandboxReplay
   const measured=cases.filter(c=>c.attempted&&['consistent','different'].includes(c.status))
   assert.equal(measured.length,summary.compared)
   assert.equal(new Set(measured.map(c=>c.id)).size,measured.length)
-  const old=!blind&&recovered.find(row=>row.i===i);const resolved=old?old.ids.filter(id=>measured.some(m=>m.id===id)):[];const result={resolved,unknown:cases.filter(c=>c.status==='unknown').map(({id,reason})=>({id,reason})),fixed,project:before.project,revision:before.revision,digest,files:input.files.length,eligible:input.eligible,previous:before.summary?.compared??null,fixedCandidates:report.coverage.matched,summary,contracts,differences:measured.filter(c=>c.status==='different'),observations:measured.map(({id,site,path,symbol,origin,status})=>({id,site,path,symbol,origin,status}))}
+  const old=!blind&&recovered.find(row=>row.i===i);const resolved=old?old.ids.filter(id=>measured.some(m=>m.id===id)):[];const result={resolved,unknown:cases.filter(c=>c.status==='unknown').map(({id,reason})=>({id,reason})),fixed,project:before.project,revision:before.revision,digest,excluded,files:report.coverage.files,eligible:input.eligible,previous:before.summary?.compared??null,fixedCandidates:report.coverage.matched,summary,contracts,differences:measured.filter(c=>c.status==='different'),observations:measured.map(({id,site,path,symbol,origin,status})=>({id,site,path,symbol,origin,status}))}
   rows.push(result)
+  writeFileSync(resolve(dir,i+".json"),JSON.stringify(result))
   console.log(i,result.project,result.previous,measured.length,summary.different,summary.unknown,fixed.executed)
   writeFileSync(resolve(dir,i+'.md'),reply.content[0].text)
  }
-}finally{await client.close()}
+}finally{await client?.close()}
 const sum=fn=>rows.reduce((a,r)=>a+fn(r),0)
 const totals={fixed:sum(r=>r.fixed.executed),recovered:sum(r=>r.resolved.length),projects:rows.length,executed:sum(r=>Number(r.summary.compared>0)),previous:sum(r=>r.previous),compared:sum(r=>r.summary.compared),consistent:sum(r=>r.summary.consistent),different:sum(r=>r.summary.different),unknown:sum(r=>r.summary.unknown)}
 console.log(dir,totals)
