@@ -1,0 +1,1221 @@
+{
+  "scope": "Pinned source snapshots. Static, source-derived and isolated guest evidence kept separate. No application deployment or full upstream test suite.",
+  "rows": [
+    {
+      "project": "vercel/commerce",
+      "revision": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+      "group": "original",
+      "digest": "f34c6671f24f1868cb7d187f63b4446a0c964c9d3ab1df0dc2a509c8d4f99784",
+      "files": 74,
+      "eligible": 74,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 1,
+          "partial": 0,
+          "modeled": 1,
+          "ambiguous": 0,
+          "unmatched": 59
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 4,
+          "different": 2,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 1,
+          "partial": 0,
+          "modeled": 1,
+          "ambiguous": 0,
+          "unmatched": 59
+        },
+        "projectChecks": {
+          "matched": 121,
+          "consistent": 120,
+          "different": 1,
+          "unresolved": 5,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 4,
+          "different": 2,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 2,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [
+            {
+              "site": "components/layout/navbar/search.tsx:15",
+              "kind": "text",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "components/layout/navbar/search.tsx:34",
+              "kind": "text",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            }
+          ],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 4,
+          "attempted": 4,
+          "compared": 4,
+          "consistent": 2,
+          "different": 2,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [
+        {
+          "key": "c6f670c7e98ad514",
+          "kind": "test command",
+          "site": "package.json",
+          "target": "scripts.test",
+          "status": "different",
+          "detail": "The test command ends in a static tool. Add an executable behavior test to the release check."
+        }
+      ],
+      "modelDifferences": [
+        {
+          "area": "Reliability",
+          "kind": "decimal line total",
+          "location": "components/cart/cart-context.tsx:35",
+          "input": {
+            "price": "0.10",
+            "quantity": 3
+          },
+          "expected": 0.3,
+          "observed": 0.30000000000000004,
+          "status": "different",
+          "fix": "Use integer minor units for arithmetic and explicitly format at the display boundary.",
+          "verify": "Check stored and displayed amounts after multiplying the sample quantity. A floating-point difference alone does not establish an incorrect charge.",
+          "key": "c3e50cfb45c4b443"
+        },
+        {
+          "area": "Reliability",
+          "kind": "decimal line total",
+          "location": "components/cart/cart-context.tsx:35",
+          "input": {
+            "price": "0.29",
+            "quantity": 3
+          },
+          "expected": 0.87,
+          "observed": 0.8699999999999999,
+          "status": "different",
+          "fix": "Use integer minor units for arithmetic and explicitly format at the display boundary.",
+          "verify": "Check stored and displayed amounts after multiplying the sample quantity. A floating-point difference alone does not establish an incorrect charge.",
+          "key": "ea309aa2635f7fb9"
+        }
+      ],
+      "mismatches": [
+        {
+          "id": "1e24a387532a199d",
+          "path": "components/cart/cart-context.tsx",
+          "site": "components/cart/cart-context.tsx:35",
+          "symbol": "default",
+          "origin": "decimal example",
+          "args": [
+            3,
+            "0.10"
+          ],
+          "expected": "0.3",
+          "attempted": true,
+          "status": "different",
+          "observed": "0.30000000000000004"
+        },
+        {
+          "id": "dce12d47f90d840c",
+          "path": "components/cart/cart-context.tsx",
+          "site": "components/cart/cart-context.tsx:35",
+          "symbol": "default",
+          "origin": "decimal example",
+          "args": [
+            3,
+            "0.29"
+          ],
+          "expected": "0.87",
+          "attempted": true,
+          "status": "different",
+          "observed": "0.8699999999999999"
+        }
+      ],
+      "reasons": {}
+    },
+    {
+      "project": "vercel/nextjs-subscription-payments",
+      "revision": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+      "group": "original",
+      "digest": "7f87a9a07444fec5e408527b6dac134a127d78350e1a1b95357ac534dcc39b0d",
+      "files": 72,
+      "eligible": 72,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 12,
+          "different": 0,
+          "unresolved": 10
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 113,
+          "consistent": 113,
+          "different": 0,
+          "unresolved": 2,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 12,
+          "different": 0,
+          "unresolved": 10
+        },
+        "forms": {
+          "checked": 10,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [
+            {
+              "site": "components/ui/AccountForms/EmailForm.tsx:52",
+              "kind": "text",
+              "required": false,
+              "maxLength": 64,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AccountForms/NameForm.tsx:46",
+              "kind": "text",
+              "required": false,
+              "maxLength": 64,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/EmailSignIn.tsx:41",
+              "kind": "email",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": false,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/ForgotPassword.tsx:41",
+              "kind": "email",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": false,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/PasswordSignIn.tsx:39",
+              "kind": "email",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": false,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/PasswordSignIn.tsx:50",
+              "kind": "password",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/Signup.tsx:37",
+              "kind": "email",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": false,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/Signup.tsx:48",
+              "kind": "password",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/UpdatePassword.tsx:35",
+              "kind": "password",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "components/ui/AuthForms/UpdatePassword.tsx:44",
+              "kind": "password",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            }
+          ],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 6,
+          "attempted": 6,
+          "compared": 6,
+          "consistent": 4,
+          "different": 2,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [
+        {
+          "id": "e095f47c87b71a0d",
+          "path": "utils/auth-helpers/server.ts",
+          "site": "utils/auth-helpers/server.ts:9",
+          "symbol": "default",
+          "origin": "email compatibility",
+          "args": [
+            "sam+orders@example.com"
+          ],
+          "expected": true,
+          "attempted": true,
+          "status": "different",
+          "observed": false
+        },
+        {
+          "id": "6f8c06098ee97097",
+          "path": "utils/auth-helpers/server.ts",
+          "site": "utils/auth-helpers/server.ts:9",
+          "symbol": "default",
+          "origin": "email compatibility",
+          "args": [
+            "sam@example.technology"
+          ],
+          "expected": true,
+          "attempted": true,
+          "status": "different",
+          "observed": false
+        }
+      ],
+      "reasons": {}
+    },
+    {
+      "project": "vercel/platforms",
+      "revision": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+      "group": "original",
+      "digest": "6c37b806e453bbfa71cdf92077d2614a8c2bbc2f18ff3d552ab234fcd1ad4b10",
+      "files": 28,
+      "eligible": 28,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 1,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 32,
+          "consistent": 32,
+          "different": 0,
+          "unresolved": 0,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 1,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 0,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "sindresorhus/pretty-ms",
+      "revision": "a0410bb189906b25000fc118ce06ba84c07971c6",
+      "group": "original",
+      "digest": "3a907ebd2a5cf998cab42d778bd10a7f11bc3e057b3ae4c520c2af1b45f0a25b",
+      "files": 8,
+      "eligible": 8,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 387
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 5,
+          "consistent": 5,
+          "different": 0,
+          "unresolved": 0,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 395,
+          "attempted": 395,
+          "compared": 395,
+          "consistent": 395,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 71
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "sindresorhus/pretty-bytes",
+      "revision": "a35ed21bb4169c0bf40942ffa2987a06b8cd2854",
+      "group": "original",
+      "digest": "b14abfec43bd1ead1c66d02132084ef26dee7c58a3a725e18377ad1d1ab7e3e7",
+      "files": 8,
+      "eligible": 8,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 190
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 5,
+          "consistent": 5,
+          "different": 0,
+          "unresolved": 0,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 210,
+          "attempted": 144,
+          "compared": 116,
+          "consistent": 116,
+          "different": 0,
+          "unknown": 94,
+          "skipped": 163
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {
+        "unsupported runtime or exception": 28,
+        "locale-dependent result": 66
+      }
+    },
+    {
+      "project": "you-dont-need/You-Dont-Need-Lodash-Underscore",
+      "revision": "c1e3335b09dd16513873e7bee7dd43063bd64b28",
+      "group": "original",
+      "digest": "9757879a90e7406a0d19f88996b3a7c7bfcfdb00ac6bd7f36089fde171190678",
+      "files": 14,
+      "eligible": 14,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 8,
+          "consistent": 8,
+          "different": 0,
+          "unresolved": 2,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 0,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "vercel/nextjs-postgres-auth-starter",
+      "revision": "fde8ecf1da9337223081f70cf88b420060039d6e",
+      "group": "held-out",
+      "digest": "486fa0f5ecf5e0498eabc1575fc51d1093e839e02c041c7e1e3c4db02526a5b8",
+      "files": 20,
+      "eligible": 20,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 3,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 13,
+          "consistent": 13,
+          "different": 0,
+          "unresolved": 0,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 3,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 2,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [
+            {
+              "site": "app/form.tsx:20",
+              "kind": "email",
+              "required": true,
+              "blankAccepted": false,
+              "invalidAddressAccepted": false,
+              "conflict": false
+            },
+            {
+              "site": "app/form.tsx:37",
+              "kind": "password",
+              "required": true,
+              "blankAccepted": false,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            }
+          ],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 0,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "nextjs/saas-starter",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "group": "held-out",
+      "digest": "a29ce6005f51f5b543235baf6d9f4962127ad4fb02ec9d004264190e95a7d940",
+      "files": 50,
+      "eligible": 50,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 5,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 80,
+          "consistent": 80,
+          "different": 0,
+          "unresolved": 2,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 5,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 0,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "supabase-community/nextjs-openai-doc-search",
+      "revision": "50d6bb71706b50a83c2a52dc4a7d3e426ac34adf",
+      "group": "held-out",
+      "digest": "1809a59b3c7f24185a0b5276542a71c7952620681982c95b138736044af65f6a",
+      "files": 29,
+      "eligible": 29,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 12,
+          "consistent": 12,
+          "different": 0,
+          "unresolved": 0,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 0,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "calcom/cal.diy",
+      "revision": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+      "group": "held-out",
+      "digest": "9819940fc7f1e807e26365d9c132c61a22c8c54b5229ce2318eb7838009027b5",
+      "files": 250,
+      "eligible": 6667,
+      "truncated": true,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 80,
+          "consistent": 80,
+          "different": 0,
+          "unresolved": 0,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 0,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "remix-run/indie-stack",
+      "revision": "56abb93bf81f635b574d9ca23eed05602699458a",
+      "group": "held-out",
+      "digest": "5fbf18f69d3d0b01cbfb1ee0b2ea0f96cc0d61b6c99904733d74bb45dcb0a947",
+      "files": 59,
+      "eligible": 59,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 5
+      },
+      "after": {
+        "catalog": {
+          "matched": 1,
+          "partial": 0,
+          "modeled": 1,
+          "ambiguous": 0,
+          "unmatched": 59
+        },
+        "projectChecks": {
+          "matched": 46,
+          "consistent": 46,
+          "different": 0,
+          "unresolved": 1,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 5,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [
+            {
+              "site": "app/routes/join.tsx:99",
+              "kind": "email",
+              "required": true,
+              "blankAccepted": false,
+              "invalidAddressAccepted": false,
+              "conflict": false
+            },
+            {
+              "site": "app/routes/join.tsx:128",
+              "kind": "password",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "app/routes/login.tsx:94",
+              "kind": "email",
+              "required": true,
+              "blankAccepted": false,
+              "invalidAddressAccepted": false,
+              "conflict": false
+            },
+            {
+              "site": "app/routes/login.tsx:123",
+              "kind": "password",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            },
+            {
+              "site": "app/routes/notes.new.tsx:61",
+              "kind": "text",
+              "required": false,
+              "blankAccepted": true,
+              "invalidAddressAccepted": null,
+              "conflict": false
+            }
+          ],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 11,
+          "attempted": 11,
+          "compared": 11,
+          "consistent": 9,
+          "different": 2,
+          "unknown": 0,
+          "skipped": 1
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [
+        {
+          "id": "d875b19a584235d4",
+          "path": "app/utils.ts",
+          "site": "app/utils.ts:74",
+          "symbol": "default",
+          "origin": "email compatibility",
+          "args": [
+            "sam@"
+          ],
+          "expected": false,
+          "attempted": true,
+          "status": "different",
+          "observed": true
+        },
+        {
+          "id": "4daf7ea7babd9531",
+          "path": "app/utils.ts",
+          "site": "app/utils.ts:74",
+          "symbol": "default",
+          "origin": "email compatibility",
+          "args": [
+            "sam@@example.com"
+          ],
+          "expected": false,
+          "attempted": true,
+          "status": "different",
+          "observed": true
+        }
+      ],
+      "reasons": {}
+    },
+    {
+      "project": "sindresorhus/slugify",
+      "revision": "99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7",
+      "group": "held-out",
+      "digest": "476655ec7dc6e01f6bf652a6b67dd54c55b6db7023707e3738d15f95ac5e75a5",
+      "files": 8,
+      "eligible": 8,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 202
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 5,
+          "consistent": 5,
+          "different": 0,
+          "unresolved": 0,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 226,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 226,
+          "skipped": 37
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {
+        "requires dependencies or host features": 226
+      }
+    },
+    {
+      "project": "lukeed/clsx",
+      "revision": "925494cf31bcd97d3337aacd34e659e80cae7fe2",
+      "group": "held-out",
+      "digest": "d1dcf088971b0b65d2d19b99b4eb3b83cb3b35e9186a5d4a6bdf54c859d364c3",
+      "files": 14,
+      "eligible": 14,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 6,
+          "consistent": 6,
+          "different": 0,
+          "unresolved": 10,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 62,
+          "attempted": 62,
+          "compared": 62,
+          "consistent": 62,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 16
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    },
+    {
+      "project": "ai/nanoid",
+      "revision": "194748e3074ecf4252bde95afabf28141b83aade",
+      "group": "held-out",
+      "digest": "91f428c422a68ddf4d52a90df3792cfd7682a0543ecc4be174e78991f50979ed",
+      "files": 38,
+      "eligible": 38,
+      "truncated": false,
+      "before": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": 0,
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "links": 0
+      },
+      "after": {
+        "catalog": {
+          "matched": 0,
+          "partial": 0,
+          "modeled": 0,
+          "ambiguous": 0,
+          "unmatched": 60
+        },
+        "projectChecks": {
+          "matched": 25,
+          "consistent": 25,
+          "different": 0,
+          "unresolved": 1,
+          "omitted": 0
+        },
+        "sourceExamples": {
+          "consistent": 0,
+          "different": 0,
+          "unresolved": 0
+        },
+        "forms": {
+          "checked": 0,
+          "unknown": 0,
+          "conflicts": 0,
+          "rows": [],
+          "scope": "Native attributes recreated offline. No app scripts, submission, server validation or customer data. Optional empty values are observations only."
+        },
+        "replay": {
+          "linked": 0,
+          "attempted": 0,
+          "compared": 0,
+          "consistent": 0,
+          "different": 0,
+          "unknown": 0,
+          "skipped": 0
+        }
+      },
+      "differences": [],
+      "modelDifferences": [],
+      "mismatches": [],
+      "reasons": {}
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {replayFields} from './field-replay.js'
 import {getQuickJS} from 'quickjs-emscripten'
 import ts from 'typescript'
 import {isDeepStrictEqual} from 'node:util'
@@ -5,6 +6,22 @@ import {projectExamples} from './project-examples.js'
 
 // Only an isolated guest sees the module. No host functions, module loader, DOM,
 // storage, network, process, environment variables or filesystem are provided.
+function sliceFunction(file,symbol){
+ const source=ts.createSourceFile(file.path,file.content,ts.ScriptTarget.Latest,true)
+ if(source.parseDiagnostics.length)return null
+ const matches=source.statements.filter(n=>ts.isFunctionDeclaration(n)&&n.body&&n.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword)&&(n.modifiers.some(m=>m.kind===ts.SyntaxKind.DefaultKeyword)?symbol==='default':n.name?.text===symbol))
+ if(matches.length!==1)return null
+ const fn=matches[0],local=new Set(fn.parameters.map(p=>p.name.getText()))
+ let standalone=true
+ function visit(n){
+  if(ts.isTypeNode(n))return
+  if(ts.isIdentifier(n)&&!(ts.isPropertyAccessExpression(n.parent)&&n===n.parent.name)&&!local.has(n.text)&&!['undefined','Array','Number','String','Math','Boolean'].includes(n.text))standalone=false
+  ts.forEachChild(n,visit)
+ }
+ visit(fn.body)
+ if(!standalone||fn.parameters.some(p=>p.initializer||!ts.isIdentifier(p.name)))return null
+ return prepare({path:'unit.ts',content:fn.getText()})
+}
 function prepare(file){
  if(!file||file.content.length>100000)return null
  const source=ts.createSourceFile(file.path,file.content,ts.ScriptTarget.Latest,true)
@@ -29,14 +46,14 @@ function invoke(engine,program,item,end){
  vm.runtime.setInterruptHandler(()=>Date.now()>=deadline)
  let handle
  try{
-  const code='(()=>{const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;const result=module.exports['+encode(item.symbol)+'](...'+encode(item.args)+'); if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=format(result);return output.length<=4096?output:""})()'
+  const code='(()=>{Number.prototype.toLocaleString=()=>{throw Error()};const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;const result=module.exports['+encode(item.symbol)+'](...'+encode(item.args)+'); if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=format(result);return output.length<=4096?output:""})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
   if(answer.error||vm.typeof(handle)!=='string')return {status:'unknown',reason:Date.now()>=deadline?'deadline':'unsupported runtime or exception'}
   const raw=vm.getString(handle)
   if(!raw)return {status:'unknown',reason:'output too large'}
   const actual=JSON.parse(raw)
-  return {status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
+  return {status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:item.origin==='decimal example'&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
 }
@@ -49,21 +66,30 @@ export async function replayExamples(files){
  for(const candidate of candidates){
   const {id,path,site,symbol,args}=candidate
   const row={id,path,site,symbol,origin:candidate.origin??'assertion'}
+  if(candidate.origin==='decimal example'||candidate.origin==='email compatibility')Object.assign(row,{args,expected:candidate.expected})
   const k=candidate.unit??path
   if(!programs.has(k))programs.set(k,prepare(candidate.unit?{path:'example.ts',content:candidate.unit}:data.get(path)))
-  const program=programs.get(k)
+  let program=programs.get(k)
+  if(!program&&!candidate.unit&&data.has(path)){
+   const key=JSON.stringify([path,symbol])
+   if(!programs.has(key))programs.set(key,sliceFunction(data.get(path),symbol))
+   program=programs.get(key)
+   if(program)row.extracted=true
+  }
   if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
   if(args.some(x=>x&&typeof x==='object'&&(x.locale||x.locales))){rows.push({...row,status:'unknown',reason:'locale-dependent result'});continue}
   if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
   const result=invoke(engine,program,candidate,end)
-  rows.push({...row,attempted:true,...result})
+  if(row.origin==='email compatibility'&&result.status!=='unknown'&&typeof result.observed!=='boolean')rows.push({...row,attempted:true,status:'unknown',reason:'not a boolean predicate'})
+  else rows.push({...row,attempted:true,...result})
  }
  const count=status=>rows.filter(r=>r.status===status).length
- return {summary:{linked:candidates.length,attempted:rows.filter(r=>r.attempted).length,compared:count('consistent')+count('different'),consistent:count('consistent'),different:count('different'),unknown:count('unknown'),skipped},rows,scope:'Selected literal calls in independent QuickJS contexts. No project installation or test harness. A difference may reflect extraction or runtime behavior. Reproduce in the original environment before reporting a defect.'}
+ const forms=await replayFields(files)
+ return {forms,summary:{linked:candidates.length,attempted:rows.filter(r=>r.attempted).length,compared:count('consistent')+count('different'),consistent:count('consistent'),different:count('different'),unknown:count('unknown'),skipped},rows,scope:'Selected literal calls in independent QuickJS contexts. No project installation or test harness. A difference may reflect extraction or runtime behavior. Reproduce in the original environment before reporting a defect.'}
 }
 export async function addReplay(report,files){
  const replay=await replayExamples(files)
  report.sandboxReplay=replay
- if(replay.summary.different&&report.decision==='No blocker in this sample')report.decision='Verify before launch'
+ if((replay.summary.different||replay.forms.conflicts)&&report.decision==='No blocker in this sample')report.decision='Verify before launch'
  return replay
 }

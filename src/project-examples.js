@@ -17,6 +17,7 @@ function literal(n,level=0){
  if(ts.isPrefixUnaryExpression(n)&&n.operator===ts.SyntaxKind.MinusToken&&ts.isNumericLiteral(n.operand))return -next(n.operand)
  if(ts.isBinaryExpression(n)){
   const a=next(n.left),b=next(n.right)
+  if(typeof a==='boolean'&&n.operatorToken.kind===ts.SyntaxKind.AmpersandAmpersandToken)return a&&b
   if(typeof a!=='number'||typeof b!=='number')fail()
   const op=n.operatorToken.getText()
   const v=op==='*'?a*b:op==='+'?a+b:op==='-'?a-b:op==='/'?a/b:NaN
@@ -40,14 +41,24 @@ export function projectExamples(files,extra=false){
   if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
   const s=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
   if(s.parseDiagnostics.length)continue
-  const refs=new Map(),tables=new Map()
+  const refs=new Map(),tables=new Map(),namespaces=new Map()
   for(const n of s.statements){
    if(!ts.isImportDeclaration(n)||!n.importClause||!n.moduleSpecifier.text)continue
    const matches=locate(f.path,n.moduleSpecifier.text)
    if(matches?.length!==1)continue
    const {name,namedBindings}=n.importClause
    if(name)refs.set(name.text,{path:matches[0],symbol:'default'})
+   if(namedBindings&&ts.isNamespaceImport(namedBindings))namespaces.set(namedBindings.name.text,matches[0])
    if(namedBindings&&ts.isNamedImports(namedBindings))for(const x of namedBindings.elements)refs.set(x.name.text,{path:matches[0],symbol:(x.propertyName??x.name).text})
+  }
+  for(const n of s.statements){
+   if(!ts.isVariableStatement(n)||!(n.declarationList.flags&ts.NodeFlags.Const))continue
+   for(const d of n.declarationList.declarations){
+    if(!ts.isIdentifier(d.name)||!d.initializer)continue
+    const a=d.initializer
+    if(ts.isPropertyAccessExpression(a)&&namespaces.has(a.expression.getText()))refs.set(d.name.text,{path:namespaces.get(a.expression.getText()),symbol:a.name.text})
+    if(ts.isIdentifier(a)&&refs.has(a.text))refs.set(d.name.text,refs.get(a.text))
+   }
   }
   if(!refs.size)continue
   function record(ref,node,args,expected){
@@ -68,10 +79,17 @@ export function projectExamples(files,extra=false){
    if(ts.isCallExpression(n)){
     const op=n.expression.getText()
     let subject,expect
-    if(/^(?:assert\.(?:equal|strictEqual|deepStrictEqual)|t\.(?:is|deepEqual))$/.test(op))[subject,expect]=n.arguments
+    if(/^(?:assert\.(?:is|equal|strictEqual|deepStrictEqual)|t\.(?:is|deepEqual))$/.test(op))[subject,expect]=n.arguments
     if(ts.isPropertyAccessExpression(n.expression)&&['toBe','toEqual','toStrictEqual'].includes(n.expression.name.text)&&ts.isCallExpression(n.expression.expression)&&n.expression.expression.expression.getText()==='expect'){
      subject=n.expression.expression.arguments[0]
      expect=n.arguments[0]
+    }
+    if(subject&&ts.isIdentifier(subject)&&ts.isExpressionStatement(n.parent)&&ts.isBlock(n.parent.parent)){
+     const previous=n.parent.parent.statements[n.parent.parent.statements.indexOf(n.parent)-1]
+     if(previous&&ts.isVariableStatement(previous)&&(previous.declarationList.flags&ts.NodeFlags.Const)){
+      const d=previous.declarationList.declarations.find(v=>ts.isIdentifier(v.name)&&v.name.text===subject.text)
+      if(d)subject=d.initializer
+     }
     }
     if(subject&&ts.isCallExpression(subject)&&refs.has(subject.expression.getText())){
      try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a)),literal(expect))}catch{skipped++}

@@ -23,7 +23,7 @@ for(const [id,tests] of Object.entries(scenarios)){
     value[k]=JSON.stringify(v)===JSON.stringify(expect[k])?expect[k]:typeof v==='boolean'||Number.isSafeInteger(v)?v:'[withheld]'
    }
    const partial=id==='record-ownership'&&process.argv[2]==='--auto'&&Object.hasOwn(value,'visible')&&!Object.hasOwn(value,'writable')
-   const model=plan?.items.find(x=>x.id===id)?.options[0]?.style==='decimal-line'
+   const model=['decimal-line','job-needs'].includes(plan?.items.find(x=>x.id===id)?.options[0]?.style)
    rows[id].push(partial?{value,partial:true}:model?{value,model:true}:{value})
   }catch{rows[id].push({error:true})}
  }

@@ -49,11 +49,18 @@ export function additionalExamples(files,literal){
     }
    }
   }
-  if(!/\.[jt]sx?$/.test(path)||!content.includes('Number(')||/(?:^|\/)(?:tests?|fixtures?)\/|\.(test|spec)\./.test(path))continue
+  if(!/\.[jt]sx?$/.test(path)||!/(?:Number\(|email)/i.test(content)||/(?:^|\/)(?:tests?|fixtures?)\/|\.(test|spec)\./.test(path))continue
   const s=ts.createSourceFile(path,content,ts.ScriptTarget.Latest,true)
   if(s.parseDiagnostics.length)continue
   for(const n of s.statements){
    if(!ts.isFunctionDeclaration(n)||!n.name||n.asteriskToken||n.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword)||n.parameters.some(p=>p.name.getText()==='Number'))continue
+   if(/^(?:isValidEmail|validateEmail|isEmail|isEmailValid|isEmailAddress|validateEmailAddress)$/i.test(n.name.text)&&n.parameters.length===1&&ts.isIdentifier(n.parameters[0].name)&&n.body&&/\.(?:test|includes)\(/.test(n.body.getText())){
+    const unit='export default function '+n.name.text+'('+n.parameters[0].getText()+')'+n.body.getText()
+    const site=path+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1)
+    for(const [address,expected] of [['sam@example.com',true],['sam+orders@example.com',true],['sam@example.technology',true],['sam.example.com',false],['sam@',false],['sam@@example.com',false]]){
+     record(path,'default',site,[address],expected,'email compatibility',unit)
+    }
+   }
    const m=lineModel(n)
    if(!m)continue
    const unit='export default function '+n.name.text+'('+n.parameters.map(p=>p.getText()).join(',')+')'+n.body.getText()

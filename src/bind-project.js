@@ -1,3 +1,5 @@
+import {checkDependencies} from './workflow-gate.js'
+import {formContracts} from './form-contracts.js'
 import ts from 'typescript'
 import {posix as path} from 'node:path'
 import {createHash} from 'node:crypto'
@@ -49,14 +51,20 @@ export function moduleIndex(files){
   let d=path.dirname(from)
   while(!configs.has(d)&&d!=='.'&&d!=='/')d=path.dirname(d)
   const roots=spec.startsWith('.')?[path.join(path.dirname(from),spec)]:aliasPaths(configs.get(d),spec).map(p=>path.join(d,p))
+  if(!roots.length&&typeof configs.get(d)?.compilerOptions?.baseUrl==='string'&&!spec.startsWith('@')&&!spec.includes(':')){
+   const p=path.join(d,configs.get(d).compilerOptions.baseUrl,spec)
+   if(map.has(p)||[...map.keys()].some(k=>k.startsWith(p+'/')||k.startsWith(p+'.')))roots.push(p)
+  }
   if(!roots.length)return null
   const hits=new Set()
   for(const root of roots.filter(inside)){
+   if(map.has(root)&&/\.[cm]?[jt]sx?$/.test(root)){hits.add(root);continue}
    for(const stem of [root,root+'/index',...(/\.m?js$/.test(root)?[root.replace(/\.m?js$/,'')]:[])]){
     for(const ext of extensions)if(map.has(stem+ext))hits.add(stem+ext)
    }
   }
-  return [...hits]
+  const runtime=[...hits].filter(k=>!k.endsWith('.d.ts'))
+  return runtime.length?runtime:[...hits]
  }
  return {ast,locate,map}
 }
@@ -128,9 +136,11 @@ export function bindProject(files){
     add('documented command',p+':'+content.slice(0,m.index).split('\n').length,m[2],Object.hasOwn(pkg.scripts??{},m[2])?'consistent':'unresolved','Check the documented working directory against the package scripts.')
    }
   }
+  if(/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p))checkDependencies(p,content,add)
   if(!code.test(p)||/\.d\.ts$/.test(p))continue
   const tree=ast(p)
   if(tree.parseDiagnostics.length)continue
+  if(content.includes('<input')||content.includes('<textarea')||content.includes('<select'))for(const r of formContracts(tree))add(r.kind,r.site,r.target,r.status,r.detail)
   function checkRequire(n){
    if(ts.isCallExpression(n)&&ts.isIdentifier(n.expression)&&n.expression.text==='require'&&n.arguments.length===1&&ts.isStringLiteral(n.arguments[0])){
     const spec=n.arguments[0].text

@@ -10,6 +10,8 @@
 
 ## Mr Bugsy
 
+Review a local project with `node bin/review.mjs . --replay-examples` or replace the dot with a GitHub URL. In MCP, ask “Review this project and replay supported examples offline. Show me the first mismatch and the evidence.” Approve replay before enabling `replay_examples`. The report separates fixed catalog models, static project checks, isolated calls and offline native fields. [See the 14-project benchmark and limitations](AUTOMATIC.md).
+
 Mr Bugsy runs locally as an MCP server. The package and client identifier remain <code>saas-audit-mcp</code> so existing connections keep working.
 
 The [competitive evidence](COMPETITIVE.md) records where specialist QA and security products go deeper. The [defensive security research](SECURITY_RESEARCH.md) and [product/FDE research](PRODUCT_FDE_RESEARCH.md) explain the review questions and their sources. The [100-launch benchmark manifest](benchmarks/product-hunt-100-manifest.json) fixes the final public test sample before results are collected.

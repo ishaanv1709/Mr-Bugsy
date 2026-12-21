@@ -20,7 +20,8 @@ for(const [i,p] of targets.entries()){
  const replay=await replayExamples(files)
  const counts=x=>({matched:x.matched,partial:x.partial,modeled:x.modeled,ambiguous:x.ambiguous,unmatched:x.unmatched})
  const digest=createHash('sha256').update(JSON.stringify(files)).digest('hex')
- const summary={...p,digest,files:files.length,eligible:input.eligible,truncated:input.truncated,before:{catalog:counts(old),projectChecks:0,sourceExamples:before.summary,links:before.existing.count},after:{catalog:counts(now),projectChecks:now.project.summary,sourceExamples:after.summary,replay:replay.summary},
+ assert.equal(digest,JSON.parse(readFileSync('benchmarks/automatic-19-frozen.json')).rows[i].digest)
+ const summary={...p,digest,files:files.length,eligible:input.eligible,truncated:input.truncated,before:{catalog:counts(old),projectChecks:0,sourceExamples:before.summary,links:before.existing.count},after:{catalog:counts(now),projectChecks:now.project.summary,sourceExamples:after.summary,forms:replay.forms,replay:replay.summary},
  differences:now.project.rows.filter(x=>x.status==='different'),modelDifferences:after.checks.filter(c=>c.status==='different'),mismatches:replay.rows.filter(r=>r.status==='different'),reasons:{}}
  for(const row of replay.rows)if(row.reason)summary.reasons[row.reason]=(summary.reasons[row.reason]??0)+1
  writeFileSync(root+i+'-report.json',JSON.stringify({...summary,project:now.project,examples:replay.rows,models:after.checks},null,2))

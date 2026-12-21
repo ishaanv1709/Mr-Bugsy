@@ -5,6 +5,7 @@ export function autoHandlers(plan,load,read){
   if(status!=='matched')continue
   const target=options[0]
   handlers[id]=async input=>{
+   if(target.style==='job-needs')return {promote:target.cases.find(c=>c.checks===input.checks)?.promote}
    if(target.style==='decimal-line'){
     const raw=Number((input.catalogCents/100).toFixed(2))*input.quantity
     return {totalCents:raw*100}

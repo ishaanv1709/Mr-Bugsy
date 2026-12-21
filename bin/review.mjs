@@ -31,9 +31,9 @@ if(!source||source==='--help'){
   report.rewind=demo?rewindDemo():files.rewind??rewind(folder,{working:files,depth:Number(opt('--depth')??5),complaint:opt('--complaint')??''})
  }
  if(args.includes('--replay-examples')){
-  const {summary}=await (await import('../src/example-replay.js')).addReplay(report,files)
-  if(summary.different)process.exitCode=1
-  else if(!summary.compared||summary.unknown)process.exitCode=2
+  const {summary,forms}=await (await import('../src/example-replay.js')).addReplay(report,files)
+  if(summary.different||forms.conflicts)process.exitCode=1
+  else if(!summary.compared||summary.unknown||forms.unknown)process.exitCode=2
  }
  if(args.includes('--trusted-examples')){
   if(github||parseInt(process.versions.node)<24)throw Error('Use Node 24+ with a reviewed trusted local fixture only.')
