@@ -1,3 +1,4 @@
+import {runtimeCases} from './runtime-catalog.js'
 import {additionalExamples} from './extra-examples.js'
 import {moduleIndex} from './bind-project.js'
 import ts from 'typescript'
@@ -113,7 +114,7 @@ export function projectExamples(files,extra=false){
  }
  if(extra){
   const other=additionalExamples(files,literal)
-  candidates.push(...other.entries)
+  candidates.push(...other.entries,...runtimeCases(files))
   skipped+=other.skipped
  }
  return {count:candidates.length,skipped,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}

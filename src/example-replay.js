@@ -33,7 +33,7 @@ function prepare(file){
  }
  visit(source)
  if(!allowed)return null
- return ts.transpileModule(file.content,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,removeComments:true}}).outputText
+ return ts.transpileModule(file.content,{fileName:file.path,compilerOptions:{jsx:ts.JsxEmit.React,jsxFactory:"element",target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,removeComments:true}}).outputText
 }
 function encode(v){
  return JSON.stringify(v).replaceAll('<','\\u003c')
@@ -53,11 +53,11 @@ function invoke(engine,program,item,end){
   const raw=vm.getString(handle)
   if(!raw)return {status:'unknown',reason:'output too large'}
   const actual=JSON.parse(raw)
-  return {status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:item.origin==='decimal example'&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
+  return {preview:raw.length<=200?actual:'withheld',status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
 }
-export async function replayExamples(files){
+export async function replayExamples(files,{browser=true}={}){
  const {candidates,skipped}=projectExamples(files,true)
  const engine=candidates.length?await getQuickJS():null
  const data=new Map(files.map(f=>[f.path,f]))
@@ -66,9 +66,10 @@ export async function replayExamples(files){
  for(const candidate of candidates){
   const {id,path,site,symbol,args}=candidate
   const row={id,path,site,symbol,origin:candidate.origin??'assertion'}
-  if(candidate.origin==='decimal example'||candidate.origin==='email compatibility')Object.assign(row,{args,expected:candidate.expected})
+  if(['decimal example','price-integrity arithmetic'].includes(candidate.origin)||candidate.origin==='email compatibility')Object.assign(row,{args,expected:candidate.expected})
+  if(candidate.generated)Object.assign(row,{symbol:candidate.declaration,args,expected:candidate.expected,fix:candidate.fix})
   const k=candidate.unit??path
-  if(!programs.has(k))programs.set(k,prepare(candidate.unit?{path:'example.ts',content:candidate.unit}:data.get(path)))
+  if(!programs.has(k))programs.set(k,prepare(candidate.unit?{path:candidate.origin==='form-prop-forwarding'?'example.tsx':'example.ts',content:candidate.unit}:data.get(path)))
   let program=programs.get(k)
   if(!program&&!candidate.unit&&data.has(path)){
    const key=JSON.stringify([path,symbol])
@@ -80,16 +81,40 @@ export async function replayExamples(files){
   if(args.some(x=>x&&typeof x==='object'&&(x.locale||x.locales))){rows.push({...row,status:'unknown',reason:'locale-dependent result'});continue}
   if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
   const result=invoke(engine,program,candidate,end)
+  if(candidate.generated&&result.status!=='unknown')result.observed=result.preview
+  delete result.preview
   if(row.origin==='email compatibility'&&result.status!=='unknown'&&typeof result.observed!=='boolean')rows.push({...row,attempted:true,status:'unknown',reason:'not a boolean predicate'})
   else rows.push({...row,attempted:true,...result})
  }
  const count=status=>rows.filter(r=>r.status===status).length
- const forms=await replayFields(files)
- return {forms,summary:{linked:candidates.length,attempted:rows.filter(r=>r.attempted).length,compared:count('consistent')+count('different'),consistent:count('consistent'),different:count('different'),unknown:count('unknown'),skipped},rows,scope:'Selected literal calls in independent QuickJS contexts. No project installation or test harness. A difference may reflect extraction or runtime behavior. Reproduce in the original environment before reporting a defect.'}
+ const families=new Map()
+ for(const row of rows){
+  const key=JSON.stringify([row.origin,row.path,row.symbol])
+  if(!families.has(key))families.set(key,{family:row.origin,path:row.path,symbol:row.symbol,consistent:0,different:0,unknown:0})
+  families.get(key)[row.status]++
+ }
+ const contracts=[...families.values()].map(c=>({...c,executed:c.consistent+c.different>0}))
+ const forms=browser?await replayFields(files):{checked:0,unknown:0,conflicts:0,rows:[],scope:'Native browser checks omitted by caller.'}
+ return {forms,contracts,summary:{executedContracts:contracts.filter(c=>c.executed).length,linked:candidates.length,attempted:rows.filter(r=>r.attempted).length,compared:count('consistent')+count('different'),consistent:count('consistent'),different:count('different'),unknown:count('unknown'),skipped},rows,scope:'Selected literal calls in independent QuickJS contexts. No project installation or test harness. A difference may reflect extraction or runtime behavior. Reproduce in the original environment before reporting a defect.'}
 }
-export async function addReplay(report,files){
- const replay=await replayExamples(files)
+export async function addReplay(report,files,options){
+ const replay=await replayExamples(files,options)
  report.sandboxReplay=replay
+ const symptoms={
+  'relative-time-copy':['Singular activity times use plural words','Activity history may read awkwardly to customers.'],
+  'metadata-literals':['Explicit metadata values disappear','Search indexing may lose a zero or an empty value. Verify the intended metadata contract.'],
+  'string-property-guard':['The string check accepts other types','This helper promises text to its caller even when the supplied property has a different type.'],
+  'icon-input':['The icon field accepts plain text','Check whether the product promises emoji-only input. The implementation may intentionally allow text.'],
+  'email compatibility':['Email validation differs from the browser','Some users may get conflicting feedback across the form and server.'],
+  'decimal example':['Cart arithmetic loses decimal precision','Verify stored and displayed totals before inferring any effect on charges.']
+ }
+ const issues=replay.rows.filter(row=>row.status==='different'&&(row.fix||symptoms[row.origin])).map(row=>{
+  const [title,customerImpact]=symptoms[row.origin]??['An executable example disagreed','Check this behavior in the complete app.']
+  return {title,customerImpact,evidence:row.site+' '+row.symbol+' '+JSON.stringify(row.args)+' returned '+JSON.stringify(row.observed)+' instead of '+JSON.stringify(row.expected),
+    suggestedFix:row.fix??(row.origin==='email compatibility'?'Align server and form validation with the supported address policy.':'Use integer minor units and verify the displayed amount.'),
+    acceptance:'Replay this input after the change and confirm the approved result in the application.',confidence:'Observed in an isolated function with synthetic inputs. Customer impact remains unverified.'}
+ })
+ if(issues.length&&report.decision!=='Hold for review'&&!['critical','high'].includes(report.first?.priority))report.first=issues[0]
  if((replay.summary.different||replay.forms.conflicts)&&report.decision==='No blocker in this sample')report.decision='Verify before launch'
  return replay
 }

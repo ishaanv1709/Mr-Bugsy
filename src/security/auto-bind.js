@@ -1,3 +1,5 @@
+import {runtimePlan} from '../runtime-catalog.js'
+import {projectExamples} from '../project-examples.js'
 import {gates,gateCases} from '../workflow-gate.js'
 import {bindProject} from '../bind-project.js'
 import {infer,lineModel} from './infer.js'
@@ -95,5 +97,5 @@ export function bindings(files){
   }catch{}
  }
  const items=Array.from(byId,([id,options])=>({id,status:options.length===1?'matched':options.length?'ambiguous':'unmatched',options}))
- return {project:bindProject(files),modeled:items.filter(i=>i.status==='matched'&&['decimal-line','job-needs'].includes(i.options[0].style)).length,partial:items.filter(i=>i.status==='matched'&&i.options[0].partial).length,matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
+ return {runtime:runtimePlan(projectExamples(files,true).candidates),project:bindProject(files),modeled:items.filter(i=>i.status==='matched'&&['decimal-line','job-needs'].includes(i.options[0].style)).length,partial:items.filter(i=>i.status==='matched'&&i.options[0].partial).length,matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
 }

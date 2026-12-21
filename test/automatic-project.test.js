@@ -40,7 +40,8 @@ test('no fabricated links when only assets or unrelated files exist',()=>{
 test('README promises and a private line function get executed independently',async()=>{
  const files=[file('package.json',JSON.stringify({name:'fees',main:'index.js'})),file('index.js','export default x=>x*2'),file('README.md',"\x60\x60\x60js\nimport fee from 'fees';\nfee(5);\n//=> 11\n\x60\x60\x60"),file('cart.tsx','import React from "react"; function total(price:string,quantity:number){return (Number(price)*quantity).toString()}')]
  const r=await replayExamples(files)
- assert.equal(r.summary.compared,5)
+ assert.equal(r.summary.compared,7)
+ assert.equal(r.rows.filter(row=>row.origin==='price-integrity arithmetic').length,3)
  assert.equal(r.rows[0].status,'different')
  assert.equal(r.rows[0].observed,10)
  assert.equal(r.rows[1].status,'different')

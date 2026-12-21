@@ -10,6 +10,8 @@
 
 ## Mr Bugsy
 
+[Executable benchmark on 14 repositories](RUNTIME.md) · Run `node bin/review.mjs . --functions` or use `review_saas_product` with `replay_examples: "functions"` after approval for isolated calls only. All counts exclude static links and models.
+
 Review a local project with `node bin/review.mjs . --replay-examples` or replace the dot with a GitHub URL. In MCP, ask “Review this project and replay supported examples offline. Show me the first mismatch and the evidence.” Approve replay before enabling `replay_examples`. The report separates fixed catalog models, static project checks, isolated calls and offline native fields. [See the 14-project benchmark and limitations](AUTOMATIC.md).
 
 Mr Bugsy runs locally as an MCP server. The package and client identifier remain <code>saas-audit-mcp</code> so existing connections keep working.

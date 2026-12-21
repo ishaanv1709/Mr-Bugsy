@@ -1,3 +1,4 @@
+import {scenarios} from './security/scenarios.js'
 import ts from 'typescript'
 import {createHash} from 'node:crypto'
 import {posix} from 'node:path'
@@ -64,9 +65,10 @@ export function additionalExamples(files,literal){
    const m=lineModel(n)
    if(!m)continue
    const unit='export default function '+n.name.text+'('+n.parameters.map(p=>p.getText()).join(',')+')'+n.body.getText()
-   for(const [cents,qty] of [[10,3],[29,3],[1599,7],[2500,1]]){
-    const expected=cents*qty/100
-    record(path,'default',path+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1),m.parameters.map(p=>p===m.unit?(cents/100).toFixed(2):qty),m.stringResult?String(expected):expected,'decimal example',unit)
+   for(const [cents,qty] of [[10,3],[29,3],[2500,1],...scenarios['price-integrity'].map(({input})=>[input.catalogCents,input.quantity])]){
+    const vector=scenarios['price-integrity'].find(v=>v.input.catalogCents===cents&&v.input.quantity===qty)
+    const expected=(vector?.expect.totalCents??cents*qty)/100
+    record(path,'default',path+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1),m.parameters.map(p=>p===m.unit?(cents/100).toFixed(2):qty),m.stringResult?String(expected):expected,vector?'price-integrity arithmetic':'decimal example',unit)
    }
   }
  }

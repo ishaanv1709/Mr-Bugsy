@@ -28,4 +28,4 @@ for(const [i,p] of targets.entries()){
  console.log(p.project,files.length,old.matched,now.matched,now.project.summary.matched,summary.differences.length,after.summary.consistent,after.summary.different,after.summary.unresolved,before.existing.count,replay.summary.compared,replay.summary.different,replay.summary.unknown)
  rows.push(summary)
 }
-writeFileSync('benchmarks/automatic-19-results.json',JSON.stringify({scope:'Pinned source snapshots. Static, source-derived and isolated guest evidence kept separate. No application deployment or full upstream test suite.',rows},null,2)+'\n')
+writeFileSync('.migration-runs/latest-comparison.json',JSON.stringify({scope:'Pinned source snapshots. Static, source-derived and isolated guest evidence kept separate. No application deployment or full upstream test suite.',rows},null,2)+'\n')
