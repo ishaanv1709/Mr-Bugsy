@@ -28,6 +28,7 @@ test('local measurement separates incomplete, caught and surviving edits',{skip:
  }
  const first=observed()
  assert.equal(first.unknown,1)
+ assert.ok(first.observations.find(x=>x.status==='unknown').reason)
  assert.equal(first.survived,1)
  writeFileSync(join(cwd,'regression.mjs'),body+'assert.equal(price(10),4)')
  assert.equal(observed().caught,1)

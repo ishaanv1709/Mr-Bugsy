@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.16.1
+
+Local measurements allow up to 15 seconds per Windows child process within the 90-second edit budget. Incomplete trials include a reason. Missing baseline evidence stops the run.
+
 ## 0.16.0
 
 One customer-first review, optional simple mode, read-only local CLI, linked source paths, coverage totals, cross-domain rule comparisons, an approved header bundle, and a browser-only contract replay with downloadable results.
