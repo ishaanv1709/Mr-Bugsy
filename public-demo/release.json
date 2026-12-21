@@ -1,7 +1,7 @@
 {
-  "version": "0.16.0",
-  "sha256": "f121285ca84ccc1fb719bbf312ebc7b5c470a8cd85e890ef56d87c0750f3e256",
-  "package": "/saas-audit-mcp-0.16.0.tgz",
+  "version": "0.16.1",
+  "sha256": "9e72eb9e14acffe2d21396d78fa241fbef1459021e2fdbc9dbbfad11dca15a0c",
+  "package": "/saas-audit-mcp-0.16.1.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Ubuntu, Node 24, Chromium",
@@ -1062,7 +1062,7 @@
     "proof": "/demo/#proof",
     "corrected": 3,
     "syntheticCases": 190,
-    "preflight": "https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50791471028",
+    "preflight": "https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50795289234",
     "regressed": 0
   }
 }
