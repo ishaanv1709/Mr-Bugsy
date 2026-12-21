@@ -1,0 +1,11 @@
+#rewind{scroll-margin-top:90px;color:#17302b;background:#eaf3e7;border:1px solid #becfbc;border-radius:22px;padding:clamp(18px,4vw,44px);margin:30px auto;overflow-wrap:anywhere}
+#rewind h2{font:600 clamp(30px,4vw,54px)/1.04 system-ui;letter-spacing:-.055em;margin:14px 0}
+#rewind p{line-height:1.55;max-width:70ch;margin:14px 0;color:inherit}
+#rewind button,#rewind a{display:inline-block;background:#17302b;color:white;font:600 15px/1.35 system-ui;border-radius:12px;padding:13px 17px;border:none;margin:5px 5px 5px 0;cursor:pointer;text-decoration:none}
+#rewind button:focus-visible,#rewind a:focus-visible{outline:3px solid #a34321;outline-offset:3px}
+#rewind small{font:600 12px/1.5 monospace;letter-spacing:.04em}
+#rewind .rw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:9px;margin:20px 0}
+#rewind .rw-cell{background:#fffdf6;border-radius:14px;padding:18px}
+#rewind .rw-cell strong{display:block;font:600 32px/1.5 system-ui}
+#rewind .rw-drift{background:#ffd9ba}
+#rewind [hidden]{display:none}

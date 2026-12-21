@@ -1,3 +1,4 @@
+import {customerChecks} from './customer-checks.js'
 import {pathsToValue} from './paths-to-value.js'
 import {reviewProduct} from './product.js'
 import {reviewFde} from './fde.js'
@@ -29,10 +30,18 @@ export function founderReview(input,base,previous){
  const {files=[],pages=[],sourceType='folder'}=input
  const product=reviewProduct(input),fde=reviewFde(input),security=reviewSecurity(input)
  const contracts=security.contractTests,plan=contracts.bindingPlan
- const counts={matched:plan.matched,ambiguous:plan.items.filter(i=>i.status==='ambiguous').length,unmatched:plan.items.filter(i=>i.status==='unmatched').length}
+ const native=customerChecks(files,input,previous)
+ const counts={modeled:plan.modeled,partial:plan.partial,matched:plan.matched,ambiguous:plan.items.filter(i=>i.status==='ambiguous').length,unmatched:plan.items.filter(i=>i.status==='unmatched').length}
  const issues=[]
  function add(area,id,title,impact,proof,fix,verify,priority,confidence){
   issues.push({key:idOf(area+'|'+id+'|'+proof),area,title:words(title),customerImpact:words(impact),evidence:words(proof),suggestedFix:words(fix),acceptance:words(verify),confidence,priority:priority??'medium'})
+ }
+ for(const c of native.checks.filter(c=>c.status==='different')){
+  if(c.kind==='decimal line total'){add(c.area,c.key,'Does the total retain extra decimal places?','A raw number can differ from the intended decimal. Check rounding before export or display.',c.location+' '+JSON.stringify(c.input)+' expected '+c.expected+', modeled '+c.observed,c.fix,c.verify,'medium','Arithmetic model only, customer impact unknown');continue}
+  add(c.area,c.key,c.area==='Product'?'This link sends customers to the wrong destination':'A retry may fire too soon',c.area==='Product'?'Customers trying to continue from '+c.input.label+' may hit a missing page.':'A delayed operation may immediately repeat or stop yielding to the timer.',c.location+(c.via?' via '+c.via:'')+' '+JSON.stringify(c.input)+' expected '+c.expected+', modeled '+c.observed,c.fix,c.verify,'high','Source-derived model, verify in the application')
+ }
+ for(const p of native.obligations.filter(p=>p.missing.length)){
+  add('Product',p.name,'Can customers find '+p.name+'?','A promised outcome may be difficult to reach.',p.claim+' — missing '+p.missing.join(' and ')+' in the sample.','Add or expose “'+p.copy+'” and connect it to the workflow.',p.accept,'medium','Sampled path gap')
  }
  for(const row of contracts.items??[]){
   for(const test of row.cases.filter(c=>c.before.status==='failed')){
@@ -63,12 +72,15 @@ export function founderReview(input,base,previous){
  if(base.coverage.failedPages)limitations.push('Some pages could not be loaded.')
  if(!contracts.summary)limitations.push('No compatible recorded behavior was supplied.')
  else if(contracts.summary.incomplete||contracts.summary.untested)limitations.push('Not every control has a complete observation.')
+ if(!counts.matched)limitations.push('No catalog calls matched. Review the project examples below and include the implementation folder if it lives outside this sample.')
+ if(counts.partial)limitations.push('Read-only connection. Writes have no evidence and remain untested.')
+ if(native.skipped)limitations.push(native.skipped+' eligible files skipped during example discovery.')
  const decision=base.release.blockers?.length||contracts.summary?.failed?'Hold for review':base.release.verify?.length||limitations.length||issues.some(i=>['critical','high'].includes(i.priority))?'Verify before launch':'No blocker in this sample'
  const first=issues[0]??{title:'Confirm the first customer outcome',evidence:limitations[0]||'No blocking observation in this sample.',customerImpact:'Availability and real customer outcomes remain unknown.',suggestedFix:'Define one customer journey with an observable end state.',acceptance:'Complete the journey in a disposable account and verify the result survives a refresh.'}
- return {decision,first,coverage:{...counts,files:files.length,pages:pages.length,behavior:contracts.summary??'Not executed',scope:'Matches are candidate connections only. Recorded cases are synthetic. No production assurance.'},limitations,project:projectMap(files),connections:pathsToValue(files),
+ return {decision,first,native,coverage:{...counts,files:files.length,pages:pages.length,behavior:contracts.summary??'Not executed',scope:'Matches are candidate connections only. Recorded cases are synthetic. No production assurance.'},limitations,project:projectMap(files),connections:pathsToValue(files),
   sections:['Security','Reliability','Product'].map(name=>({name,issues:issues.filter(i=>i.area===name)})),
   changeSummary:previous?{introduced:[...keys].filter(k=>!old.has(k)),stillVisible:[...keys].filter(k=>old.has(k)),noLongerObserved:[...old].filter(k=>!keys.has(k)),note:'Disappearance alone does not verify a fix.'}:null,
-  snapshot:{revision:base.revision,issueKeys:[...keys]},changesApplied:[],evidence:{security:security.sourceInventory,bindings:plan.items,customerPaths:product.audiencePaths,recovery:fde.failureModes,release:base.release,contractCases:contracts.items??[]}}
+  snapshot:{...native.snapshot,revision:base.revision,issueKeys:[...keys]},changesApplied:[],evidence:{security:security.sourceInventory,bindings:plan.items,customerPaths:product.audiencePaths,recovery:fde.failureModes,release:base.release,contractCases:contracts.items??[]}}
 }
 export function reviewFolder(files,args,previous){
  const input={...args,files,pages:[],sourceType:args.sourceType||'folder',mode:args.sourceType||'folder',audiences:args.audiences??[],journeys:args.journeys??[],description:args.description??''}
@@ -82,5 +94,5 @@ export function reviewFolder(files,args,previous){
 export function renderFounder(r){
  const line=i=>['### '+i.title,i.customerImpact,'Evidence — '+i.evidence,'Change — '+i.suggestedFix,'Verify — '+i.acceptance,'Confidence — '+(i.confidence||'Needs review')].join('\n\n')
  const c=r.coverage
- return ['# '+r.decision,'## First priority',line(r.first),c.files+' files · '+c.pages+' pages · '+c.matched+' matched · '+c.ambiguous+' ambiguous · '+c.unmatched+' unmatched',c.scope,...r.limitations,...r.sections.flatMap(s=>['## '+(s.name==='Reliability'?'Reliability and operations (FDE)':s.name),...(s.issues.length?s.issues.map(line):['No issue identified in this sample.'])]),'## Changes','No edits applied by this review.',...(r.changeSummary?[r.changeSummary.introduced.length+' new · '+r.changeSummary.stillVisible.length+' still visible · '+r.changeSummary.noLongerObserved.length+' no longer observed',r.changeSummary.note]:[])].join('\n\n')
+ return ['# '+r.decision,'## First priority',line(r.first),c.files+' files · '+c.pages+' pages · '+c.matched+' matched ('+c.partial+' partial, '+c.modeled+' modeled) · '+c.ambiguous+' ambiguous · '+c.unmatched+' unmatched',c.scope,...r.limitations,...(r.invoiceExample?[['## Invoice reads','','| Customer | Owner | Expected visible | Before | Scoped sample |','|---|---|---|---|---|',...r.invoiceExample.cases.map(c=>'| '+[c.actor??'signed out',c.owner,c.expected,c.before,c.after].join(' | ')+' |')].join('\n')]:[]),'## Customer examples',r.native.scope,...(r.examplesRun?['Reviewed local execution — '+r.examplesRun.filter(v=>v.status==='consistent').length+' consistent of '+r.examplesRun.length,...r.examplesRun.filter(v=>v.status!=='consistent').map(v=>v.site+' — '+v.status)]:[]),r.native.existing.count+' existing project test calls linked · '+r.native.existing.skipped+' unsupported assertions. These are separate from the catalog.',r.native.summary.consistent+' consistent · '+r.native.summary.different+' different · '+r.native.summary.unresolved+' unresolved',...r.native.checks.filter(x=>x.status!=='consistent').slice(0,15).map(x=>'- '+x.location+' '+x.kind+' ('+x.status+') '+JSON.stringify(x.input)+' → '+(x.observed??'unknown')+' / expected '+x.expected),...r.native.audience.flatMap(a=>['### '+a.name,...a.steps.map((s,i)=>(i+1)+'. '+s.step+' — '+s.evidence)]),...r.native.introduced.map(o=>'New promise to verify — '+o.name+'. '+o.accept),...r.native.changed.map(c=>'Changed example — '+c.location+' '+c.before+' → '+c.after),...(r.native.unseen.length?[r.native.unseen.length+' examples lost coverage. Verify manually.']:[]),...r.sections.flatMap(s=>['## '+(s.name==='Reliability'?'Reliability and operations (FDE)':s.name),...(s.issues.length?s.issues.map(line):['No issue identified in this sample.'])]),'## Changes','No edits applied by this review.',...(r.changeSummary?[r.changeSummary.introduced.length+' new · '+r.changeSummary.stillVisible.length+' still visible · '+r.changeSummary.noLongerObserved.length+' no longer observed',r.changeSummary.note]:[])].join('\n\n')
 }

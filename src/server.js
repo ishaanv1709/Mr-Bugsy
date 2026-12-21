@@ -1,3 +1,4 @@
+import {rewind,rewindText} from './rewind.js'
 import {founderReview,renderFounder} from './founder.js'
 import {assess,fingerprint} from './releases.js';
 import {registerInvestigations} from './investigation-tools.js';
@@ -22,7 +23,7 @@ import { reviewDependencyRisk } from './dependencies.js';
 import { crawl, fetchPublic, filesFromFolder, sourceFromGithub, aiReview, probeStaging, checkTenantIsolation, checkTenantBoundary } from '../core.js';
 import { crawlRendered, runJourney } from '../browser.js';
 
-const description='Start here. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const description='Start here. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
 
 async function websitePages(url){
@@ -36,7 +37,7 @@ async function loadInput(args){
     const path=resolve(args.source);
     if(!(await stat(path)).isDirectory())throw new Error('Source must be a folder.');
     files=await filesFromFolder(path);
-  }else if(args.source_type==='github')files=await sourceFromGithub(args.source);
+  }else if(args.source_type==='github')files=await sourceFromGithub(args.source,args.rewind?{depth:args.history_depth??5,complaint:args.complaint}:undefined);
   else pages=await websitePages(args.source);
   if(args.website_url&&args.source_type!=='website')pages=await websitePages(args.website_url);
   if(!files.length&&!pages.length)throw new Error('No reviewable pages or files found.');
@@ -58,11 +59,16 @@ async function review(args,options={}){
   report.scope='Sampled evidence only. A simulated outcome does not establish production readiness.';
   report.ai=options.offline?null:await aiReview(report,args.description||'');
   report.founder=founderReview({...args,sourceType:args.source_type,files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},report,args.previous_snapshot)
-  return {content:[{type:'text',text:renderFounder(report.founder)}],structuredContent:report};
+  if(args.rewind){
+    if(args.source_type==='website')throw Error('Rewind needs a Git folder or GitHub repository.')
+    report.founder.rewind=files.rewind??rewind(args.source,{depth:args.history_depth,complaint:args.complaint,working:files})
+  }
+  return {content:[{type:'text',text:renderFounder(report.founder)+(report.founder.rewind?'\n\n'+rewindText(report.founder.rewind):'')}],structuredContent:report};
 }
 
 const reviewSchema=z.object({
-  previous_snapshot:z.object({revision:z.string().max(128),issueKeys:z.array(z.string().max(24)).max(5000)}).optional(),
+  rewind:z.boolean().optional(),history_depth:z.number().int().min(2).max(12).optional(),complaint:z.string().max(2000).optional(),
+  previous_snapshot:z.object({outcomes:z.array(z.object({key:z.string().max(24),status:z.enum(['consistent','different','unresolved'])})).max(2000).optional(),promises:z.array(z.string().max(80)).max(30).optional(),revision:z.string().max(128),issueKeys:z.array(z.string().max(24)).max(5000)}).optional(),
   business_rules:z.array(z.string().trim().min(1).max(240)).max(12).optional(),
   goals:z.array(z.object({
     audience:z.string().trim().min(1).max(80),goal:z.string().trim().min(1).max(120),
@@ -155,7 +161,7 @@ const reportSchema=z.object({id:z.string().optional(),findings:z.array(findingSc
 const compareSchema=z.object({before:reportSchema,after:reportSchema});
 
 export function createServer({publicAuditDeps={}}={}){
-  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.16.1'},{maxToolInputElements:80_000});
+  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.17.0'},{maxToolInputElements:80_000});
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
   if(process.argv.includes('--simple'))return server;
   server.registerTool('probe_staging_resilience',{title:'Probe staging resilience',description:'Run up to 30 GET requests with at most 3 workers against an authorized public staging site. Report errors and latency percentiles; this is not a capacity benchmark.',inputSchema:probeSchema,annotations:{readOnlyHint:true}},async args=>result(await probeStaging(args.url,args.authorized,args.requests,args.concurrency)));

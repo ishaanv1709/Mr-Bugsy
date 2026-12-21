@@ -1,3 +1,4 @@
+import {infer,lineModel} from './infer.js'
 import ts from 'typescript'
 import {scenarios} from './scenarios.js'
 import {createHash} from 'node:crypto'
@@ -37,15 +38,22 @@ function candidates(file,add){
  function match(name,node,group,exportName){
   const factory=fixture&&node&&ts.isCallExpression(node)
   if(!name||(!factory&&!node?.parameters)||node.asteriskToken)return
+  const inferred=factory?null:infer(node)
   for(const [id,tests] of Object.entries(scenarios)){
    const names=fixture?[id,camel(id),'simulate'+camel(id)[0].toUpperCase()+camel(id).slice(1)]:[]
-   if(![...names,...aliases[id]??[]].includes(name))continue
-   const call=factory?{style:'object',factory:true}:shape(node,Object.keys(tests[0].input),id)
+   if(id!==inferred?.[0]&&![...names,...aliases[id]??[]].includes(name))continue
+   const call=id===inferred?.[0]?inferred[1]:factory?{style:'object',factory:true}:shape(node,Object.keys(tests[0].input),id)
    if(call)add(id,{path:file.path,line:source.getLineAndCharacterOfPosition(node.getStart()).line+1,
     export:exportName??group??name,member:group?name:undefined,...call,digest:hash(file.content)})
   }
  }
  for(const node of source.statements){
+  const defs=ts.isVariableStatement(node)?node.declarationList.declarations.map(d=>[d.name.getText(),d.initializer]):ts.isFunctionDeclaration(node)?[[node.name?.text,node]]:[]
+  for(const [name,fn] of defs){
+   const model=lineModel(fn)
+   if(model&&name)add('price-integrity',{...model,path:file.path,line:source.getLineAndCharacterOfPosition(fn.getStart()).line+1,symbol:name,digest:hash(file.content)})
+  }
+  if(/\.[jt]sx$/.test(file.path))continue
   if(ts.isExpressionStatement(node)&&ts.isBinaryExpression(node.expression)&&node.expression.operatorToken.kind===ts.SyntaxKind.EqualsToken){
    const m=/^(?:module\.)?exports\.(\w+)$/.exec(node.expression.left.getText())
    if(m)match(m[1],node.expression.right)
@@ -71,7 +79,7 @@ function candidates(file,add){
 export function bindings(files){
  const byId=new Map(Object.keys(scenarios).map(id=>[id,[]]))
  for(const file of files){
-  if(!/\.(js|mjs|cjs|ts)$/.test(file.path)||/\.d\.ts$|(?:^|\/)(?:bugsy-contracts-|node_modules\/)|\.(?:test|spec)\./.test(file.path))continue
+  if(!/\.(jsx?|mjs|cjs|tsx?)$/.test(file.path)||/\.d\.ts$|(?:^|\/)(?:bugsy-contracts-|node_modules\/)|\.(?:test|spec)\./.test(file.path))continue
   candidates(file,(id,c)=>byId.get(id).push(c))
  }
  const config=files.find(f=>f.path==='vercel.json')
@@ -83,5 +91,5 @@ export function bindings(files){
   }catch{}
  }
  const items=Array.from(byId,([id,options])=>({id,status:options.length===1?'matched':options.length?'ambiguous':'unmatched',options}))
- return {matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
+ return {modeled:items.filter(i=>i.status==='matched'&&i.options[0].style==='decimal-line').length,partial:items.filter(i=>i.status==='matched'&&i.options[0].partial).length,matched:items.filter(i=>i.status==='matched').length,ambiguous:items.filter(i=>i.status==='ambiguous').length,unmatched:items.filter(i=>i.status==='unmatched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
 }

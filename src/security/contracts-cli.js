@@ -104,7 +104,7 @@ export async function contracts(args,demo=false){
    try{report=evaluate(observed,run(root,join(directory,'restored.json'),auto))}catch{report={...evaluate(observed),error:'Original configuration restored. Verification could not run.'}}
   }
  }
- write(join(directory,'report.json'),{coverage:auto?{matched:auto.matched,ambiguous:auto.ambiguous,unmatched:auto.unmatched}:undefined,scope:report.scope,...report,changes,bindingPlan:auto})
+ write(join(directory,'report.json'),{coverage:auto?{partial:auto.partial,modeled:auto.modeled,matched:auto.matched,ambiguous:auto.ambiguous,unmatched:auto.unmatched}:undefined,scope:report.scope,...report,changes,bindingPlan:auto})
  console.log(JSON.stringify({directory,...report.summary,changes},null,2))
  if(report.summary.passed!==report.summary.controls||changes.some(c=>c.rolledBack))process.exitCode=1
 }

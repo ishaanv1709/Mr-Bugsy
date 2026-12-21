@@ -30,6 +30,17 @@ for(const width of [390,1440]){
  assert.deepEqual(errors,[])
  await page.click('#proof-start')
  await page.locator('#proof-apply').waitFor()
+ await page.click('#rw-start')
+ await page.locator('#rw-free').waitFor()
+ assert.equal(await page.locator('.rw-cell').count(),4)
+ await page.click('#rw-paid')
+ assert.match(await page.innerText('#rw-status'),/1 and 4/)
+ await page.click('#rw-free')
+ assert.match(await page.innerText('#rw-status'),/2 and 3/)
+ const [guard]=await Promise.all([page.waitForEvent('download'),page.click('#rw-save')])
+ assert.equal(JSON.parse(readFileSync(await guard.path())).expected,0)
+ assert.ok(await page.locator('#rewind').evaluate(e=>e.scrollWidth<=e.clientWidth+1))
+ assert.deepEqual(errors,[])
  await page.close()
 }
 }finally{await browser.close()}

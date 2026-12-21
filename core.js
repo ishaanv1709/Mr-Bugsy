@@ -49,7 +49,7 @@ export async function filesFromFolder(directory){
   await walk(directory);
   return output;
 }
-function cloneGithub(url,directory){return new Promise((ok,bad)=>{const child=spawn('git',['clone','--depth','1','--filter=blob:none',url,directory],{windowsHide:true,stdio:['ignore','ignore','pipe']});let err='';child.stderr.on('data',c=>err+=c.toString().slice(0,2000)); const timer=setTimeout(()=>child.kill(),25000);child.on('exit',code=>{clearTimeout(timer);code===0?ok():bad(new Error('GitHub import failed. Check that the repository is public. '+err.slice(-300)))});child.on('error',bad);});}
+function cloneGithub(url,directory,depth=1){return new Promise((ok,bad)=>{const child=spawn('git',['clone','--depth',String(depth),...(depth===1?['--filter=blob:none']:[]),url,directory],{windowsHide:true,stdio:['ignore','ignore','pipe']});let err='';child.stderr.on('data',c=>err+=c.toString().slice(0,2000)); const timer=setTimeout(()=>child.kill(),25000);child.on('exit',code=>{clearTimeout(timer);code===0?ok():bad(new Error('GitHub import failed. Check that the repository is public. '+err.slice(-300)))});child.on('error',bad);});}
 function githubUrl(value){const u=new URL(value); if(u.protocol!=='https:'||u.hostname!=='github.com'||u.search||u.hash||u.username||u.password||u.port||!/^\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(u.pathname))throw new Error('Enter a public GitHub repository URL.');return u}
 export async function checkoutGithub(value){
  const u=githubUrl(value)
@@ -58,9 +58,10 @@ export async function checkoutGithub(value){
  await cloneGithub(u.href,target)
  return {target,revision:execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',windowsHide:true}).trim(),executed:false}
 }
-export async function sourceFromGithub(value){const u=githubUrl(value);const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');await cloneGithub(u.href,target);
+export async function sourceFromGithub(value,history){const u=githubUrl(value);const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');if(history&&(!Number.isInteger(history.depth)||history.depth<2||history.depth>12))throw Error('Choose 2 to 12 revisions');await cloneGithub(u.href,target,history?.depth);
  const files=await filesFromFolder(target);
  files.coverage.revision=execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',timeout:8000,windowsHide:true}).trim();
+ if(history){const {rewind}=await import('./src/rewind.js');files.rewind=rewind(target,history)}
  return files;}finally{await rm(base,{recursive:true,force:true});}}
 export async function aiReview(report,description){if(process.env.SAAS_AUDIT_AI!=='1'||!process.env.OPENAI_API_KEY)return null;const payload={model:process.env.OPENAI_MODEL||'gpt-4.1-mini',input:[{role:'system',content:'You are a critical SaaS product reviewer. Return only JSON with keys verdict (string), opportunities (array of objects with title, rationale, action). Base every claim on supplied evidence, distinguish hypotheses from observed facts, and never claim to have tested a workflow.'},{role:'user',content:JSON.stringify({description,audiences:report.audiences,journeys:report.journeys,summary:report.summary,evidence:report.evidence.slice(0,35),findings:report.findings.slice(0,25)})}],text:{format:{type:'json_object'}}};const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);try{const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',signal:controller.signal,headers:{authorization:`Bearer ${process.env.OPENAI_API_KEY}`,'content-type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error('AI review unavailable');const data=await r.json();const output=data.output?.flatMap(x=>x.content||[]).find(x=>x.type==='output_text')?.text;return output?JSON.parse(output):null;}catch{return null;}finally{clearTimeout(timer);}}
 

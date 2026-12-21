@@ -1,0 +1,96 @@
+import ts from 'typescript'
+import {posix} from 'node:path'
+import {createHash} from 'node:crypto'
+
+// Lift a conservative literal subset of existing project tests. No eval or imports.
+const fail=()=>{throw Error('unsupported literal')}
+function literal(n,level=0){
+ if(!n||level>8)fail()
+ const next=x=>literal(x,level+1)
+ if(ts.isParenthesizedExpression(n))return next(n.expression)
+ if(ts.isStringLiteralLike(n)&&n.text.length<=150)return n.text
+ if(ts.isNumericLiteral(n)&&Number.isFinite(+n.text))return +n.text
+ if(n.kind===ts.SyntaxKind.NullKeyword)return null
+ if(n.kind===ts.SyntaxKind.TrueKeyword||n.kind===ts.SyntaxKind.FalseKeyword)return n.kind===ts.SyntaxKind.TrueKeyword
+ if(ts.isPrefixUnaryExpression(n)&&n.operator===ts.SyntaxKind.MinusToken&&ts.isNumericLiteral(n.operand))return -next(n.operand)
+ if(ts.isBinaryExpression(n)){
+  const a=next(n.left),b=next(n.right)
+  if(typeof a!=='number'||typeof b!=='number')fail()
+  const op=n.operatorToken.getText()
+  const v=op==='*'?a*b:op==='+'?a+b:op==='-'?a-b:op==='/'?a/b:NaN
+  if(Number.isFinite(v))return v
+ }
+ if(ts.isObjectLiteralExpression(n)&&n.properties.length<=12){
+  const obj={}
+  for(const p of n.properties){
+   if(!ts.isPropertyAssignment(p)||ts.isComputedPropertyName(p.name)||Object.hasOwn(Object.prototype,p.name.text))fail()
+   obj[p.name.text]=next(p.initializer)
+  }
+  return obj
+ }
+ if(ts.isArrayLiteralExpression(n)&&n.elements.length<=12)return n.elements.map(next)
+ fail()
+}
+export function projectExamples(files){
+ const candidates=[],seen=new Set(),paths=new Set(files.map(f=>f.path))
+ let skipped=0
+ for(const f of files){
+  if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
+  const s=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
+  if(s.parseDiagnostics.length)continue
+  const refs=new Map(),tables=new Map()
+  for(const n of s.statements){
+   if(!ts.isImportDeclaration(n)||!n.importClause||!n.moduleSpecifier.text?.startsWith('.'))continue
+   const base=posix.join(posix.dirname(f.path),n.moduleSpecifier.text)
+   const matches=[base,base+'.js',base+'.ts',base+'/index.js',base+'/index.ts'].filter(p=>paths.has(p))
+   if(matches.length!==1)continue
+   const {name,namedBindings}=n.importClause
+   if(name)refs.set(name.text,{path:matches[0],symbol:'default'})
+   if(namedBindings&&ts.isNamedImports(namedBindings))for(const x of namedBindings.elements)refs.set(x.name.text,{path:matches[0],symbol:(x.propertyName??x.name).text})
+  }
+  if(!refs.size)continue
+  function record(ref,node,args,expected){
+   if(!ref||candidates.length>=750){skipped++;return}
+   const id=createHash('sha256').update(JSON.stringify([ref,args,expected])).digest('hex').slice(0,16)
+   if(seen.has(id))return
+   seen.add(id)
+   candidates.push({...ref,id,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected})
+  }
+  for(const n of s.statements){
+   if(!ts.isFunctionDeclaration(n)||!n.name||!n.body||n.parameters.length!==1)continue
+   const text=n.body.getText()
+   if(!/for\s*\(const \w+ of cases\)/.test(text)||!text.includes('...defaultOptions')||!text.includes('...options')||!text.includes('length === 3')||!text.includes('strictEqual('))continue
+   const refsUsed=[...refs].filter(([k])=>text.includes(k+'('))
+   if(refsUsed.length===1)tables.set(n.name.text,refsUsed[0][1])
+  }
+  function visit(n){
+   if(ts.isCallExpression(n)){
+    const op=n.expression.getText()
+    let subject,expect
+    if(/^(?:assert\.(?:equal|strictEqual|deepStrictEqual)|t\.(?:is|deepEqual))$/.test(op))[subject,expect]=n.arguments
+    if(ts.isPropertyAccessExpression(n.expression)&&['toBe','toEqual','toStrictEqual'].includes(n.expression.name.text)&&ts.isCallExpression(n.expression.expression)&&n.expression.expression.expression.getText()==='expect'){
+     subject=n.expression.expression.arguments[0]
+     expect=n.arguments[0]
+    }
+    if(subject&&ts.isCallExpression(subject)&&refs.has(subject.expression.getText())){
+     try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a)),literal(expect))}catch{skipped++}
+    }
+    if(tables.has(op)&&n.arguments[0]&&ts.isObjectLiteralExpression(n.arguments[0])){
+     const prop=k=>n.arguments[0].properties.find(p=>p.name?.getText()===k)?.initializer
+     const rows=prop('cases')
+     if(rows&&ts.isArrayLiteralExpression(rows))for(const row of rows.elements){
+      try{
+       const a=literal(row)
+       if(!Array.isArray(a)||![2,3].includes(a.length))fail()
+       const defaults=prop('defaultOptions')?literal(prop('defaultOptions')):{}
+       record(tables.get(op),row,[a[0],{...defaults,...(a.length===3?a[1]:{})}],a.at(-1))
+      }catch{skipped++}
+     }
+    }
+   }
+   ts.forEachChild(n,visit)
+  }
+  visit(s)
+ }
+ return {count:candidates.length,skipped,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}
+}

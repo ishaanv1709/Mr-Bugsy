@@ -1,3 +1,4 @@
+import {rewindDemo} from '../src/rewind-demo.js'
 import {copyFileSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs'
 import {filesFromFolder} from '../core.js'
 import {bindings} from '../src/security/auto-bind.js'
@@ -12,3 +13,5 @@ if(plan.matched!==60)throw Error('Incomplete sample')
 const body=readFileSync('src/security/execution.js','utf8').split('const own=')[1].split('export function sourceExecution')[0]
 writeFileSync(base+'evaluate.js',"import {scenarios} from './scenarios.js'\nconst equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b)\nexport const suite="+JSON.stringify(suite)+"\nconst controls="+JSON.stringify(controls)+"\nconst own="+body)
 writeFileSync(base+'fixture.json',JSON.stringify(plan)+'\n')
+
+writeFileSync('public-demo/rewind.json',JSON.stringify(rewindDemo(),null,2)+'\n')

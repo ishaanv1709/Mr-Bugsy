@@ -1,0 +1,432 @@
+{
+  "scope": "Retrospective source-model replay on selected published changes. No upstream code or deployments executed. No prevalence or overall recall estimate.",
+  "results": [
+    {
+      "project": "medusajs/nextjs-starter-medusa",
+      "runs": [
+        {
+          "revision": "d025e1b853ce399cdd1727701f326193a2c946bf",
+          "digest": "88e531ad532053424415d53adb9c61789602fb06eb3ae7eb9e48862917fc9a49",
+          "baseline": {
+            "files": 217,
+            "matched": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "catalog": {
+            "matched": 0,
+            "partial": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "sourceExamples": {
+            "consistent": 17,
+            "different": 1,
+            "unresolved": 5
+          },
+          "disagreements": [
+            {
+              "area": "Product",
+              "kind": "localized navigation",
+              "location": "src/modules/layout/components/cart-dropdown/index.tsx:180",
+              "via": "src/modules/common/components/localized-client-link/index.tsx:26",
+              "input": {
+                "label": "Go to all products page Explore products",
+                "locale": "us"
+              },
+              "expected": "/us/store",
+              "observed": "/usstore",
+              "status": "different",
+              "fix": "Use href=\"/store\" so the region and destination are separate path segments.",
+              "verify": "Choose Go to all products page Explore products with region us and confirm the destination is /us/store.",
+              "key": "5cff707b7e0b51c8"
+            }
+          ]
+        },
+        {
+          "revision": "88ae4803764b4a25cdacf4298091b0843d130f50",
+          "digest": "e4169e64f148a3a5f3b0e43102660bbe6587c1c891b73bfeada8792f0ec7b957",
+          "baseline": {
+            "files": 217,
+            "matched": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "catalog": {
+            "matched": 0,
+            "partial": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "sourceExamples": {
+            "consistent": 18,
+            "different": 0,
+            "unresolved": 5
+          },
+          "disagreements": []
+        }
+      ],
+      "compared": 18,
+      "correctedExamples": 1,
+      "changes": [
+        {
+          "key": "11d672bec578529bc37f",
+          "name": "localized navigation",
+          "area": "Product",
+          "input": {
+            "label": "Go to all products page Explore products",
+            "locale": "us"
+          },
+          "classification": "matches example",
+          "values": [
+            "/usstore",
+            "/us/store"
+          ],
+          "transitions": [
+            {
+              "at": "88ae4803764b4a25cdacf4298091b0843d130f50",
+              "before": "/usstore",
+              "after": "/us/store",
+              "location": "src/modules/layout/components/cart-dropdown/index.tsx:180"
+            }
+          ],
+          "expected": "/us/store",
+          "fix": "Use href=\"/store\" so the region and destination are separate path segments.",
+          "related": [],
+          "question": "For localized navigation with {\"label\":\"Go to all products page Explore products\",\"locale\":\"us\"}, should the result be /usstore or /us/store?",
+          "guard": {
+            "id": "src/modules/layout/components/cart-dropdown/index.tsx|localized navigation|{\"label\":\"Go to all products page Explore products\",\"locale\":\"us\"}",
+            "input": {
+              "label": "Go to all products page Explore products",
+              "locale": "us"
+            },
+            "expected": "/usstore",
+            "source": "d025e1b853ce399cdd1727701f326193a2c946bf"
+          }
+        }
+      ]
+    },
+    {
+      "project": "sindresorhus/p-retry",
+      "runs": [
+        {
+          "revision": "00a53aa17b0e42253b2c4040b2937bcb2f894f4c",
+          "digest": "480c8a6222333b12ecd5b9912d0d975e6faefbd9fb19ec7bd7259dd96d1c9fb5",
+          "baseline": {
+            "files": 8,
+            "matched": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "catalog": {
+            "matched": 0,
+            "partial": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "sourceExamples": {
+            "consistent": 4,
+            "different": 3,
+            "unresolved": 0
+          },
+          "disagreements": [
+            {
+              "area": "Reliability",
+              "kind": "retry delay",
+              "location": "index.js:70",
+              "input": {
+                "attempt": 0,
+                "minTimeout": 100,
+                "maxTimeout": 0.5,
+                "factor": 2,
+                "randomize": false
+              },
+              "expected": 1,
+              "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+              "verify": "Repeat the same retry schedule with a fake clock. Confirm the scheduled delay in milliseconds.",
+              "observed": 0.5,
+              "status": "different",
+              "key": "52a99700a3287e08"
+            },
+            {
+              "area": "Reliability",
+              "kind": "retry delay",
+              "location": "index.js:70",
+              "input": {
+                "attempt": 32,
+                "minTimeout": 100,
+                "maxTimeout": 9007199254740991,
+                "factor": 2,
+                "randomize": false
+              },
+              "expected": 2147483647,
+              "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+              "verify": "Repeat the same retry schedule with a fake clock. Confirm the scheduled delay in milliseconds.",
+              "observed": 429496729600,
+              "status": "different",
+              "key": "30b78e16fd0eb471"
+            },
+            {
+              "area": "Reliability",
+              "kind": "retry delay",
+              "location": "index.js:70",
+              "input": {
+                "attempt": 1024,
+                "minTimeout": 0,
+                "maxTimeout": 2147483647,
+                "factor": 2,
+                "randomize": false
+              },
+              "expected": 0,
+              "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+              "verify": "Repeat the same retry schedule with a fake clock. Confirm the scheduled delay in milliseconds.",
+              "observed": "NaN",
+              "status": "different",
+              "key": "09c82798af52904b"
+            }
+          ]
+        },
+        {
+          "revision": "4100a6db08976cfdeea52eacb881277805249881",
+          "digest": "fdf3fd909f3bf8a352716f222eb2c82cdfb75e49b3d60622a6fc5b0767fac70a",
+          "baseline": {
+            "files": 8,
+            "matched": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "catalog": {
+            "matched": 0,
+            "partial": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "sourceExamples": {
+            "consistent": 6,
+            "different": 1,
+            "unresolved": 0
+          },
+          "disagreements": [
+            {
+              "area": "Reliability",
+              "kind": "retry delay",
+              "location": "index.js:74",
+              "input": {
+                "attempt": 0,
+                "minTimeout": 100,
+                "maxTimeout": 0.5,
+                "factor": 2,
+                "randomize": false
+              },
+              "expected": 1,
+              "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+              "verify": "Repeat the same retry schedule with a fake clock. Confirm the scheduled delay in milliseconds.",
+              "observed": 0.5,
+              "status": "different",
+              "key": "52a99700a3287e08"
+            }
+          ]
+        }
+      ],
+      "compared": 7,
+      "correctedExamples": 2,
+      "changes": [
+        {
+          "key": "39e884a359ea6aa4e9ae",
+          "name": "retry delay",
+          "area": "Reliability",
+          "input": {
+            "attempt": 32,
+            "minTimeout": 100,
+            "maxTimeout": 9007199254740991,
+            "factor": 2,
+            "randomize": false
+          },
+          "classification": "matches example",
+          "values": [
+            429496729600,
+            2147483647
+          ],
+          "transitions": [
+            {
+              "at": "4100a6db08976cfdeea52eacb881277805249881",
+              "before": 429496729600,
+              "after": 2147483647,
+              "location": "index.js:74"
+            }
+          ],
+          "expected": 2147483647,
+          "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+          "related": [],
+          "question": "For retry delay with {\"attempt\":32,\"minTimeout\":100,\"maxTimeout\":9007199254740991,\"factor\":2,\"randomize\":false}, should the result be 429496729600 or 2147483647?",
+          "guard": {
+            "id": "index.js|retry delay|{\"attempt\":32,\"minTimeout\":100,\"maxTimeout\":9007199254740991,\"factor\":2,\"randomize\":false}",
+            "input": {
+              "attempt": 32,
+              "minTimeout": 100,
+              "maxTimeout": 9007199254740991,
+              "factor": 2,
+              "randomize": false
+            },
+            "expected": 429496729600,
+            "source": "00a53aa17b0e42253b2c4040b2937bcb2f894f4c"
+          }
+        },
+        {
+          "key": "09970867fe718e8af44c",
+          "name": "retry delay",
+          "area": "Reliability",
+          "input": {
+            "attempt": 1024,
+            "minTimeout": 0,
+            "maxTimeout": 2147483647,
+            "factor": 2,
+            "randomize": false
+          },
+          "classification": "matches example",
+          "values": [
+            "NaN",
+            0
+          ],
+          "transitions": [
+            {
+              "at": "4100a6db08976cfdeea52eacb881277805249881",
+              "before": "NaN",
+              "after": 0,
+              "location": "index.js:74"
+            }
+          ],
+          "expected": 0,
+          "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+          "related": [],
+          "question": "For retry delay with {\"attempt\":1024,\"minTimeout\":0,\"maxTimeout\":2147483647,\"factor\":2,\"randomize\":false}, should the result be NaN or 0?",
+          "guard": {
+            "id": "index.js|retry delay|{\"attempt\":1024,\"minTimeout\":0,\"maxTimeout\":2147483647,\"factor\":2,\"randomize\":false}",
+            "input": {
+              "attempt": 1024,
+              "minTimeout": 0,
+              "maxTimeout": 2147483647,
+              "factor": 2,
+              "randomize": false
+            },
+            "expected": "NaN",
+            "source": "00a53aa17b0e42253b2c4040b2937bcb2f894f4c"
+          }
+        }
+      ]
+    },
+    {
+      "project": "sindresorhus/p-retry",
+      "runs": [
+        {
+          "revision": "4a2fb437465d2d75870cb71e7ba18558c29a60a7",
+          "digest": "ea2aabe842b65ad3f8550219f3a88a536039208a0bfd60ee3a902c5f120dde9b",
+          "baseline": {
+            "files": 11,
+            "matched": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "catalog": {
+            "matched": 0,
+            "partial": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "sourceExamples": {
+            "consistent": 6,
+            "different": 1,
+            "unresolved": 0
+          },
+          "disagreements": [
+            {
+              "area": "Reliability",
+              "kind": "retry delay",
+              "location": "index.js:84",
+              "input": {
+                "attempt": 0,
+                "minTimeout": 100,
+                "maxTimeout": 0.5,
+                "factor": 2,
+                "randomize": false
+              },
+              "expected": 1,
+              "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+              "verify": "Repeat the same retry schedule with a fake clock. Confirm the scheduled delay in milliseconds.",
+              "observed": 0,
+              "status": "different",
+              "key": "52a99700a3287e08"
+            }
+          ]
+        },
+        {
+          "revision": "127e14ef77ddb49c32615cbfd45d5584bdcdaae0",
+          "digest": "581bcf173ddceebf46c72854cd08d117cfaafa567cbf546669869397ca6be3f6",
+          "baseline": {
+            "files": 11,
+            "matched": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "catalog": {
+            "matched": 0,
+            "partial": 0,
+            "ambiguous": 0,
+            "unmatched": 60
+          },
+          "sourceExamples": {
+            "consistent": 7,
+            "different": 0,
+            "unresolved": 0
+          },
+          "disagreements": []
+        }
+      ],
+      "compared": 7,
+      "correctedExamples": 1,
+      "changes": [
+        {
+          "key": "074cc61328ee683463ee",
+          "name": "retry delay",
+          "area": "Reliability",
+          "input": {
+            "attempt": 0,
+            "minTimeout": 100,
+            "maxTimeout": 0.5,
+            "factor": 2,
+            "randomize": false
+          },
+          "classification": "matches example",
+          "values": [
+            0,
+            1
+          ],
+          "transitions": [
+            {
+              "at": "127e14ef77ddb49c32615cbfd45d5584bdcdaae0",
+              "before": 0,
+              "after": 1,
+              "location": "index.js:84"
+            }
+          ],
+          "expected": 1,
+          "fix": "Round positive fractional caps up, preserve a zero base and clamp the result to the maximum supported timer delay.",
+          "related": [],
+          "question": "For retry delay with {\"attempt\":0,\"minTimeout\":100,\"maxTimeout\":0.5,\"factor\":2,\"randomize\":false}, should the result be 0 or 1?",
+          "guard": {
+            "id": "index.js|retry delay|{\"attempt\":0,\"minTimeout\":100,\"maxTimeout\":0.5,\"factor\":2,\"randomize\":false}",
+            "input": {
+              "attempt": 0,
+              "minTimeout": 100,
+              "maxTimeout": 0.5,
+              "factor": 2,
+              "randomize": false
+            },
+            "expected": 0,
+            "source": "4a2fb437465d2d75870cb71e7ba18558c29a60a7"
+          }
+        }
+      ]
+    }
+  ]
+}

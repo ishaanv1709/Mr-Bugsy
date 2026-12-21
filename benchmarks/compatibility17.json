@@ -1,0 +1,147 @@
+[
+  {
+    "project": "vercel/commerce",
+    "revision": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+    "files": 74,
+    "old": 0,
+    "matched": 1,
+    "partial": 0,
+    "modeled": 1,
+    "unmatched": 59,
+    "ambiguous": 0,
+    "linkedTests": 0,
+    "unsupported": 0,
+    "examples": {
+      "consistent": 4,
+      "different": 2,
+      "unresolved": 0
+    },
+    "examplesDetail": [
+      {
+        "area": "Reliability",
+        "kind": "decimal line total",
+        "location": "components/cart/cart-context.tsx:35",
+        "input": {
+          "price": "0.10",
+          "quantity": 3
+        },
+        "expected": 0.3,
+        "observed": 0.30000000000000004,
+        "status": "different",
+        "fix": "Use integer minor units for arithmetic and explicitly format at the display boundary.",
+        "verify": "Check stored and displayed amounts after multiplying the sample quantity. A floating-point difference alone does not establish an incorrect charge.",
+        "key": "c3e50cfb45c4b443"
+      },
+      {
+        "area": "Reliability",
+        "kind": "decimal line total",
+        "location": "components/cart/cart-context.tsx:35",
+        "input": {
+          "price": "0.29",
+          "quantity": 3
+        },
+        "expected": 0.87,
+        "observed": 0.8699999999999999,
+        "status": "different",
+        "fix": "Use integer minor units for arithmetic and explicitly format at the display boundary.",
+        "verify": "Check stored and displayed amounts after multiplying the sample quantity. A floating-point difference alone does not establish an incorrect charge.",
+        "key": "ea309aa2635f7fb9"
+      }
+    ]
+  },
+  {
+    "project": "vercel/nextjs-subscription-payments",
+    "revision": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+    "files": 72,
+    "old": 0,
+    "matched": 0,
+    "partial": 0,
+    "modeled": 0,
+    "unmatched": 60,
+    "ambiguous": 0,
+    "linkedTests": 0,
+    "unsupported": 0,
+    "examples": {
+      "consistent": 12,
+      "different": 0,
+      "unresolved": 10
+    },
+    "examplesDetail": []
+  },
+  {
+    "project": "vercel/platforms",
+    "revision": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+    "files": 28,
+    "old": 0,
+    "matched": 0,
+    "partial": 0,
+    "modeled": 0,
+    "unmatched": 60,
+    "ambiguous": 0,
+    "linkedTests": 0,
+    "unsupported": 0,
+    "examples": {
+      "consistent": 1,
+      "different": 0,
+      "unresolved": 0
+    },
+    "examplesDetail": []
+  },
+  {
+    "project": "sindresorhus/pretty-ms",
+    "revision": "a0410bb189906b25000fc118ce06ba84c07971c6",
+    "files": 8,
+    "old": 0,
+    "matched": 0,
+    "partial": 0,
+    "modeled": 0,
+    "unmatched": 60,
+    "ambiguous": 0,
+    "linkedTests": 387,
+    "unsupported": 68,
+    "examples": {
+      "consistent": 0,
+      "different": 0,
+      "unresolved": 0
+    },
+    "examplesDetail": []
+  },
+  {
+    "project": "sindresorhus/pretty-bytes",
+    "revision": "a35ed21bb4169c0bf40942ffa2987a06b8cd2854",
+    "files": 8,
+    "old": 0,
+    "matched": 0,
+    "partial": 0,
+    "modeled": 0,
+    "unmatched": 60,
+    "ambiguous": 0,
+    "linkedTests": 190,
+    "unsupported": 163,
+    "examples": {
+      "consistent": 0,
+      "different": 0,
+      "unresolved": 0
+    },
+    "examplesDetail": []
+  },
+  {
+    "project": "you-dont-need/You-Dont-Need-Lodash-Underscore",
+    "revision": "c1e3335b09dd16513873e7bee7dd43063bd64b28",
+    "files": 14,
+    "old": 0,
+    "matched": 0,
+    "partial": 0,
+    "modeled": 0,
+    "unmatched": 60,
+    "ambiguous": 0,
+    "linkedTests": 0,
+    "unsupported": 0,
+    "examples": {
+      "consistent": 0,
+      "different": 0,
+      "unresolved": 0
+    },
+    "examplesDetail": []
+  }
+]

@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.17.0
+
+Rewind compares customer examples across revisions, saves candidate checks and detects reverted behavior. Added project assertion links, localized navigation, delay models, partial read coverage, scoped invoice comparison and a browser replay.
+
 ## 0.16.1
 
 Local measurements allow up to 15 seconds per Windows child process within the 90-second edit budget. Incomplete trials include a reason. Missing baseline evidence stops the run.

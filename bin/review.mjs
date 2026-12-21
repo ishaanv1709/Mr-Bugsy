@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+import {execFileSync} from 'node:child_process'
+import {projectExamples} from '../src/project-examples.js'
+import {rewind,rewindText,verifyGuard} from '../src/rewind.js'
+import {rewindDemo} from '../src/rewind-demo.js'
 import {filesFromFolder,sourceFromGithub} from '../core.js'
 import {reviewFolder,renderFounder} from '../src/founder.js'
 import {resolve,join} from 'node:path'
@@ -6,20 +10,45 @@ import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const [source,...args]=process.argv.slice(2)
 if(!source||source==='--help'){
- console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--brief description] [--audiences a,b] [--previous report.json]')
+ console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--brief description] [--audiences a,b] [--previous report.json] [--rewind --depth 5 --complaint text] [--check example.json] [--trusted-examples]')
 }else{
  const opt=flag=>args.includes(flag)?args[args.indexOf(flag)+1]:null
  const demo=source==='--demo',github=source.startsWith('https://github.com/')
  const folder=demo?fileURLToPath(new URL('../examples/demo-app',import.meta.url)):resolve(source)
- const files=github?await sourceFromGithub(source):await filesFromFolder(folder)
+ const files=github?await sourceFromGithub(source,args.includes('--rewind')?{depth:Number(opt('--depth')??5),complaint:opt('--complaint')??''}:undefined):await filesFromFolder(folder)
  if(!files.length)throw Error('No eligible project files were found.')
+ if(opt('--check')){
+  const check=verifyGuard(files,JSON.parse(readFileSync(opt('--check'),'utf8')))
+  console.log(JSON.stringify(check))
+  process.exitCode=check.status==='consistent'?0:check.status==='different'?1:2
+ }else{
  const previous=opt('--previous')?JSON.parse(readFileSync(opt('--previous'),'utf8')).snapshot:null
  if(opt('--previous')&&!Array.isArray(previous?.issueKeys))throw Error('Expected a prior founder report')
  const report=reviewFolder(files,{sourceType:github?'github':'folder',description:opt('--brief')||(demo?'Invoicing software for freelancers and agencies':''),audiences:(opt('--audiences')||(demo?'freelancers,agencies':'')).split(',').map(x=>x.trim()).filter(Boolean)},previous)
+ if(demo)await (await import('../src/invoice-example.js')).invoiceExample(report)
+ if(args.includes('--rewind')){
+
+  report.rewind=demo?rewindDemo():files.rewind??rewind(folder,{working:files,depth:Number(opt('--depth')??5),complaint:opt('--complaint')??''})
+ }
+ if(args.includes('--trusted-examples')){
+  if(github||parseInt(process.versions.node)<24)throw Error('Use Node 24+ with a reviewed trusted local fixture only.')
+  const worker=fileURLToPath(new URL('../src/project-worker.mjs',import.meta.url))
+  const {candidates}=projectExamples(files)
+  const raw=execFileSync(process.execPath,['--permission','--allow-fs-read='+resolve(folder),'--allow-fs-read='+worker,worker],{cwd:folder,timeout:45000,windowsHide:true,input:JSON.stringify(candidates),env:{NODE_ENV:'test',SystemRoot:process.env.SystemRoot},stdio:['pipe','pipe','ignore']})
+  const rows=JSON.parse(raw)
+  if(rows.length!==candidates.length||rows.some((r,i)=>r.id!==candidates[i].id))throw Error('Incomplete example results')
+  report.examplesRun=rows
+  if(!rows.length||rows.some(r=>r.status!=='consistent'))process.exitCode=1
+ }
  const directory=mkdtempSync('bugsy-release-')
- for(const [file,data] of [['report.md',renderFounder(report)],['report.json',JSON.stringify(report,null,2)]]){
+ for(const [file,data] of [['report.md',renderFounder(report)+(report.rewind?'\n\n'+rewindText(report.rewind):'')],['report.json',JSON.stringify(report,null,2)]]){
   writeFileSync(join(directory,file),data+'\n',{flag:'wx',mode:0o600})
+ }
+ if(report.rewind){
+  console.log(rewindText(report.rewind))
+  for(const c of report.rewind.changes)writeFileSync(join(directory,'candidate-'+c.key+'.json'),JSON.stringify(c.guard,null,2)+'\n',{mode:0o600,flag:'wx'})
  }
  console.log(renderFounder(report).split('## Security')[0])
  console.log('Full review saved to '+resolve(directory))
+ }
 }

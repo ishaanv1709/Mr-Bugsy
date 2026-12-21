@@ -1,0 +1,99 @@
+{
+  "revisions": [
+    "approved",
+    "rewrite",
+    "form-change",
+    "repair"
+  ],
+  "compared": 23,
+  "unknown": 0,
+  "skipped": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "added": [],
+  "lost": [],
+  "changes": [
+    {
+      "key": "d06b3f6cdf623707b2b5",
+      "name": "phone required",
+      "area": "Product",
+      "input": {
+        "field": "phone",
+        "property": "required"
+      },
+      "classification": "decision needed",
+      "values": [
+        "unset",
+        "unset",
+        "true",
+        "true"
+      ],
+      "transitions": [
+        {
+          "at": "form-change",
+          "before": "unset",
+          "after": "true",
+          "location": "checkout.tsx:1"
+        }
+      ],
+      "related": [
+        "checkout"
+      ],
+      "question": "For phone required with {\"field\":\"phone\",\"property\":\"required\"}, should the result be unset or true?",
+      "guard": {
+        "id": "checkout.tsx|form|phone|required",
+        "input": {
+          "field": "phone",
+          "property": "required"
+        },
+        "expected": "unset",
+        "source": "approved"
+      }
+    },
+    {
+      "key": "2ffc8be3ec6e226d1fd0",
+      "name": "shipping",
+      "area": "Business rule",
+      "input": {
+        "cart": 50
+      },
+      "classification": "reverted",
+      "values": [
+        0,
+        7,
+        7,
+        0
+      ],
+      "transitions": [
+        {
+          "at": "rewrite",
+          "before": 0,
+          "after": 7,
+          "location": "billing.ts:1"
+        },
+        {
+          "at": "repair",
+          "before": 7,
+          "after": 0,
+          "location": "billing.ts:1"
+        }
+      ],
+      "related": [
+        "shipping"
+      ],
+      "question": "For shipping with {\"cart\":50}, should the result be 0 or 7?",
+      "guard": {
+        "id": "billing.ts|shipping",
+        "input": {
+          "cart": 50
+        },
+        "expected": 0,
+        "source": "approved"
+      }
+    }
+  ],
+  "scope": "Bounded source models of committed snapshots only. No project code ran. An observed change requires owner confirmation. Uncommitted changes excluded."
+}
