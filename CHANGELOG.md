@@ -1,5 +1,9 @@
 # 0.12.0
 
+## 0.15.0
+
+Generate bindings from supported local and GitHub source without writing adapter files. Preview the mapping without importing code. Run the trusted checkout, retest an approved header change, and compare per-case evidence.
+
 ## 0.14.0
 
 Run 190 synthetic contract cases through local adapters, compare observations, review an additive Vercel header change and retest with rollback. The MCP can recheck recorded observations from local folders and GitHub without executing repository code.

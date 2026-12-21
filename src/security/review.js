@@ -1,3 +1,4 @@
+import {bindings} from './auto-bind.js'
 import {sourceExecution} from './execution.js'
 import {launchControls} from './launch-controls.js';
 import { frameworks,asvs } from './catalog.js';
@@ -40,7 +41,7 @@ function location(file,index){return `${file.path}:${file.content.slice(0,index)
 function add(findings,finding){if(!findings.some(x=>x.id===finding.id&&x.evidence?.location===finding.evidence?.location))findings.push(finding);}
 
 export function reviewSecurity({controlChecks={},controlExamples=[],measurements=[],headerPolicy,files=[],pages=[],description='',sourceType='folder'}){
-  const contractTests=sourceExecution(files)
+  const contractTests={...sourceExecution(files),bindingPlan:bindings(files)}
   const sourceInventory={type:sourceType,paths:files.map(f=>f.path),coverage:files.coverage??null,
    note:files.length?'Sampled files only. Exclusions include environment files, dependencies and generated output. Limit 250 files, 100000 bytes each.':'No source files supplied. Source controls remain unverified.'}
   files=files.map(f=>({...f,content:f.content.replace(/^[ \t]*\/\/.*$/gm,'').replace(/\/\*[^]*?\*\//g,m=>m.replace(/[^\n]/g,' '))}));

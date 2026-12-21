@@ -1,3 +1,4 @@
+import {existsSync} from 'node:fs'
 import {cpSync,readFileSync,writeFileSync,mkdtempSync,realpathSync,lstatSync,renameSync} from 'node:fs'
 import {join,relative,dirname,isAbsolute,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -12,22 +13,22 @@ function safeFile(root,file){
  if(isAbsolute(r)||r.startsWith('..')||!lstatSync(join(root,file)).isFile()||lstatSync(p).nlink!==1)throw Error('Expected a regular unlinked local file')
  return p
 }
-function run(root,output){
+function run(root,output,auto){
  const worker=fileURLToPath(new URL('./adapter-worker.mjs',import.meta.url))
- const adapter=safeFile(root,'bugsy.adapter.mjs')
+ const adapter=auto?'--auto':safeFile(root,'bugsy.adapter.mjs')
  const dest=resolve(output)
  execFileSync(process.execPath,['--permission','--allow-fs-read='+root,'--allow-fs-read='+dirname(worker),'--allow-fs-write='+dest,worker,adapter,dest],
- {cwd:root,timeout:45000,windowsHide:true,stdio:'ignore',env:{NODE_ENV:'test',TZ:'UTC',SystemRoot:process.env.SystemRoot}})
+ {cwd:root,timeout:45000,windowsHide:true,input:auto?JSON.stringify(auto):'',stdio:['pipe','ignore','ignore'],env:{NODE_ENV:'test',TZ:'UTC',SystemRoot:process.env.SystemRoot}})
  return JSON.parse(readFileSync(dest))
 }
-export function plan(root){
+export function plan(root,auto){
  const path=safeFile(root,'vercel.json')
  const original=readFileSync(path,'utf8')
  const config=JSON.parse(original)
  if(!config||Array.isArray(config)||typeof config!=='object'||'routes' in config||'headers' in config)throw Error('Manual review required for existing headers or routes')
  const addition={source:'/(.*)',headers:[{key:'X-Content-Type-Options',value:'nosniff'}]}
  const next=JSON.stringify({...config,headers:[addition]},null,2)+'\n'
- return {path,original,next,addition,approval:hash(JSON.stringify([root,original,next,suite,readFileSync(safeFile(root,'bugsy.adapter.mjs'),'utf8')]))}
+ return {path,original,next,addition,approval:hash(JSON.stringify([root,original,next,suite,auto??readFileSync(safeFile(root,'bugsy.adapter.mjs'),'utf8')]))}
 }
 function replace(path,old,next){
  if(readFileSync(path,'utf8')!==old)throw Error('Configuration changed. Refusing overwrite.')
@@ -35,25 +36,51 @@ function replace(path,old,next){
  writeFileSync(temp,next,{flag:'wx',mode:lstatSync(path).mode&0o777})
  renameSync(temp,path)
 }
-export function contracts(args){
+export async function contracts(args,demo=false){
+ if(args.length===1&&args[0].startsWith('https://github.com/')){
+  const {sourceFromGithub}=await import('../../core.js')
+  const {bindings}=await import('./auto-bind.js')
+  const files=await sourceFromGithub(args[0])
+  console.log(JSON.stringify({...bindings(files),coverage:files.coverage},null,2));return
+ }
+ if(args[0]==='checkout'){
+  const {checkoutGithub}=await import('../../core.js')
+  console.log(JSON.stringify(await checkoutGithub(args[1]),null,2));return
+ }
+ if(args[0]==='auto-demo'){
+  const root=realpathSync(mkdtempSync('bugsy-contracts-auto-'))
+  cpSync(fileURLToPath(new URL('../../examples/automatic/',import.meta.url)),root,{recursive:true})
+  return contracts([root,'--trusted-local','--apply',''],true)
+ }
  if(args[0]==='demo'){
   const example=mkdtempSync('bugsy-contracts-demo-')
   cpSync(fileURLToPath(new URL('../../examples/contracts/',import.meta.url)),example,{recursive:true})
   return contracts([example,'--trusted-local','--apply',plan(realpathSync(example)).approval])
  }
  if(args[0]==='vectors'){console.log(JSON.stringify({suite,scenarios},null,2));return}
- if(!args[0]||args[1]!=='--trusted-local'||Number(process.versions.node.split('.')[0])<24)throw Error('Use Node 24+ and contracts <reviewed-local-folder> --trusted-local [--plan | --apply DIGEST | --compare previous.json]')
+ if(args.length===1)args.push('--inspect')
+ if(!args[0]||!['--trusted-local','--inspect'].includes(args[1])||Number(process.versions.node.split('.')[0])<24)throw Error('Use Node 24+ and contracts <reviewed-local-folder> --trusted-local [--plan | --apply DIGEST | --compare previous.json]')
  const root=realpathSync(args[0]),option=args[2]
+ const inspect=args[1]==='--inspect'
+ let auto
+ if(!existsSync(join(root,'bugsy.adapter.mjs'))){
+  const {filesFromFolder}=await import('../../core.js')
+  const {bindings}=await import('./auto-bind.js')
+  const files=await filesFromFolder(root)
+  auto={...bindings(files),coverage:files.coverage}
+  for(const item of auto.items)if(item.status==='matched')safeFile(root,item.options[0].path)
+ }
+ if(inspect){console.log(JSON.stringify(auto??{adapter:'bugsy.adapter.mjs'},null,2));return}
  if(option&&!['--plan','--apply','--compare'].includes(option))throw Error('Unknown option')
  if(option==='--plan'){
-  const {path,addition,approval}=plan(root)
+  const {path,addition,approval}=plan(root,auto)
   console.log(JSON.stringify({path,addition,approval,applied:false},null,2));return
  }
- const patch=option==='--apply'?plan(root):null
- if(patch&&patch.approval!==args[3])throw Error('Approval does not match this checkout and proposal')
+ const patch=option==='--apply'?plan(root,auto):null
+ if(patch&&!demo&&patch.approval!==args[3])throw Error('Approval does not match this checkout and proposal')
  const directory=mkdtempSync('bugsy-contracts-')
  const prior=option==='--compare'?JSON.parse(readFileSync(args[3])):null
- const observed=run(root,join(directory,patch?'before.json':'bugsy-observations.json'))
+ const observed=run(root,join(directory,patch?'before.json':'bugsy-observations.json'),auto)
  let report=prior?evaluate(prior,observed):evaluate(observed)
  const changes=[]
  if(patch){
@@ -63,7 +90,7 @@ export function contracts(args){
   replace(patch.path,patch.original,patch.next)
   let keep=false,attemptError=false
   try{
-   const after=run(root,join(directory,'attempt.json'))
+   const after=run(root,join(directory,'attempt.json'),auto)
    report=evaluate(observed,after)
    keep=report.items.find(i=>i.id==='browser-headers').status==='passed'&&
     report.items.every(i=>i.cases.every(c=>c.before.status==='untested'?c.after.status==='untested':
@@ -72,10 +99,10 @@ export function contracts(args){
   changes.push({file:'vercel.json',addition:patch.addition,applied:keep,rolledBack:!keep,attemptError})
   if(!keep){
    write(join(directory,'rejected.json'),attemptError?{error:'Retest failed to execute'}:report)
-   try{report=evaluate(observed,run(root,join(directory,'restored.json')))}catch{report={...evaluate(observed),error:'Original configuration restored. Verification could not run.'}}
+   try{report=evaluate(observed,run(root,join(directory,'restored.json'),auto))}catch{report={...evaluate(observed),error:'Original configuration restored. Verification could not run.'}}
   }
  }
- write(join(directory,'report.json'),{...report,changes})
+ write(join(directory,'report.json'),{...report,changes,bindingPlan:auto})
  console.log(JSON.stringify({directory,...report.summary,changes},null,2))
  if(report.summary.passed!==report.summary.controls||changes.some(c=>c.rolledBack))process.exitCode=1
 }

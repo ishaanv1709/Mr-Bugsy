@@ -1,0 +1,79 @@
+import ts from 'typescript'
+import {scenarios} from './scenarios.js'
+import {createHash} from 'node:crypto'
+const aliases={
+ 'price-integrity':['calculateTotal','calculateOrderTotal','computeTotal','calculateTotalCents','lineTotalCents','computeOrderTotal'],
+ 'order-quantity':['isValidQuantity','validateQuantity'],
+ 'order-idempotency':['processOrders'],
+ 'coupon-budget':['countRedemptions'],
+ 'capacity-model':['simulateQueue'],
+ 'hosting-limits':['withinConnectionBudget'],
+ 'idle-polling':['countPolls'],
+ 'spend-guard':['withinBudget','canSpend'],
+ 'integration-timeouts':['countAttempts'],
+ 'database-capacity':['paginate'],
+ 'state-recovery':['canCommit'],
+ 'payment-confirmation':['countDeliveries']
+}
+const hash=x=>createHash('sha256').update(x).digest('hex')
+const camel=id=>id.replace(/-(.)/g,(_,c)=>c.toUpperCase())
+function shape(fn,fields,id){
+ if(fn.parameters.some(p=>p.dotDotDotToken||p.initializer||p.questionToken))return
+ const names=fn.parameters.map(p=>p.name)
+ if(names.length===1&&ts.isObjectBindingPattern(names[0])){
+  const keys=names[0].elements.map(e=>e.dotDotDotToken?null:(e.propertyName??e.name).getText())
+  if(keys.length&&keys.every(k=>fields.includes(k)))return {style:'object'}
+ }
+ if(!names.length||names.some(n=>!ts.isIdentifier(n)))return
+ const keys=names.map(n=>id==="price-integrity"?({qty:"quantity",units:"quantity",unitPriceCents:"catalogCents",unitCents:"catalogCents",priceCents:"catalogCents"}[n.text]??n.text):n.text)
+ if(keys.length===1&&['input','params','request','options'].includes(keys[0]))return {style:'object'}
+ if(keys.every(k=>fields.includes(k)))return {style:'args',keys}
+ if(fields.length===1&&keys.length===1&&['quantity','value','count'].includes(keys[0]))return {style:'args',keys:fields}
+}
+function candidates(file,add){
+ const source=ts.createSourceFile(file.path,file.content,ts.ScriptTarget.Latest,true)
+ if(source.parseDiagnostics.length)return
+ const fixture=/(^|\/)(fixtures?|mocks?|test-support|test-doubles)\//i.test(file.path)
+ function match(name,node,group){
+  const factory=fixture&&node&&ts.isCallExpression(node)
+  if(!name||(!factory&&!node?.parameters)||node.asteriskToken)return
+  for(const [id,tests] of Object.entries(scenarios)){
+   const names=fixture?[id,camel(id),'simulate'+camel(id)[0].toUpperCase()+camel(id).slice(1)]:[]
+   if(![...names,...aliases[id]??[]].includes(name))continue
+   const call=factory?{style:'object',factory:true}:shape(node,Object.keys(tests[0].input),id)
+   if(call)add(id,{path:file.path,line:source.getLineAndCharacterOfPosition(node.getStart()).line+1,
+    export:group??name,member:group?name:undefined,...call,digest:hash(file.content)})
+  }
+ }
+ for(const node of source.statements){
+  if(!node.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword)||node.modifiers.some(m=>m.kind===ts.SyntaxKind.DefaultKeyword))continue
+  if(ts.isFunctionDeclaration(node)&&node.body)match(node.name?.text,node)
+  if(!ts.isVariableStatement(node))continue
+  for(const decl of node.declarationList.declarations){
+   const init=decl.initializer
+   if(!init||!ts.isIdentifier(decl.name))continue
+   match(decl.name.text,init)
+   if(ts.isObjectLiteralExpression(init))for(const p of init.properties){
+    if(!p.name||ts.isComputedPropertyName(p.name))continue
+    match(p.name.text,ts.isPropertyAssignment(p)?p.initializer:p,decl.name.text)
+   }
+  }
+ }
+}
+export function bindings(files){
+ const byId=new Map(Object.keys(scenarios).map(id=>[id,[]]))
+ for(const file of files){
+  if(!/\.(js|mjs|ts)$/.test(file.path)||/\.d\.ts$|(?:^|\/)(?:bugsy-contracts-|node_modules\/)|\.(?:test|spec)\./.test(file.path))continue
+  candidates(file,(id,c)=>byId.get(id).push(c))
+ }
+ const config=files.find(f=>f.path==='vercel.json')
+ if(config){
+  try{
+   const v=JSON.parse(config.content)
+   if(v&&typeof v==='object'&&!Array.isArray(v)&&!('routes' in v)&&(!('headers' in v)||Array.isArray(v.headers)&&v.headers.every(h=>h.source==='/(.*)'&&Array.isArray(h.headers)&&!h.has&&!h.missing)))
+    byId.get('browser-headers').push({path:'vercel.json',style:'headers',digest:hash(config.content)})
+  }catch{}
+ }
+ const items=Array.from(byId,([id,options])=>({id,status:options.length===1?'matched':options.length?'ambiguous':'unmatched',options}))
+ return {matched:items.filter(i=>i.status==='matched').length,items,notice:'Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.'}
+}

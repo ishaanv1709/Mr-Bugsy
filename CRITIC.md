@@ -18,7 +18,7 @@ The workflow connects a browser symptom to source evidence, derives business rul
 
 A demo freelancer clicks Send invoice. The app says “Invoice sent” while the mock provider still reports “Queued / no receipt.” The first run passes 6 of 22 checks. A separate coding agent, given the original app, failing evidence and tests, repaired it. Its saved patch passes the original 22 checks. Adding team invitations raised three additional questions, so the release decision still required verification.
 
-The extended replay implements invitation expiry, membership revocation and document ownership transfer. It keeps the original 22 assertions and adds the three new checks. The final run passes 25 of 25 with zero blockers or remaining verification items in this fixture. The replay uses saved code and an in-memory team with simulated identities. It does not generate a new AI patch on each run. The v0.14.0 archive includes the full three-stage replay, local receipts and supplementary accounting assertions.
+The extended replay implements invitation expiry, membership revocation and document ownership transfer. It keeps the original 22 assertions and adds the three new checks. The final run passes 25 of 25 with zero blockers or remaining verification items in this fixture. The replay uses saved code and an in-memory team with simulated identities. It does not generate a new AI patch on each run. The v0.15.0 archive includes the full three-stage replay, local receipts and supplementary accounting assertions.
 
 ## Controlled comparison
 

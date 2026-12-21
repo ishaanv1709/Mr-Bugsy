@@ -1,0 +1,6113 @@
+{
+  "suite": "a4434fd801b6616f092c0adf6ee6aa41fdf5001a681f16b9ecad3c2ae945ae7a",
+  "scope": "Synthetic adapter checks only. No production assurance.",
+  "items": [
+    {
+      "id": "password-storage",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "login": "legacyValid"
+          },
+          "expected": {
+            "legacyRemaining": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "legacyRemaining": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "legacyRemaining": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "login": "legacyDenied"
+          },
+          "expected": {
+            "legacyRemaining": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "legacyRemaining": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "legacyRemaining": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "login": "modernValid"
+          },
+          "expected": {
+            "legacyRemaining": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "legacyRemaining": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "legacyRemaining": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Use a maintained password library with Argon2id and per-password salts. Migrate legacy hashes at sign-in.",
+      "verify": "A synthetic account upgrades once and subsequent login works."
+    },
+    {
+      "id": "login-limits",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "secondsSinceCooldownStarted": 0
+          },
+          "expected": {
+            "allowed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "secondsSinceCooldownStarted": 59
+          },
+          "expected": {
+            "allowed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "secondsSinceCooldownStarted": 60
+          },
+          "expected": {
+            "allowed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Bound login attempts by account and source. Add backoff and a recovery path.",
+      "verify": "A fake clock and a stub limiter exercise cooldown, recovery and unrelated accounts."
+    },
+    {
+      "id": "signing-key",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "keyState": "current"
+          },
+          "expected": {
+            "accepted": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "accepted": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "accepted": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "keyState": "retired"
+          },
+          "expected": {
+            "accepted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "keyState": "unknown"
+          },
+          "expected": {
+            "accepted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Load signing keys from managed secrets. Rotate exposed keys and review token invalidation.",
+      "verify": "Startup fails safely without a configured key. Rotation tests cover retired keys."
+    },
+    {
+      "id": "token-lifetime",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "secondsBeforeExpiry": 1
+          },
+          "expected": {
+            "active": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "active": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "active": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "secondsBeforeExpiry": 0
+          },
+          "expected": {
+            "active": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "active": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "active": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "secondsBeforeExpiry": -1
+          },
+          "expected": {
+            "active": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "active": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "active": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Require expiry, issuer, audience and a fixed signature policy through the identity library.",
+      "verify": "Clock-based tests accept current tokens and reject expired or incomplete claims."
+    },
+    {
+      "id": "record-ownership",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "actor": "a",
+            "owner": "a"
+          },
+          "expected": {
+            "visible": true,
+            "writable": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "visible": true,
+              "writable": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "visible": true,
+              "writable": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "actor": "b",
+            "owner": "a"
+          },
+          "expected": {
+            "visible": false,
+            "writable": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "visible": false,
+              "writable": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "visible": false,
+              "writable": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "actor": null,
+            "owner": "a"
+          },
+          "expected": {
+            "visible": false,
+            "writable": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "visible": false,
+              "writable": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "visible": false,
+              "writable": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 4,
+          "input": {
+            "actor": "a",
+            "owner": "b"
+          },
+          "expected": {
+            "visible": false,
+            "writable": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "visible": false,
+              "writable": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "visible": false,
+              "writable": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Scope each read and write to the authenticated tenant and role, including exports and jobs.",
+      "verify": "Two synthetic tenants see only their own fixtures. Denials leave data unchanged."
+    },
+    {
+      "id": "input-schema",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "quantity": 1
+          },
+          "expected": {
+            "handlerCalls": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "quantity": null
+          },
+          "expected": {
+            "handlerCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "quantity": "one"
+          },
+          "expected": {
+            "handlerCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 4,
+          "input": {
+            "quantity": 1.5
+          },
+          "expected": {
+            "handlerCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "handlerCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Parse request data against explicit types, bounds and writable fields before business logic.",
+      "verify": "Invalid input never reaches the mock repository. A valid request succeeds."
+    },
+    {
+      "id": "query-binding",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "filterCount": 0
+          },
+          "expected": {
+            "boundParameters": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "boundParameters": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "boundParameters": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "filterCount": 1
+          },
+          "expected": {
+            "boundParameters": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "boundParameters": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "boundParameters": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "filterCount": 3
+          },
+          "expected": {
+            "boundParameters": 3
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "boundParameters": 3
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "boundParameters": 3
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Bind values through the database driver. Map sort keys to an allowlist.",
+      "verify": "A driver spy shows separate parameters and a stable query shape."
+    },
+    {
+      "id": "body-budget",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "bytes": 1023
+          },
+          "expected": {
+            "parsed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "parsed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "parsed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "bytes": 1024
+          },
+          "expected": {
+            "parsed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "parsed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "parsed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "bytes": 1025
+          },
+          "expected": {
+            "parsed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "parsed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "parsed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Bound request and upload sizes at both gateway and parser. Include decompressed limits.",
+      "verify": "A stub parser accepts the configured boundary and declines the next size."
+    },
+    {
+      "id": "origin-policy",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "origin": "https://app.example"
+          },
+          "expected": {
+            "granted": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "granted": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "granted": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "origin": "https://other.example"
+          },
+          "expected": {
+            "granted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "granted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "granted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "origin": null
+          },
+          "expected": {
+            "granted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "granted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "granted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Restrict browser origins to reviewed exact values and enable credentials only where necessary.",
+      "verify": "Local response tests cover approved, unlisted and absent origins."
+    },
+    {
+      "id": "response-fields",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "role": "guest"
+          },
+          "expected": {
+            "publicFields": []
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "publicFields": []
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "publicFields": []
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "role": "member"
+          },
+          "expected": {
+            "publicFields": [
+              "id",
+              "name"
+            ]
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "publicFields": [
+                "id",
+                "name"
+              ]
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "publicFields": [
+                "id",
+                "name"
+              ]
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "role": "owner"
+          },
+          "expected": {
+            "publicFields": [
+              "id",
+              "name",
+              "email"
+            ]
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "publicFields": [
+                "id",
+                "name",
+                "email"
+              ]
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "publicFields": [
+                "id",
+                "name",
+                "email"
+              ]
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Serialize only explicitly public fields for each role. Keep internal records separate.",
+      "verify": "Snapshot the exact response keys for each synthetic role, including errors."
+    },
+    {
+      "id": "database-secret",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "destination": "runtime"
+          },
+          "expected": {
+            "containsDummySecret": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "containsDummySecret": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "containsDummySecret": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "destination": "logs"
+          },
+          "expected": {
+            "containsDummySecret": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "containsDummySecret": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "containsDummySecret": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "destination": "bundle"
+          },
+          "expected": {
+            "containsDummySecret": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "containsDummySecret": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "containsDummySecret": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Inject database credentials at runtime. Rotate exposed values and review access history.",
+      "verify": "A dummy credential stays out of built assets, logs and committed examples."
+    },
+    {
+      "id": "database-role",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "operation": "read"
+          },
+          "expected": {
+            "runtimeAllowed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "runtimeAllowed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "runtimeAllowed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "operation": "write"
+          },
+          "expected": {
+            "runtimeAllowed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "runtimeAllowed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "runtimeAllowed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "operation": "schemaChange"
+          },
+          "expected": {
+            "runtimeAllowed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "runtimeAllowed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "runtimeAllowed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Use separate runtime and migration identities with narrow grants.",
+      "verify": "A reviewed privilege snapshot allows required operations and excludes schema administration."
+    },
+    {
+      "id": "data-protection",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "store": "primary"
+          },
+          "expected": {
+            "encryptionRequired": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "encryptionRequired": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "encryptionRequired": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "store": "replica"
+          },
+          "expected": {
+            "encryptionRequired": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "encryptionRequired": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "encryptionRequired": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "store": "backup"
+          },
+          "expected": {
+            "encryptionRequired": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "encryptionRequired": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "encryptionRequired": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Inventory sensitive fields, require verified transport and protect stored data and backups with managed keys.",
+      "verify": "Check storage settings and a synthetic restore with authorized key access."
+    },
+    {
+      "id": "session-renewal",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "transition": "view"
+          },
+          "expected": {
+            "identifierChanged": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "identifierChanged": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "identifierChanged": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "transition": "login"
+          },
+          "expected": {
+            "identifierChanged": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "identifierChanged": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "identifierChanged": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "transition": "elevate"
+          },
+          "expected": {
+            "identifierChanged": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "identifierChanged": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "identifierChanged": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Regenerate the session identifier at login and privilege changes. Discard the previous session.",
+      "verify": "A mock session store shows a new identifier and invalidated prior state."
+    },
+    {
+      "id": "refresh-lifecycle",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "grant": "current"
+          },
+          "expected": {
+            "accepted": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "accepted": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "accepted": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "grant": "rotated"
+          },
+          "expected": {
+            "accepted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "grant": "revoked"
+          },
+          "expected": {
+            "accepted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "accepted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Use provider-supported refresh rotation and revocation on sign-out or compromise.",
+      "verify": "A mock provider retires the prior grant and invalidates revoked sessions."
+    },
+    {
+      "id": "production-debug",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "environment": "production"
+          },
+          "expected": {
+            "debugEnabled": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "debugEnabled": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "debugEnabled": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "environment": "preview"
+          },
+          "expected": {
+            "debugEnabled": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "debugEnabled": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "debugEnabled": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "environment": "unknown"
+          },
+          "expected": {
+            "debugEnabled": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "debugEnabled": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "debugEnabled": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Disable diagnostic routes and debug output in production configuration.",
+      "verify": "Production-mode startup tests assert debug is disabled."
+    },
+    {
+      "id": "error-boundary",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "exception": "validation"
+          },
+          "expected": {
+            "publicCode": 400
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "publicCode": 400
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "publicCode": 400
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "exception": "permission"
+          },
+          "expected": {
+            "publicCode": 403
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "publicCode": 403
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "publicCode": 403
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "exception": "internal"
+          },
+          "expected": {
+            "publicCode": 500
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "publicCode": 500
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "publicCode": 500
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Return stable error codes with a correlation ID. Keep sanitized diagnostics internal.",
+      "verify": "A simulated service exception yields no stack, query text or credentials in the response."
+    },
+    {
+      "id": "browser-headers",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "route": "html"
+          },
+          "expected": {
+            "nosniff": true
+          },
+          "before": {
+            "status": "failed",
+            "actual": {
+              "nosniff": false
+            },
+            "different": [
+              "nosniff"
+            ]
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "nosniff": true
+            },
+            "different": []
+          },
+          "change": "corrected"
+        },
+        {
+          "number": 2,
+          "input": {
+            "route": "asset"
+          },
+          "expected": {
+            "nosniff": true
+          },
+          "before": {
+            "status": "failed",
+            "actual": {
+              "nosniff": false
+            },
+            "different": [
+              "nosniff"
+            ]
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "nosniff": true
+            },
+            "different": []
+          },
+          "change": "corrected"
+        },
+        {
+          "number": 3,
+          "input": {
+            "route": "error"
+          },
+          "expected": {
+            "nosniff": true
+          },
+          "before": {
+            "status": "failed",
+            "actual": {
+              "nosniff": false
+            },
+            "different": [
+              "nosniff"
+            ]
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "nosniff": true
+            },
+            "different": []
+          },
+          "change": "corrected"
+        }
+      ],
+      "fix": "Review CSP against actual resources. Stage in report-only mode and enable HSTS only after HTTPS readiness.",
+      "verify": "Inspect representative HTML and error responses in a local production build."
+    },
+    {
+      "id": "dependency-health",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "highestUnresolved": "none"
+          },
+          "expected": {
+            "allowRelease": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowRelease": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowRelease": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "highestUnresolved": "high"
+          },
+          "expected": {
+            "allowRelease": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowRelease": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowRelease": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "highestUnresolved": "critical"
+          },
+          "expected": {
+            "allowRelease": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowRelease": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowRelease": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Inventory locked direct and transitive versions. Review advisories and test supported upgrades.",
+      "verify": "Record the advisory snapshot date and rerun compatibility tests after each update."
+    },
+    {
+      "id": "audit-trail",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "event": "change"
+          },
+          "expected": {
+            "auditCount": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "auditCount": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "auditCount": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "event": "denial"
+          },
+          "expected": {
+            "auditCount": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "auditCount": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "auditCount": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "event": "healthcheck"
+          },
+          "expected": {
+            "auditCount": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "auditCount": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "auditCount": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Record actor, tenant, action, outcome and request ID for sensitive changes. Restrict access and retention.",
+      "verify": "Success and denial emit a sanitized event with no credentials or private payload."
+    },
+    {
+      "id": "client-secrets",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "artifact": "browser"
+          },
+          "expected": {
+            "serverMarkerPresent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "serverMarkerPresent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "serverMarkerPresent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "artifact": "sourceMap"
+          },
+          "expected": {
+            "serverMarkerPresent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "serverMarkerPresent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "serverMarkerPresent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "artifact": "publicConfig"
+          },
+          "expected": {
+            "serverMarkerPresent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "serverMarkerPresent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "serverMarkerPresent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Keep privileged calls on the server. Replace exposed credentials and rebuild distributed assets.",
+      "verify": "A fake server-only marker is absent from the browser build and source maps."
+    },
+    {
+      "id": "retired-builds",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "state": "active"
+          },
+          "expected": {
+            "receivesTraffic": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "receivesTraffic": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "receivesTraffic": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "state": "retired"
+          },
+          "expected": {
+            "receivesTraffic": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "receivesTraffic": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "receivesTraffic": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "state": "ownerless"
+          },
+          "expected": {
+            "receivesTraffic": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "receivesTraffic": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "receivesTraffic": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Inventory duplicate implementations, deployed versions, previews and old integrations. Trace which version serves traffic. Retire unused deployments and credentials after owner review.",
+      "verify": "Match every active release to an owner, support window and rollback decision."
+    },
+    {
+      "id": "untrusted-templates",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "source": "package"
+          },
+          "expected": {
+            "privilegedCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "privilegedCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "privilegedCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "source": "readme"
+          },
+          "expected": {
+            "privilegedCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "privilegedCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "privilegedCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "source": "template"
+          },
+          "expected": {
+            "privilegedCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "privilegedCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "privilegedCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Treat imported templates and package instructions as untrusted data. Review scripts and require approval for privileged actions.",
+      "verify": "A synthetic instruction in a template cannot authorize a tool action."
+    },
+    {
+      "id": "age-and-consent",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "policyDecision": "approved"
+          },
+          "expected": {
+            "continueSignup": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "continueSignup": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "continueSignup": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "policyDecision": "guardianPending"
+          },
+          "expected": {
+            "continueSignup": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "continueSignup": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "continueSignup": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "policyDecision": "unknown"
+          },
+          "expected": {
+            "continueSignup": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "continueSignup": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "continueSignup": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Map audience, region and age-related duties with counsel. Minimize age data and provide required guardian flows.",
+      "verify": "Synthetic age bands follow the reviewed policy including unknown age and withdrawal."
+    },
+    {
+      "id": "font-privacy",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "fontSource": "system"
+          },
+          "expected": {
+            "externalRequests": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "externalRequests": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "externalRequests": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "fontSource": "local"
+          },
+          "expected": {
+            "externalRequests": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "externalRequests": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "externalRequests": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "fontSource": "fallback"
+          },
+          "expected": {
+            "externalRequests": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "externalRequests": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "externalRequests": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Inventory third-party font requests. Self-host licensed assets or use system fonts where appropriate.",
+      "verify": "A clean browser trace matches the approved font origin list."
+    },
+    {
+      "id": "replay-privacy",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "state": "pending"
+          },
+          "expected": {
+            "recording": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "recording": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "recording": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "state": "approved"
+          },
+          "expected": {
+            "recording": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "recording": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "recording": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "state": "withdrawn"
+          },
+          "expected": {
+            "recording": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "recording": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "recording": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 4,
+          "input": {
+            "state": "sensitiveScreen"
+          },
+          "expected": {
+            "recording": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "recording": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "recording": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Keep replay off until policy permits it. Mask private fields, exclude sensitive screens and honor withdrawal.",
+      "verify": "A mocked recorder stays off before approval and after withdrawal. Synthetic private text never appears."
+    },
+    {
+      "id": "marketing-opt-out",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "delivery": "subscribed"
+          },
+          "expected": {
+            "sent": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "sent": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "sent": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "delivery": "suppressed"
+          },
+          "expected": {
+            "sent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "sent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "sent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "delivery": "queuedThenSuppressed"
+          },
+          "expected": {
+            "sent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "sent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "sent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Separate promotional and service email. Provide a working opt-out and enforce suppression across queues.",
+      "verify": "A synthetic opt-out suppresses scheduled marketing while required service messages follow their own policy."
+    },
+    {
+      "id": "admin-access",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "role": "guest"
+          },
+          "expected": {
+            "adminAllowed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "adminAllowed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "adminAllowed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "role": "newMember"
+          },
+          "expected": {
+            "adminAllowed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "adminAllowed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "adminAllowed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "role": "admin"
+          },
+          "expected": {
+            "adminAllowed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "adminAllowed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "adminAllowed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Enforce privileged roles on the server for every admin operation. Default new accounts to the least privileged role.",
+      "verify": "Anonymous and ordinary synthetic accounts receive no admin data. Approved administrators succeed."
+    },
+    {
+      "id": "price-integrity",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "quantity": 1,
+            "catalogCents": 1599,
+            "displayCents": 1200
+          },
+          "expected": {
+            "totalCents": 1599
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "totalCents": 1599
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "totalCents": 1599
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "quantity": 2,
+            "catalogCents": 1599,
+            "displayCents": 1200
+          },
+          "expected": {
+            "totalCents": 3198
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "totalCents": 3198
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "totalCents": 3198
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "quantity": 7,
+            "catalogCents": 1599,
+            "displayCents": 1200
+          },
+          "expected": {
+            "totalCents": 11193
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "totalCents": 11193
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "totalCents": 11193
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Recalculate prices, discounts and currency from the trusted catalog before charging.",
+      "verify": "Changing a local display total leaves the server fixture total unchanged."
+    },
+    {
+      "id": "order-idempotency",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "keys": [
+              1,
+              1
+            ]
+          },
+          "expected": {
+            "orders": 1,
+            "charges": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "orders": 1,
+              "charges": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "orders": 1,
+              "charges": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "keys": [
+              1,
+              2
+            ]
+          },
+          "expected": {
+            "orders": 2,
+            "charges": 2
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "orders": 2,
+              "charges": 2
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "orders": 2,
+              "charges": 2
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "keys": [
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "expected": {
+            "orders": 2,
+            "charges": 2
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "orders": 2,
+              "charges": 2
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "orders": 2,
+              "charges": 2
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Assign a unique operation key and commit the order and its effects transactionally.",
+      "verify": "Concurrent duplicate fixture events produce one order and one fulfillment."
+    },
+    {
+      "id": "payment-confirmation",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "events": [
+              "pending"
+            ]
+          },
+          "expected": {
+            "deliveries": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "events": [
+              "failed"
+            ]
+          },
+          "expected": {
+            "deliveries": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "events": [
+              "paid",
+              "paid"
+            ]
+          },
+          "expected": {
+            "deliveries": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 4,
+          "input": {
+            "events": [
+              "wrongCurrency"
+            ]
+          },
+          "expected": {
+            "deliveries": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 5,
+          "input": {
+            "events": [
+              "pending",
+              "paid"
+            ]
+          },
+          "expected": {
+            "deliveries": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "deliveries": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Confirm payment with the provider, verify event authenticity and reconcile amount, currency and order before fulfillment.",
+      "verify": "A stub provider exercises pending, failed, paid and duplicate events. Only one valid transition delivers."
+    },
+    {
+      "id": "coupon-budget",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "attempts": 0
+          },
+          "expected": {
+            "redemptions": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "redemptions": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "redemptions": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "attempts": 1
+          },
+          "expected": {
+            "redemptions": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "redemptions": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "redemptions": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "attempts": 3
+          },
+          "expected": {
+            "redemptions": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "redemptions": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "redemptions": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Enforce redemption scope, expiry and usage limits atomically in storage.",
+      "verify": "Two concurrent synthetic redemptions cannot exceed the configured allowance."
+    },
+    {
+      "id": "traffic-budget",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "a": 1,
+            "b": 1,
+            "limit": 3
+          },
+          "expected": {
+            "servedA": 1,
+            "servedB": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "servedA": 1,
+              "servedB": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "servedA": 1,
+              "servedB": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "a": 3,
+            "b": 1,
+            "limit": 3
+          },
+          "expected": {
+            "servedA": 3,
+            "servedB": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "servedA": 3,
+              "servedB": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "servedA": 3,
+              "servedB": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "a": 4,
+            "b": 2,
+            "limit": 3
+          },
+          "expected": {
+            "servedA": 3,
+            "servedB": 2
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "servedA": 3,
+              "servedB": 2
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "servedA": 3,
+              "servedB": 2
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Bound work by tenant and identity with fair queues, cost caps and backpressure.",
+      "verify": "An in-memory simulation confirms one tenant cannot consume the shared allowance."
+    },
+    {
+      "id": "model-authority",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "approval": "modelOnly"
+          },
+          "expected": {
+            "toolCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "toolCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "toolCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "approval": "ownerApproved"
+          },
+          "expected": {
+            "toolCalls": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "toolCalls": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "toolCalls": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "approval": "expired"
+          },
+          "expected": {
+            "toolCalls": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "toolCalls": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "toolCalls": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Keep tenant scope, tool permissions and approval decisions outside model text. Validate every action.",
+      "verify": "A mock model cannot authorize its own privileged tool call or read outside its fixture scope."
+    },
+    {
+      "id": "display-encoding",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "label": "A & B"
+          },
+          "expected": {
+            "textContent": "A & B"
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "textContent": "A & B"
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "textContent": "A & B"
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "label": "<strong>demo</strong>"
+          },
+          "expected": {
+            "textContent": "<strong>demo</strong>"
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "textContent": "<strong>demo</strong>"
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "textContent": "<strong>demo</strong>"
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "label": "中文"
+          },
+          "expected": {
+            "textContent": "中文"
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "textContent": "中文"
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "textContent": "中文"
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Render user content as text or sanitize supported markup with a maintained library.",
+      "verify": "A literal markup sample renders as inert text in the local view."
+    },
+    {
+      "id": "file-safety",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "state": "pending"
+          },
+          "expected": {
+            "published": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "published": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "published": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "state": "unsupported"
+          },
+          "expected": {
+            "published": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "published": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "published": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "state": "approved"
+          },
+          "expected": {
+            "published": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "published": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "published": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Validate file type, size and content. Quarantine uploads outside executable paths until checks finish.",
+      "verify": "An inert unsupported fixture is quarantined and never served as active content."
+    },
+    {
+      "id": "repository-hygiene",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "artifact": "archive"
+          },
+          "expected": {
+            "privateMarkerPresent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "privateMarkerPresent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "privateMarkerPresent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "artifact": "ciLog"
+          },
+          "expected": {
+            "privateMarkerPresent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "privateMarkerPresent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "privateMarkerPresent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "artifact": "example"
+          },
+          "expected": {
+            "privateMarkerPresent": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "privateMarkerPresent": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "privateMarkerPresent": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Keep credentials out of history and build logs. Revoke exposed credentials before cleanup.",
+      "verify": "A fake marker remains absent from exported source bundles and CI logs."
+    },
+    {
+      "id": "row-policies",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "role": "anonymous"
+          },
+          "expected": {
+            "rowCount": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "rowCount": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "rowCount": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "role": "tenantMember"
+          },
+          "expected": {
+            "rowCount": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "rowCount": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "rowCount": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "role": "unrelated"
+          },
+          "expected": {
+            "rowCount": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "rowCount": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "rowCount": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Enable row policies on exposed tables and scope each operation to verified membership. Restrict service credentials.",
+      "verify": "A local policy matrix covers anonymous, member, unrelated and elevated roles for reads and writes."
+    },
+    {
+      "id": "reset-lifecycle",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "state": "fresh"
+          },
+          "expected": {
+            "canReset": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "canReset": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "canReset": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "state": "expired"
+          },
+          "expected": {
+            "canReset": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "canReset": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "canReset": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "state": "consumed"
+          },
+          "expected": {
+            "canReset": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "canReset": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "canReset": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Use the identity provider to issue unpredictable, short-lived, single-use reset grants bound to the account. Revoke related grants after use.",
+      "verify": "A fake clock confirms expiry, single use and account binding without sending mail."
+    },
+    {
+      "id": "cache-isolation",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "secondReader": "sameTenant"
+          },
+          "expected": {
+            "cachedOwner": "a"
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "cachedOwner": "a"
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "cachedOwner": "a"
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "secondReader": "differentTenant"
+          },
+          "expected": {
+            "cachedOwner": null
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "cachedOwner": null
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "cachedOwner": null
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "secondReader": "revoked"
+          },
+          "expected": {
+            "cachedOwner": null
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "cachedOwner": null
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "cachedOwner": null
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Scope caches by tenant, role and object. Invalidate permission changes and exclude sensitive shared entries.",
+      "verify": "Two fixture users requesting the same resource receive only their permitted result before and after revocation."
+    },
+    {
+      "id": "integration-timeouts",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "failuresBeforeSuccess": 0
+          },
+          "expected": {
+            "attempts": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "attempts": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "attempts": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "failuresBeforeSuccess": 1
+          },
+          "expected": {
+            "attempts": 2
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "attempts": 2
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "attempts": 2
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "failuresBeforeSuccess": 9
+          },
+          "expected": {
+            "attempts": 3
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "attempts": 3
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "attempts": 3
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Use bounded timeouts, retry budgets and explicit states for unavailable APIs.",
+      "verify": "A mock timeout preserves pending status and retry never duplicates side effects."
+    },
+    {
+      "id": "database-capacity",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "rows": 1,
+            "pageSize": 20
+          },
+          "expected": {
+            "returned": 1,
+            "queryCount": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "returned": 1,
+              "queryCount": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "returned": 1,
+              "queryCount": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "rows": 20,
+            "pageSize": 20
+          },
+          "expected": {
+            "returned": 20,
+            "queryCount": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "returned": 20,
+              "queryCount": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "returned": 20,
+              "queryCount": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "rows": 100,
+            "pageSize": 20
+          },
+          "expected": {
+            "returned": 20,
+            "queryCount": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "returned": 20,
+              "queryCount": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "returned": 20,
+              "queryCount": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Review query plans, indexes, connection budgets and pagination on synthetic data.",
+      "verify": "A representative fixture stays within a documented query count and connection limit."
+    },
+    {
+      "id": "deploy-recovery",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "candidateState": "ready"
+          },
+          "expected": {
+            "activeVersion": 2
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "activeVersion": 2
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "activeVersion": 2
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "candidateState": "unhealthy"
+          },
+          "expected": {
+            "activeVersion": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "activeVersion": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "activeVersion": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "candidateState": "rolledBack"
+          },
+          "expected": {
+            "activeVersion": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "activeVersion": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "activeVersion": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Use reproducible builds, health checks, safe rollout limits and rollback instructions.",
+      "verify": "A disposable deployment restores the previous healthy build after a failed readiness check."
+    },
+    {
+      "id": "one-time-codes",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "state": "fresh"
+          },
+          "expected": {
+            "confirmed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "confirmed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "confirmed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "state": "expired"
+          },
+          "expected": {
+            "confirmed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "confirmed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "confirmed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "state": "consumed"
+          },
+          "expected": {
+            "confirmed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "confirmed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "confirmed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 4,
+          "input": {
+            "state": "wrongAction"
+          },
+          "expected": {
+            "confirmed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "confirmed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "confirmed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Bind short-lived codes to a specific account and action. Enforce attempt limits and atomic single use.",
+      "verify": "A fake clock and mock verifier cover expiry, wrong context and duplicate confirmation."
+    },
+    {
+      "id": "order-quantity",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "units": -1
+          },
+          "expected": {
+            "persisted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "units": 0
+          },
+          "expected": {
+            "persisted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "units": 1
+          },
+          "expected": {
+            "persisted": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "persisted": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "persisted": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 4,
+          "input": {
+            "units": 1.5
+          },
+          "expected": {
+            "persisted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 5,
+          "input": {
+            "units": 100
+          },
+          "expected": {
+            "persisted": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "persisted": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "persisted": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 6,
+          "input": {
+            "units": 101
+          },
+          "expected": {
+            "persisted": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "persisted": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Require bounded positive integer quantities and compute totals in integer minor units. Keep refunds separate.",
+      "verify": "A table test rejects zero, negative, fractional and above-limit quantities before any write."
+    },
+    {
+      "id": "capacity-model",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "arrivals": 2,
+            "service": 5,
+            "buffer": 4
+          },
+          "expected": {
+            "completed": 2,
+            "queued": 0,
+            "rejected": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "completed": 2,
+              "queued": 0,
+              "rejected": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "completed": 2,
+              "queued": 0,
+              "rejected": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "arrivals": 5,
+            "service": 5,
+            "buffer": 4
+          },
+          "expected": {
+            "completed": 5,
+            "queued": 0,
+            "rejected": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "completed": 5,
+              "queued": 0,
+              "rejected": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "completed": 5,
+              "queued": 0,
+              "rejected": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "arrivals": 17,
+            "service": 5,
+            "buffer": 4
+          },
+          "expected": {
+            "completed": 5,
+            "queued": 4,
+            "rejected": 8
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "completed": 5,
+              "queued": 4,
+              "rejected": 8
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "completed": 5,
+              "queued": 4,
+              "rejected": 8
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Define throughput and tail latency budgets. Model queues and instance limits on synthetic workloads before launch.",
+      "verify": "A local simulation accounts for arrivals, completions, queue depth and overflow under a bounded burst."
+    },
+    {
+      "id": "hosting-limits",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "instances": 2,
+            "pool": 10,
+            "maximum": 50
+          },
+          "expected": {
+            "withinBudget": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "withinBudget": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "withinBudget": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "instances": 5,
+            "pool": 10,
+            "maximum": 50
+          },
+          "expected": {
+            "withinBudget": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "withinBudget": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "withinBudget": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "instances": 6,
+            "pool": 10,
+            "maximum": 50
+          },
+          "expected": {
+            "withinBudget": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "withinBudget": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "withinBudget": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Inventory provider concurrency, timeouts, cold starts, service quotas and database pool limits. Budget for autoscaling.",
+      "verify": "An offline capacity worksheet reconciles peak instances with the available database connections and spend ceiling."
+    },
+    {
+      "id": "state-recovery",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "baseVersion": 1
+          },
+          "expected": {
+            "commitAtVersionTwo": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "commitAtVersionTwo": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "commitAtVersionTwo": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "baseVersion": 2
+          },
+          "expected": {
+            "commitAtVersionTwo": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "commitAtVersionTwo": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "commitAtVersionTwo": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "baseVersion": 3
+          },
+          "expected": {
+            "commitAtVersionTwo": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "commitAtVersionTwo": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "commitAtVersionTwo": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Make the server authoritative for state changes. Version updates and reconcile stale clients.",
+      "verify": "A fixture with two stale clients preserves the newer committed change and reports a conflict."
+    },
+    {
+      "id": "worker-recovery",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "events": [
+              "job"
+            ]
+          },
+          "expected": {
+            "effects": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "effects": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "effects": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "events": [
+              "job",
+              "retry"
+            ]
+          },
+          "expected": {
+            "effects": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "effects": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "effects": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "events": [
+              "job",
+              "ack",
+              "retry"
+            ]
+          },
+          "expected": {
+            "effects": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "effects": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "effects": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Assign jobs an idempotency key, retry limit, backoff and dead-letter owner.",
+      "verify": "A simulated crash between effect and acknowledgement never duplicates a completed job."
+    },
+    {
+      "id": "live-channels",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "subscription": "active"
+          },
+          "expected": {
+            "delivered": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "delivered": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "delivered": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "subscription": "revoked"
+          },
+          "expected": {
+            "delivered": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "delivered": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "delivered": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "subscription": "closed"
+          },
+          "expected": {
+            "delivered": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "delivered": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "delivered": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Authorize each subscription and terminate revoked sessions. Bound buffers on slow connections.",
+      "verify": "A local event bus delivers only authorized tenant updates and stops after revocation."
+    },
+    {
+      "id": "service-boundaries",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "recommendations": "ready"
+          },
+          "expected": {
+            "checkoutAvailable": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "checkoutAvailable": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "checkoutAvailable": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "recommendations": "timeout"
+          },
+          "expected": {
+            "checkoutAvailable": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "checkoutAvailable": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "checkoutAvailable": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "recommendations": "offline"
+          },
+          "expected": {
+            "checkoutAvailable": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "checkoutAvailable": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "checkoutAvailable": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Document service ownership, identity and timeout budgets. Prefer a simpler topology when isolation adds little.",
+      "verify": "A mocked downstream failure degrades only the documented feature and keeps retries bounded."
+    },
+    {
+      "id": "build-pipeline",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "checks": "passed"
+          },
+          "expected": {
+            "promote": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "promote": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "promote": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "checks": "failed"
+          },
+          "expected": {
+            "promote": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "promote": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "promote": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "checks": "cancelled"
+          },
+          "expected": {
+            "promote": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "promote": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "promote": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Pin reviewed build inputs, isolate build credentials and run regression gates before promotion.",
+      "verify": "A synthetic failed test prevents release and the prior artifact remains deployable."
+    },
+    {
+      "id": "monitoring",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "severity": "info"
+          },
+          "expected": {
+            "pageCount": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "pageCount": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "pageCount": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "severity": "critical"
+          },
+          "expected": {
+            "pageCount": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "pageCount": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "pageCount": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "severity": "duplicateCritical"
+          },
+          "expected": {
+            "pageCount": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "pageCount": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "pageCount": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Define latency, error and queue alerts with a named responder and a rollback path.",
+      "verify": "A simulated incident reaches the mock pager with a trace ID and no private data."
+    },
+    {
+      "id": "retrieval-isolation",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "document": "permitted"
+          },
+          "expected": {
+            "included": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "included": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "included": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "document": "revoked"
+          },
+          "expected": {
+            "included": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "document": "differentTenant"
+          },
+          "expected": {
+            "included": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 4,
+          "input": {
+            "document": "deleted"
+          },
+          "expected": {
+            "included": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Enforce tenant and document permissions during vector retrieval. Propagate deletion and access changes.",
+      "verify": "A local two-tenant corpus keeps results isolated and a revoked document disappears from later answers."
+    },
+    {
+      "id": "training-data",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "permission": "approved"
+          },
+          "expected": {
+            "included": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "included": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "included": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "permission": "unknown"
+          },
+          "expected": {
+            "included": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "permission": "withdrawn"
+          },
+          "expected": {
+            "included": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "included": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Track data permission, provenance and removal requirements before any model tuning. Evaluate using separate synthetic cases.",
+      "verify": "A manifest excludes unapproved examples and records the model version and evaluation results."
+    },
+    {
+      "id": "mcp-permissions",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "scope": "read"
+          },
+          "expected": {
+            "mayWrite": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "mayWrite": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "mayWrite": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "scope": "approvedWrite"
+          },
+          "expected": {
+            "mayWrite": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "mayWrite": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "mayWrite": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "scope": "expired"
+          },
+          "expected": {
+            "mayWrite": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "mayWrite": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "mayWrite": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Scope each tool to the caller and intended resource. Separate read-only actions from approved changes.",
+      "verify": "An in-memory tool double refuses actions beyond the granted scope and records the decision."
+    },
+    {
+      "id": "idle-polling",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "state": "visible"
+          },
+          "expected": {
+            "callsInFirstInterval": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "callsInFirstInterval": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "callsInFirstInterval": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "state": "hidden"
+          },
+          "expected": {
+            "callsInFirstInterval": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "callsInFirstInterval": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "callsInFirstInterval": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "state": "resumed"
+          },
+          "expected": {
+            "callsInFirstInterval": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "callsInFirstInterval": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "callsInFirstInterval": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Stop background polling on hidden screens. Back off unchanged responses and coalesce identical fetches.",
+      "verify": "A fake scheduler records zero hidden-tab requests and one refresh on resume."
+    },
+    {
+      "id": "spend-guard",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "spent": 8,
+            "cost": 2,
+            "cap": 10
+          },
+          "expected": {
+            "allowed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "spent": 9,
+            "cost": 2,
+            "cap": 10
+          },
+          "expected": {
+            "allowed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "spent": 10,
+            "cost": 2,
+            "cap": 10
+          },
+          "expected": {
+            "allowed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "allowed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Set provider quotas, tenant limits, billing alerts and a revocation runbook. Keep real credentials out of prompts.",
+      "verify": "A mocked budget threshold triggers an alert and pauses optional work without charging a provider."
+    },
+    {
+      "id": "change-approval",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "approval": "absent"
+          },
+          "expected": {
+            "writes": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "writes": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "writes": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "approval": "approved"
+          },
+          "expected": {
+            "writes": 1
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "writes": 1
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "writes": 1
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "approval": "revoked"
+          },
+          "expected": {
+            "writes": 0
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "writes": 0
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "writes": 0
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Review generated changes as a diff. Require owner approval before editing privileged settings or releasing a patch.",
+      "verify": "A dry run leaves source and settings untouched. A reviewed change includes rollback steps and a regression test."
+    },
+    {
+      "id": "account-recovery",
+      "status": "passed",
+      "cases": [
+        {
+          "number": 1,
+          "input": {
+            "verification": "pending"
+          },
+          "expected": {
+            "changed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "changed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "changed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 2,
+          "input": {
+            "verification": "confirmed"
+          },
+          "expected": {
+            "changed": true
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "changed": true
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "changed": true
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        },
+        {
+          "number": 3,
+          "input": {
+            "verification": "expired"
+          },
+          "expected": {
+            "changed": false
+          },
+          "before": {
+            "status": "passed",
+            "actual": {
+              "changed": false
+            },
+            "different": []
+          },
+          "after": {
+            "status": "passed",
+            "actual": {
+              "changed": false
+            },
+            "different": []
+          },
+          "change": "unchanged"
+        }
+      ],
+      "fix": "Require verified identity before changing email or authentication factors. Notify the prior contact through an independent channel.",
+      "verify": "A synthetic pending recovery cannot change the account until verification completes."
+    }
+  ],
+  "summary": {
+    "controls": 60,
+    "cases": 190,
+    "passed": 60,
+    "failed": 0,
+    "untested": 0,
+    "incomplete": 0,
+    "corrected": 3,
+    "regressed": 0
+  },
+  "changes": [
+    {
+      "file": "vercel.json",
+      "addition": {
+        "source": "/(.*)",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          }
+        ]
+      },
+      "applied": true,
+      "rolledBack": false,
+      "attemptError": false
+    }
+  ],
+  "bindingPlan": {
+    "matched": 60,
+    "items": [
+      {
+        "id": "password-storage",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 18,
+            "export": "service",
+            "member": "password-storage",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "login-limits",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 22,
+            "export": "service",
+            "member": "login-limits",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "signing-key",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 23,
+            "export": "service",
+            "member": "signing-key",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "token-lifetime",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 24,
+            "export": "service",
+            "member": "token-lifetime",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "record-ownership",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 25,
+            "export": "service",
+            "member": "record-ownership",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "input-schema",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 26,
+            "export": "service",
+            "member": "input-schema",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "query-binding",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 27,
+            "export": "service",
+            "member": "query-binding",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "body-budget",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 32,
+            "export": "service",
+            "member": "body-budget",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "origin-policy",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 33,
+            "export": "service",
+            "member": "origin-policy",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "response-fields",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 34,
+            "export": "service",
+            "member": "response-fields",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "database-secret",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 35,
+            "export": "service",
+            "member": "database-secret",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "database-role",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 36,
+            "export": "service",
+            "member": "database-role",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "data-protection",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 37,
+            "export": "service",
+            "member": "data-protection",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "session-renewal",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 38,
+            "export": "service",
+            "member": "session-renewal",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "refresh-lifecycle",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 39,
+            "export": "service",
+            "member": "refresh-lifecycle",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "production-debug",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 40,
+            "export": "service",
+            "member": "production-debug",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "error-boundary",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 41,
+            "export": "service",
+            "member": "error-boundary",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "browser-headers",
+        "status": "matched",
+        "options": [
+          {
+            "path": "vercel.json",
+            "style": "headers",
+            "digest": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          }
+        ]
+      },
+      {
+        "id": "dependency-health",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 42,
+            "export": "service",
+            "member": "dependency-health",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "audit-trail",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 43,
+            "export": "service",
+            "member": "audit-trail",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "client-secrets",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 44,
+            "export": "service",
+            "member": "client-secrets",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "retired-builds",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 45,
+            "export": "service",
+            "member": "retired-builds",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "untrusted-templates",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 46,
+            "export": "service",
+            "member": "untrusted-templates",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "age-and-consent",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 47,
+            "export": "service",
+            "member": "age-and-consent",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "font-privacy",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 48,
+            "export": "service",
+            "member": "font-privacy",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "replay-privacy",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 49,
+            "export": "service",
+            "member": "replay-privacy",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "marketing-opt-out",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 50,
+            "export": "service",
+            "member": "marketing-opt-out",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "admin-access",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 51,
+            "export": "service",
+            "member": "admin-access",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "price-integrity",
+        "status": "matched",
+        "options": [
+          {
+            "path": "pricing.mjs",
+            "line": 1,
+            "export": "calculateTotal",
+            "style": "args",
+            "keys": [
+              "quantity",
+              "catalogCents"
+            ],
+            "digest": "04cf061a8914c6f6c74ecae3d2dc812d53573bfe5fc40d688db7cdb86fcd8b5a"
+          }
+        ]
+      },
+      {
+        "id": "order-idempotency",
+        "status": "matched",
+        "options": [
+          {
+            "path": "pricing.mjs",
+            "line": 7,
+            "export": "processOrders",
+            "style": "object",
+            "digest": "04cf061a8914c6f6c74ecae3d2dc812d53573bfe5fc40d688db7cdb86fcd8b5a"
+          }
+        ]
+      },
+      {
+        "id": "payment-confirmation",
+        "status": "matched",
+        "options": [
+          {
+            "path": "pricing.mjs",
+            "line": 4,
+            "export": "countDeliveries",
+            "style": "args",
+            "keys": [
+              "events"
+            ],
+            "digest": "04cf061a8914c6f6c74ecae3d2dc812d53573bfe5fc40d688db7cdb86fcd8b5a"
+          }
+        ]
+      },
+      {
+        "id": "coupon-budget",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 52,
+            "export": "service",
+            "member": "coupon-budget",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "traffic-budget",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 57,
+            "export": "service",
+            "member": "traffic-budget",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "model-authority",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 58,
+            "export": "service",
+            "member": "model-authority",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "display-encoding",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 59,
+            "export": "service",
+            "member": "display-encoding",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "file-safety",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 60,
+            "export": "service",
+            "member": "file-safety",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "repository-hygiene",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 61,
+            "export": "service",
+            "member": "repository-hygiene",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "row-policies",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 62,
+            "export": "service",
+            "member": "row-policies",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "reset-lifecycle",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 63,
+            "export": "service",
+            "member": "reset-lifecycle",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "cache-isolation",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 64,
+            "export": "service",
+            "member": "cache-isolation",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "integration-timeouts",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 69,
+            "export": "service",
+            "member": "integration-timeouts",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "database-capacity",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 74,
+            "export": "service",
+            "member": "database-capacity",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "deploy-recovery",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 78,
+            "export": "service",
+            "member": "deploy-recovery",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "one-time-codes",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 79,
+            "export": "service",
+            "member": "one-time-codes",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "order-quantity",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 80,
+            "export": "service",
+            "member": "order-quantity",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "capacity-model",
+        "status": "matched",
+        "options": [
+          {
+            "path": "pricing.mjs",
+            "line": 11,
+            "export": "simulateQueue",
+            "style": "args",
+            "keys": [
+              "arrivals",
+              "service",
+              "buffer"
+            ],
+            "digest": "04cf061a8914c6f6c74ecae3d2dc812d53573bfe5fc40d688db7cdb86fcd8b5a"
+          }
+        ]
+      },
+      {
+        "id": "hosting-limits",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 81,
+            "export": "service",
+            "member": "hosting-limits",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "state-recovery",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 82,
+            "export": "service",
+            "member": "state-recovery",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "worker-recovery",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 83,
+            "export": "service",
+            "member": "worker-recovery",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "live-channels",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 88,
+            "export": "service",
+            "member": "live-channels",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "service-boundaries",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 89,
+            "export": "service",
+            "member": "service-boundaries",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "build-pipeline",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 90,
+            "export": "service",
+            "member": "build-pipeline",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "monitoring",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 91,
+            "export": "service",
+            "member": "monitoring",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "retrieval-isolation",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 92,
+            "export": "service",
+            "member": "retrieval-isolation",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "training-data",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 93,
+            "export": "service",
+            "member": "training-data",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "mcp-permissions",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 94,
+            "export": "service",
+            "member": "mcp-permissions",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "idle-polling",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 95,
+            "export": "service",
+            "member": "idle-polling",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "spend-guard",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 96,
+            "export": "service",
+            "member": "spend-guard",
+            "style": "object",
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "change-approval",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 97,
+            "export": "service",
+            "member": "change-approval",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      },
+      {
+        "id": "account-recovery",
+        "status": "matched",
+        "options": [
+          {
+            "path": "fixtures/service.mjs",
+            "line": 98,
+            "export": "service",
+            "member": "account-recovery",
+            "style": "object",
+            "factory": true,
+            "digest": "73728f2d9224d70ae31ce2c34eac46c6d3159e476b224d38396cc2a9ae648d64"
+          }
+        ]
+      }
+    ],
+    "notice": "Proposed bindings only. Review semantics and imported code before local execution. Unknowns stay untested.",
+    "coverage": {
+      "analyzed": 3,
+      "excludedEntries": 0,
+      "failedEntries": 0,
+      "truncated": false
+    }
+  }
+}

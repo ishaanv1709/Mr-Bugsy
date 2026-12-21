@@ -6,7 +6,27 @@ Run the included synthetic service in a fresh working directory.
 
 This copies the bundled fixture, obtains a plan for that copy, adds a missing nosniff header rule and runs 190 cases twice. Inspect the printed directory. The original example remains unchanged. [Example report](examples/contracts-report.json) · [Inputs and expectations](src/security/scenarios.js) · [Example adapter](examples/contracts/bugsy.adapter.mjs).
 
-## Connect a real application
+## Start without writing an adapter
+
+In your agent, ask “Use Mr Bugsy review_security on this project. Show contractTests.bindingPlan with matched, ambiguous and missing controls. Ask before running code or editing files. Give me the per-case results and any regressions.”
+
+Or run one read-only command with Node 24+ and Git for remote inputs.
+
+    mr-bugsy-repair contracts ./checkout
+    mr-bugsy-repair contracts https://github.com/owner/repo
+
+The planner parses sampled JavaScript and TypeScript files without importing them. It matches exported pricing, quantity, order, coupon, budget, polling, payment and other supported functions by name and parameter shape. It also recognizes named control functions and factory-created properties in fixtures, mocks, test-support and test-doubles directories. A simple vercel.json can supply the header check. See [the actual matcher](src/security/auto-bind.js). It records the path, line, export, argument mapping and source digest where available. Duplicate matches remain ambiguous. No generated adapter file is added to your app.
+
+A named match does not establish semantic compatibility. Review units, business rules and module side effects. For example, lineTotalCents(unitPriceCents, qty) is called with the synthetic catalog price and quantity. Unsupported framework wiring, custom module loaders, missing dependencies, dynamic exports and incompatible signatures can leave gaps. An app can legitimately have zero matches. Errors do not pass. A preexisting bugsy.adapter.mjs takes precedence in the CLI.
+
+    mr-bugsy-repair contracts checkout https://github.com/owner/repo
+    mr-bugsy-repair contracts ./checkout --trusted-local
+
+For a remote repository, replace ./checkout with the target path printed by checkout after reviewing that revision. Nothing runs remotely. Verify results in the new report directory. The generated binding plan is included in report.json. The approval digest includes the selected binding plan for automatically connected functions. Only explicitly trusted local runs import project code.
+
+To try every case without an adapter file, use **mr-bugsy-repair contracts auto-demo**. This example deliberately includes compatible synthetic fixture exports for 55 controls, four ordinary business functions and one deployment configuration. It measures the harness on prepared examples. It cannot predict how many controls a new app will support. [Full generated report](examples/automatic-report.json).
+
+## Optional custom integration
 
 Use a reviewed, disposable local checkout and synthetic records. Keep the runner outside the checkout. Never use this opt-in runner on untrusted code. It executes JavaScript including imports. Node permissions limit file operations and child processes but do not provide network isolation or a security sandbox. Use an isolated offline test environment. The MCP itself never executes repository code.
 

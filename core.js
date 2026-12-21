@@ -50,7 +50,15 @@ export async function filesFromFolder(directory){
   return output;
 }
 function cloneGithub(url,directory){return new Promise((ok,bad)=>{const child=spawn('git',['clone','--depth','1','--filter=blob:none',url,directory],{windowsHide:true,stdio:['ignore','ignore','pipe']});let err='';child.stderr.on('data',c=>err+=c.toString().slice(0,2000)); const timer=setTimeout(()=>child.kill(),25000);child.on('exit',code=>{clearTimeout(timer);code===0?ok():bad(new Error('GitHub import failed. Check that the repository is public. '+err.slice(-300)))});child.on('error',bad);});}
-export async function sourceFromGithub(value){const u=new URL(value); if(u.protocol!=='https:'||u.hostname!=='github.com'||u.search||u.hash||u.username||u.password||u.port||!/^\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(u.pathname))throw new Error('Enter a public GitHub repository URL.');const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');await cloneGithub(u.href,target);
+function githubUrl(value){const u=new URL(value); if(u.protocol!=='https:'||u.hostname!=='github.com'||u.search||u.hash||u.username||u.password||u.port||!/^\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(u.pathname))throw new Error('Enter a public GitHub repository URL.');return u}
+export async function checkoutGithub(value){
+ const u=githubUrl(value)
+ const base=await mkdtemp(join(process.cwd(),'bugsy-checkout-'))
+ const target=join(base,'repo')
+ await cloneGithub(u.href,target)
+ return {target,revision:execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',windowsHide:true}).trim(),executed:false}
+}
+export async function sourceFromGithub(value){const u=githubUrl(value);const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');await cloneGithub(u.href,target);
  const files=await filesFromFolder(target);
  files.coverage.revision=execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',timeout:8000,windowsHide:true}).trim();
  return files;}finally{await rm(base,{recursive:true,force:true});}}

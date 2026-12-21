@@ -1,8 +1,13 @@
+import {autoHandlers} from './auto-handlers.js'
+import {readFileSync} from 'node:fs'
+import {resolve} from 'node:path'
 import {scenarios} from './scenarios.js'
 import {suite} from './execution.js'
 import {pathToFileURL} from 'node:url'
 import {writeFileSync} from 'node:fs'
-const {handlers}=await import(pathToFileURL(process.argv[2]).href)
+const handlers=process.argv[2]==='--auto'?
+ autoHandlers(JSON.parse(readFileSync(0,'utf8')),file=>import(pathToFileURL(resolve(file)).href),file=>readFileSync(file,'utf8')):
+ (await import(pathToFileURL(process.argv[2]).href)).handlers
 if(!handlers||typeof handlers!=='object')throw Error('Expected named handlers export')
 const rows={}
 for(const [id,tests] of Object.entries(scenarios)){
