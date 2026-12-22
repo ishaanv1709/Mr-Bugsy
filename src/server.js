@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import {freezeServer} from './approval.js'
 import {rewind,rewindText} from './rewind.js'
 import {founderReview,renderFounder} from './founder.js'
@@ -41,11 +42,17 @@ async function loadInput(args){
   }else if(args.source_type==='github')files=await sourceFromGithub(args.source,args.rewind?{depth:args.history_depth??5,complaint:args.complaint}:undefined,!!args.replay_examples);
   else pages=await websitePages(args.source);
   if(args.website_url&&args.source_type!=='website')pages=await websitePages(args.website_url);
-  if(!files.length&&!pages.length)throw new Error('No reviewable pages or files found.');
+  if(!files.length&&!pages.length&&!(args.replay_examples==='project'&&files.replayFiles?.length))throw new Error('No reviewable pages or files found.');
   return {files,pages};
 }
 
 async function review(args,options={}){
+  if(args.replay_examples==='project'){
+    if(!['folder','github'].includes(args.source_type)||Object.keys(args).some(k=>!['source','source_type','functional_baseline','replay_examples'].includes(k)&&args[k]!==undefined))throw Error('Project replay takes only a folder or GitHub source and an optional functional_baseline.')
+    const {files}=await loadInput(args)
+    return (await import('./project-review.js')).projectReview(files,args.functional_baseline)
+  }
+  if(args.functional_baseline)throw Error('functional_baseline requires project replay.')
   const {files,pages}=await loadInput(args);
   const report=analyze({pages,files,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],mode:args.source_type});
   const resources=args.resources||[...new Set(files.flatMap(f=>[...f.content.matchAll(/prisma\.(\w+)\./g)].map(m=>m[1])))].slice(0,10);
@@ -90,7 +97,8 @@ const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewSchema=z.object({
   role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
   compare_parent:z.boolean().optional().describe("For a local Git folder, compare HEAD^ and current files including prior expectations removed or rewritten. Requires replay_examples approval."),
-  replay_examples:z.union([z.literal(true),z.literal('functions')]).optional().describe('With approval, functions replays linked project code and React text rendering in bounded QuickJS. True adds offline Chromium field checks. No project install, host code execution or live requests.'),
+  functional_baseline:z.array(z.object({id:z.string().regex(/^[0-9a-f]{16}$/),status:z.enum(['consistent','different','unknown'])}).strict()).max(2000).optional().describe('Prior project-mode outcomes from this same source. Reports newly different and missing comparisons separately.'),
+  replay_examples:z.union([z.literal(true),z.literal('functions'),z.literal('project')]).optional().describe('With approval, project runs only project-authored functional examples on folder or GitHub source with optional functional_baseline. No other review flags in project mode. With approval, functions replays linked project code and React text rendering in bounded QuickJS. True adds offline Chromium field checks. No project install, host code execution or live requests.'),
   rehearse:z.boolean().optional().describe('Include eight synthetic customer recovery comparisons and duplicate effect tests.'),
   ownership:z.object({aOwn:z.boolean(),bOwn:z.boolean(),aOther:z.boolean().nullable(),bOther:z.boolean().nullable()}).strict().optional().describe('Existing disposable test marker observations only. No credentials.'),
   receipts:z.array(z.object({id:z.string().regex(/^[a-zA-Z0-9_.-]{1,72}$/),provider:z.enum(['pending','failed','confirmed','unknown']),visible:z.enum(['pending','failed','completed']),effects:z.number().int().min(0).max(100000)}).strict()).max(100).optional(),
@@ -189,7 +197,7 @@ const reportSchema=z.object({id:z.string().optional(),findings:z.array(findingSc
 const compareSchema=z.object({before:reportSchema,after:reportSchema});
 
 export function createServer({publicAuditDeps={},approve,freeze=process.argv.includes('--freeze')}={}){
-  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:'0.18.0'},{maxToolInputElements:80_000});
+  const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version},{maxToolInputElements:80_000});
   if(freeze)freezeServer(server,approve)
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
   if(process.argv.includes('--simple'))return server;

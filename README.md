@@ -1,5 +1,11 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Did a passing test quietly disappear?
+
+Ask your agent to run `review_saas_product` on your folder or GitHub repository with `replay_examples: "project"`. Save the returned `outcomes` for the same project. After the next edit, send them back as `functional_baseline`. Mr Bugsy separates newly different outputs, lost comparisons, recoveries and newly measured examples. Replacing a passing example with another one can leave the total unchanged while still losing coverage.
+
+This opt-in mode runs selected project assertions in isolated contexts. It skips generated checks, full application boot, browser and security reviews. An ID change can mean that an input, expected value, setup or source path changed. Verify the original test before deciding what to ship. Use the standard review for other lenses.
+
 ### Can it follow a payment calculation across packages?
 
 Run `npm run demo:currency` on Node 24. Replay 16 pinned currency examples, change the multiplier in memory, then restore it. [See the workspace evidence](WORKSPACE-PROOF.md).

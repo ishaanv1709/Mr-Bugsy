@@ -1,0 +1,58 @@
+import {createHash} from 'node:crypto'
+import {projectExamples} from './project-examples.js'
+import {replayExamples} from './example-replay.js'
+import {describeFormatter} from './format-context.js'
+
+const excluded=/(?:auth|password|crypto|token|cookie|secret|session|permission|security|attack|xss|inject|sanitize|accesscontrol|exploit|credential|encrypt|decrypt|signing|webhook|sso|jwt|csrf)/i
+const measured=x=>x==='consistent'||x==='different'
+export function changes(before,after){
+ const delta={regressed:[],recovered:[],lost:[],gained:[],stillDifferent:[],removedUnknown:[]}
+ const prior=new Map(before.map(x=>[x.id,x.status]))
+ const current=new Map(after.map(x=>[x.id,x.status]))
+ if(prior.size!==before.length||current.size!==after.length)throw Error('Each example ID must be unique.')
+ for(const [id,status] of prior){
+  const now=current.get(id)
+  if(measured(status)&&!measured(now))delta.lost.push(id)
+  if(status==='consistent'&&now==='different')delta.regressed.push(id)
+  if(status==='different'&&now==='consistent')delta.recovered.push(id)
+  if(status==='different'&&now==='different')delta.stillDifferent.push(id)
+  if(status==='unknown'&&!now)delta.removedUnknown.push(id)
+ }
+ for(const [id,status] of current)if(measured(status)&&!measured(prior.get(id)))delta.gained.push(id)
+ return delta
+}
+
+export async function projectReview(files,baseline){
+ const source=files.replayFiles??files
+ const {candidates,skipped}=projectExamples(source,true)
+ const eligible=candidates.filter(c=>!c.origin&&!c.catalogId&&!c.generated&&!c.unit&&!excluded.test(c.path+' '+c.symbol+' '+c.site))
+ const ids=new Set(eligible.map(c=>c.id))
+ const replay=await replayExamples(source,{browser:false,onlyIds:ids})
+ const rows=replay.rows.map(({id,path,symbol,site,status,attempted,reason,environment,contextWarning,formatterComparison})=>{
+  if(!ids.delete(id)||measured(status)&&!attempted)throw Error('Unexpected or unexecuted example.')
+  return {id,path,symbol,site,status,attempted:!!attempted,reason,environment,contextWarning,formatterComparison}
+ })
+ if(ids.size)throw Error('Incomplete example ledger.')
+ const outcomes=rows.map(({id,status})=>({id,status}))
+ const delta=baseline?changes(baseline,outcomes):null
+ const summary={files:source.length,eligible:rows.length,compared:replay.summary.compared,consistent:replay.summary.consistent,different:replay.summary.different,unknown:replay.summary.unknown,skipped,excluded:candidates.length-eligible.length}
+ const digest=createHash('sha256')
+ for(const f of [...source].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0))digest.update(JSON.stringify([f.path,f.content]))
+ const revision=digest.digest('hex')
+ const verdict=delta?.regressed.length||delta?.lost.length?'Review changes before shipping':!summary.compared?'No examples completed':summary.different?'Reproduce differences':summary.unknown?'Partial evidence':'Sampled expectations matched'
+ const scope='Project examples only. Isolated function calls omit the full test harness. Setup and dependencies may differ. No production, catalog or security assurance.'
+ const reasons=new Map()
+ for(const r of rows)if(!measured(r.status))reasons.set(r.reason??'Unresolved',1+(reasons.get(r.reason??'Unresolved')??0))
+ const priority=rows.filter(x=>x.status==='different').sort((a,b)=>Number(delta?.regressed.includes(b.id)??false)-Number(delta?.regressed.includes(a.id)??false))
+ const text=['# '+verdict,summary.compared+' completed · '+summary.consistent+' matched · '+summary.different+' different · '+summary.unknown+' unknown · '+summary.files+' files',scope]
+ if(delta){
+  text.push('## Changes since the previous run',delta.regressed.length+' newly different · '+delta.lost.length+' lost comparisons · '+delta.recovered.length+' recovered · '+delta.gained.length+' newly measured')
+  if(delta.lost.length)text.push('Check removed tests, changed expectations and missing dependencies before treating these cases as fixed. Lost IDs include '+delta.lost.slice(0,8).join(', ')+'.')
+ }
+ if(priority.length)text.push('## Reproduce first','Run the original test with its normal setup and check the expected behavior before editing code.',...priority.slice(0,10).map(x=>'- '+x.site+' · '+x.symbol+' · '+x.id))
+ text.push(...describeFormatter({rows}))
+ if(reasons.size)text.push('## Missing evidence',...[...reasons].sort((a,b)=>b[1]-a[1]).map(([label,n])=>'- '+n+' · '+label))
+ if(!rows.length)text.push('No supported literal assertions were linked. Check whether the test files and their imported source modules are both in this folder.')
+ text.push('No edits made. To compare a later run of this same project, reuse the returned outcomes as functional_baseline.')
+ return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,outcomes,delta,rows}}
+}
