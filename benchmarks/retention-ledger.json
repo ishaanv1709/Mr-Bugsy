@@ -1,0 +1,3077 @@
+[
+  {
+    "project": "langfuse/langfuse",
+    "digest": "37d9dd02344fda778af331f79810799ee6a5caaa8f5ff0ae927afc11cd45b9a2",
+    "lost": [],
+    "gained": [
+      {
+        "id": "520e29f54ea485eb",
+        "site": "packages/shared/src/features/monitors/service/helpers.test.ts:137",
+        "path": "packages/shared/src/features/monitors/service/helpers.ts",
+        "symbol": "toPrismaWhere",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "02eb8d38b13612ee",
+        "site": "packages/shared/src/features/monitors/service/helpers.test.ts:252",
+        "path": "packages/shared/src/features/monitors/service/helpers.ts",
+        "symbol": "toPrismaWhere",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "209b5749fe958600",
+        "site": "packages/shared/src/features/monitors/service/helpers.test.ts:277",
+        "path": "packages/shared/src/features/monitors/service/helpers.ts",
+        "symbol": "toPrismaWhere",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ae6469f1343b1667",
+        "site": "packages/shared/src/features/monitors/service/helpers.test.ts:482",
+        "path": "packages/shared/src/features/monitors/service/helpers.ts",
+        "symbol": "decimalToPrisma",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "46a17a77be9cb4da",
+        "site": "packages/shared/src/features/monitors/service/helpers.test.ts:685",
+        "path": "packages/shared/src/features/monitors/service/helpers.ts",
+        "symbol": "updateSchedulerProperties",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1487182887d93e14",
+        "site": "packages/shared/src/server/otel/utils.test.ts:202",
+        "path": "packages/shared/src/server/otel/utils.ts",
+        "symbol": "validateOtelSpanIds",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1d637a25843d971e",
+        "site": "packages/shared/src/server/otel/utils.test.ts:203",
+        "path": "packages/shared/src/server/otel/utils.ts",
+        "symbol": "validateOtelSpanIds",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e8fda3c93088ebdf",
+        "site": "packages/shared/src/utils/stringify.test.ts:14",
+        "path": "packages/shared/src/utils/stringify.ts",
+        "symbol": "stringify",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7483cc2cff1c2305",
+        "site": "packages/shared/src/utils/stringify.test.ts:27",
+        "path": "packages/shared/src/utils/stringify.ts",
+        "symbol": "stringify",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "52ce871164f34ff7",
+        "site": "packages/shared/src/utils/stringify.test.ts:28",
+        "path": "packages/shared/src/utils/stringify.ts",
+        "symbol": "stringify",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2e183715c7225a2c",
+        "site": "packages/shared/src/utils/stringify.test.ts:40",
+        "path": "packages/shared/src/utils/stringify.ts",
+        "symbol": "stringify",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5a0f57add7e727eb",
+        "site": "packages/shared/src/utils/stringify.test.ts:41",
+        "path": "packages/shared/src/utils/stringify.ts",
+        "symbol": "stringify",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3ff20cb68368bb16",
+        "site": "packages/shared/src/utils/stringify.test.ts:42",
+        "path": "packages/shared/src/utils/stringify.ts",
+        "symbol": "stringify",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "67be1e5b619277bc",
+        "site": "worker/src/__tests__/blobExportPartLimitError.unit.test.ts:42",
+        "path": "worker/src/features/blobstorage/partLimitError.ts",
+        "symbol": "isMultipartPartLimitError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "77a2749708d646e7",
+        "site": "worker/src/features/in-app-agent/runtime/reasoning.test.ts:55",
+        "path": "worker/src/features/in-app-agent/runtime/model.ts",
+        "symbol": "getBedrockReasoningProviderOptions",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "novuhq/novu",
+    "digest": "a6a2252f7799656cc192cca30230e8948d2c4d4620c849146203d2821d5504c9",
+    "lost": [],
+    "gained": [
+      {
+        "id": "6351108aca81cf8a",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:95",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "parseAuditActorFilterValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "eb17e978da8157a9",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:182",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "duplicatedFromOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "957c1d36b2f4c5e5",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:250",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "previousPrimaryOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c340dbb2963586ab",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:295",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "touchedEnvironmentsOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "85538c72d0eda2b2",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:305",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "touchedEnvironmentsOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "94b586ab893d6b3e",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:308",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "touchedEnvironmentsOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "31cdd1b7695cc6e1",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:328",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "auditActorGoneLabelOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "26ce2a6f85ea2af3",
+        "site": "apps/dashboard/src/components/audit-logs/audit-log-format.spec.ts:329",
+        "path": "apps/dashboard/src/components/audit-logs/audit-log-format.ts",
+        "symbol": "auditActorGoneLabelOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "353b57f50e5ad809",
+        "site": "apps/dashboard/src/components/billing/usage-limits/usage-limits-view.spec.ts:72",
+        "path": "apps/dashboard/src/components/billing/usage-limits/usage-limits-view.ts",
+        "symbol": "getUsageLimitsView",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3ee7e032836d164c",
+        "site": "apps/dashboard/src/components/billing/usage-limits/usage-limits-view.spec.ts:146",
+        "path": "apps/dashboard/src/components/billing/usage-limits/usage-limits-view.ts",
+        "symbol": "resolveUsageAlertsAllowanceOverride",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1f57546dc154322d",
+        "site": "apps/dashboard/src/components/billing/usage-limits/usage-limits-view.spec.ts:147",
+        "path": "apps/dashboard/src/components/billing/usage-limits/usage-limits-view.ts",
+        "symbol": "resolveUsageAlertsAllowanceOverride",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d1403fc068486335",
+        "site": "apps/dashboard/src/components/copilot-web-chat/copilot-web-chat-utils.spec.ts:333",
+        "path": "apps/dashboard/src/components/copilot-web-chat/copilot-web-chat-utils.ts",
+        "symbol": "buildResumePrompt",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "97adb06273da713d",
+        "site": "apps/dashboard/src/components/copilot-web-chat/copilot-web-chat-utils.spec.ts:687",
+        "path": "apps/dashboard/src/components/copilot-web-chat/copilot-web-chat-utils.ts",
+        "symbol": "splitChoices",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "11f12cedcbc2ca27",
+        "site": "apps/dashboard/src/utils/url.spec.ts:13",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "19584dab67877bfc",
+        "site": "apps/dashboard/src/utils/url.spec.ts:14",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "36b77899a8b07b0a",
+        "site": "apps/dashboard/src/utils/url.spec.ts:15",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "98de519f554cbc93",
+        "site": "apps/dashboard/src/utils/url.spec.ts:19",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7188df43f71ffb6a",
+        "site": "apps/dashboard/src/utils/url.spec.ts:20",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "597e2d4980bd1578",
+        "site": "apps/dashboard/src/utils/url.spec.ts:21",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b3b5b803e8a1c6d4",
+        "site": "apps/dashboard/src/utils/url.spec.ts:25",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4b019a48d91a5922",
+        "site": "apps/dashboard/src/utils/url.spec.ts:26",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "54846f1f8728e27f",
+        "site": "apps/dashboard/src/utils/url.spec.ts:30",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "379310334915a90c",
+        "site": "apps/dashboard/src/utils/url.spec.ts:31",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f47cc61cc7e33e06",
+        "site": "apps/dashboard/src/utils/url.spec.ts:32",
+        "path": "apps/dashboard/src/utils/url.ts",
+        "symbol": "toSafeExternalUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f4c0aa6aa699f10d",
+        "site": "libs/application-generic/src/usecases/preview/utils/build-step-preview.spec.ts:57",
+        "path": "libs/application-generic/src/usecases/preview/utils/build-step-preview.ts",
+        "symbol": "mapProvidersToPreviewOverrides",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b9c41781745d5b07",
+        "site": "libs/application-generic/src/usecases/preview/utils/build-step-preview.spec.ts:58",
+        "path": "libs/application-generic/src/usecases/preview/utils/build-step-preview.ts",
+        "symbol": "mapProvidersToPreviewOverrides",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "685eae262ad14cc8",
+        "site": "libs/application-generic/src/utils/bridge-signing-keys.spec.ts:56",
+        "path": "libs/application-generic/src/utils/bridge-signing-keys.ts",
+        "symbol": "isBridgeSignatureMismatch",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "29cd99b8757fe5c9",
+        "site": "libs/application-generic/src/utils/resolve-chat-editor-type.spec.ts:28",
+        "path": "libs/application-generic/src/utils/resolve-chat-editor-type.ts",
+        "symbol": "resolveChatEditorType",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b192fb6bea6cdc6",
+        "site": "packages/framework/src/utils/normalize-controls.utils.test.ts:119",
+        "path": "packages/framework/src/utils/normalize-controls.utils.ts",
+        "symbol": "normalizeControlData",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7d0f651a37c9fb19",
+        "site": "packages/framework/src/utils/normalize-controls.utils.test.ts:120",
+        "path": "packages/framework/src/utils/normalize-controls.utils.ts",
+        "symbol": "normalizeControlData",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6932deefc1d6d21f",
+        "site": "packages/framework/src/utils/normalize-controls.utils.test.ts:131",
+        "path": "packages/framework/src/utils/normalize-controls.utils.ts",
+        "symbol": "normalizeControlData",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "272124febfc6f05a",
+        "site": "packages/framework/src/utils/normalize-controls.utils.test.ts:132",
+        "path": "packages/framework/src/utils/normalize-controls.utils.ts",
+        "symbol": "normalizeControlData",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2d2d3e0e66393451",
+        "site": "packages/framework/src/utils/normalize-controls.utils.test.ts:143",
+        "path": "packages/framework/src/utils/normalize-controls.utils.ts",
+        "symbol": "normalizeControlData",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6c41cfbd68c105c7",
+        "site": "packages/framework/src/utils/normalize-controls.utils.test.ts:144",
+        "path": "packages/framework/src/utils/normalize-controls.utils.ts",
+        "symbol": "normalizeControlData",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ea35a31af5a0d7e5",
+        "site": "packages/providers/src/utils/deepmerge.utils.spec.ts:28",
+        "path": "packages/providers/src/utils/deepmerge.utils.ts",
+        "symbol": "deepMerge",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8536c978f60843dd",
+        "site": "packages/providers/src/utils/deepmerge.utils.spec.ts:47",
+        "path": "packages/providers/src/utils/deepmerge.utils.ts",
+        "symbol": "deepMerge",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f6ed4c33896f7190",
+        "site": "packages/shared/src/services/feature-flags/feature-flags.util.spec.ts:7",
+        "path": "packages/shared/src/services/feature-flags/feature-flags.util.ts",
+        "symbol": "prepareBooleanStringFeatureFlag",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0452887ac498ed7b",
+        "site": "packages/shared/src/utils/checkIsResponseError.spec.ts:14",
+        "path": "packages/shared/src/utils/checkIsResponseError.ts",
+        "symbol": "checkIsResponseError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "74031a23b74ea1e3",
+        "site": "packages/shared/src/utils/checkIsResponseError.spec.ts:24",
+        "path": "packages/shared/src/utils/checkIsResponseError.ts",
+        "symbol": "checkIsResponseError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1c49440a7d78ecf8",
+        "site": "packages/shared/src/utils/checkIsResponseError.spec.ts:39",
+        "path": "packages/shared/src/utils/checkIsResponseError.ts",
+        "symbol": "checkIsResponseError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "dffc365a176f7cb4",
+        "site": "packages/shared/src/utils/checkIsResponseError.spec.ts:49",
+        "path": "packages/shared/src/utils/checkIsResponseError.ts",
+        "symbol": "checkIsResponseError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fc7516a3cd83fe1d",
+        "site": "packages/shared/src/utils/checkIsResponseError.spec.ts:59",
+        "path": "packages/shared/src/utils/checkIsResponseError.ts",
+        "symbol": "checkIsResponseError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1bc37df0f663684f",
+        "site": "packages/shared/src/utils/data-privacy/data-privacy-settings.spec.ts:17",
+        "path": "packages/shared/src/utils/data-privacy/data-privacy-settings.ts",
+        "symbol": "resolveDataPrivacySettings",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d99c7604e255e41f",
+        "site": "packages/shared/src/utils/data-privacy/data-privacy-settings.spec.ts:121",
+        "path": "packages/shared/src/utils/data-privacy/data-privacy-settings.ts",
+        "symbol": "getSensitiveFieldError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "18ff3cff0fffac7d",
+        "site": "packages/shared/src/utils/data-privacy/data-privacy-settings.spec.ts:156",
+        "path": "packages/shared/src/utils/data-privacy/data-privacy-settings.ts",
+        "symbol": "validateSensitiveFields",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ca8e1de028cd37cb",
+        "site": "packages/shared/src/utils/in-app-redirect-url.spec.ts:64",
+        "path": "packages/shared/src/utils/in-app-redirect-url.ts",
+        "symbol": "sanitizeInAppRedirect",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e111cd85587afea3",
+        "site": "packages/shared/src/utils/in-app-redirect-url.spec.ts:109",
+        "path": "packages/shared/src/utils/in-app-redirect-url.ts",
+        "symbol": "sanitizeMessageCta",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "046affd8230a22c0",
+        "site": "packages/shared/src/utils/in-app-redirect-url.spec.ts:140",
+        "path": "packages/shared/src/utils/in-app-redirect-url.ts",
+        "symbol": "sanitizeMessageCta",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ace6e27fbb2fead0",
+        "site": "packages/shared/src/utils/normalize-human-to.spec.ts:15",
+        "path": "packages/shared/src/utils/normalize-human-to.ts",
+        "symbol": "tryNormalizeHumanTo",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "28a64fcfab5db429",
+        "site": "packages/shared/src/utils/normalize-human-to.spec.ts:16",
+        "path": "packages/shared/src/utils/normalize-human-to.ts",
+        "symbol": "tryNormalizeHumanTo",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6a778581f6e33f6c",
+        "site": "packages/shared/src/utils/normalize-human-to.spec.ts:17",
+        "path": "packages/shared/src/utils/normalize-human-to.ts",
+        "symbol": "tryNormalizeHumanTo",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "29e0e70f570712a5",
+        "site": "packages/shared/src/utils/normalize-human-to.spec.ts:18",
+        "path": "packages/shared/src/utils/normalize-human-to.ts",
+        "symbol": "tryNormalizeHumanTo",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "19f65b94317726aa",
+        "site": "packages/shared/src/utils/novu-connect-cli.spec.ts:16",
+        "path": "packages/shared/src/utils/novu-connect-cli.ts",
+        "symbol": "getNovuConnectTargetFlags",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0102547e464a08cc",
+        "site": "packages/shared/src/utils/novu-connect-cli.spec.ts:17",
+        "path": "packages/shared/src/utils/novu-connect-cli.ts",
+        "symbol": "buildNovuConnectStagingHint",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "51d4db3690170d13",
+        "site": "packages/shared/src/utils/schema/create-mock-object-from-schema.spec.ts:18",
+        "path": "packages/shared/src/utils/schema/create-mock-object-from-schema.ts",
+        "symbol": "createMockObjectFromSchema",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "13709e291322b8b2",
+        "site": "packages/shared/src/utils/schema/create-mock-object-from-schema.spec.ts:37",
+        "path": "packages/shared/src/utils/schema/create-mock-object-from-schema.ts",
+        "symbol": "createMockObjectFromSchema",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "70399f1444b79ec1",
+        "site": "packages/shared/src/utils/schema/create-mock-object-from-schema.spec.ts:55",
+        "path": "packages/shared/src/utils/schema/create-mock-object-from-schema.ts",
+        "symbol": "createMockObjectFromSchema",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "af334bdd62f6a5ec",
+        "site": "packages/shared/src/utils/schema/create-mock-object-from-schema.spec.ts:78",
+        "path": "packages/shared/src/utils/schema/create-mock-object-from-schema.ts",
+        "symbol": "createMockObjectFromSchema",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "docmost/docmost",
+    "digest": "ff86177a7848a3a20ccce9e4c3b544cbf93c23b34e07be5e3d9815540854f23e",
+    "lost": [],
+    "gained": [
+      {
+        "id": "96c050946fc3d201",
+        "site": "apps/client/src/ee/announcement/announcement.utils.test.ts:149",
+        "path": "apps/client/src/ee/announcement/announcement.utils.ts",
+        "symbol": "isSafeAnnouncementHref",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "731161061352bea9",
+        "site": "apps/client/src/ee/announcement/announcement.utils.test.ts:167",
+        "path": "apps/client/src/ee/announcement/announcement.utils.ts",
+        "symbol": "getAnnouncementPlainText",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "519ac15ee69ebca1",
+        "site": "apps/client/src/ee/announcement/announcement.utils.test.ts:172",
+        "path": "apps/client/src/ee/announcement/announcement.utils.ts",
+        "symbol": "getAnnouncementPlainText",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "261771c2f0b3779c",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:34",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseNumberValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "652a609c78ab32be",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:35",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseNumberValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3d8c0d7abd7b4ebd",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:64",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseNumberValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ac2ca05249d3428b",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:65",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseNumberValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1c1579a36d072798",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:66",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseNumberValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6ee62050ebf91e2f",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:67",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseNumberValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "917709c3936efd71",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:107",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b02557edcd6ce9ca",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:122",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "613a36217fb3be8c",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:143",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "39f4cc3e71c5d434",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:144",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6be311b78be8d1ba",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:145",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "19c408bcd7cede27",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:146",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e8d789f62f8a51c7",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:147",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8ca452832944de62",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:148",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a468c06959c96264",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:152",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3a17d5cf7e64169e",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:153",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseDateValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c6e7b9dadc853137",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:178",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseBooleanValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ec7fc97981dbb139",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:179",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseBooleanValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "02864ca975b210c6",
+        "site": "apps/client/src/ee/base/csv-import/csv-value-parsers.test.ts:185",
+        "path": "apps/client/src/ee/base/csv-import/csv-value-parsers.ts",
+        "symbol": "parseBooleanValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3b39cca04c17ad16",
+        "site": "apps/client/src/ee/base/services/timeline-adapter.test.ts:277",
+        "path": "apps/client/src/ee/base/services/timeline-adapter.ts",
+        "symbol": "offscreenSide",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b2b7cb0dadc1e3dc",
+        "site": "apps/client/src/ee/base/services/timeline-adapter.test.ts:278",
+        "path": "apps/client/src/ee/base/services/timeline-adapter.ts",
+        "symbol": "offscreenSide",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c9a65f62418fd9ed",
+        "site": "apps/client/src/ee/html-block/utils/html-block-access.test.ts:29",
+        "path": "apps/client/src/ee/html-block/utils/html-block-access.ts",
+        "symbol": "getHtmlBlockAccess",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f7e7e76ef0dd051f",
+        "site": "apps/client/src/ee/html-block/utils/html-block-owner.test.ts:9",
+        "path": "apps/client/src/ee/html-block/utils/html-block-owner.ts",
+        "symbol": "isOwnedByTarget",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2800d7e492c81378",
+        "site": "apps/client/src/ee/html-block/utils/html-block-owner.test.ts:10",
+        "path": "apps/client/src/ee/html-block/utils/html-block-owner.ts",
+        "symbol": "isOwnedByTarget",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1e68d451c7a61aff",
+        "site": "apps/client/src/ee/html-block/utils/html-block-owner.test.ts:11",
+        "path": "apps/client/src/ee/html-block/utils/html-block-owner.ts",
+        "symbol": "isOwnedByTarget",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a2758567176edc03",
+        "site": "apps/client/src/ee/html-block/utils/html-block-owner.test.ts:12",
+        "path": "apps/client/src/ee/html-block/utils/html-block-owner.ts",
+        "symbol": "isOwnedByTarget",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "aab5c72c14692072",
+        "site": "apps/client/src/ee/html-block/utils/html-block-owner.test.ts:15",
+        "path": "apps/client/src/ee/html-block/utils/html-block-owner.ts",
+        "symbol": "isOwnedByTarget",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bab4e5e4f2e83c8c",
+        "site": "apps/client/src/ee/html-block/utils/html-block-owner.test.ts:18",
+        "path": "apps/client/src/ee/html-block/utils/html-block-owner.ts",
+        "symbol": "isOwnedByTarget",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "96c1312b6cceb8dd",
+        "site": "apps/client/src/ee/html-block/utils/html-block-owner.test.ts:22",
+        "path": "apps/client/src/ee/html-block/utils/html-block-owner.ts",
+        "symbol": "isOwnedByTarget",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8d1fd4d1a7f05469",
+        "site": "apps/client/src/features/page-history/utils/normalize-history-title.test.ts:13",
+        "path": "apps/client/src/features/page-history/utils/normalize-history-title.ts",
+        "symbol": "normalizeHistoryTitle",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ee77dcd6632d7141",
+        "site": "apps/server/src/collaboration/content-comparison.util.spec.ts:248",
+        "path": "apps/server/src/collaboration/content-comparison.util.ts",
+        "symbol": "toReviewDocument",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "56636c9854e2812a",
+        "site": "apps/server/src/common/helpers/security-headers.spec.ts:16",
+        "path": "apps/server/src/common/helpers/security-headers.ts",
+        "symbol": "resolveFrameHeader",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ae72fc6506d9fd66",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:9",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectTransclusionsFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "20e64db586364bf2",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:17",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectTransclusionsFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "37c9cd8b684b83c5",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:32",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectTransclusionsFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "06237164d8cb2e90",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:47",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectTransclusionsFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6a831f9989f652ec",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:117",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectTransclusionsFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "170d3dba3619406f",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:128",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectReferencesFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f9f87203d2525dae",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:138",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectReferencesFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "58848a76ea27fa94",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:151",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectReferencesFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8cd28c4891007129",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:165",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectReferencesFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "955f6ac7a04d83e0",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:192",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectReferencesFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e1e930fe02b94901",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:214",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectReferencesFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d5e48a5e884372fa",
+        "site": "apps/server/src/core/page/transclusion/spec/transclusion-prosemirror.util.spec.ts:235",
+        "path": "apps/server/src/core/page/transclusion/utils/transclusion-prosemirror.util.ts",
+        "symbol": "collectReferencesFromPmJson",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9b26d14834d07bd5",
+        "site": "apps/server/src/core/page/verification/page-verification-invalidation.utils.spec.ts:174",
+        "path": "apps/server/src/core/page/verification/page-verification-invalidation.utils.ts",
+        "symbol": "isSameTitle",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a0d15f736e9121d0",
+        "site": "apps/server/src/core/page/verification/page-verification-status.utils.spec.ts:80",
+        "path": "apps/server/src/core/page/verification/page-verification-status.utils.ts",
+        "symbol": "resolveVerifiedUntil",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1e6de57389631e33",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:26",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0ebc72fa3c1e24a0",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:27",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2bca4588cf768d76",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:28",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "32715888a58fb43c",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:32",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "acfca097a1c7de62",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:33",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b3d46c064008d3f2",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:34",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a48d1a517a5b6022",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:35",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d138637216d4fe3e",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:39",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9b5c74b73af605d8",
+        "site": "apps/server/src/integrations/import/utils/confluence-emoji.spec.ts:44",
+        "path": "apps/server/src/integrations/import/utils/confluence-emoji.ts",
+        "symbol": "parseConfluenceEmojiId",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "outline/outline",
+    "digest": "007f548544ad72d8371f47c68f40fbce6cf1ff83d45bc13167d7212af66871e5",
+    "lost": [
+      {
+        "id": "2298c4da21a1bc9d",
+        "site": "app/utils/splitView.test.ts:274",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplitViewModifierPressed",
+        "origin": "assertion",
+        "status": "different",
+        "reason": "requires asynchronous setup or a mock"
+      }
+    ],
+    "gained": [
+      {
+        "id": "da7b7820cfc558e0",
+        "site": "server/mcp/util.test.ts:86",
+        "path": "server/mcp/util.ts",
+        "symbol": "buildBreadcrumb",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a6a91fbe4e53bc04",
+        "site": "server/models/helpers/Filters.test.ts:329",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ea849477d34c1499",
+        "site": "server/models/helpers/Filters.test.ts:330",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f8e3bfa589204fef",
+        "site": "server/models/helpers/Filters.test.ts:426",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a05e1418fb61921c",
+        "site": "server/models/helpers/Filters.test.ts:441",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ee53814a828b96ec",
+        "site": "server/models/helpers/Filters.test.ts:456",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1ad4224fd8ac1d21",
+        "site": "server/models/helpers/Filters.test.ts:465",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f004874147b439b6",
+        "site": "server/models/helpers/Filters.test.ts:474",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3ad15f3a5db13b61",
+        "site": "server/models/helpers/Filters.test.ts:489",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8df4faaae33a983e",
+        "site": "server/models/helpers/Filters.test.ts:501",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d1cc01baf70d2d1c",
+        "site": "server/models/helpers/Filters.test.ts:595",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f1d036ff29c6e7b5",
+        "site": "server/models/helpers/Filters.test.ts:599",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "52c683d0db82da4d",
+        "site": "server/models/helpers/Filters.test.ts:1247",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ab3582f36b48924d",
+        "site": "server/models/helpers/Filters.test.ts:1271",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8a37d4c5e2ac78de",
+        "site": "server/models/helpers/Filters.test.ts:1392",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6e1e21005d058231",
+        "site": "server/utils/ip.test.ts:5",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "279a9300629f2b02",
+        "site": "server/utils/ip.test.ts:6",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b5aac083c6f9e379",
+        "site": "server/utils/ip.test.ts:7",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f89ae49215333865",
+        "site": "shared/utils/color.test.ts:145",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "acc3965fc1d0fbc3",
+        "site": "shared/utils/date.test.ts:21",
+        "path": "shared/utils/date.ts",
+        "symbol": "parseISODate",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b1d2e2a6266f538",
+        "site": "shared/utils/date.test.ts:25",
+        "path": "shared/utils/date.ts",
+        "symbol": "parseISODate",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "daa54dddbc522ed4",
+        "site": "shared/utils/date.test.ts:26",
+        "path": "shared/utils/date.ts",
+        "symbol": "parseISODate",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "11803fabae8ed54b",
+        "site": "shared/utils/date.test.ts:97",
+        "path": "shared/utils/date.ts",
+        "symbol": "dateToReadable",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3d9c0c18dcbf58d9",
+        "site": "shared/utils/date.test.ts:98",
+        "path": "shared/utils/date.ts",
+        "symbol": "dateToReadable",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5b7dbca3697e83bd",
+        "site": "shared/utils/error.test.ts:16",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c9eb8fc7701bb269",
+        "site": "shared/utils/error.test.ts:20",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "36b85148347bba88",
+        "site": "shared/utils/error.test.ts:21",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b6e91d56e71012e7",
+        "site": "shared/utils/error.test.ts:22",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "438ce1de6e348276",
+        "site": "shared/utils/error.test.ts:34",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToString",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d5de291cd26412d2",
+        "site": "shared/utils/error.test.ts:52",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "65d47d540b92d43f",
+        "site": "shared/utils/error.test.ts:53",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "620ebc9324028517",
+        "site": "shared/utils/error.test.ts:54",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3fdfa815dd367e3e",
+        "site": "shared/utils/error.test.ts:55",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "58cefe4b84e14d9a",
+        "site": "shared/utils/language.test.ts:33",
+        "path": "shared/utils/language.ts",
+        "symbol": "getSupportedLanguage",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1fad69fc086b9dee",
+        "site": "shared/utils/language.test.ts:44",
+        "path": "shared/utils/language.ts",
+        "symbol": "getLangFor",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "99f980fdc334a48e",
+        "site": "shared/utils/language.test.ts:45",
+        "path": "shared/utils/language.ts",
+        "symbol": "getLangFor",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d016989848072124",
+        "site": "shared/utils/lazyWithRetry.test.tsx:56",
+        "path": "shared/utils/lazyWithRetry.tsx",
+        "symbol": "isStaleChunkError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3bc4259887254574",
+        "site": "shared/utils/passkeys.test.ts:8",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "25177ef35af2e484",
+        "site": "shared/utils/passkeys.test.ts:14",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9261ffc951b656ea",
+        "site": "shared/utils/passkeys.test.ts:20",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "cd737bbd6ef0edbd",
+        "site": "shared/utils/passkeys.test.ts:26",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8594f2be91d8d60e",
+        "site": "shared/utils/passkeys.test.ts:32",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2219f0e0f32dd7c6",
+        "site": "shared/utils/passkeys.test.ts:40",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "72703b71ad6519e3",
+        "site": "shared/utils/passkeys.test.ts:41",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "556494fc3aa2f4e3",
+        "site": "shared/utils/passkeys.test.ts:49",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3f743d82a066c9bc",
+        "site": "shared/utils/passkeys.test.ts:57",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d167cf00d816366e",
+        "site": "shared/utils/passkeys.test.ts:65",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "93fcb72569db3fc1",
+        "site": "shared/utils/passkeys.test.ts:73",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b86a72c5f636fd8",
+        "site": "shared/utils/passkeys.test.ts:81",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8e2552b08c041c79",
+        "site": "shared/utils/passkeys.test.ts:89",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "04784b052957902f",
+        "site": "shared/utils/passkeys.test.ts:98",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0ad21ea7ee4880cc",
+        "site": "shared/utils/passkeys.test.ts:105",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8a283edd0ebcf7f8",
+        "site": "shared/utils/passkeys.test.ts:112",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d55862b715901d24",
+        "site": "shared/utils/passkeys.test.ts:119",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "92141b68fe083a3a",
+        "site": "shared/utils/passkeys.test.ts:126",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3d65498df12c026c",
+        "site": "shared/utils/passkeys.test.ts:135",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7cae65f506ed0164",
+        "site": "shared/utils/passkeys.test.ts:142",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "13901aef8e5b6a33",
+        "site": "shared/utils/passkeys.test.ts:149",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1ff7e1e04c4e0f7c",
+        "site": "shared/utils/passkeys.test.ts:156",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e686c0c5392afa84",
+        "site": "shared/utils/passkeys.test.ts:165",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4e83ef514d2e47a5",
+        "site": "shared/utils/passkeys.test.ts:172",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2338eb9f8dff2feb",
+        "site": "shared/utils/passkeys.test.ts:181",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "46b5b36fe4af2491",
+        "site": "shared/utils/passkeys.test.ts:188",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "87d2c0be6c98475a",
+        "site": "shared/utils/passkeys.test.ts:195",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "827c537be4c0ae75",
+        "site": "shared/utils/passkeys.test.ts:202",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ee612ea37d7bc2ef",
+        "site": "shared/utils/passkeys.test.ts:209",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3e05ab456d17bc09",
+        "site": "shared/utils/passkeys.test.ts:214",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fef066c5ea7eb7ec",
+        "site": "shared/utils/passkeys.test.ts:219",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0766f87d18d8ac49",
+        "site": "shared/utils/passkeys.test.ts:226",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d8cf0b65c589a947",
+        "site": "shared/utils/passkeys.test.ts:239",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a7b1503f8ace5154",
+        "site": "shared/utils/rfc6902/diff.test.ts:10",
+        "path": "shared/utils/rfc6902/index.ts",
+        "symbol": "createPatch",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "65a2d6084df93a00",
+        "site": "shared/utils/rfc6902/util.test.ts:10",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "728e8b013d6765a9",
+        "site": "shared/utils/rfc6902/util.test.ts:28",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bc9c3214e94e3757",
+        "site": "shared/utils/sessions.test.ts:127",
+        "path": "shared/utils/sessions.ts",
+        "symbol": "getSessionsCookieExpiry",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "makeplane/plane",
+    "digest": "991336895f8f08103057ec71486735c82f759276fb384f073f555e3447f482d8",
+    "lost": [],
+    "gained": [
+      {
+        "id": "1aab7063295a2e90",
+        "site": "packages/blocks/src/context-menu/helpers.test.ts:33",
+        "path": "packages/blocks/src/context-menu/helpers.ts",
+        "symbol": "getRenderableItems",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d67bfbb83492a765",
+        "site": "packages/blocks/src/select/nested-submenu/nested-submenu.dismissal.test.tsx:98",
+        "path": "packages/blocks/src/select/nested-submenu/nested-submenu.dismissal.ts",
+        "symbol": "isDismissalFromPreventedRegion",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "gitroomhq/postiz-app",
+    "digest": "5c927c1bf813981baf8e823361faea3d7385e4ec31c7782587dd54297d2eca6e",
+    "lost": [],
+    "gained": [],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "activepieces/activepieces",
+    "digest": "fd2abf454dae5580d73dc6285f00c8038ff8274ee4e4f37e808fb7805fcf64bf",
+    "lost": [],
+    "gained": [
+      {
+        "id": "2e9b274f249b0f58",
+        "site": "packages/core/utils/test/ai-provider-health.test.ts:29",
+        "path": "packages/core/utils/src/lib/ai-provider-health.ts",
+        "symbol": "classifyProviderOutcome",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bae90fe7402c3fa8",
+        "site": "packages/core/utils/test/ai-provider-health.test.ts:53",
+        "path": "packages/core/utils/src/lib/ai-provider-health.ts",
+        "symbol": "classifyProviderOutcome",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d9241b4656708363",
+        "site": "packages/core/utils/test/friendly-piece-error.test.ts:187",
+        "path": "packages/core/utils/src/lib/friendly-piece-error.ts",
+        "symbol": "friendlyPieceErrorMessage",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "51f3be79b6b337bb",
+        "site": "packages/core/utils/test/friendly-piece-error.test.ts:188",
+        "path": "packages/core/utils/src/lib/friendly-piece-error.ts",
+        "symbol": "friendlyPieceErrorMessage",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "902873411513ee5d",
+        "site": "packages/core/utils/test/http-header-utils.test.ts:48",
+        "path": "packages/core/utils/src/lib/http-header-utils.ts",
+        "symbol": "sanitizeHttpHeaders",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e9d361bc9fd99997",
+        "site": "packages/core/utils/test/http-header-utils.test.ts:70",
+        "path": "packages/core/utils/src/lib/http-header-utils.ts",
+        "symbol": "toSendableHttpBody",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7525ac8781b4dc72",
+        "site": "packages/server/worker/test/lib/execute/utils/webhook-url.test.ts:107",
+        "path": "packages/server/worker/src/lib/worker.ts",
+        "symbol": "ensurePublicApiUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "hoppscotch/hoppscotch",
+    "digest": "0490b3c38209c128cdbaf2d63099ebd22f530de59166aee716739687d57b0de1",
+    "lost": [],
+    "gained": [
+      {
+        "id": "7eb67f54efaad66b",
+        "site": "packages/hoppscotch-backend/src/auth/redirect-uri.validator.spec.ts:104",
+        "path": "packages/hoppscotch-backend/src/auth/redirect-uri.validator.ts",
+        "symbol": "isValidLocalhostRedirectUri",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fbdc7a6fee95247e",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:14",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1abcebb50d96dc04",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:25",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "48a8b5cd85897d4e",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:36",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "247a453482123c72",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:47",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2203f2f2095ff7c0",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:60",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9efee9643aee9e7d",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:71",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "84def0a303b61644",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:82",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c5838b517c5292ed",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:88",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b79f96be0a455050",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:92",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ac9beeeb546312a0",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:97",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c6e76a458aa55489",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:104",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "75aa72f92a4444b1",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:113",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4ec6064c0554c5f2",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:122",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f460eb4fca804cea",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:131",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a1c77d0ee65b30b0",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:140",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5f9e9ddf075183bb",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:149",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "336102047b9dbc4a",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:158",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0e3f272c036c5860",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:169",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "07d48ce88b36be66",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:180",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "169952ee5ff9e0be",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:191",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c5f4f59e1d17b550",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:204",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4354bf3e9dfd4187",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:215",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "946df6c6717b528f",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:226",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f32db46bcb2b34ca",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:238",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0ed68bdd67dc3796",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:239",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bd78f9813a9e4173",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:240",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a86085fd2af4d1aa",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/dragDropValidation.spec.ts:241",
+        "path": "packages/hoppscotch-common/src/helpers/dragDropValidation.ts",
+        "symbol": "isDragDropAllowed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "db94b25a36bdcf7a",
+        "site": "packages/hoppscotch-common/src/helpers/__tests__/editorutils.spec.js:30",
+        "path": "packages/hoppscotch-common/src/helpers/editorutils.ts",
+        "symbol": "getEditorLangForMimeType",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5ebd2683b6529f1f",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/collections.spec.ts:122",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/collections.ts",
+        "symbol": "describeAmbiguous",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fc47f427252b6279",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/collections.spec.ts:123",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/collections.ts",
+        "symbol": "describeAmbiguous",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c5553849aa0175a4",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/collections.spec.ts:124",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/collections.ts",
+        "symbol": "describeAmbiguous",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fc2f3e0389dde811",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/skills.spec.ts:140",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/skills.ts",
+        "symbol": "skillQueryIn",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "47d35c5511644e11",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/skills.spec.ts:141",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/skills.ts",
+        "symbol": "skillQueryIn",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "79d6cc6e310e0b5a",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/skills.spec.ts:144",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/skills.ts",
+        "symbol": "skillQueryIn",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8f94c2458c70c3ce",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/skills.spec.ts:145",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/skills.ts",
+        "symbol": "skillQueryIn",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "154b47ccce4ecdb9",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/skills.spec.ts:149",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/skills.ts",
+        "symbol": "skillQueryIn",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c6a804845f784d6f",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/skills.spec.ts:153",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/skills.ts",
+        "symbol": "skillQueryIn",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "007cf9db9dd6a46b",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/skills.spec.ts:154",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/skills.ts",
+        "symbol": "skillQueryIn",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fd941dad475c60d6",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/step-lines.spec.ts:69",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/step-lines.ts",
+        "symbol": "parseStepLines",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e6336c7925ba15db",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/step-lines.spec.ts:97",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/step-lines.ts",
+        "symbol": "parseStepLines",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "89ca97fadd92f2e7",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/step-lines.spec.ts:174",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/step-lines.ts",
+        "symbol": "parseStepLines",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d7c022f99416c26f",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/step-lines.spec.ts:180",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/step-lines.ts",
+        "symbol": "parseStepLines",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3b0ec69ef8fac3d5",
+        "site": "packages/hoppscotch-common/src/helpers/aichat/__tests__/suggestions.spec.ts:103",
+        "path": "packages/hoppscotch-common/src/helpers/aichat/suggestions.ts",
+        "symbol": "getFollowUpSuggestions",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "11d51c389c060e42",
+        "site": "packages/hoppscotch-common/src/helpers/import-export/import/insomnia/__tests__/insomnia.spec.ts:12",
+        "path": "packages/hoppscotch-common/src/helpers/import-export/import/insomnia/insomniaEnv.ts",
+        "symbol": "replaceInsomniaTemplating",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8c14f79b5be84c81",
+        "site": "packages/hoppscotch-common/src/helpers/runner/__tests__/selection.spec.ts:41",
+        "path": "packages/hoppscotch-common/src/helpers/runner/selection.ts",
+        "symbol": "collectRequestIDs",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "04568ab820b89779",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/contenttypes.spec.js:39",
+        "path": "packages/hoppscotch-common/src/helpers/utils/contenttypes.ts",
+        "symbol": "isJSONContentType",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3f2a3dd94c95af47",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/dom.spec.js:12",
+        "path": "packages/hoppscotch-common/src/helpers/utils/dom.ts",
+        "symbol": "isDOMElement",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "08169200e6d5f79a",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/organization.spec.ts:130",
+        "path": "packages/hoppscotch-common/src/helpers/utils/organization.ts",
+        "symbol": "sanitizeLogoUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "407cb1886d8d2e94",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/scriptEnvWriteback.spec.ts:28",
+        "path": "packages/hoppscotch-common/src/helpers/utils/scriptEnvWriteback.ts",
+        "symbol": "nonSecretKeysOf",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "93efd3549d7b1b4b",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/secretMask.spec.ts:16",
+        "path": "packages/hoppscotch-common/src/helpers/utils/secretMask.ts",
+        "symbol": "maskSecretValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "826d63c35bec3e3a",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/tooltip.spec.ts:41",
+        "path": "packages/hoppscotch-common/src/helpers/utils/tooltip.ts",
+        "symbol": "truncateText",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "081a2cf486e39ee3",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/tooltip.spec.ts:45",
+        "path": "packages/hoppscotch-common/src/helpers/utils/tooltip.ts",
+        "symbol": "truncateText",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1bec2395aa6da6dd",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/tooltip.spec.ts:49",
+        "path": "packages/hoppscotch-common/src/helpers/utils/tooltip.ts",
+        "symbol": "truncateText",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f06c74bc0ab29d73",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/tooltip.spec.ts:58",
+        "path": "packages/hoppscotch-common/src/helpers/utils/tooltip.ts",
+        "symbol": "truncateText",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a130dcd5e1d3a54a",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/tooltip.spec.ts:59",
+        "path": "packages/hoppscotch-common/src/helpers/utils/tooltip.ts",
+        "symbol": "truncateText",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e85621daf767213b",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/tooltip.spec.ts:85",
+        "path": "packages/hoppscotch-common/src/helpers/utils/tooltip.ts",
+        "symbol": "formatTooltipValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d9f99e207358b75b",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/tooltip.spec.ts:159",
+        "path": "packages/hoppscotch-common/src/helpers/utils/tooltip.ts",
+        "symbol": "calculateTooltipDimensions",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b9419f67a591c5b9",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/uri.spec.js:15",
+        "path": "packages/hoppscotch-common/src/helpers/utils/uri.js",
+        "symbol": "parseUrlAndPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c39200c470303b56",
+        "site": "packages/hoppscotch-common/src/helpers/utils/__tests__/uri.spec.js:20",
+        "path": "packages/hoppscotch-common/src/helpers/utils/uri.js",
+        "symbol": "parseUrlAndPath",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "appsmithorg/appsmith",
+    "digest": "4ea4e68c524e883f5d269dc7ac0377de5031d5afa2657c7278fd28a07fbe644a",
+    "lost": [],
+    "gained": [
+      {
+        "id": "3f0277b35bae3c77",
+        "site": "app/client/packages/utils/src/object/keys.test.ts:7",
+        "path": "app/client/packages/utils/src/object/keys.ts",
+        "symbol": "objectKeys",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9de5b13c77cd6ea9",
+        "site": "app/client/src/PluginActionEditor/components/PluginActionResponse/utils/actionHasFailed.test.ts:15",
+        "path": "app/client/src/PluginActionEditor/components/PluginActionResponse/utils/actionHasFailed.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "465c58240042cefb",
+        "site": "app/client/src/PluginActionEditor/components/PluginActionResponse/utils/actionHasFailed.test.ts:28",
+        "path": "app/client/src/PluginActionEditor/components/PluginActionResponse/utils/actionHasFailed.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "397dacfdd322107a",
+        "site": "app/client/src/ce/utils/actionExecutionUtils.test.ts:32",
+        "path": "app/client/src/ce/utils/actionExecutionUtils.ts",
+        "symbol": "getTestPayloadFromCollectionData",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b26b187a250e677",
+        "site": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.test.ts:9",
+        "path": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.ts",
+        "symbol": "resolvePixelValues",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "dd528ab85af524a3",
+        "site": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.test.ts:17",
+        "path": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.ts",
+        "symbol": "resolvePixelValues",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9e2152521d4f2450",
+        "site": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.test.ts:25",
+        "path": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.ts",
+        "symbol": "resolvePixelValues",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8b569984e8e3a974",
+        "site": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.test.ts:34",
+        "path": "app/client/src/components/AnimatedGridLayout/utils/resolvePixelValues.ts",
+        "symbol": "resolvePixelValues",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "dc3fdfe90f36ce96",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:33",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "extractCodeUpdates",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ff85503f13115d6f",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:39",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "extractCodeUpdates",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7359ce0fc483f212",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:73",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "extractCodeUpdates",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "480833ab45fcf3d4",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:145",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3c415fdb4425b86f",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:146",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4945ceffe6a8f87f",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:147",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "09b17f4a8903290c",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:153",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4a82cafae20680ff",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:156",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "db1a300b8aa1dc98",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:166",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a559be81d32bb0da",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:167",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "37df66f808385543",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:168",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "80597227ae54e645",
+        "site": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.test.ts:169",
+        "path": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/AIAssistant/utils.ts",
+        "symbol": "buildWidgetAIContext",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7ed19d50cd7549cb",
+        "site": "app/client/src/utils/boxHelpers.test.ts:23",
+        "path": "app/client/src/utils/boxHelpers.ts",
+        "symbol": "areIntersecting",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c466de05cd311b8e",
+        "site": "app/client/src/utils/boxHelpers.test.ts:43",
+        "path": "app/client/src/utils/boxHelpers.ts",
+        "symbol": "areIntersecting",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6416b9f276b10556",
+        "site": "app/client/src/utils/getQueryParamsObject.test.ts:9",
+        "path": "app/client/src/utils/getQueryParamsObject.ts",
+        "symbol": "getQueryParamsFromString",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c25727e53a0472d3",
+        "site": "app/client/src/utils/getQueryParamsObject.test.ts:10",
+        "path": "app/client/src/utils/getQueryParamsObject.ts",
+        "symbol": "getQueryParamsFromString",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e183907bbe0680ed",
+        "site": "app/client/src/utils/hooks/useWidgetFocus/tabbable.test.ts:92",
+        "path": "app/client/src/utils/hooks/useWidgetFocus/tabbable.ts",
+        "symbol": "getNextTabbableDescendant",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8f0718ae9af0f6a6",
+        "site": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.test.ts:35",
+        "path": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.ts",
+        "symbol": "resolveUppyLocaleId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "00c6ed7447658878",
+        "site": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.test.ts:36",
+        "path": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.ts",
+        "symbol": "resolveUppyLocaleId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b4705584e55cf47a",
+        "site": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.test.ts:37",
+        "path": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.ts",
+        "symbol": "resolveUppyLocaleId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "91908d88175f848b",
+        "site": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.test.ts:38",
+        "path": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.ts",
+        "symbol": "resolveUppyLocaleId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "51ceaf5b93b5b6f1",
+        "site": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.test.ts:39",
+        "path": "app/client/src/widgets/FilePickerWidgetV2/utils/uppyLocale.ts",
+        "symbol": "resolveUppyLocaleId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2d886fc11a5ef6d9",
+        "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:46",
+        "path": "app/client/src/widgets/InputWidget/component/utilities.ts",
+        "symbol": "limitDecimalValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fa857bfb2cdbe5d8",
+        "site": "app/client/src/widgets/JSONFormWidget/schemaParser.test.ts:1744",
+        "path": "app/client/src/widgets/JSONFormWidget/schemaParser.ts",
+        "symbol": "getSourcePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3bc5028dd5f3f1d3",
+        "site": "app/client/src/widgets/JSONFormWidget/schemaParser.test.ts:1745",
+        "path": "app/client/src/widgets/JSONFormWidget/schemaParser.ts",
+        "symbol": "getSourcePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7092c968c738042f",
+        "site": "app/client/src/widgets/JSONFormWidget/schemaParser.test.ts:2162",
+        "path": "app/client/src/widgets/JSONFormWidget/schemaParser.ts",
+        "symbol": "checkIfArrayAndSubDataTypeChanged",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "20609e660bc02e04",
+        "site": "app/client/src/widgets/JSONFormWidget/schemaParser.test.ts:2171",
+        "path": "app/client/src/widgets/JSONFormWidget/schemaParser.ts",
+        "symbol": "checkIfArrayAndSubDataTypeChanged",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f53afbcbbfaecf79",
+        "site": "app/client/src/widgets/TableWidgetV2/utilities/getExportCellValue.test.ts:44",
+        "path": "app/client/src/widgets/TableWidgetV2/utilities/getExportCellValue.ts",
+        "symbol": "getExportCellValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "62a3fd369c50b6b6",
+        "site": "app/client/src/widgets/TableWidgetV2/utilities/getExportCellValue.test.ts:50",
+        "path": "app/client/src/widgets/TableWidgetV2/utilities/getExportCellValue.ts",
+        "symbol": "getExportCellValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "749285dac28a948d",
+        "site": "app/client/src/widgets/TableWidgetV2/utilities/getTextFromHTML.test.ts:6",
+        "path": "app/client/src/widgets/TableWidgetV2/utilities/getTextFromHTML.ts",
+        "symbol": "getTextFromHTML",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2ac5c3e6e99265b3",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:238",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateColumnStyles",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bc34b7a3870b8c04",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:248",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateColumnStyles",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c39f8de16f882b32",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:299",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateColumnOrderHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2f1373ad32bb4da8",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:313",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateColumnOrderHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f25d882e4187e168",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:321",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateColumnOrderHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a70bd0a91878ab36",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:341",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "getBasePropertyPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c34743b8c422764b",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:342",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "getBasePropertyPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3777becf576160b6",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:974",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateCustomColumnAliasOnLabelChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0e453ebcf74b61e6",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:989",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateCustomColumnAliasOnLabelChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fbfdf330f2497aea",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:999",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateCustomColumnAliasOnLabelChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "767a7c79383b37a5",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:1009",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateCustomColumnAliasOnLabelChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1e9701522731cb7a",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:1075",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateAllowAddNewRowOnInfiniteScrollChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3ff117c5ea21df8e",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:1092",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateAllowAddNewRowOnInfiniteScrollChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7ba9a39edad8dc4c",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:1104",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateAllowAddNewRowOnInfiniteScrollChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f70269b395a21eba",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:1116",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateSearchSortFilterOnInfiniteScrollChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f9c6b1cb9d199998",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:1145",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateSearchSortFilterOnInfiniteScrollChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f6de69f3c2faaf6c",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/propertyUtils.test.ts:1157",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/propertyUtils.ts",
+        "symbol": "updateSearchSortFilterOnInfiniteScrollChange",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "873dd2dadc0f4d32",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:1029",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "506a1bdfb25162e5",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:1054",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b4c910749c02f0b",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:1084",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bd7c94c937164ffc",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:1107",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5ce6b5a4061fe33d",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:1115",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "52bb8431ac0f40b6",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:1123",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8804812cd6a0c7ed",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:2664",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getSelectOptions",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a4446834e69e16ad",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:2702",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getSelectOptions",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f1251c2df1797cea",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:2731",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getSelectOptions",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "99f44952e0a6e6a2",
+        "site": "app/client/src/widgets/TableWidgetV2/widget/__tests__/utilities.test.ts:2756",
+        "path": "app/client/src/widgets/TableWidgetV2/widget/utilities.ts",
+        "symbol": "getSelectOptions",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "585f8ce64766d99d",
+        "site": "app/client/src/widgets/wds/WDSBaseInputWidget/__tests__/helpers.test.ts:13",
+        "path": "app/client/src/widgets/wds/WDSBaseInputWidget/helpers.ts",
+        "symbol": "isReadOnlyUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9475fe14ea471b51",
+        "site": "app/client/src/widgets/wds/WDSBaseInputWidget/__tests__/helpers.test.ts:20",
+        "path": "app/client/src/widgets/wds/WDSBaseInputWidget/helpers.ts",
+        "symbol": "isReadOnlyUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f516873efb4eb67f",
+        "site": "app/client/src/widgets/wds/WDSBaseInputWidget/__tests__/helpers.test.ts:32",
+        "path": "app/client/src/widgets/wds/WDSBaseInputWidget/helpers.ts",
+        "symbol": "isReadOnlyUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7b09093e96f1d794",
+        "site": "app/client/src/widgets/wds/WDSBaseInputWidget/__tests__/helpers.test.ts:39",
+        "path": "app/client/src/widgets/wds/WDSBaseInputWidget/helpers.ts",
+        "symbol": "isReadOnlyUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6a301cd3db2e02cd",
+        "site": "app/client/src/widgets/wds/WDSBaseInputWidget/__tests__/helpers.test.ts:53",
+        "path": "app/client/src/widgets/wds/WDSBaseInputWidget/helpers.ts",
+        "symbol": "isReadOnlyUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3a1ee95dfa983b92",
+        "site": "app/client/src/widgets/wds/WDSBaseInputWidget/__tests__/helpers.test.ts:66",
+        "path": "app/client/src/widgets/wds/WDSBaseInputWidget/helpers.ts",
+        "symbol": "isReadOnlyUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "733af6c0b105c8cd",
+        "site": "app/client/src/widgets/wds/WDSParagraphWidget/__tests__/helpers.test.ts:12",
+        "path": "app/client/src/widgets/wds/WDSParagraphWidget/helpers.ts",
+        "symbol": "fontSizeUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "91707a87fc7e1261",
+        "site": "app/client/src/widgets/wds/WDSParagraphWidget/__tests__/helpers.test.ts:19",
+        "path": "app/client/src/widgets/wds/WDSParagraphWidget/helpers.ts",
+        "symbol": "fontSizeUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "de418d24d062d045",
+        "site": "app/client/src/widgets/wds/WDSParagraphWidget/__tests__/helpers.test.ts:26",
+        "path": "app/client/src/widgets/wds/WDSParagraphWidget/helpers.ts",
+        "symbol": "fontSizeUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "367ffbbc9375f962",
+        "site": "app/client/src/widgets/wds/WDSParagraphWidget/__tests__/helpers.test.ts:33",
+        "path": "app/client/src/widgets/wds/WDSParagraphWidget/helpers.ts",
+        "symbol": "fontSizeUpdateHook",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "cfce6bcab2410cd0",
+        "site": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.test.ts:1026",
+        "path": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6bbf0bce91ec4b68",
+        "site": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.test.ts:1051",
+        "path": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "48fae1fb1dcb54ca",
+        "site": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.test.ts:1081",
+        "path": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9cada5b8a974e59b",
+        "site": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.test.ts:1104",
+        "path": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "592389ef0e561c3f",
+        "site": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.test.ts:1112",
+        "path": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7c4a4420ce72dd8c",
+        "site": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.test.ts:1120",
+        "path": "app/client/src/widgets/wds/WDSTableWidget/widget/utilities.ts",
+        "symbol": "getDerivedColumns",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  },
+  {
+    "project": "toeverything/AFFiNE",
+    "digest": "9a55830e1d19a504e7a0b9308ffa6156b88505210d0b87b37e87ce14e4a10783",
+    "lost": [],
+    "gained": [
+      {
+        "id": "ec619948e293037a",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:10",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ce3004ee8dc3afb9",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:15",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "11efd06f3e1c54b2",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:20",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "93fad52ea861658f",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:25",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e9d53a5f699d3faa",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:30",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "905c7bc69912986f",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:35",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "809e576c63f64a49",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:44",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ff8b3cd9f2af0b88",
+        "site": "blocksuite/affine/shared/src/__tests__/adapters/utils/file-path.unit.spec.ts:53",
+        "path": "blocksuite/affine/shared/src/adapters/utils/file-path.ts",
+        "symbol": "getImageFullPath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f71854d65d6b03d5",
+        "site": "packages/backend/server/src/core/utils/__tests__/user-agent.spec.ts:18",
+        "path": "packages/backend/server/src/core/utils/user-agent.ts",
+        "symbol": "parseUserAgent",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f461bb9b75fd5a49",
+        "site": "packages/frontend/core/src/__tests__/ai/utils/apply-model/generate-render-diff.spec.ts:19",
+        "path": "packages/frontend/core/src/blocksuite/ai/utils/apply-model/generate-render-diff.ts",
+        "symbol": "generateRenderDiff",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "541b52456db02733",
+        "site": "packages/frontend/core/src/__tests__/ai/utils/apply-model/generate-render-diff.spec.ts:47",
+        "path": "packages/frontend/core/src/blocksuite/ai/utils/apply-model/generate-render-diff.ts",
+        "symbol": "generateRenderDiff",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a9ad8b08051e6ae3",
+        "site": "packages/frontend/core/src/__tests__/ai/utils/apply-model/generate-render-diff.spec.ts:64",
+        "path": "packages/frontend/core/src/blocksuite/ai/utils/apply-model/generate-render-diff.ts",
+        "symbol": "generateRenderDiff",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e536cc54f886988b",
+        "site": "packages/frontend/core/src/__tests__/ai/utils/apply-model/generate-render-diff.spec.ts:184",
+        "path": "packages/frontend/core/src/blocksuite/ai/utils/apply-model/generate-render-diff.ts",
+        "symbol": "generateRenderDiff",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "814009f4726f1494",
+        "site": "packages/frontend/core/src/__tests__/ai/utils/apply-model/generate-render-diff.spec.ts:212",
+        "path": "packages/frontend/core/src/blocksuite/ai/utils/apply-model/generate-render-diff.ts",
+        "symbol": "generateRenderDiff",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "53b8991174c90a00",
+        "site": "packages/frontend/core/src/__tests__/ai/utils/apply-model/generate-render-diff.spec.ts:243",
+        "path": "packages/frontend/core/src/blocksuite/ai/utils/apply-model/generate-render-diff.ts",
+        "symbol": "generateRenderDiff",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4d03d0149bda67ac",
+        "site": "packages/frontend/core/src/__tests__/use-share-url.utils.spec.ts:11",
+        "path": "packages/frontend/core/src/components/hooks/affine/use-share-url.utils.ts",
+        "symbol": "getDefaultShareMode",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "da8918f4588d3bb6",
+        "site": "packages/frontend/core/src/__tests__/use-share-url.utils.spec.ts:12",
+        "path": "packages/frontend/core/src/components/hooks/affine/use-share-url.utils.ts",
+        "symbol": "getDefaultShareMode",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "changed": [],
+    "resolved": []
+  }
+]

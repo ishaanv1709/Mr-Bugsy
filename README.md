@@ -1,5 +1,11 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Did the agent change the test to make it pass?
+
+Run `npm run demo:expectations` with Git and Node 24 from the installed checkout. Bugsy verifies two pinned Appwrite files, changes a support schedule and its tests in a disposable copy, then replays the earlier expectations. All 15 current examples pass. Two weekday checks still show a change. See the [reproduction and ten-project retention audit](RETENTION-REPORT.md).
+
+For your own Git folder, use `node bin/review.mjs . --compare-parent` or ask your agent to compare this folder with its parent and replay missing expectations. The MCP takes `compare_parent: true` with approved function replay. A confirmed difference from an earlier passing assertion triggers a review hold. Intentionally changed behavior needs a human decision. Unsupported examples stay unverified.
+
 ### Will a retry actually recover?
 
 Run `npm run demo:retry` from the installed project checkout with Git and Node 24. It downloads one pinned Midday source file if absent, verifies its digest, changes the retry limit in a temporary Git repository and checks the restoration. You get two Markdown reports in the printed folder.

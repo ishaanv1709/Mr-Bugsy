@@ -37,10 +37,11 @@ if(!source||source==='--help'){
   if(args.includes('--compare-parent')){
    const {pairedExamples,parentSources}=await import('../src/regression-pair.js')
    const sample=files.replayFiles??files
-   report.regressionPair=await pairedExamples(sample,parentSources(folder,sample),report.sandboxReplay)
+   const {applyRevision}=await import('../src/prior-expectations.js')
+   applyRevision(report,await pairedExamples(sample,parentSources(folder,sample),report.sandboxReplay))
   }
-  if(summary.different||forms.conflicts)process.exitCode=1
-  else if(!summary.compared||summary.unknown||forms.unknown)process.exitCode=2
+  if(summary.different||forms.conflicts||report.regressionPair?.counts.regressed||report.regressionPair?.priorExpectations?.regressed)process.exitCode=1
+  else if(report.regressionPair?.priorExpectations?.removed||report.regressionPair?.counts.unverified||!summary.compared||summary.unknown||forms.unknown)process.exitCode=2
  }
  if(args.includes('--trusted-examples')){
   if(github||parseInt(process.versions.node)<24)throw Error('Use Node 24+ with a reviewed trusted local fixture only.')

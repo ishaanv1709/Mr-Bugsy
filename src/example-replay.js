@@ -91,9 +91,10 @@ function invoke(engine,program,item,end,answers=[]){
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
 }
-export async function replayExamples(files,{browser=true}={}){
+export async function replayExamples(files,{browser=true,onlyIds=null}={}){
  const {candidates,skipped}=projectExamples(files,true)
- const fixed=fixedCases(files)
+ if(onlyIds)candidates.splice(0,candidates.length,...candidates.filter(x=>onlyIds.has(x.id)))
+ const fixed=onlyIds?{entries:[],ambiguous:[]}:fixedCases(files)
  candidates.unshift(...fixed.entries)
  const engine=candidates.length||componentCases(files).length?await getQuickJS():null
  const link=applicationLink(files)
@@ -107,7 +108,9 @@ export async function replayExamples(files,{browser=true}={}){
   if(candidate.catalogId)Object.assign(row,{catalogId:candidate.catalogId,vector:candidate.vector,symbol:candidate.declaration,args,expected:candidate.expected})
   if(candidate.generated)Object.assign(row,{symbol:candidate.declaration,args,expected:candidate.expected,fix:candidate.fix})
   const setup=candidate.setup?.map(({symbol,spec,from},index)=>({symbol,...(spec?{spec,from,slot:'__bugsySetup'+index}:{})}))??[]
-  const shared=setup.some(x=>x.spec)
+  const flags=candidate.flags??[]
+  if(flags.length){row.testFlags=flags;row.withoutFlags=candidate.withoutFlags}
+  const shared=flags.length||setup.some(x=>x.spec)
   if(shared)candidate.setup=candidate.setup.map((x,i)=>({...x,...setup[i]}))
   if(setup.length)row.setup=setup.map(x=>x.symbol)
   if(candidate.caveat)row.contextWarning=candidate.caveat
@@ -121,19 +124,19 @@ export async function replayExamples(files,{browser=true}={}){
   }
   if(!program&&!candidate.unit&&data.has(path)){
    const key=JSON.stringify([path,symbol])
-   if(!setup.length&&!programs.has(key))programs.set(key,sliceFunction(data.get(path),symbol))
-   program=setup.length?null:programs.get(key)
+   if(!shared&&!setup.length&&!programs.has(key))programs.set(key,sliceFunction(data.get(path),symbol))
+   program=shared||setup.length?null:programs.get(key)
    if(program)row.extracted=true
   }
   if(!program&&!candidate.unit&&data.has(path)){
-   const key='linked:'+JSON.stringify([path,symbol,setup])
-   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup))
+   const key='linked:'+JSON.stringify([path,symbol,setup,flags])
+   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup,flags))
    const linked=bundles.get(key)
    if(linked){program=linked.program;row.sourceModules=linked.used}
   }
   if(program&&!blocked.has(program))blocked.set(program,/\b(?:document|navigator|window|chrome|browser)\b/.test(program)&&needsBrowser(program))
   if(program&&blocked.get(program)&&!candidate.unit&&data.has(path)){
-   const local=link(data.get(path),symbol,setup)
+   const local=link(data.get(path),symbol,setup,flags)
    if(local&&!needsBrowser(local.program)){program=local.program;row.sourceModules=local.used;blocked.set(program,false)}
   }
   if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
@@ -160,7 +163,7 @@ export async function replayExamples(files,{browser=true}={}){
   if(row.origin==='email compatibility'&&result.status!=='unknown'&&typeof result.observed!=='boolean')rows.push({...row,attempted:true,status:'unknown',reason:'not a boolean predicate'})
   else rows.push({...row,attempted:true,...result})
  }
- const render=fixed.entries.some(c=>c.catalogId==="display-encoding")||fixed.ambiguous.includes("display-encoding")?{rows:[]}:runComponents(files,engine,invoke,end)
+ const render=onlyIds||fixed.entries.some(c=>c.catalogId==="display-encoding")||fixed.ambiguous.includes("display-encoding")?{rows:[]}:runComponents(files,engine,invoke,end)
  rows.push(...render.rows)
  const count=status=>rows.filter(r=>r.status===status).length
  const families=new Map()

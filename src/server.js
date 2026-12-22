@@ -65,7 +65,18 @@ async function review(args,options={}){
   if(args.compare_parent){
    const {pairedExamples,parentSources}=await import('./regression-pair.js')
    const sample=files.replayFiles??files
-   report.founder.regressionPair=await pairedExamples(sample,parentSources(args.source,sample),report.founder.sandboxReplay)
+   const {applyRevision}=await import('./prior-expectations.js')
+   applyRevision(report.founder,await pairedExamples(sample,parentSources(args.source,sample),report.founder.sandboxReplay))
+   const pair=report.founder.regressionPair
+   if(pair.counts.regressed||pair.priorExpectations?.regressed){
+    report.nextActions.unshift('Review the observed change against the parent expectations before release.')
+    report.release.revisionHold=true
+    report.release.verdict='Release blocked'
+    report.release.blockers.push('revision:behavior-changed')
+   }else if(pair.priorExpectations?.removed||pair.counts.unverified){
+    report.release.verify.push('revision:review-earlier-examples')
+    if(!report.release.blockers.length)report.release.verdict='Verification required'
+   }
   }
   if(args.rewind){
     if(args.source_type==='website')throw Error('Rewind needs a Git folder or GitHub repository.')
@@ -78,7 +89,7 @@ const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).m
 const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewSchema=z.object({
   role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
-  compare_parent:z.boolean().optional().describe("For a local Git folder, replay current examples against HEAD^ and current files. Requires replay_examples approval."),
+  compare_parent:z.boolean().optional().describe("For a local Git folder, compare HEAD^ and current files including prior expectations removed or rewritten. Requires replay_examples approval."),
   replay_examples:z.union([z.literal(true),z.literal('functions')]).optional().describe('With approval, functions replays linked project code and React text rendering in bounded QuickJS. True adds offline Chromium field checks. No project install, host code execution or live requests.'),
   rehearse:z.boolean().optional().describe('Include eight synthetic customer recovery comparisons and duplicate effect tests.'),
   ownership:z.object({aOwn:z.boolean(),bOwn:z.boolean(),aOther:z.boolean().nullable(),bOther:z.boolean().nullable()}).strict().optional().describe('Existing disposable test marker observations only. No credentials.'),

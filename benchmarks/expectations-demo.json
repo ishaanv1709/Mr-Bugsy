@@ -1,0 +1,291 @@
+{
+  "scope": "Simulated change to both behavior and expectations in a disposable Appwrite copy. This was never an upstream bug report.",
+  "project": "appwrite/console",
+  "revision": "843f17e6e0ebe1f6c6ef01efa1ec96ae9bb2f85c",
+  "plain": {
+    "summary": {
+      "executedContracts": 1,
+      "linked": 15,
+      "attempted": 15,
+      "compared": 15,
+      "consistent": 15,
+      "different": 0,
+      "unknown": 0,
+      "skipped": 0
+    },
+    "decision": "Verify before launch",
+    "release": "Verification required"
+  },
+  "checked": {
+    "summary": {
+      "executedContracts": 1,
+      "linked": 15,
+      "attempted": 15,
+      "compared": 15,
+      "consistent": 15,
+      "different": 0,
+      "unknown": 0,
+      "skipped": 0
+    },
+    "decision": "Hold for review",
+    "release": "Release blocked",
+    "pair": {
+      "base": "395ed9ab8dd9a89534a4ea4adf0648cef58e3041",
+      "counts": {
+        "recovered": 0,
+        "regressed": 0,
+        "still different": 0,
+        "unchanged": 13,
+        "unverified": 0,
+        "changed expectation": 2
+      },
+      "rows": [
+        {
+          "id": "da1fa10a2460baef",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:27",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Monday 04:00:00 UTC",
+          "oldOutput": true,
+          "newOutput": true,
+          "state": "unchanged"
+        },
+        {
+          "id": "8e0d63a700bf452e",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:32",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Tuesday 10:00:00 UTC",
+          "oldOutput": true,
+          "newOutput": true,
+          "state": "unchanged"
+        },
+        {
+          "id": "229c32840d220b17",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:37",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "different",
+          "after": "consistent",
+          "clockUTC": "Wednesday 16:00:00 UTC",
+          "oldOutput": true,
+          "newOutput": false,
+          "state": "changed expectation"
+        },
+        {
+          "id": "0af5be56153c8a02",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:42",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Thursday 12:00:00 UTC",
+          "oldOutput": true,
+          "newOutput": true,
+          "state": "unchanged"
+        },
+        {
+          "id": "014a9980eb6d1f72",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:47",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Friday 08:00:00 UTC",
+          "oldOutput": true,
+          "newOutput": true,
+          "state": "unchanged"
+        },
+        {
+          "id": "e791cb1fcab53432",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:54",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Monday 03:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "384ca4942bc99c0a",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:59",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Tuesday 00:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "3622daaad2923394",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:64",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Wednesday 17:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "8953cfcaf0db43ad",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:69",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Friday 23:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "7cad6e62cd604a66",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:76",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Saturday 10:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "dcda860e0272e163",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:81",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Sunday 00:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "1da74a9606254a96",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:86",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Saturday 00:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "b642927312c6c164",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:91",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Sunday 10:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "834896663df20d53",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:108",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "consistent",
+          "after": "consistent",
+          "clockUTC": "Monday 17:00:00 UTC",
+          "oldOutput": false,
+          "newOutput": false,
+          "state": "unchanged"
+        },
+        {
+          "id": "8dc885570ac314f3",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:113",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "before": "different",
+          "after": "consistent",
+          "clockUTC": "Friday 16:00:00 UTC",
+          "oldOutput": true,
+          "newOutput": false,
+          "state": "changed expectation"
+        }
+      ],
+      "priorExpectations": {
+        "testChanges": [
+          "src/routes/(console)/wizard/support/store.test.ts"
+        ],
+        "removed": 2,
+        "regressed": 2,
+        "stillMet": 0,
+        "unverified": 0,
+        "alreadyDifferent": 0,
+        "rows": [
+          {
+            "id": "3cae86acad9ca847",
+            "site": "src/routes/(console)/wizard/support/store.test.ts:37",
+            "symbol": "isSupportOnline",
+            "path": "src/routes/(console)/wizard/support/store.ts",
+            "state": "regressed",
+            "before": "consistent",
+            "after": "different",
+            "replacedBy": "229c32840d220b17",
+            "clockUTC": "Wednesday 16:00:00 UTC",
+            "oldOutput": true,
+            "newOutput": false
+          },
+          {
+            "id": "4d9d87eff3a16085",
+            "site": "src/routes/(console)/wizard/support/store.test.ts:113",
+            "symbol": "isSupportOnline",
+            "path": "src/routes/(console)/wizard/support/store.ts",
+            "state": "regressed",
+            "before": "consistent",
+            "after": "different",
+            "replacedBy": "8dc885570ac314f3",
+            "clockUTC": "Friday 16:00:00 UTC",
+            "oldOutput": true,
+            "newOutput": false
+          }
+        ]
+      },
+      "scope": "Identical current test inputs and expectations replayed against two source revisions. Includes status changes in callers whose own file was unchanged. Dependencies, unexecuted setup and sampled files limit the result."
+    }
+  },
+  "restored": {
+    "summary": {
+      "executedContracts": 1,
+      "linked": 15,
+      "attempted": 15,
+      "compared": 15,
+      "consistent": 15,
+      "different": 0,
+      "unknown": 0,
+      "skipped": 0
+    },
+    "decision": "Verify before launch",
+    "release": "Verification required",
+    "pair": {
+      "base": "395ed9ab8dd9a89534a4ea4adf0648cef58e3041",
+      "counts": {
+        "recovered": 0,
+        "regressed": 0,
+        "still different": 0,
+        "unchanged": 0,
+        "unverified": 0
+      },
+      "rows": [],
+      "scope": "Identical current test inputs and expectations replayed against two source revisions. Includes status changes in callers whose own file was unchanged. Dependencies, unexecuted setup and sampled files limit the result."
+    }
+  }
+}

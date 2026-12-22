@@ -1,0 +1,4224 @@
+[
+  {
+    "project": "outline/outline",
+    "revision": "4cfd20ef180b1c80301667266802e3ccaf9c0264",
+    "digest": "007f548544ad72d8371f47c68f40fbce6cf1ff83d45bc13167d7212af66871e5",
+    "files": 600,
+    "summary": {
+      "executedContracts": 42,
+      "linked": 494,
+      "attempted": 468,
+      "compared": 317,
+      "consistent": 317,
+      "different": 0,
+      "unknown": 177,
+      "skipped": 214
+    },
+    "controls": [
+      {
+        "id": "display-encoding",
+        "status": "consistent",
+        "compared": 3,
+        "different": 0,
+        "required": 3,
+        "observations": [
+          {
+            "path": "app/components/OwnersLabel.tsx",
+            "site": "app/components/OwnersLabel.tsx:98",
+            "id": "89a70c45c18c6005",
+            "symbol": "OwnerName",
+            "prop": "children",
+            "origin": "React JSX leaf",
+            "catalogId": "display-encoding",
+            "vector": 0,
+            "args": [
+              "A & B"
+            ],
+            "expected": {
+              "textContent": "A & B"
+            },
+            "attempted": true,
+            "status": "consistent",
+            "observed": {
+              "textContent": "A & B"
+            }
+          },
+          {
+            "path": "app/components/OwnersLabel.tsx",
+            "site": "app/components/OwnersLabel.tsx:98",
+            "id": "aba0d181e9ef66cb",
+            "symbol": "OwnerName",
+            "prop": "children",
+            "origin": "React JSX leaf",
+            "catalogId": "display-encoding",
+            "vector": 1,
+            "args": [
+              "<strong>demo</strong>"
+            ],
+            "expected": {
+              "textContent": "<strong>demo</strong>"
+            },
+            "attempted": true,
+            "status": "consistent",
+            "observed": {
+              "textContent": "<strong>demo</strong>"
+            }
+          },
+          {
+            "path": "app/components/OwnersLabel.tsx",
+            "site": "app/components/OwnersLabel.tsx:98",
+            "id": "ba8da96833e0a775",
+            "symbol": "OwnerName",
+            "prop": "children",
+            "origin": "React JSX leaf",
+            "catalogId": "display-encoding",
+            "vector": 2,
+            "args": [
+              "中文"
+            ],
+            "expected": {
+              "textContent": "中文"
+            },
+            "attempted": true,
+            "status": "consistent",
+            "observed": {
+              "textContent": "中文"
+            }
+          }
+        ]
+      }
+    ],
+    "observations": [
+      {
+        "id": "11b7b8611bed7538",
+        "site": "app/utils/emoji.test.ts:5",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6c0a4cee584b723e",
+        "site": "app/utils/emoji.test.ts:6",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1b8014965afbbacf",
+        "site": "app/utils/emoji.test.ts:12",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "62cf39d4bd50ca00",
+        "site": "app/utils/emoji.test.ts:13",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "88678364df503cde",
+        "site": "app/utils/emoji.test.ts:19",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fa61bf19f8354c67",
+        "site": "app/utils/emoji.test.ts:22",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "34047e5d35315850",
+        "site": "app/utils/emoji.test.ts:28",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b434e8101a398abf",
+        "site": "app/utils/emoji.test.ts:31",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "dfa2b9e5f2f7dd01",
+        "site": "app/utils/emoji.test.ts:32",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "99497685db3e64a4",
+        "site": "app/utils/emoji.test.ts:36",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9208820b5fe8a6ca",
+        "site": "app/utils/emoji.test.ts:37",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1206339507039765",
+        "site": "app/utils/emoji.test.ts:38",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "de12240bd0205ba3",
+        "site": "app/utils/emoji.test.ts:39",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2db8cdc1336cf2ee",
+        "site": "app/utils/emoji.test.ts:43",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5f63fd0a28bff99e",
+        "site": "app/utils/emoji.test.ts:46",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f3162d5e6000f035",
+        "site": "app/utils/emoji.test.ts:52",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fa825c932d90c90d",
+        "site": "app/utils/emoji.test.ts:53",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8503a07c8e6f3e35",
+        "site": "app/utils/emoji.test.ts:57",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "226239b451c7e315",
+        "site": "app/utils/emoji.test.ts:60",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "057a72034a1163a8",
+        "site": "app/utils/emoji.test.ts:64",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a826543ff2251dc7",
+        "site": "app/utils/emoji.test.ts:67",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b1e2e2fa3f7384af",
+        "site": "app/utils/emoji.test.ts:73",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d060af906439d437",
+        "site": "app/utils/emoji.test.ts:74",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a90649e31eb7feca",
+        "site": "app/utils/emoji.test.ts:75",
+        "path": "app/utils/emoji.ts",
+        "symbol": "generateEmojiNameFromFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5b46520b08cc5ccf",
+        "site": "app/utils/files.test.ts:5",
+        "path": "app/utils/files.ts",
+        "symbol": "extname",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3de6b54b12bcf8d6",
+        "site": "app/utils/files.test.ts:6",
+        "path": "app/utils/files.ts",
+        "symbol": "extname",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b06d18314953bf80",
+        "site": "app/utils/files.test.ts:7",
+        "path": "app/utils/files.ts",
+        "symbol": "extname",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d7b2054c7ab721ec",
+        "site": "app/utils/files.test.ts:8",
+        "path": "app/utils/files.ts",
+        "symbol": "extname",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "604d2b1834b7c5b7",
+        "site": "app/utils/files.test.ts:9",
+        "path": "app/utils/files.ts",
+        "symbol": "extname",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "58939d74348dbf82",
+        "site": "app/utils/files.test.ts:10",
+        "path": "app/utils/files.ts",
+        "symbol": "extname",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0145057e600c22f3",
+        "site": "app/utils/files.test.ts:16",
+        "path": "app/utils/files.ts",
+        "symbol": "toDropzoneAccept",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "54af8f5c9b1c9904",
+        "site": "app/utils/files.test.ts:34",
+        "path": "app/utils/files.ts",
+        "symbol": "toDropzoneAccept",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9a1c677431694bcb",
+        "site": "app/utils/splitView.test.ts:74",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "99ccc0117004aee1",
+        "site": "app/utils/splitView.test.ts:75",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b31232f4c509af18",
+        "site": "app/utils/splitView.test.ts:76",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f8912060ffe50847",
+        "site": "app/utils/splitView.test.ts:77",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "92021787d6625246",
+        "site": "app/utils/splitView.test.ts:78",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a03774f4f119c69b",
+        "site": "app/utils/splitView.test.ts:82",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0763bdf5d18a980e",
+        "site": "app/utils/splitView.test.ts:83",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e77a68931b81b042",
+        "site": "app/utils/splitView.test.ts:84",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d81bf2b3edd9d695",
+        "site": "app/utils/splitView.test.ts:85",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3f826070cca66c2f",
+        "site": "app/utils/splitView.test.ts:86",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "61f1b99882294825",
+        "site": "app/utils/splitView.test.ts:87",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4fba70b5e83e6290",
+        "site": "app/utils/splitView.test.ts:88",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "02800372f663a1c7",
+        "site": "app/utils/splitView.test.ts:89",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b160d8be9af413f7",
+        "site": "app/utils/splitView.test.ts:94",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "609078ba9b6ecec6",
+        "site": "app/utils/splitView.test.ts:98",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "96a853f5257271ed",
+        "site": "app/utils/splitView.test.ts:99",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2a70769f228d29d8",
+        "site": "app/utils/splitView.test.ts:100",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "05e58ca8b2242061",
+        "site": "app/utils/splitView.test.ts:101",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplittablePath",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "06f86b6ff35417e0",
+        "site": "app/utils/splitView.test.ts:277",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplitViewModifierPressed",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6cc32d2568c6357f",
+        "site": "app/utils/suppressView.test.ts:5",
+        "path": "app/utils/suppressView.ts",
+        "symbol": "suppressView",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7e35d754491dea18",
+        "site": "app/utils/suppressView.test.ts:8",
+        "path": "app/utils/suppressView.ts",
+        "symbol": "suppressView",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "330772744971bff6",
+        "site": "server/mcp/util.test.ts:29",
+        "path": "server/mcp/util.ts",
+        "symbol": "success",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d65f93e076903709",
+        "site": "server/mcp/util.test.ts:85",
+        "path": "server/mcp/util.ts",
+        "symbol": "buildBreadcrumb",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "da7b7820cfc558e0",
+        "site": "server/mcp/util.test.ts:86",
+        "path": "server/mcp/util.ts",
+        "symbol": "buildBreadcrumb",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ba70c339c2b8877d",
+        "site": "server/mcp/util.test.ts:90",
+        "path": "server/mcp/util.ts",
+        "symbol": "buildBreadcrumb",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7d81b7e011b227d1",
+        "site": "server/models/helpers/Filters.test.ts:301",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a45a93051abb8c08",
+        "site": "server/models/helpers/Filters.test.ts:310",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a6a91fbe4e53bc04",
+        "site": "server/models/helpers/Filters.test.ts:329",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ea849477d34c1499",
+        "site": "server/models/helpers/Filters.test.ts:330",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5ddfabc14552bfc2",
+        "site": "server/models/helpers/Filters.test.ts:351",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "collectEqValues",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5982f6c4087b03d3",
+        "site": "server/models/helpers/Filters.test.ts:360",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "collectEqValues",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bb25a118ef327230",
+        "site": "server/models/helpers/Filters.test.ts:402",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "66e2507348dad46a",
+        "site": "server/models/helpers/Filters.test.ts:411",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f8e3bfa589204fef",
+        "site": "server/models/helpers/Filters.test.ts:426",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a05e1418fb61921c",
+        "site": "server/models/helpers/Filters.test.ts:441",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ee53814a828b96ec",
+        "site": "server/models/helpers/Filters.test.ts:456",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1ad4224fd8ac1d21",
+        "site": "server/models/helpers/Filters.test.ts:465",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f004874147b439b6",
+        "site": "server/models/helpers/Filters.test.ts:474",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3ad15f3a5db13b61",
+        "site": "server/models/helpers/Filters.test.ts:489",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8df4faaae33a983e",
+        "site": "server/models/helpers/Filters.test.ts:501",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "850d5546f93f637e",
+        "site": "server/models/helpers/Filters.test.ts:532",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "mapFilterFields",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "103dac96b020e42f",
+        "site": "server/models/helpers/Filters.test.ts:551",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "mapFilterFields",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "427d80df69086347",
+        "site": "server/models/helpers/Filters.test.ts:581",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "mapFilterFields",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d1cc01baf70d2d1c",
+        "site": "server/models/helpers/Filters.test.ts:595",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f1d036ff29c6e7b5",
+        "site": "server/models/helpers/Filters.test.ts:599",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d04231570814f855",
+        "site": "server/models/helpers/Filters.test.ts:605",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "af148103dfa4fa44",
+        "site": "server/models/helpers/Filters.test.ts:613",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3263314abca04158",
+        "site": "server/models/helpers/Filters.test.ts:620",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e2a2632d832d55c0",
+        "site": "server/models/helpers/Filters.test.ts:628",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a4867205f491030c",
+        "site": "server/models/helpers/Filters.test.ts:645",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "be382bffb76ab676",
+        "site": "server/models/helpers/Filters.test.ts:655",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyParamsToFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "52c683d0db82da4d",
+        "site": "server/models/helpers/Filters.test.ts:1247",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ab3582f36b48924d",
+        "site": "server/models/helpers/Filters.test.ts:1271",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "aaeb80fad4ebf028",
+        "site": "server/models/helpers/Filters.test.ts:1287",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "extractTopLevelEqValue",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8a37d4c5e2ac78de",
+        "site": "server/models/helpers/Filters.test.ts:1392",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "hasFieldInFilter",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4bd3b19c34700a1d",
+        "site": "server/utils/fs.test.ts:5",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a37f98b2ab918272",
+        "site": "server/utils/fs.test.ts:6",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "66de1b9f877bbed0",
+        "site": "server/utils/fs.test.ts:12",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "571574cf6490d37e",
+        "site": "server/utils/fs.test.ts:13",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fc39e04b557add16",
+        "site": "server/utils/fs.test.ts:19",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "600724d6e885d884",
+        "site": "server/utils/fs.test.ts:25",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "85ee67daf7993c7f",
+        "site": "server/utils/fs.test.ts:26",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "638d6d47e621ac9c",
+        "site": "server/utils/fs.test.ts:27",
+        "path": "server/utils/fs.ts",
+        "symbol": "serializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9e6d5a98e908bda7",
+        "site": "server/utils/fs.test.ts:33",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c56f5df5063319a6",
+        "site": "server/utils/fs.test.ts:34",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6078291c017338a5",
+        "site": "server/utils/fs.test.ts:40",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bf6dad2e821cdbb4",
+        "site": "server/utils/fs.test.ts:41",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "42dab2e480f1f5ef",
+        "site": "server/utils/fs.test.ts:47",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "916876dbd706b425",
+        "site": "server/utils/fs.test.ts:53",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0e4866d66437ba90",
+        "site": "server/utils/fs.test.ts:54",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2f762fb995226d72",
+        "site": "server/utils/fs.test.ts:55",
+        "path": "server/utils/fs.ts",
+        "symbol": "deserializeFilename",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6e1e21005d058231",
+        "site": "server/utils/ip.test.ts:5",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "279a9300629f2b02",
+        "site": "server/utils/ip.test.ts:6",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b5aac083c6f9e379",
+        "site": "server/utils/ip.test.ts:7",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8ea997dd453af5a8",
+        "site": "shared/utils/color.test.ts:28",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f369979b20d7e03a",
+        "site": "shared/utils/color.test.ts:29",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b8fb72f9037d683c",
+        "site": "shared/utils/color.test.ts:30",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e02aec9a2c962384",
+        "site": "shared/utils/color.test.ts:34",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bf3c5a2ae69e40b4",
+        "site": "shared/utils/color.test.ts:35",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1ab7d0855987c775",
+        "site": "shared/utils/color.test.ts:39",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "cdbc72c6216d8bd0",
+        "site": "shared/utils/color.test.ts:40",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ab1d7b034fe8957d",
+        "site": "shared/utils/color.test.ts:44",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "78ec999830db0e6a",
+        "site": "shared/utils/color.test.ts:45",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d561b3557a5d0897",
+        "site": "shared/utils/color.test.ts:49",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2f0aa6a480ae09dd",
+        "site": "shared/utils/color.test.ts:50",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "08d1c2cb5ec5df69",
+        "site": "shared/utils/color.test.ts:54",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b357ee0eb4125ff7",
+        "site": "shared/utils/color.test.ts:55",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7b7c6202b5e0890f",
+        "site": "shared/utils/color.test.ts:56",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7c020a0e65f4f951",
+        "site": "shared/utils/color.test.ts:57",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c9f4fe79906a4f52",
+        "site": "shared/utils/color.test.ts:58",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "85f370bac4294c3c",
+        "site": "shared/utils/color.test.ts:59",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4e17be460afaae45",
+        "site": "shared/utils/color.test.ts:63",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7d5423a40660186a",
+        "site": "shared/utils/color.test.ts:64",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "225e66c6a695477d",
+        "site": "shared/utils/color.test.ts:65",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f1ac1dc578a0f85c",
+        "site": "shared/utils/color.test.ts:69",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2d4b66c5e2994067",
+        "site": "shared/utils/color.test.ts:70",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "84464bfb2532a112",
+        "site": "shared/utils/color.test.ts:74",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6db8b4226cb734b9",
+        "site": "shared/utils/color.test.ts:77",
+        "path": "shared/utils/color.ts",
+        "symbol": "validateColorHex",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "209b648cbf18bff0",
+        "site": "shared/utils/color.test.ts:144",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f89ae49215333865",
+        "site": "shared/utils/color.test.ts:145",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "55b7b8ec280b2f4e",
+        "site": "shared/utils/color.test.ts:149",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "995026129b0a4111",
+        "site": "shared/utils/currency.test.ts:5",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1bb293f09d76976c",
+        "site": "shared/utils/currency.test.ts:6",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bd7f414b021b254d",
+        "site": "shared/utils/currency.test.ts:7",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3f2c8031fe42bdee",
+        "site": "shared/utils/currency.test.ts:8",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "483faf249ef86ab1",
+        "site": "shared/utils/currency.test.ts:9",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "00ab91f838242905",
+        "site": "shared/utils/currency.test.ts:13",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bf0ba53091ce1cc0",
+        "site": "shared/utils/currency.test.ts:14",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "844bfb87d0ec2ab0",
+        "site": "shared/utils/currency.test.ts:15",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "66d93d1859b86f2c",
+        "site": "shared/utils/currency.test.ts:16",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "182de7a46a38646c",
+        "site": "shared/utils/currency.test.ts:20",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "403535d982406b4a",
+        "site": "shared/utils/currency.test.ts:21",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2be74fec5da169a5",
+        "site": "shared/utils/currency.test.ts:22",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "eff2eb0c0d79f08c",
+        "site": "shared/utils/currency.test.ts:23",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a859dbbc7c05436c",
+        "site": "shared/utils/currency.test.ts:27",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2e796b22821ac511",
+        "site": "shared/utils/currency.test.ts:28",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1333c1f67b108b8d",
+        "site": "shared/utils/currency.test.ts:29",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "306f1ef627922d96",
+        "site": "shared/utils/currency.test.ts:33",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "72870823fac70964",
+        "site": "shared/utils/currency.test.ts:34",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1bf8baf917425884",
+        "site": "shared/utils/currency.test.ts:35",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a188b9bb0ff8a99f",
+        "site": "shared/utils/currency.test.ts:36",
+        "path": "shared/utils/currency.ts",
+        "symbol": "isCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b90282fddd7030b0",
+        "site": "shared/utils/currency.test.ts:42",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7c9dc7ed09d37ce0",
+        "site": "shared/utils/currency.test.ts:43",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "501a5870b7e3c51e",
+        "site": "shared/utils/currency.test.ts:44",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2351422217fc3fcf",
+        "site": "shared/utils/currency.test.ts:45",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "91d596c9aa933402",
+        "site": "shared/utils/currency.test.ts:46",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "16ff9cef9c7c89f7",
+        "site": "shared/utils/currency.test.ts:47",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7f77e017f14c2e7b",
+        "site": "shared/utils/currency.test.ts:51",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4e32954c0c67420d",
+        "site": "shared/utils/currency.test.ts:52",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d3fe9fca00c57d9a",
+        "site": "shared/utils/currency.test.ts:53",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9d680e0e0454363e",
+        "site": "shared/utils/currency.test.ts:54",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "de46ca1f1a4f4643",
+        "site": "shared/utils/currency.test.ts:55",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "80fe3882162e3629",
+        "site": "shared/utils/currency.test.ts:59",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "82f1cacaa50b29be",
+        "site": "shared/utils/currency.test.ts:60",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "433e952befe030e6",
+        "site": "shared/utils/currency.test.ts:61",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4e4697d84f6075c0",
+        "site": "shared/utils/currency.test.ts:62",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6e2974c4ccb9fe5c",
+        "site": "shared/utils/currency.test.ts:66",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d0b9a376155cc24c",
+        "site": "shared/utils/currency.test.ts:67",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "afe012e508249812",
+        "site": "shared/utils/currency.test.ts:68",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2f6ddc301dd359f5",
+        "site": "shared/utils/currency.test.ts:69",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b9b96e8ce484ea1",
+        "site": "shared/utils/currency.test.ts:73",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7d453480325596dc",
+        "site": "shared/utils/currency.test.ts:74",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bafcc4d4dbb56f26",
+        "site": "shared/utils/currency.test.ts:75",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "54a897dcda0b7f8c",
+        "site": "shared/utils/currency.test.ts:79",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fcd1dc7ac604d46a",
+        "site": "shared/utils/currency.test.ts:80",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b924830dd792c16",
+        "site": "shared/utils/currency.test.ts:84",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "66f912db5991dde2",
+        "site": "shared/utils/currency.test.ts:85",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a8e9c0b5506b7e9b",
+        "site": "shared/utils/currency.test.ts:86",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "42283c421c66da59",
+        "site": "shared/utils/currency.test.ts:90",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6401934ecaab4fa8",
+        "site": "shared/utils/currency.test.ts:91",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e763590b405600b3",
+        "site": "shared/utils/currency.test.ts:92",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "db4e1815815b3822",
+        "site": "shared/utils/currency.test.ts:96",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "62c3f0771fe998f0",
+        "site": "shared/utils/currency.test.ts:97",
+        "path": "shared/utils/currency.ts",
+        "symbol": "parseCurrency",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "acc3965fc1d0fbc3",
+        "site": "shared/utils/date.test.ts:21",
+        "path": "shared/utils/date.ts",
+        "symbol": "parseISODate",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b1d2e2a6266f538",
+        "site": "shared/utils/date.test.ts:25",
+        "path": "shared/utils/date.ts",
+        "symbol": "parseISODate",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "daa54dddbc522ed4",
+        "site": "shared/utils/date.test.ts:26",
+        "path": "shared/utils/date.ts",
+        "symbol": "parseISODate",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "178d40513edc48e8",
+        "site": "shared/utils/date.test.ts:45",
+        "path": "shared/utils/date.ts",
+        "symbol": "hasTimeComponent",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a227225debb12de9",
+        "site": "shared/utils/date.test.ts:46",
+        "path": "shared/utils/date.ts",
+        "symbol": "hasTimeComponent",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ca528b97f1422b2e",
+        "site": "shared/utils/date.test.ts:47",
+        "path": "shared/utils/date.ts",
+        "symbol": "hasTimeComponent",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c3cdf1b3b500f051",
+        "site": "shared/utils/date.test.ts:69",
+        "path": "shared/utils/date.ts",
+        "symbol": "dateToReadable",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "11803fabae8ed54b",
+        "site": "shared/utils/date.test.ts:97",
+        "path": "shared/utils/date.ts",
+        "symbol": "dateToReadable",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3d9c0c18dcbf58d9",
+        "site": "shared/utils/date.test.ts:98",
+        "path": "shared/utils/date.ts",
+        "symbol": "dateToReadable",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ac38774b740a13b9",
+        "site": "shared/utils/date.test.ts:205",
+        "path": "shared/utils/date.ts",
+        "symbol": "dateToTimestamp",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "38250b55e63ac63e",
+        "site": "shared/utils/date.test.ts:234",
+        "path": "shared/utils/date.ts",
+        "symbol": "dateRangeToReadable",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6a663e664f6afcc5",
+        "site": "shared/utils/email.test.ts:5",
+        "path": "shared/utils/email.ts",
+        "symbol": "parseEmail",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "770042f331418a91",
+        "site": "shared/utils/email.test.ts:9",
+        "path": "shared/utils/email.ts",
+        "symbol": "parseEmail",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8da39848961c59c3",
+        "site": "shared/utils/email.test.ts:13",
+        "path": "shared/utils/email.ts",
+        "symbol": "parseEmail",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5b7dbca3697e83bd",
+        "site": "shared/utils/error.test.ts:16",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c9eb8fc7701bb269",
+        "site": "shared/utils/error.test.ts:20",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "36b85148347bba88",
+        "site": "shared/utils/error.test.ts:21",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b6e91d56e71012e7",
+        "site": "shared/utils/error.test.ts:22",
+        "path": "shared/utils/error.ts",
+        "symbol": "toError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d641349ca4b9c800",
+        "site": "shared/utils/error.test.ts:32",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToString",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "898d6b3070ad61ba",
+        "site": "shared/utils/error.test.ts:33",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToString",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "438ce1de6e348276",
+        "site": "shared/utils/error.test.ts:34",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToString",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ef2d7b0395e93219",
+        "site": "shared/utils/error.test.ts:45",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d5de291cd26412d2",
+        "site": "shared/utils/error.test.ts:52",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "65d47d540b92d43f",
+        "site": "shared/utils/error.test.ts:53",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "620ebc9324028517",
+        "site": "shared/utils/error.test.ts:54",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3fdfa815dd367e3e",
+        "site": "shared/utils/error.test.ts:55",
+        "path": "shared/utils/error.ts",
+        "symbol": "errToId",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5974c78e1fd799d3",
+        "site": "shared/utils/files.test.ts:24",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "cedf058faa0425ac",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "7d97c9f0a92c1186",
+        "site": "shared/utils/files.test.ts:26",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "4a9ec3c2fe2ddec5",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "e1a46d5c4c12425f",
+        "site": "shared/utils/files.test.ts:27",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "afa895c6c054f334",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "0e601eb205011c91",
+        "site": "shared/utils/files.test.ts:28",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "74fc540add53757f",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "531fe15c0702e4b2",
+        "site": "shared/utils/files.test.ts:29",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "1946419cbac96111",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "b527b06e1b18e535",
+        "site": "shared/utils/files.test.ts:30",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "dde60afe237996df",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "7a0ee54c21b4ea2f",
+        "site": "shared/utils/files.test.ts:31",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "53aec3740dbb11f2",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "d4614fc183f4b3c7",
+        "site": "shared/utils/files.test.ts:32",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "77dd33110d7a771c",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "07f3bb25969b5c87",
+        "site": "shared/utils/files.test.ts:33",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "beb50753d48182ce",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "6b59b5cce05c9339",
+        "site": "shared/utils/files.test.ts:34",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "73114726a8a4d627",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "28dc79673eb95845",
+        "site": "shared/utils/files.test.ts:44",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "cedf058faa0425ac",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "a9ef6f0ec65eab9a",
+        "site": "shared/utils/files.test.ts:46",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "4a9ec3c2fe2ddec5",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "942d62cde1da0cb8",
+        "site": "shared/utils/files.test.ts:47",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "afa895c6c054f334",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "afdc646889a87758",
+        "site": "shared/utils/files.test.ts:48",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "1c9775af214df5e6",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "fbf40c1890212321",
+        "site": "shared/utils/files.test.ts:49",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "8258eedb6bf59327",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "c27b194791159e47",
+        "site": "shared/utils/files.test.ts:50",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "976c5bfa3dee13ab",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "22d708bf73fc29ba",
+        "site": "shared/utils/files.test.ts:51",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "526609142c563a8f",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "472f5eaf27a4ee5b",
+        "site": "shared/utils/files.test.ts:52",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "7c5df33f0cdd92ed",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "846d0efbc073ef6d",
+        "site": "shared/utils/files.test.ts:53",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "7ffd4927a16e50b3",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "3e945378eb93c74e",
+        "site": "shared/utils/files.test.ts:54",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "7fb82cc4e3add1e3",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "343adb7486035750",
+        "site": "shared/utils/files.test.ts:55",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "af3e6c0a14fe22f0",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "a11aff4f522ace34",
+        "site": "shared/utils/files.test.ts:56",
+        "path": "shared/utils/files.ts",
+        "symbol": "bytesToHumanReadable",
+        "origin": "assertion",
+        "status": "consistent",
+        "withoutFlags": "73114726a8a4d627",
+        "testFlags": [
+          {
+            "spec": "./browser",
+            "field": "isMac",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "c6dc439e2f115e14",
+        "site": "shared/utils/files.test.ts:77",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a8dc4c7277b2738f",
+        "site": "shared/utils/files.test.ts:78",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "076ecd0f528a3b51",
+        "site": "shared/utils/files.test.ts:79",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fba20d8f02b23a8a",
+        "site": "shared/utils/files.test.ts:82",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a253f0a77694d2c4",
+        "site": "shared/utils/files.test.ts:85",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a9b819974612a711",
+        "site": "shared/utils/files.test.ts:88",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "dbeeffc9db158232",
+        "site": "shared/utils/files.test.ts:92",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2f3652eb56248f47",
+        "site": "shared/utils/files.test.ts:95",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ab1c8fd117b0ef20",
+        "site": "shared/utils/files.test.ts:98",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b9ecd560bc3abc48",
+        "site": "shared/utils/files.test.ts:104",
+        "path": "shared/utils/files.ts",
+        "symbol": "getFileNameFromUrl",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "99ce13b795b5eba2",
+        "site": "shared/utils/language.test.ts:10",
+        "path": "shared/utils/language.ts",
+        "symbol": "formatNumber",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ff68b4f1e1224065",
+        "site": "shared/utils/language.test.ts:14",
+        "path": "shared/utils/language.ts",
+        "symbol": "formatNumber",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "58cefe4b84e14d9a",
+        "site": "shared/utils/language.test.ts:33",
+        "path": "shared/utils/language.ts",
+        "symbol": "getSupportedLanguage",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b20d2e2c2e08ebf9",
+        "site": "shared/utils/language.test.ts:39",
+        "path": "shared/utils/language.ts",
+        "symbol": "getLangFor",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a65197541659a030",
+        "site": "shared/utils/language.test.ts:40",
+        "path": "shared/utils/language.ts",
+        "symbol": "getLangFor",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1fad69fc086b9dee",
+        "site": "shared/utils/language.test.ts:44",
+        "path": "shared/utils/language.ts",
+        "symbol": "getLangFor",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "99f980fdc334a48e",
+        "site": "shared/utils/language.test.ts:45",
+        "path": "shared/utils/language.ts",
+        "symbol": "getLangFor",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7803751bd380fa07",
+        "site": "shared/utils/lazyWithRetry.test.tsx:51",
+        "path": "shared/utils/lazyWithRetry.tsx",
+        "symbol": "isStaleChunkError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d016989848072124",
+        "site": "shared/utils/lazyWithRetry.test.tsx:56",
+        "path": "shared/utils/lazyWithRetry.tsx",
+        "symbol": "isStaleChunkError",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ec5bf391c40eccc1",
+        "site": "shared/utils/parseMentionUrl.test.ts:5",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "65f657ec77a98ff0",
+        "site": "shared/utils/parseMentionUrl.test.ts:17",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bfc4afb6634a8756",
+        "site": "shared/utils/parseMentionUrl.test.ts:24",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "11f1779d8aa2a583",
+        "site": "shared/utils/parseMentionUrl.test.ts:33",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "896dd39d492129e8",
+        "site": "shared/utils/parseMentionUrl.test.ts:40",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bf0380c2bdc254a3",
+        "site": "shared/utils/parseMentionUrl.test.ts:52",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6315c40ed6373737",
+        "site": "shared/utils/parseMentionUrl.test.ts:64",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9a05acc3168f47f7",
+        "site": "shared/utils/parseMentionUrl.test.ts:74",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d163b382fd7fb6e9",
+        "site": "shared/utils/parseMentionUrl.test.ts:81",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "08793691484ac9ba",
+        "site": "shared/utils/parseMentionUrl.test.ts:85",
+        "path": "shared/utils/parseMentionUrl.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3bc4259887254574",
+        "site": "shared/utils/passkeys.test.ts:8",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "25177ef35af2e484",
+        "site": "shared/utils/passkeys.test.ts:14",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9261ffc951b656ea",
+        "site": "shared/utils/passkeys.test.ts:20",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "cd737bbd6ef0edbd",
+        "site": "shared/utils/passkeys.test.ts:26",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8594f2be91d8d60e",
+        "site": "shared/utils/passkeys.test.ts:32",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2219f0e0f32dd7c6",
+        "site": "shared/utils/passkeys.test.ts:40",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "72703b71ad6519e3",
+        "site": "shared/utils/passkeys.test.ts:41",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "556494fc3aa2f4e3",
+        "site": "shared/utils/passkeys.test.ts:49",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3f743d82a066c9bc",
+        "site": "shared/utils/passkeys.test.ts:57",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d167cf00d816366e",
+        "site": "shared/utils/passkeys.test.ts:65",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "93fcb72569db3fc1",
+        "site": "shared/utils/passkeys.test.ts:73",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6b86a72c5f636fd8",
+        "site": "shared/utils/passkeys.test.ts:81",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8e2552b08c041c79",
+        "site": "shared/utils/passkeys.test.ts:89",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "04784b052957902f",
+        "site": "shared/utils/passkeys.test.ts:98",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0ad21ea7ee4880cc",
+        "site": "shared/utils/passkeys.test.ts:105",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8a283edd0ebcf7f8",
+        "site": "shared/utils/passkeys.test.ts:112",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d55862b715901d24",
+        "site": "shared/utils/passkeys.test.ts:119",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "92141b68fe083a3a",
+        "site": "shared/utils/passkeys.test.ts:126",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3d65498df12c026c",
+        "site": "shared/utils/passkeys.test.ts:135",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7cae65f506ed0164",
+        "site": "shared/utils/passkeys.test.ts:142",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "13901aef8e5b6a33",
+        "site": "shared/utils/passkeys.test.ts:149",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "1ff7e1e04c4e0f7c",
+        "site": "shared/utils/passkeys.test.ts:156",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "e686c0c5392afa84",
+        "site": "shared/utils/passkeys.test.ts:165",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4e83ef514d2e47a5",
+        "site": "shared/utils/passkeys.test.ts:172",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "2338eb9f8dff2feb",
+        "site": "shared/utils/passkeys.test.ts:181",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "46b5b36fe4af2491",
+        "site": "shared/utils/passkeys.test.ts:188",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "87d2c0be6c98475a",
+        "site": "shared/utils/passkeys.test.ts:195",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "827c537be4c0ae75",
+        "site": "shared/utils/passkeys.test.ts:202",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ee612ea37d7bc2ef",
+        "site": "shared/utils/passkeys.test.ts:209",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "3e05ab456d17bc09",
+        "site": "shared/utils/passkeys.test.ts:214",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "fef066c5ea7eb7ec",
+        "site": "shared/utils/passkeys.test.ts:219",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0766f87d18d8ac49",
+        "site": "shared/utils/passkeys.test.ts:226",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d88e15770809bc99",
+        "site": "shared/utils/passkeys.test.ts:231",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d8cf0b65c589a947",
+        "site": "shared/utils/passkeys.test.ts:239",
+        "path": "shared/utils/passkeys.ts",
+        "symbol": "generatePasskeyName",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "a7b1503f8ace5154",
+        "site": "shared/utils/rfc6902/diff.test.ts:10",
+        "path": "shared/utils/rfc6902/index.ts",
+        "symbol": "createPatch",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "43a6443cf6d9682b",
+        "site": "shared/utils/rfc6902/util.test.ts:5",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "9fa6a5af8a9a5b56",
+        "site": "shared/utils/rfc6902/util.test.ts:6",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6f9f4d3261497bd2",
+        "site": "shared/utils/rfc6902/util.test.ts:8",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "13af751505fd0b1c",
+        "site": "shared/utils/rfc6902/util.test.ts:9",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "65a2d6084df93a00",
+        "site": "shared/utils/rfc6902/util.test.ts:10",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "eefa0f43162f1d5a",
+        "site": "shared/utils/rfc6902/util.test.ts:11",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "13ca244bb0472cb4",
+        "site": "shared/utils/rfc6902/util.test.ts:15",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4284ab460532ed68",
+        "site": "shared/utils/rfc6902/util.test.ts:16",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "6a67ec95d1a56933",
+        "site": "shared/utils/rfc6902/util.test.ts:17",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "388f938d12c24cae",
+        "site": "shared/utils/rfc6902/util.test.ts:18",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0b6567a9a0b4ec04",
+        "site": "shared/utils/rfc6902/util.test.ts:19",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "cd40c9b42d098b44",
+        "site": "shared/utils/rfc6902/util.test.ts:23",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bbd503c27388e864",
+        "site": "shared/utils/rfc6902/util.test.ts:26",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "218ae0762bd21f67",
+        "site": "shared/utils/rfc6902/util.test.ts:27",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "728e8b013d6765a9",
+        "site": "shared/utils/rfc6902/util.test.ts:28",
+        "path": "shared/utils/rfc6902/util.ts",
+        "symbol": "isJSONEqual",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "bc9c3214e94e3757",
+        "site": "shared/utils/sessions.test.ts:127",
+        "path": "shared/utils/sessions.ts",
+        "symbol": "getSessionsCookieExpiry",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "dd55e0889e30d6c1",
+        "site": "shared/utils/tree.test.ts:86",
+        "path": "shared/utils/tree.ts",
+        "symbol": "ancestors",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "89a70c45c18c6005",
+        "site": "app/components/OwnersLabel.tsx:98",
+        "path": "app/components/OwnersLabel.tsx",
+        "symbol": "OwnerName",
+        "origin": "React JSX leaf",
+        "status": "consistent"
+      },
+      {
+        "id": "aba0d181e9ef66cb",
+        "site": "app/components/OwnersLabel.tsx:98",
+        "path": "app/components/OwnersLabel.tsx",
+        "symbol": "OwnerName",
+        "origin": "React JSX leaf",
+        "status": "consistent"
+      },
+      {
+        "id": "ba8da96833e0a775",
+        "site": "app/components/OwnersLabel.tsx:98",
+        "path": "app/components/OwnersLabel.tsx",
+        "symbol": "OwnerName",
+        "origin": "React JSX leaf",
+        "status": "consistent"
+      }
+    ],
+    "unknown": [
+      {
+        "id": "5e939265e55b6d21",
+        "site": "server/storage/database.ts:201",
+        "path": "server/storage/database.ts",
+        "symbol": "retryOnUniqueConstraintError",
+        "origin": "catalog/integration-timeouts",
+        "reason": "requires per-test environment setup"
+      },
+      {
+        "id": "c7abf92c4fdbe8f0",
+        "site": "server/storage/database.ts:201",
+        "path": "server/storage/database.ts",
+        "symbol": "retryOnUniqueConstraintError",
+        "origin": "catalog/integration-timeouts",
+        "reason": "requires per-test environment setup"
+      },
+      {
+        "id": "83aca9298880ff01",
+        "site": "server/storage/database.ts:201",
+        "path": "server/storage/database.ts",
+        "symbol": "retryOnUniqueConstraintError",
+        "origin": "catalog/integration-timeouts",
+        "reason": "requires per-test environment setup"
+      },
+      {
+        "id": "b40ef3a91ce024ee",
+        "site": "app/utils/language.test.ts:15",
+        "path": "app/utils/language.ts",
+        "symbol": "detectLanguage",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "aaab5c2d655e36aa",
+        "site": "app/utils/language.test.ts:20",
+        "path": "app/utils/language.ts",
+        "symbol": "detectLanguage",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "08f6b7e8c136761e",
+        "site": "app/utils/language.test.ts:23",
+        "path": "app/utils/language.ts",
+        "symbol": "detectLanguage",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "ff3841303c6e4b7a",
+        "site": "app/utils/language.test.ts:26",
+        "path": "app/utils/language.ts",
+        "symbol": "detectLanguage",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "2e70e82d27d3945c",
+        "site": "app/utils/language.test.ts:31",
+        "path": "app/utils/language.ts",
+        "symbol": "detectLanguage",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "518765d3decf01a0",
+        "site": "app/utils/routeHelpers.test.ts:7",
+        "path": "app/utils/routeHelpers.ts",
+        "symbol": "sharedModelPath",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "86bffb09cd170141",
+        "site": "app/utils/routeHelpers.test.ts:10",
+        "path": "app/utils/routeHelpers.ts",
+        "symbol": "sharedModelPath",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "2ddcc8cd7936b01f",
+        "site": "app/utils/routeHelpers.test.ts:18",
+        "path": "app/utils/routeHelpers.ts",
+        "symbol": "desktopify",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "64fa3a134851f057",
+        "site": "app/utils/routeHelpers.test.ts:24",
+        "path": "app/utils/routeHelpers.ts",
+        "symbol": "desktopify",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "e477caa9d0ff962a",
+        "site": "app/utils/splitView.test.ts:23",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "ebc03f31746807a5",
+        "site": "app/utils/splitView.test.ts:24",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "19580b1115352daf",
+        "site": "app/utils/splitView.test.ts:28",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "86062b4fef8bb1bb",
+        "site": "app/utils/splitView.test.ts:29",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "d1d725c15b2ec113",
+        "site": "app/utils/splitView.test.ts:33",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "e0be48cb2f0ede9b",
+        "site": "app/utils/splitView.test.ts:34",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "6b0910cd78b33f98",
+        "site": "app/utils/splitView.test.ts:35",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "3225c812293790f3",
+        "site": "app/utils/splitView.test.ts:39",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0642092cb7df09c0",
+        "site": "app/utils/splitView.test.ts:40",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "ad9b6ae269ec94d6",
+        "site": "app/utils/splitView.test.ts:44",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a33e2861a4c03702",
+        "site": "app/utils/splitView.test.ts:50",
+        "path": "app/utils/splitView.ts",
+        "symbol": "setSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "e3632e4f1f93313f",
+        "site": "app/utils/splitView.test.ts:54",
+        "path": "app/utils/splitView.ts",
+        "symbol": "setSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "d62c12a8b0f0d89f",
+        "site": "app/utils/splitView.test.ts:60",
+        "path": "app/utils/splitView.ts",
+        "symbol": "setSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "1e76f64b4d063b79",
+        "site": "app/utils/splitView.test.ts:61",
+        "path": "app/utils/splitView.ts",
+        "symbol": "setSplitPath",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "5c58e6d14b207298",
+        "site": "app/utils/splitView.test.ts:107",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getFocusedSplitPane",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "ce8f3b8ccdfa0321",
+        "site": "app/utils/splitView.test.ts:138",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getFocusedSplitPane",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "2298c4da21a1bc9d",
+        "site": "app/utils/splitView.test.ts:274",
+        "path": "app/utils/splitView.ts",
+        "symbol": "isSplitViewModifierPressed",
+        "origin": "assertion",
+        "reason": "requires asynchronous setup or a mock"
+      },
+      {
+        "id": "e5b5f041842ed879",
+        "site": "app/utils/splitView.test.ts:296",
+        "path": "app/utils/splitView.ts",
+        "symbol": "getFocusedSplitPane",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "b477a6e7b6301aa9",
+        "site": "server/models/helpers/Filters.test.ts:274",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "dateFromDuration",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "00353115b33edfb0",
+        "site": "server/models/helpers/Filters.test.ts:278",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "dateFromDuration",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "550c7c04cccdcf08",
+        "site": "server/models/helpers/Filters.test.ts:284",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "dateFromDuration",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "64e4edb14ce6dd4a",
+        "site": "server/models/helpers/Filters.test.ts:288",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "dateFromDuration",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "ad193929d78b5c1c",
+        "site": "server/models/helpers/Filters.test.ts:708",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyUserParamsToFilter",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "8069f7b9afbda9f2",
+        "site": "server/models/helpers/Filters.test.ts:712",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyUserParamsToFilter",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "7b77a98173afc9ac",
+        "site": "server/models/helpers/Filters.test.ts:744",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyUserParamsToFilter",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "b00077ea167e2833",
+        "site": "server/models/helpers/Filters.test.ts:750",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyUserParamsToFilter",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "ca2082a560d3c5c0",
+        "site": "server/models/helpers/Filters.test.ts:762",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyUserParamsToFilter",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "123c3813522d31e4",
+        "site": "server/models/helpers/Filters.test.ts:765",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyUserParamsToFilter",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "6d14e069fdccdf14",
+        "site": "server/models/helpers/Filters.test.ts:771",
+        "path": "server/models/helpers/Filters.ts",
+        "symbol": "legacyUserParamsToFilter",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "c52ac395fe0e481f",
+        "site": "server/utils/embeds.test.ts:303",
+        "path": "server/utils/embeds.ts",
+        "symbol": "convertBareUrlsToEmbedMarkdown",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "f79bdce11b7b2b54",
+        "site": "server/utils/fs.test.ts:71",
+        "path": "server/utils/fs.ts",
+        "symbol": "stringByteLength",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0e850718a8c7b924",
+        "site": "server/utils/fs.test.ts:72",
+        "path": "server/utils/fs.ts",
+        "symbol": "stringByteLength",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "638f712e1a918826",
+        "site": "server/utils/fs.test.ts:73",
+        "path": "server/utils/fs.ts",
+        "symbol": "stringByteLength",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "b01ae71505849dcd",
+        "site": "server/utils/fs.test.ts:74",
+        "path": "server/utils/fs.ts",
+        "symbol": "stringByteLength",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "2bc9f1c86ac9f223",
+        "site": "server/utils/ip.test.ts:8",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0a3f4449b23117cf",
+        "site": "server/utils/ip.test.ts:12",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "8cc89aec45a818e6",
+        "site": "server/utils/ip.test.ts:16",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "71272f0237cf1b9b",
+        "site": "server/utils/ip.test.ts:20",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "aba112555617fdaf",
+        "site": "server/utils/ip.test.ts:24",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "029bc353a26987b1",
+        "site": "server/utils/ip.test.ts:28",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "f3fc22e59d314fc7",
+        "site": "server/utils/ip.test.ts:34",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "f626db7098bac529",
+        "site": "server/utils/ip.test.ts:35",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "e9efd0439db9ec68",
+        "site": "server/utils/ip.test.ts:36",
+        "path": "server/utils/ip.ts",
+        "symbol": "normalizeIp",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "51cbd054f3335379",
+        "site": "server/utils/parseAttachmentIds.test.ts:6",
+        "path": "server/utils/parseAttachmentIds.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "fcdf3c4ad2437ccd",
+        "site": "server/utils/slugify.test.ts:5",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "97ee92059d2e1000",
+        "site": "server/utils/slugify.test.ts:9",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "f0a78fb32ab84644",
+        "site": "server/utils/slugify.test.ts:13",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "94e0c4b31b7dede4",
+        "site": "server/utils/slugify.test.ts:14",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "663d862a1e70f8ef",
+        "site": "server/utils/slugify.test.ts:15",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "3f85bf3d419f6a49",
+        "site": "server/utils/slugify.test.ts:19",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "731ee8aedc53374c",
+        "site": "server/utils/slugify.test.ts:20",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "b8859ddda513a53d",
+        "site": "server/utils/slugify.test.ts:21",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "40adca0aee1a2464",
+        "site": "server/utils/slugify.test.ts:22",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "3564f5da6f592fca",
+        "site": "server/utils/slugify.test.ts:23",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "6e15a24bbf24f55d",
+        "site": "server/utils/slugify.test.ts:24",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a77107ba76728358",
+        "site": "server/utils/slugify.test.ts:28",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "5e493fb6ddf10049",
+        "site": "server/utils/slugify.test.ts:32",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "dded2a9575fcdc93",
+        "site": "server/utils/slugify.test.ts:36",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "194acfefb4e7dd31",
+        "site": "server/utils/slugify.test.ts:37",
+        "path": "server/utils/slugify.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "d26583337db5ff62",
+        "site": "server/utils/validators.test.ts:259",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "38e3add33428955d",
+        "site": "server/utils/validators.test.ts:263",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "1fa81f0545d47bc5",
+        "site": "server/utils/validators.test.ts:267",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "9b0c32401b573e40",
+        "site": "server/utils/validators.test.ts:271",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "ceac53ecbc295d22",
+        "site": "server/utils/validators.test.ts:277",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "7d2fa5e1f9a453c7",
+        "site": "server/utils/validators.test.ts:281",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0bbdade67202ffb1",
+        "site": "server/utils/validators.test.ts:285",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "2d37cb16231ae0b0",
+        "site": "server/utils/validators.test.ts:289",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "43f04f6d722f60b9",
+        "site": "server/utils/validators.test.ts:293",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "3ca25ad5a1629008",
+        "site": "server/utils/validators.test.ts:297",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "272c59dd78dfb3ff",
+        "site": "server/utils/validators.test.ts:303",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a7f4c57008c4afa7",
+        "site": "server/utils/validators.test.ts:307",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "1e4313d0166e47b3",
+        "site": "server/utils/validators.test.ts:313",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a8c92528b1b78bd8",
+        "site": "server/utils/validators.test.ts:317",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "4e247c2135e2134d",
+        "site": "server/utils/validators.test.ts:321",
+        "path": "server/utils/validators.ts",
+        "symbol": "isMailboxAddress",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "176cc50cd404840a",
+        "site": "shared/utils/color.test.ts:83",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "187cf3f0739e2828",
+        "site": "shared/utils/color.test.ts:91",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "d9583a3fb170c6af",
+        "site": "shared/utils/color.test.ts:99",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0b898f690432d50b",
+        "site": "shared/utils/color.test.ts:100",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "45dcbe1618aa3cd9",
+        "site": "shared/utils/color.test.ts:101",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "5e79239f1d3724dd",
+        "site": "shared/utils/color.test.ts:107",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "9ee02307d8f902bc",
+        "site": "shared/utils/color.test.ts:115",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "8fd44852ca641f89",
+        "site": "shared/utils/color.test.ts:116",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "9d066606ae29f8fd",
+        "site": "shared/utils/color.test.ts:117",
+        "path": "shared/utils/color.ts",
+        "symbol": "toColorFormats",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "4688daad3e7d758b",
+        "site": "shared/utils/color.test.ts:129",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "8529a1cfaed88168",
+        "site": "shared/utils/color.test.ts:130",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "826f0314d889df37",
+        "site": "shared/utils/color.test.ts:134",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "9a3bce6728d4ea93",
+        "site": "shared/utils/color.test.ts:135",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "9169c88cc31cf5bc",
+        "site": "shared/utils/color.test.ts:139",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "166598743d15336b",
+        "site": "shared/utils/color.test.ts:140",
+        "path": "shared/utils/color.ts",
+        "symbol": "ensureContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "fc157d245b1c1185",
+        "site": "shared/utils/color.test.ts:155",
+        "path": "shared/utils/color.ts",
+        "symbol": "hasSufficientContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "aa7c44e3b3979ab2",
+        "site": "shared/utils/color.test.ts:156",
+        "path": "shared/utils/color.ts",
+        "symbol": "hasSufficientContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "15ec27fa21d118fc",
+        "site": "shared/utils/color.test.ts:160",
+        "path": "shared/utils/color.ts",
+        "symbol": "hasSufficientContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "6f045e6924923ac6",
+        "site": "shared/utils/color.test.ts:161",
+        "path": "shared/utils/color.ts",
+        "symbol": "hasSufficientContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a0573cde06db46a5",
+        "site": "shared/utils/color.test.ts:165",
+        "path": "shared/utils/color.ts",
+        "symbol": "hasSufficientContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "319032f6f64a8011",
+        "site": "shared/utils/color.test.ts:166",
+        "path": "shared/utils/color.ts",
+        "symbol": "hasSufficientContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "b192f2cc46db417b",
+        "site": "shared/utils/color.test.ts:170",
+        "path": "shared/utils/color.ts",
+        "symbol": "hasSufficientContrast",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "84255c11649963b7",
+        "site": "shared/utils/color.test.ts:176",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "5816b3abb00308fe",
+        "site": "shared/utils/color.test.ts:177",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "34c45e079d64191c",
+        "site": "shared/utils/color.test.ts:178",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "cb3f0a2e73ed0f8c",
+        "site": "shared/utils/color.test.ts:182",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a9563d1996375a94",
+        "site": "shared/utils/color.test.ts:183",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "bfcf331026dd7c0a",
+        "site": "shared/utils/color.test.ts:184",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "f34faa28db6ecc85",
+        "site": "shared/utils/color.test.ts:188",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "4aad720e4e9f6732",
+        "site": "shared/utils/color.test.ts:191",
+        "path": "shared/utils/color.ts",
+        "symbol": "blendColors",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "fa539dac0f1a1804",
+        "site": "shared/utils/emoji.test.ts:69",
+        "path": "shared/utils/emoji.ts",
+        "symbol": "getEmojiId",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "8db23f381a94914f",
+        "site": "shared/utils/emoji.test.ts:73",
+        "path": "shared/utils/emoji.ts",
+        "symbol": "getEmojiId",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "161fba1638f9115d",
+        "site": "shared/utils/files.test.ts:151",
+        "path": "shared/utils/files.ts",
+        "symbol": "dataUrlToFile",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "e7647027de085017",
+        "site": "shared/utils/files.test.ts:152",
+        "path": "shared/utils/files.ts",
+        "symbol": "dataUrlToFile",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "8999cc1b6fbbf945",
+        "site": "shared/utils/ip.test.ts:5",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a447f14b9660c3c0",
+        "site": "shared/utils/ip.test.ts:6",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "d436ae5633898271",
+        "site": "shared/utils/ip.test.ts:7",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "3268c5e9f2f6c5b5",
+        "site": "shared/utils/ip.test.ts:27",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "74de457266f34933",
+        "site": "shared/utils/ip.test.ts:28",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "233baaabaa9d3bbd",
+        "site": "shared/utils/ip.test.ts:29",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "98a7f7b9ec9aaddd",
+        "site": "shared/utils/ip.test.ts:30",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "87470cbef9e62778",
+        "site": "shared/utils/ip.test.ts:31",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a2537c22bae3d4fd",
+        "site": "shared/utils/ip.test.ts:33",
+        "path": "shared/utils/ip.ts",
+        "symbol": "parseIPv4",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "861aee0ea3f22bb8",
+        "site": "shared/utils/ip.test.ts:39",
+        "path": "shared/utils/ip.ts",
+        "symbol": "isIPv4Address",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "1836eddf9bf712bd",
+        "site": "shared/utils/ip.test.ts:40",
+        "path": "shared/utils/ip.ts",
+        "symbol": "isIPv4Address",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "ddafbe8060d1b220",
+        "site": "shared/utils/ip.test.ts:44",
+        "path": "shared/utils/ip.ts",
+        "symbol": "isIPv4Address",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "10d57d3cd882d834",
+        "site": "shared/utils/ip.test.ts:45",
+        "path": "shared/utils/ip.ts",
+        "symbol": "isIPv4Address",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "effb93d229257b81",
+        "site": "shared/utils/ip.test.ts:46",
+        "path": "shared/utils/ip.ts",
+        "symbol": "isIPv4Address",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0cdaf509feca0125",
+        "site": "shared/utils/language.test.ts:20",
+        "path": "shared/utils/language.ts",
+        "symbol": "getSupportedLanguage",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "2ce2511a6e806c06",
+        "site": "shared/utils/language.test.ts:24",
+        "path": "shared/utils/language.ts",
+        "symbol": "getSupportedLanguage",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0bd030d5d4ca7480",
+        "site": "shared/utils/language.test.ts:28",
+        "path": "shared/utils/language.ts",
+        "symbol": "getSupportedLanguage",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "c0fb69e3e6225294",
+        "site": "shared/utils/language.test.ts:32",
+        "path": "shared/utils/language.ts",
+        "symbol": "getSupportedLanguage",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "63366c8907f9ea00",
+        "site": "shared/utils/language.test.ts:51",
+        "path": "shared/utils/language.ts",
+        "symbol": "iso6393To1",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "338f0b1aeb64f530",
+        "site": "shared/utils/language.test.ts:55",
+        "path": "shared/utils/language.ts",
+        "symbol": "iso6393To1",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "965a993d039049fa",
+        "site": "shared/utils/language.test.ts:56",
+        "path": "shared/utils/language.ts",
+        "symbol": "iso6393To1",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "e02fffca2c4b5d41",
+        "site": "shared/utils/language.test.ts:57",
+        "path": "shared/utils/language.ts",
+        "symbol": "iso6393To1",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "1cffcec36ce6ada1",
+        "site": "shared/utils/language.test.ts:61",
+        "path": "shared/utils/language.ts",
+        "symbol": "iso6393To1",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "39ec35751385718d",
+        "site": "shared/utils/language.test.ts:62",
+        "path": "shared/utils/language.ts",
+        "symbol": "iso6393To1",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "76dcddf0b224e0d7",
+        "site": "shared/utils/naturalSort.test.ts:16",
+        "path": "shared/utils/naturalSort.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "4ba9a18302079626",
+        "site": "shared/utils/naturalSort.test.ts:69",
+        "path": "shared/utils/naturalSort.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "d6dd532f882f4d8e",
+        "site": "shared/utils/naturalSort.test.ts:102",
+        "path": "shared/utils/naturalSort.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "bfb48318df8c67b2",
+        "site": "shared/utils/naturalSort.test.ts:127",
+        "path": "shared/utils/naturalSort.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "b6f4fd08e2a1496a",
+        "site": "shared/utils/parseCollectionSlug.test.ts:8",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "379e6cde7054588a",
+        "site": "shared/utils/parseCollectionSlug.test.ts:14",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "8ff38d1f25ce9b8b",
+        "site": "shared/utils/parseCollectionSlug.test.ts:22",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "4186e29169e5cb0f",
+        "site": "shared/utils/parseCollectionSlug.test.ts:30",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "b6df17b5a528b343",
+        "site": "shared/utils/parseCollectionSlug.test.ts:38",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "6f996396c2c25b95",
+        "site": "shared/utils/parseCollectionSlug.test.ts:44",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "d4012219694fabd8",
+        "site": "shared/utils/parseCollectionSlug.test.ts:50",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "be337ff15913b6d5",
+        "site": "shared/utils/parseCollectionSlug.test.ts:51",
+        "path": "shared/utils/parseCollectionSlug.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "browser fixture required"
+      },
+      {
+        "id": "5b3527d53e5918b5",
+        "site": "shared/utils/parseTitle.test.ts:4",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "9bf696ca197cc75c",
+        "site": "shared/utils/parseTitle.test.ts:8",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "98ac478d529a95e1",
+        "site": "shared/utils/parseTitle.test.ts:9",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "590e761c4609dfe2",
+        "site": "shared/utils/parseTitle.test.ts:10",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "5b494783da0badfe",
+        "site": "shared/utils/parseTitle.test.ts:14",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "7dd87b1bd75adbbb",
+        "site": "shared/utils/parseTitle.test.ts:19",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "f82fe1f61f81d1ed",
+        "site": "shared/utils/parseTitle.test.ts:20",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "70746100efff9860",
+        "site": "shared/utils/parseTitle.test.ts:25",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "11d0d361209671cc",
+        "site": "shared/utils/parseTitle.test.ts:26",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "default",
+        "origin": "assertion",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "f7e5db154f5c2118",
+        "site": "app/components/EmojiDialog/EmojiCreateDialog.tsx:23",
+        "path": "app/components/EmojiDialog/EmojiCreateDialog.tsx",
+        "symbol": "EmojiCreateDialog",
+        "origin": "icon-input",
+        "reason": "requires dependencies or host features"
+      },
+      {
+        "id": "0644167f0b63b547",
+        "site": "app/components/EmojiDialog/EmojiCreateDialog.tsx:23",
+        "path": "app/components/EmojiDialog/EmojiCreateDialog.tsx",
+        "symbol": "EmojiCreateDialog",
+        "origin": "icon-input",
+        "reason": "requires dependencies or host features"
+      },
+      {
+        "id": "6054f01a21608c7b",
+        "site": "app/components/EmojiDialog/EmojiCreateDialog.tsx:23",
+        "path": "app/components/EmojiDialog/EmojiCreateDialog.tsx",
+        "symbol": "EmojiCreateDialog",
+        "origin": "icon-input",
+        "reason": "requires dependencies or host features"
+      },
+      {
+        "id": "4ed18ffbdb00447c",
+        "site": "app/components/EmojiDialog/EmojiCreateDialog.tsx:23",
+        "path": "app/components/EmojiDialog/EmojiCreateDialog.tsx",
+        "symbol": "EmojiCreateDialog",
+        "origin": "icon-input",
+        "reason": "requires dependencies or host features"
+      },
+      {
+        "id": "00c113b686afacb7",
+        "site": "shared/utils/emoji.ts:43",
+        "path": "shared/utils/emoji.ts",
+        "symbol": "isEmojiSupported",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "602d8b6d23cb4e7d",
+        "site": "shared/utils/emoji.ts:43",
+        "path": "shared/utils/emoji.ts",
+        "symbol": "isEmojiSupported",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "48e7d5ddc862a675",
+        "site": "shared/utils/emoji.ts:43",
+        "path": "shared/utils/emoji.ts",
+        "symbol": "isEmojiSupported",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "a57c13b8be0d8e16",
+        "site": "shared/utils/emoji.ts:43",
+        "path": "shared/utils/emoji.ts",
+        "symbol": "isEmojiSupported",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "62b1f44dafe7b229",
+        "site": "shared/utils/parseTitle.ts:10",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "splitLeadingEmoji",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "7b857b845956421d",
+        "site": "shared/utils/parseTitle.ts:10",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "splitLeadingEmoji",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "0ad6b59eedba0a7d",
+        "site": "shared/utils/parseTitle.ts:10",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "splitLeadingEmoji",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      },
+      {
+        "id": "21f2f05da3413e7e",
+        "site": "shared/utils/parseTitle.ts:10",
+        "path": "shared/utils/parseTitle.ts",
+        "symbol": "splitLeadingEmoji",
+        "origin": "icon-input",
+        "reason": "unsupported runtime or exception"
+      }
+    ]
+  }
+]

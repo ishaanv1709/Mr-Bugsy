@@ -98,7 +98,7 @@ export function applicationLink(files){
   cache.set(key,result)
   return result
  }
- return (file,symbol,setup=[])=>{
+ return (file,symbol,setup=[],flags=[])=>{
   const ids=new Map(),parts=[],used=[]
   const external=setup.filter(x=>x.spec).map(x=>({...x,target:resolve(x.from,x.spec)}))
   if(external.some(x=>!x.target))return
@@ -116,6 +116,13 @@ export function applicationLink(files){
    const refs=[]
    for(const m of code.matchAll(/\b(?:var|const|let) (\w+) = require\("([^"\n]+)"\)/g)){
     const [,local,spec]=m
+    const settings=path===file.path?flags.filter(f=>f.spec===spec):[]
+    if(settings.length){
+     if(settings.length!==1)return -1
+     const {field,value}=settings[0]
+     refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({['+JSON.stringify(field)+']:'+JSON.stringify(value)+'},{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});')
+     continue
+    }
     const next=allowed.has(spec)||spec==='node:path'||spec==='path'?spec:resolve(path,spec)
     const props=[...new Set([...code.matchAll(new RegExp('\\b'+local.replaceAll('$','\\$')+'\\.(\\w+)','g'))].map(z=>z[1]))]
     if(next&&props.length)refs.push('if(s==='+JSON.stringify(spec)+')return load('+add(next,props)+');')

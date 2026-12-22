@@ -1,3 +1,4 @@
+import {testFlags} from './test-flags.js'
 import {scenario} from './scenario-replay.js'
 import {testContext} from './test-context.js'
 import {runtimeCases} from './runtime-catalog.js'
@@ -41,7 +42,7 @@ function literal(n,level=0,special=false){
  fail()
 }
 export function projectExamples(files,extra=false){
- const candidates=[],seen=new Set(),{locate}=moduleIndex(files)
+ const candidates=[],seen=new Set(),{locate,ast}=moduleIndex(files)
  let skipped=0
  for(const f of files){
   if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
@@ -67,15 +68,17 @@ export function projectExamples(files,extra=false){
    }
   }
   if(!refs.size)continue
+  const withFlags=extra?testFlags(s,ast):x=>x
   function record(ref,node,args,expected){
    if(!ref||candidates.length>=750){skipped++;return}
    const context=extra?testContext(ts,node,ref,refs,a=>literal(a,0,true)):{}
    const identity=[ref,args,expected]
    if(context.setup?.length)identity.push(context.setup)
    const id=createHash('sha256').update(JSON.stringify(identity,(_,v)=>v===undefined?"\u0000undefined#":Number.isNaN(v)?"\u0000nan#":Object.is(v,-0)?"\u0000negativeZero#":v)).digest('hex').slice(0,16)
-   if(seen.has(id))return
-   seen.add(id)
-   candidates.push({...ref,...context,id,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected})
+   const item=withFlags({...ref,...context,id,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected},node)
+   if(seen.has(item.id))return
+   seen.add(item.id)
+   candidates.push(item)
   }
   for(const n of s.statements){
    if(!ts.isFunctionDeclaration(n)||!n.name||!n.body||n.parameters.length!==1)continue
@@ -87,7 +90,8 @@ export function projectExamples(files,extra=false){
   function visit(n){
    if(ts.isCallExpression(n)){
     if(extra&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text.startsWith('to')){
-     const item=scenario(n,refs,a=>literal(a,0,true))
+     const scenarioItem=scenario(n,refs,a=>literal(a,0,true))
+     const item=scenarioItem&&withFlags(scenarioItem,n)
      if(item){
       if(!seen.has(item.id)&&candidates.length<750){
        seen.add(item.id)
