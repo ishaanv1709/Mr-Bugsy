@@ -26,5 +26,5 @@ try{
  assert(data.browserEvidence.after.rows.every(x=>x.passed))
  assert.equal((await call('simulate_recovery',{checkpoint:true,retry:true,deduplicate:true,waitForReceipt:true,rejectStale:true})).results.length,8)
  assert((await call('review_product_copy',{copy:'<h1>Book shows</h1>',audiences:['fans']})).report.summary)
- console.log('All three remote tool calls passed')
+ const course=await call('replay_course_demo',{});assert.equal(course.before.accessAfterRecovery,false);assert.equal(course.after.accessAfterRecovery,true);assert.equal(course.after.newsletter,false);console.log('All four remote tool calls passed')
 }finally{await client.close();server?.close()}

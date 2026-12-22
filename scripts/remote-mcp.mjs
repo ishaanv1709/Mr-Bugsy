@@ -5,6 +5,10 @@ import {reviewProduct} from '../src/product.js'
 import before from '../public-demo/ticket-before.json' with {type:'json'}
 import after from '../public-demo/ticket-after.json' with {type:'json'}
 import {checkout,original,repaired,ticketCopy,ticketPage} from './ticket-model.mjs'
+import * as courseBefore from '../public-demo/fieldlight/original/model.js'
+import * as courseAfter from '../public-demo/fieldlight/repaired/model.js'
+import traceBefore from '../public-demo/fieldlight/trace-before.json' with {type:'json'}
+import traceAfter from '../public-demo/fieldlight/trace-after.json' with {type:'json'}
 function make(){
  const server=new McpServer({name:'mr-bugsy-cloud',title:'Mr Bugsy',version:'0.24.0'})
  function tool(name,description,inputSchema,fn){
@@ -13,6 +17,10 @@ function make(){
  return {content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data}
  })
  }
+ tool('replay_course_demo','Run the fictional course purchase and service recovery with supplied preferences. The saved browser traces use offline checkout with tips off.',{online:z.boolean().default(false),newsletter:z.boolean().default(false)},({online,newsletter})=>{
+ const run=app=>{const order=app.purchase('Maya',newsletter,online);return {confirmation:app.receipt(order),newsletter:order.newsletter,accessAfterRecovery:app.refresh(order,true).enrolled,charge:order.charge}}
+ return {scope:'Local model, recorded browser checks separate',before:run(courseBefore),after:run(courseAfter),browserEvidence:{traceBefore,traceAfter}}
+ })
  tool('replay_ticket_demo','Run the fictional concert booking logic for both versions. Compare with recorded, scripted browser evidence from the published local MCP.',{attempts:z.number().int().min(1).max(5).default(2)},({attempts})=>{
  const run=p=>({charge:checkout(p,attempts),firstAction:ticketPage(p,'Payment confirmation')[0],sharedEmailVisible:!!ticketCopy(p,false).email})
  return {scope:'Live mock functions. Browser evidence is recorded separately for two attempts. No real transactions.',attempts,before:run(original),after:run(repaired),browserEvidence:{before,after}}

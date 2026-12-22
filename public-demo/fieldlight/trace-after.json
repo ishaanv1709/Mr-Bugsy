@@ -1,0 +1,84 @@
+{
+  "version": "0.24.0",
+  "url": "https://saas-audit-mcp-demo.vercel.app/fieldlight/repaired/",
+  "tool": "run_staging_journey",
+  "scope": "Scripted browser assertions on synthetic UI, no real payments or automatic discovery.",
+  "rows": [
+    {
+      "name": "Enrollment",
+      "goal": "Lesson 1 unlocked",
+      "observed": "Lesson 1 unlocked",
+      "passed": true,
+      "failedAt": null,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "#pay",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 61
+        },
+        {
+          "type": "click",
+          "selector": "#restore",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#access:has-text(\"Lesson 1 unlocked\")",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 7
+        }
+      ]
+    },
+    {
+      "name": "Confirmation",
+      "goal": "Preparing your course",
+      "observed": "Preparing your course",
+      "passed": true,
+      "failedAt": null,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "#pay",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 58
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#message:has-text(\"Preparing your course\")",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 11
+        }
+      ]
+    },
+    {
+      "name": "Preference",
+      "goal": "Weekly tips: Off",
+      "observed": "Weekly tips: Off",
+      "passed": true,
+      "failedAt": null,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "#pay",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 68
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#preference:has-text(\"Weekly tips: Off\")",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 9
+        }
+      ]
+    }
+  ]
+}

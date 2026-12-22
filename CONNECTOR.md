@@ -2,7 +2,11 @@
 
 Use https://saas-audit-mcp-demo.vercel.app/api/mcp in a remote MCP client. See [the app instructions](https://saas-audit-mcp-demo.vercel.app/docs/#connector).
 
-The public endpoint accepts non-sensitive text and policy settings. It does not run user code, read folders, fetch arbitrary URLs or edit files. The three tools are replay_ticket_demo, review_product_copy and simulate_recovery. The ticket replay runs the same booking functions as the site. Its browser evidence is recorded separately.
+The public endpoint accepts non-sensitive text and policy settings. It does not run user code, read folders, fetch arbitrary URLs or edit files. The four tools are replay_course_demo, replay_ticket_demo, review_product_copy and simulate_recovery. The ticket replay runs the same booking functions as the site. Its browser evidence is recorded separately.
+
+## Course demo
+
+Run `node scripts/course-review.mjs original repaired` with BUGSY_PACKAGE set as below for the folder-only FDE and product reviews. Run `node scripts/course-proof.mjs before after` to check the hosted mock pages with supplied acceptance criteria. The folder reviews did not identify the three seeded issues. Regenerate the connector after updating the traces.
 
 ## Reproduce
 

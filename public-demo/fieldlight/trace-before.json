@@ -1,0 +1,105 @@
+{
+  "version": "0.24.0",
+  "url": "https://saas-audit-mcp-demo.vercel.app/fieldlight/original/",
+  "tool": "run_staging_journey",
+  "scope": "Scripted browser assertions on synthetic UI, no real payments or automatic discovery.",
+  "rows": [
+    {
+      "name": "Enrollment",
+      "goal": "Lesson 1 unlocked",
+      "observed": "Course locked",
+      "passed": false,
+      "failedAt": 4,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "#pay",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 85
+        },
+        {
+          "type": "click",
+          "selector": "#restore",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 25
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#access:has-text(\"Course locked\")",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 10
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#access:has-text(\"Lesson 1 unlocked\")",
+          "step": 4,
+          "status": "failed",
+          "durationMs": 10014
+        }
+      ]
+    },
+    {
+      "name": "Confirmation",
+      "goal": "Preparing your course",
+      "observed": "Course ready",
+      "passed": false,
+      "failedAt": 3,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "#pay",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 68
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#message:has-text(\"Course ready\")",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 9
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#message:has-text(\"Preparing your course\")",
+          "step": 3,
+          "status": "failed",
+          "durationMs": 10001
+        }
+      ]
+    },
+    {
+      "name": "Preference",
+      "goal": "Weekly tips: Off",
+      "observed": "Weekly tips: On",
+      "passed": false,
+      "failedAt": 3,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "#pay",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 54
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#preference:has-text(\"Weekly tips: On\")",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 8
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#preference:has-text(\"Weekly tips: Off\")",
+          "step": 3,
+          "status": "failed",
+          "durationMs": 10010
+        }
+      ]
+    }
+  ]
+}
