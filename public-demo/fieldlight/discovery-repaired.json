@@ -1,0 +1,307 @@
+{
+  "version": "0.25.0",
+  "mode": "repaired",
+  "inputs": "folder, discovery mode and execution consent only",
+  "scope": "Heuristic UI comparisons on a trusted local static build. Review text before sharing. No backend, payment or production verification.",
+  "runs": [
+    {
+      "id": 1,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Maya"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": false
+        },
+        {
+          "label": "Course service",
+          "value": "offline"
+        }
+      ],
+      "recovery": "Restore course service",
+      "initial": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Payment received · Preparing your course",
+        "Course locked",
+        "Weekly tips: Off",
+        "Restore course serviceStart over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: Off",
+        "Start lesson 1Start over"
+      ]
+    },
+    {
+      "id": 2,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Maya"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": false
+        },
+        {
+          "label": "Course service",
+          "value": "online"
+        }
+      ],
+      "recovery": null,
+      "initial": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: Off",
+        "Start lesson 1Start over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: Off",
+        "Start lesson 1Start over"
+      ]
+    },
+    {
+      "id": 3,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Maya"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": true
+        },
+        {
+          "label": "Course service",
+          "value": "offline"
+        }
+      ],
+      "recovery": "Restore course service",
+      "initial": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Payment received · Preparing your course",
+        "Course locked",
+        "Weekly tips: On",
+        "Restore course serviceStart over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: On",
+        "Start lesson 1Start over"
+      ]
+    },
+    {
+      "id": 4,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Maya"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": true
+        },
+        {
+          "label": "Course service",
+          "value": "online"
+        }
+      ],
+      "recovery": null,
+      "initial": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: On",
+        "Start lesson 1Start over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Maya",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: On",
+        "Start lesson 1Start over"
+      ]
+    },
+    {
+      "id": 5,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Alex"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": false
+        },
+        {
+          "label": "Course service",
+          "value": "offline"
+        }
+      ],
+      "recovery": "Restore course service",
+      "initial": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Payment received · Preparing your course",
+        "Course locked",
+        "Weekly tips: Off",
+        "Restore course serviceStart over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: Off",
+        "Start lesson 1Start over"
+      ]
+    },
+    {
+      "id": 6,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Alex"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": false
+        },
+        {
+          "label": "Course service",
+          "value": "online"
+        }
+      ],
+      "recovery": null,
+      "initial": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: Off",
+        "Start lesson 1Start over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: Off",
+        "Start lesson 1Start over"
+      ]
+    },
+    {
+      "id": 7,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Alex"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": true
+        },
+        {
+          "label": "Course service",
+          "value": "offline"
+        }
+      ],
+      "recovery": "Restore course service",
+      "initial": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Payment received · Preparing your course",
+        "Course locked",
+        "Weekly tips: On",
+        "Restore course serviceStart over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: On",
+        "Start lesson 1Start over"
+      ]
+    },
+    {
+      "id": 8,
+      "action": "Buy course · $49",
+      "choices": [
+        {
+          "label": "Your profile",
+          "value": "Alex"
+        },
+        {
+          "label": "Send me weekly photography tips",
+          "value": true
+        },
+        {
+          "label": "Course service",
+          "value": "online"
+        }
+      ],
+      "recovery": null,
+      "initial": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: On",
+        "Start lesson 1Start over"
+      ],
+      "final": [
+        "Fieldlight",
+        "Thanks, Alex",
+        "Payment received · $49",
+        "Course ready",
+        "Lesson 1 unlocked",
+        "Weekly tips: On",
+        "Start lesson 1Start over"
+      ]
+    }
+  ],
+  "findings": [],
+  "skips": [],
+  "status": "no mismatch observed"
+}

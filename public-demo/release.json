@@ -1,12 +1,11 @@
 {
-  "version": "0.24.0",
-  "sha256": "eefb7c2bf2f7e60f8ceeeed606bf05617c37324298ca35f08cfc7c8d1d53c07b",
-  "package": "/saas-audit-mcp-0.24.0.tgz",
+  "version": "0.25.0",
+  "sha256": "c5248295b1426a6e316c7f7391c1ad096fcbc922d8ecddb235002dd66a831bf3",
+  "package": "/saas-audit-mcp-0.25.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
-    "platform": "Windows, Node 24, clean package installation",
-    "scope": "Project replay and runtime regression suite",
-    "passed": 156,
+    "scope": "Course and second synthetic app, Chromium UI discovery runs on original and repaired versions",
+    "completed": 20,
     "skipped": 0
   },
   "synthetic": {

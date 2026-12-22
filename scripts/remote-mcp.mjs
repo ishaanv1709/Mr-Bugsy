@@ -1,3 +1,5 @@
+import initial from '../public-demo/fieldlight/discovery-original.json' with {type:'json'}
+import revised from '../public-demo/fieldlight/discovery-repaired.json' with {type:'json'}
 import {McpServer,createMcpHandler} from '@modelcontextprotocol/server'
 import * as z from 'zod/v4'
 import {simulate,failures} from '../src/recovery.js'
@@ -10,7 +12,7 @@ import * as courseAfter from '../public-demo/fieldlight/repaired/model.js'
 import traceBefore from '../public-demo/fieldlight/trace-before.json' with {type:'json'}
 import traceAfter from '../public-demo/fieldlight/trace-after.json' with {type:'json'}
 function make(){
- const server=new McpServer({name:'mr-bugsy-cloud',title:'Mr Bugsy',version:'0.24.0'})
+ const server=new McpServer({name:'mr-bugsy-cloud',title:'Mr Bugsy',version:'0.25.0'})
  function tool(name,description,inputSchema,fn){
  server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false,idempotentHint:true}},async input=>{
  const data=fn(input)
@@ -19,7 +21,7 @@ function make(){
  }
  tool('replay_course_demo','Run the fictional course purchase and service recovery with supplied preferences. The saved browser traces use offline checkout with tips off.',{online:z.boolean().default(false),newsletter:z.boolean().default(false)},({online,newsletter})=>{
  const run=app=>{const order=app.purchase('Maya',newsletter,online);return {confirmation:app.receipt(order),newsletter:order.newsletter,accessAfterRecovery:app.refresh(order,true).enrolled,charge:order.charge}}
- return {scope:'Local model, recorded browser checks separate',before:run(courseBefore),after:run(courseAfter),browserEvidence:{traceBefore,traceAfter}}
+ return {scope:'Local model, recorded browser checks separate',before:run(courseBefore),after:run(courseAfter),recordedDiscovery:{original:initial.findings,repaired:revised.findings},browserEvidence:{traceBefore,traceAfter}}
  })
  tool('replay_ticket_demo','Run the fictional concert booking logic for both versions. Compare with recorded, scripted browser evidence from the published local MCP.',{attempts:z.number().int().min(1).max(5).default(2)},({attempts})=>{
  const run=p=>({charge:checkout(p,attempts),firstAction:ticketPage(p,'Payment confirmation')[0],sharedEmailVisible:!!ticketCopy(p,false).email})
