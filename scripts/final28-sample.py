@@ -1,9 +1,10 @@
 """Pin before download. Keep up to 250 text files, prioritizing local product test pairs."""
 import concurrent.futures,hashlib,json,os,pathlib,posixpath,re,tarfile,time,urllib.request
 import sys
-fresh='--fresh' in sys.argv
-pins=json.load(open('benchmarks/final28-pins.json' if fresh else 'benchmarks/unseen-pins.json'))
-base=pathlib.Path('.migration-runs/final28' if fresh else '.migration-runs/recheck21')
+validation='--validation' in sys.argv
+fresh=validation or '--fresh' in sys.argv
+pins=json.load(open('benchmarks/validation31-pins.json' if validation else 'benchmarks/final28-pins.json' if fresh else 'benchmarks/unseen-pins.json'))
+base=pathlib.Path('.migration-runs/validation31' if validation else '.migration-runs/final28' if fresh else '.migration-runs/recheck21')
 base.mkdir(exist_ok=True,parents=True)
 def sample(i):
  p=pins[i]

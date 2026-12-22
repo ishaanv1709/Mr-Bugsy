@@ -1,0 +1,14 @@
+[
+  {
+    "project": "element-hq/element-web",
+    "revision": "9567598266166f1fcfc46670994e89a976a96e90"
+  },
+  {
+    "project": "triggerdotdev/trigger.dev",
+    "revision": "33ff850594f22d5bb0303c45cc9a5be500c6e039"
+  },
+  {
+    "project": "medusajs/medusa",
+    "revision": "4ec5649cb30818b38e4d5b0edc9704cb56a1230e"
+  }
+]

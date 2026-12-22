@@ -5,10 +5,16 @@ import {resolve,dirname,sep} from 'node:path'
 import {Client} from '@modelcontextprotocol/client'
 import {StdioClientTransport} from '@modelcontextprotocol/client/stdio'
 const read=p=>JSON.parse(readFileSync(p))
-const pins=read('benchmarks/final28-pins.json')
+const validation=process.argv.includes('--validation')
+const batch=validation?'validation31':'final28'
+const pins=read('benchmarks/'+batch+'-pins.json')
 const entries=[process.env.BASELINE_ENTRY||'.migration-runs/baseline22/mcp.js',process.env.CANDIDATE_ENTRY||'.migration-runs/release27/check/package/mcp.js'].map(p=>resolve(p))
-const dir=resolve('.migration-runs/final28')
+const dir=resolve('.migration-runs/'+batch)
 assert(entries[0]!==entries[1]&&entries.every(p=>existsSync(p)))
+if(validation){
+ assert(!process.argv.includes('--followup'))
+ for(const [i,version] of ['0.20.0-preview.8','0.20.0-preview.9'].entries())assert.equal(read(resolve(dirname(entries[i]),'package.json')).version,version)
+}
 const clients=[]
 const followup=process.argv.includes('--followup')
 const rows=[]
@@ -71,5 +77,5 @@ try{
   rows.push(row)
  }
 }finally{for(const client of clients)await client?.close()}
-if(rows.length===pins.length)writeFileSync(followup?'benchmarks/final28-followup.json':'benchmarks/final28-results.json',JSON.stringify(rows,null,2)+'\n')
+if(rows.length===pins.length)writeFileSync(followup?'benchmarks/final28-followup.json':'benchmarks/'+batch+'-results.json',JSON.stringify(rows,null,2)+'\n')
 console.log(rows.length,'of',pins.length,'verified')
