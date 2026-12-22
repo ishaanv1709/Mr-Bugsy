@@ -46,6 +46,18 @@ try{
   if(path.includes('demo')){
    assert.equal(await page.locator('a[href$=\"/FUNCTIONAL-RESULTS.md\"]').count(),1)
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
+   for(const group of ['replay48','fresh49']){
+   const paired=JSON.parse(readFileSync('public-demo/'+group+'.json'))
+   await page.selectOption('#latest-group',group)
+   assert.equal(paired.version,release.version)
+   assert.deepEqual(await (await fetch(base+'/'+group+'.json')).json(),paired)
+   for(const p of paired.projects){
+    await page.selectOption('#latest-project',p.project)
+    assert.equal(await page.textContent('#latest-detail strong'),p.eligible?p.before+' → '+p.after+' of '+p.eligible+' completed':'No supported examples linked')
+    if(p.sample)assert((await page.getAttribute('#latest-detail a','href')).includes(p.revision))
+   }
+   assert.equal(await page.locator('#latest-download').getAttribute('href'),'/'+group+'.json')
+   }
    for(const [choice,n] of [[3,1],[4,1],[5,2]]){
     await page.click('[data-median="'+choice+'"]')
     assert((await page.textContent('#decision-results p')).startsWith(n+' of 4'))

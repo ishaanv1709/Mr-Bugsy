@@ -1,9 +1,18 @@
 import {barrelResolver} from './workspace-exports.js'
 import {buildSync} from 'esbuild'
 import ts from 'typescript'
+import {createRequire} from 'node:module'
+import satisfies from 'semver/functions/satisfies.js'
 import {sourceRoot} from './source-root.js'
 import {posix} from 'node:path'
 import {moduleIndex} from './bind-project.js'
+
+const requirePinned=createRequire(import.meta.url)
+const {dependencies}=requirePinned('../package.json')
+const runtimes=new Map(['ssf','i18next','js-yaml','json5','svelte/store','svelte','zod','acorn','acorn-walk','css-tree','papaparse','chroma-js'].map(spec=>[spec,spec.split('/')[0]]))
+for(const path of Object.keys(requirePinned('date-fns/package.json').exports)){
+ if(/^\.\/locale\/[a-z]{2,3}(?:-[A-Z]{2,3})?$/.test(path))runtimes.set('date-fns/'+path.slice(2),'date-fns')
+}
 
 // Extract the transitive declaration set, leaving dependencies lazy. Missing
 // providers only disqualify paths that actually read them, including inside catch.
@@ -42,10 +51,34 @@ function descriptorText(node){
  return changes.reverse().reduce((s,[a,b,replacement])=>s.slice(0,a)+replacement+s.slice(b),text)
 }
 export function applicationLink(files){
- const allowed=new Set(['lru-cache','lodash/uniqBy','lodash/setWith','pluralize','jsonc-parser','url-join','moment','moment-timezone','psl','markdown-it','pinyin-tone/v2','format-message','big.js','bson','@wordpress/deprecated','@wordpress/url','druid-query-toolkit','@wordpress/hooks','antlr4ng','semver/functions/valid','semver/functions/compare','semver/functions/coerce','semver/functions/gt','semver/functions/gte','semver/functions/lt','semver/functions/lte','semver/functions/parse','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const manifests=new Map()
+ for(const file of files)if(posix.basename(file.path)==='package.json'){
+  try{manifests.set(posix.dirname(file.path),JSON.parse(file.content))}catch{manifests.set(posix.dirname(file.path),null)}
+ }
+ function compatible(path,spec){
+  if(!runtimes.has(spec))return true
+  const name=runtimes.get(spec),version=dependencies[name]
+  let dir=posix.dirname(path)
+  for(;;){
+   if(manifests.has(dir)){
+    const pkg=manifests.get(dir)
+    if(!pkg)return false
+    const range=pkg.dependencies?.[name]??pkg.devDependencies?.[name]??pkg.peerDependencies?.[name]
+    if(range!==undefined)return typeof range==='string'&&satisfies(version,range)
+   }
+   const parent=posix.dirname(dir)
+   if(parent===dir)return true
+   dir=parent
+  }
+ }
+ const allowed=new Set([...runtimes.keys(),'lru-cache','lodash/uniqBy','lodash/setWith','pluralize','jsonc-parser','url-join','moment','moment-timezone','psl','markdown-it','pinyin-tone/v2','format-message','big.js','bson','@wordpress/deprecated','@wordpress/url','druid-query-toolkit','@wordpress/hooks','antlr4ng','semver/functions/valid','semver/functions/compare','semver/functions/coerce','semver/functions/gt','semver/functions/gte','semver/functions/lt','semver/functions/lte','semver/functions/parse','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  const barrels=barrelResolver(files,map)
  function resolve(path,spec){
+  if(/^\.{1,2}\/.*\.json$/.test(spec)){
+   const asset=posix.join(posix.dirname(path),spec)
+   if(map.has(asset))return asset
+  }
   const workspace=barrels.resolve(path,spec)
   if(workspace?.manifest)return workspace.path
   const direct=locate(path,spec)
@@ -90,13 +123,19 @@ export function applicationLink(files){
   if(path==='bson'&&requested.length===1&&requested[0]==='ObjectId'){
    return 'exports.ObjectId=new Proxy({isValid(value){if(typeof value!=="string"||value.length>1024)return unavailable();return request("object-id-text",value)}},{get(t,k){return k==="isValid"?t.isValid:unavailable()}});'
   }
+  if(path.endsWith('.json')&&map.has(path)){
+   const raw=map.get(path).content
+   if(Buffer.byteLength(raw)>262144||requested.some(n=>n!=='default'))throw Error()
+   JSON.parse(raw)
+   return 'exports.default=JSON.parse('+JSON.stringify(raw)+');'
+  }
   if(allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
    if(path!=='antlr4ng'&&names.length!==requested.length)throw Error()
    const contents=path==='antlr4ng'?'export * from "antlr4ng"':path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
-   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','yaml'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','yaml','json5','i18next','ssf','js-yaml','papaparse','svelte','svelte/store'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
    if(path==='@wordpress/deprecated'){const quiet='const console=Object.freeze({warn(){}});'+code;cache.set(key,quiet);return quiet}
    cache.set(key,code)
    return code
@@ -228,7 +267,7 @@ export function applicationLink(files){
      refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({['+JSON.stringify(field)+']:'+JSON.stringify(value)+'},{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});')
      continue
     }
-    const next=allowed.has(spec)||spec==='node:path'||spec==='path'?spec:resolve(path,spec)
+    const next=!compatible(path,spec)?null:allowed.has(spec)||spec==='node:path'||spec==='path'?spec:resolve(path,spec)
     const props=[...new Set([...code.matchAll(new RegExp('\\b'+local.replaceAll('$','\\$')+'\\.(\\w+)','g'))].map(z=>z[1]))]
     if(next==='antlr4ng'&&props.length){
      const runtime=add(next,props)

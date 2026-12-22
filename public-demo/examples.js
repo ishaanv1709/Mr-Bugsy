@@ -84,3 +84,50 @@ async function decisionProof(){
  }
 }
 decisionProof().catch(()=>{})
+
+async function latestResults(){
+ const picker=select('latest-project'),detail=select('latest-detail')
+ try{
+  const group=select('latest-group')
+  const [replay48,fresh49]=await Promise.all(['replay48','fresh49'].map(async name=>{
+   const res=await fetch('/'+name+'.json')
+   if(!res.ok)throw Error()
+   return (await res.json()).projects
+  }))
+  let projects
+  function switchGroup(){
+   projects=group.value==='fresh49'?fresh49:replay48
+   picker.replaceChildren()
+   for(const p of projects)picker.add(new Option(p.project,p.project))
+   if(group.value==='replay48')picker.value='evidence-dev/evidence'
+   select('latest-download').href='/'+group.value+'.json'
+   render()
+  }
+  function render(){
+   const p=projects[picker.selectedIndex]
+   detail.replaceChildren()
+   function show(tag,text){
+    const el=document.createElement(tag)
+    el.textContent=text
+    detail.append(el)
+    return el
+   }
+   show('strong',p.eligible?p.before+' → '+p.after+' of '+p.eligible+' completed':'No supported examples linked')
+   show('p',p.added+' newly completed · '+p.lost+' lost · '+p.changed+' changed outcomes · '+p.different+' differing · '+p.unknown+' unresolved')
+   if(p.project==='evidence-dev/evidence')show('p','This run includes two previously omitted translation files from the same commit.')
+   if(p.sample){
+    const {site,symbol,status}=p.sample
+    const path=site.slice(0,site.lastIndexOf(':')),line=site.slice(site.lastIndexOf(':')+1)
+    const link=show('a',symbol+' · '+(status==='different'?'different in isolation, verify in the app':'matched the test')+' ↗')
+    link.href='https://github.com/'+p.project+'/blob/'+p.revision+'/'+path.split('/').map(encodeURIComponent).join('/')+'#L'+line
+   }
+   if(p.top)show('p','Most common blocker · '+p.top[0]+' ('+p.top[1]+')')
+   if(!p.eligible)show('p','We could not pair a supported test with its source. This project has no demonstrated coverage.')
+  }
+  group.addEventListener('change',switchGroup)
+  picker.disabled=false
+  picker.addEventListener('change',render)
+  switchGroup()
+ }catch{detail.textContent='The comparison could not load. Use the full report below.'}
+}
+latestResults()

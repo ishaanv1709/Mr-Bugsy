@@ -107,3 +107,5 @@ footer{background:var(--ink);color:#eeeae1}.footer-inner{min-height:160px;displa
 #decision-results a{color:inherit;text-decoration:underline}
 
 #start [hidden]{display:none}#start select{font:inherit;padding:.5rem 1rem;border-radius:8px;color:#161616;background:white}#start summary{cursor:pointer}#start{margin-bottom:4rem}#start .docs-examples{width:100%;color:inherit;padding:1rem 0}#start .docs-examples p{color:inherit}#start pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.replay-update{margin:2.5rem 0;padding:0 0 2rem;border-bottom:1px solid currentColor;overflow-wrap:anywhere}.replay-update strong{font-size:1.45rem;line-height:1.3;display:block;margin:1rem 0}.replay-update select{max-width:100%}

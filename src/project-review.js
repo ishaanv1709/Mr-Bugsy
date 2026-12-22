@@ -23,6 +23,29 @@ export function changes(before,after){
  return delta
 }
 
+function resultLabel(value){
+ if(typeof value==='boolean'||Number.isFinite(value)&&Math.abs(value)<1000000)return String(value)
+ return undefined
+}
+function nextStep(priority,rows,delta,reasons){
+ const first=priority[0]
+ if(first){
+  const related=priority.filter(r=>r.path===first.path&&r.symbol===first.symbol)
+  const observation=first.assertionFailed?' The assertion evaluated to false in isolation.':first.comparison?' Expected '+first.comparison.expected+' and got '+first.comparison.actual+' in isolation.':''
+  return {kind:'difference',id:first.id,site:first.site,count:related.length,
+   message:'Check '+first.symbol+' in '+first.path+' against '+first.site+'.'+observation+' '+related.length+(related.length===1?' differing example calls':' differing examples call')+' this helper. Run the cited test with the project’s own setup. If it passes, compare its fixtures and dependencies with the replay before changing the app. If it fails, verify the intended result and rerun the same test after the fix.'}
+ }
+ if(delta?.lost.length){
+  const id=delta.lost[0],row=rows.find(r=>r.id===id)
+  return {kind:'lost',id,count:delta.lost.length,message:'Restore evidence for '+(row?.site||id)+'. '+(row?.reason||'Check for a renamed, changed or removed test.')+' Compare the same example against the previous revision again.'}
+ }
+ if(reasons.size){
+  const [reason,count]=[...reasons].sort((a,b)=>b[1]-a[1])[0]
+  const row=rows.find(r=>r.status==='unknown'&&(r.reason??'Unresolved')===reason)
+  const action=reason.startsWith('Missing import ')?'Check the import and package version in its workspace. The isolated runner may lack support even when the app has the dependency.':'Check the original setup and run the test in its native environment.'
+  return {kind:'unresolved',id:row.id,site:row.site,count,message:count+(count===1?' example has this blocker. ':' examples share this blocker. ')+reason+'. Start with '+row.site+'. '+action}
+ }
+}
 export async function projectReview(files,baseline,whole=false,behaviorBaseline){
  const source=files.replayFiles??files
  const {candidates,skipped}=projectExamples(source,true,whole)
@@ -36,9 +59,12 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
   for(const key of Object.keys(replay.summary))replay.summary[key]+=page.summary[key]
   replay.rows.push(...page.rows)
  }
- const rows=replay.rows.map(({id,path,symbol,site,status,attempted,reason,fixture,environment,testMocks,contextWarning,formatterComparison})=>{
+ const expectedById=new Map(eligible.map(c=>[c.id,c.expected]))
+ const rows=replay.rows.map(({scenario,observed,id,path,symbol,site,status,attempted,reason,fixture,environment,testMocks,contextWarning,formatterComparison})=>{
   if(!ids.delete(id)||measured(status)&&!attempted)throw Error('Unexpected or unexecuted example.')
-  return {id,path,symbol,site,status,attempted:!!attempted,reason,fixture,environment,testMocks,contextWarning,formatterComparison}
+  const expected=resultLabel(expectedById.get(id)),actual=resultLabel(observed)
+  const comparison=scenario&&status==='different'&&observed===false?{assertionFailed:true}:status==='different'&&expected!==undefined&&actual!==undefined?{comparison:{expected,actual}}:{}
+  return {...comparison,id,path,symbol,site,status,attempted:!!attempted,reason,fixture,environment,testMocks,contextWarning,formatterComparison}
  })
  if(ids.size)throw Error('Incomplete example ledger.')
  const outcomes=rows.map(({id,status})=>({id,status}))
@@ -52,7 +78,9 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  const reasons=new Map()
  for(const r of rows)if(!measured(r.status))reasons.set(r.reason??'Unresolved',1+(reasons.get(r.reason??'Unresolved')??0))
  const priority=rows.filter(x=>x.status==='different').sort((a,b)=>Number(delta?.regressed.includes(b.id)??false)-Number(delta?.regressed.includes(a.id)??false))
+ const firstAction=nextStep(priority,rows,delta,reasons)
  const text=['# '+verdict,summary.compared+' completed · '+summary.consistent+' matched · '+summary.different+' different · '+summary.unknown+' unknown · '+summary.files+' files',scope]
+ if(firstAction)text.push('## What to check first',firstAction.message)
  if(delta){
   text.push('## Changes since the previous run',delta.regressed.length+' newly different · '+delta.lost.length+' lost comparisons · '+delta.recovered.length+' recovered · '+delta.gained.length+' newly measured')
   if(delta.lost.length)text.push('Check removed tests, changed expectations and missing dependencies before treating these cases as fixed. Lost IDs include '+delta.lost.slice(0,8).join(', ')+'.')
@@ -92,5 +120,5 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
   if(hypotheses.disagrees)text.push('Ask the owner which result is intended, add the agreed example to the project tests and rerun the same input.')
  }
  text.push('No edits made. To compare a later run of this same project, reuse the returned outcomes as functional_baseline.')
- return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,outcomes,delta,rows,...(whole?{hypotheses}:{})}}
+ return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,firstAction,outcomes,delta,rows,...(whole?{hypotheses}:{})}}
 }

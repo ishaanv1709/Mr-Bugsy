@@ -1,0 +1,163 @@
+{
+  "version": "0.22.2",
+  "projects": [
+    {
+      "project": "wekan/wekan",
+      "revision": "50060735a631403ada4963457001c5760495def4",
+      "before": 1440,
+      "after": 1440,
+      "eligible": 1568,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 128,
+      "different": 0,
+      "top": [
+        "Missing module",
+        90
+      ]
+    },
+    {
+      "project": "evidence-dev/evidence",
+      "revision": "ce622f3466ba9ea436f5e3686f89e7c062998e3c",
+      "before": 1243,
+      "after": 1561,
+      "eligible": 1667,
+      "added": 318,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 106,
+      "different": 2,
+      "top": [
+        "unsupported runtime or exception",
+        52
+      ],
+      "sample": {
+        "site": "core/src/user-components/formatValue.test.ts:370",
+        "symbol": "formatValue",
+        "status": "different"
+      }
+    },
+    {
+      "project": "opencollective/opencollective-frontend",
+      "revision": "25ba0c9cf469236da7a360f08ad95536717dcdcc",
+      "before": 326,
+      "after": 326,
+      "eligible": 365,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 39,
+      "different": 0,
+      "top": [
+        "Missing import lodash-es/range",
+        16
+      ]
+    },
+    {
+      "project": "chartbrew/chartbrew",
+      "revision": "c950701f640da018972026859f3136cc8de23b8b",
+      "before": 276,
+      "after": 276,
+      "eligible": 564,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 288,
+      "different": 3,
+      "top": [
+        "unsupported runtime or exception",
+        94
+      ]
+    },
+    {
+      "project": "shlinkio/shlink-web-client",
+      "revision": "f3aa3c761997b62f97451fda8234b51ff956dbc8",
+      "before": 1,
+      "after": 1,
+      "eligible": 1,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    },
+    {
+      "project": "decaporg/decap-cms",
+      "revision": "0951b4e1a4b22d4387baedc84611a377efcfceee",
+      "before": 137,
+      "after": 137,
+      "eligible": 170,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 33,
+      "different": 1,
+      "top": [
+        "Missing import immutable",
+        13
+      ]
+    },
+    {
+      "project": "apache/answer",
+      "revision": "dc6589fbe1517b69c7624faa92dfa13555aaee41",
+      "before": 1,
+      "after": 1,
+      "eligible": 1,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    },
+    {
+      "project": "webstudio-is/webstudio",
+      "revision": "1826be0193e96225e8c36cfcd3cba1d556573118",
+      "before": 1030,
+      "after": 1389,
+      "eligible": 2307,
+      "added": 359,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 918,
+      "different": 2,
+      "top": [
+        "requires dependencies or host features",
+        525
+      ],
+      "sample": {
+        "site": "apps/builder/app/builder/features/style-panel/sections/layout/shared/grid-areas.test.ts:27",
+        "symbol": "parseGridAreas",
+        "status": "consistent"
+      }
+    },
+    {
+      "project": "keplergl/kepler.gl",
+      "revision": "6d8e2177c3265226e21c3f6f193d4334c4a97ac8",
+      "before": 352,
+      "after": 352,
+      "eligible": 389,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 37,
+      "different": 3,
+      "top": [
+        "Missing import keymirror",
+        15
+      ]
+    },
+    {
+      "project": "formio/formio.js",
+      "revision": "90732a2192f3cd909574b4bf5292a1bbaa3a0717",
+      "before": 0,
+      "after": 0,
+      "eligible": 0,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    }
+  ]
+}

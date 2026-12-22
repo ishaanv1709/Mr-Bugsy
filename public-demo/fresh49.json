@@ -1,0 +1,146 @@
+{
+  "version": "0.22.2",
+  "projects": [
+    {
+      "project": "getlago/lago-front",
+      "revision": "fd003b7e986f758873a1f72ad27707ed89058099",
+      "before": 681,
+      "after": 681,
+      "eligible": 768,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 87,
+      "different": 1,
+      "top": [
+        "guest failure",
+        14
+      ]
+    },
+    {
+      "project": "kanbn/kan",
+      "revision": "e6c23e74b20bda73ca37e6f4f9cb7df40f75bb00",
+      "before": 33,
+      "after": 33,
+      "eligible": 44,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 11,
+      "different": 1,
+      "top": [
+        "unsupported runtime or exception",
+        9
+      ]
+    },
+    {
+      "project": "giscus/giscus",
+      "revision": "3d6430237108ca4ee3eb6a1a20595201c09c72d5",
+      "before": 0,
+      "after": 0,
+      "eligible": 0,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    },
+    {
+      "project": "silverbulletmd/silverbullet",
+      "revision": "005e079cd98f218f3c32fad41ce4f58a2d1668c5",
+      "before": 1035,
+      "after": 1084,
+      "eligible": 1192,
+      "added": 49,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 108,
+      "different": 3,
+      "top": [
+        "unsupported runtime or exception",
+        39
+      ],
+      "sample": {
+        "site": "client/codemirror/syntax/object_preview.test.ts:101",
+        "symbol": "movedKeyOrder",
+        "status": "consistent"
+      }
+    },
+    {
+      "project": "hackmdio/codimd",
+      "revision": "b1188a5648a23d970b9ad58612376e6602431f6f",
+      "before": 0,
+      "after": 0,
+      "eligible": 0,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    },
+    {
+      "project": "azimuttapp/azimutt",
+      "revision": "3f79c2971a8a3be62ccf6003eb17a7ded7640897",
+      "before": 478,
+      "after": 478,
+      "eligible": 737,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 259,
+      "different": 0,
+      "top": [
+        "Missing import @azimutt/utils",
+        229
+      ]
+    },
+    {
+      "project": "frappe/helpdesk",
+      "revision": "78aff543c417202239580b058826e0c1ace91afe",
+      "before": 0,
+      "after": 0,
+      "eligible": 0,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    },
+    {
+      "project": "getodk/central-frontend",
+      "revision": "792921613ec6000e2b350fd8ba85b7c7f9e31fe1",
+      "before": 12,
+      "after": 12,
+      "eligible": 12,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    },
+    {
+      "project": "getmaxun/maxun",
+      "revision": "ccadb6f243bd315cceb5d527ff2cc1ecb2b8e0c3",
+      "before": 0,
+      "after": 0,
+      "eligible": 0,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    },
+    {
+      "project": "Peppermint-Lab/peppermint",
+      "revision": "ba6e2179f9409db76abeb9a3007a262160e24628",
+      "before": 0,
+      "after": 0,
+      "eligible": 0,
+      "added": 0,
+      "lost": 0,
+      "changed": 0,
+      "unknown": 0,
+      "different": 0
+    }
+  ]
+}

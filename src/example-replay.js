@@ -125,7 +125,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
  const engine=candidates.length||!onlyIds&&componentCases(files).length?await getQuickJS():null
  const link=applicationLink(files)
  const data=new Map(files.map(f=>[f.path,f]))
- const spies=new Map(),localePrograms=new Map(),blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
+ const textareaPrograms=new Map(),spies=new Map(),localePrograms=new Map(),blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
  // Parser startup should not consume the time reserved for unrelated tests.
  let end=Date.now()+60000
  let parserBudget=180000
@@ -171,12 +171,19 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   }
   if(program&&!blocked.has(program))blocked.set(program,/\b(?:document|navigator|window|chrome|browser)\b/.test(program)&&needsBrowser(program))
   if(program&&blocked.get(program)&&!candidate.unit&&data.has(path)){
-   const local=link(data.get(path),symbol,setup,flags,hooks,mocks)
-   if(local&&(!needsBrowser(local.program)||localeOnly(local.program))){program=local.program;row.sourceModules=local.used;blocked.set(program,needsBrowser(program))}
+   const key='linked:'+JSON.stringify([path,symbol,setup,flags,hooks,mocks])
+   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup,flags,hooks,mocks))
+   const local=bundles.get(key)
+   if(local){
+    if(!blocked.has(local.program))blocked.set(local.program,needsBrowser(local.program))
+    if(!localePrograms.has(local.program))localePrograms.set(local.program,localeOnly(local.program))
+    if(!blocked.get(local.program)||localePrograms.get(local.program)){program=local.program;row.sourceModules=local.used}
+   }
   }
   if(program&&blocked.get(program)&&row.origin==='assertion'&&!candidate.unit){
    if(!localePrograms.has(program))localePrograms.set(program,localeOnly(program))
-   if(onlyIds&&textareaOnly(program)){
+   if(onlyIds&&!textareaPrograms.has(program))textareaPrograms.set(program,textareaOnly(program))
+   if(onlyIds&&textareaPrograms.get(program)){
     program=textareaSource+program
     row.environment='HTML textarea decoding via parse5'
    }else if(localePrograms.get(program)){
@@ -221,7 +228,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
    const fixture=clockFixture(data.get(site.replace(/:\d+$/,'')),site,data.get(path)?.content??'')
    if(fixture){program=withClock(program,fixture);row.fixture=fixture;if(fixture.time!==undefined)row.environment='Synthetic UTC calendar'}
   }
-  const isParser=!!row.sourceModules?.some(name=>name==='antlr4ng'||name==='druid-query-toolkit')
+  const isParser=program.length>100000||!!row.sourceModules?.some(name=>['antlr4ng','druid-query-toolkit','ssf','js-yaml','i18next','zod','css-tree','acorn','chroma-js','papaparse','svelte','svelte/store'].includes(name)||name.startsWith('date-fns/locale/'))
   if(isParser)candidate.parserRuntime=true
   if(isParser&&parserBudget<=0){rows.push({...row,status:'unknown',reason:'parser budget'});continue}
   if(/get (?:labels|titles|paramNames|title|label|description|displayName|helpText|name)\(\)\s*\{\s*return \[?\s*.{0,100}?\.(?:translate|t)\(/.test(program))row.environment=[row.environment,'Localized descriptor properties evaluated on demand'].filter(Boolean).join('; ')
