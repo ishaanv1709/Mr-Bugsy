@@ -1,0 +1,362 @@
+{
+  "version": "0.22.7",
+  "projects": [
+    {
+      "project": "nextcloud/news",
+      "revision": "fb7d836326d5fcad23254b8738f46c4572e638f8",
+      "testFiles": 31,
+      "parseErrors": 0,
+      "files": 153,
+      "before": 0,
+      "after": 0,
+      "priorUnknown": 0,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 0,
+      "unknown": 0,
+      "different": 0,
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "suitenumerique/messages",
+      "revision": "1635d7b1547058667c9fe9852f0fd7ff7fd0a8ff",
+      "testFiles": 122,
+      "parseErrors": 0,
+      "files": 894,
+      "before": 110,
+      "after": 110,
+      "priorUnknown": 19,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 19,
+      "unknown": 19,
+      "different": 0,
+      "top": [
+        "unsupported runtime or exception",
+        12
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "usememos/memos",
+      "revision": "54cd4cbc8d91bee99e6b380dc3268e72c32f18ed",
+      "testFiles": 265,
+      "parseErrors": 0,
+      "files": 751,
+      "before": 191,
+      "after": 191,
+      "priorUnknown": 91,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 7,
+      "excluded": 0,
+      "removed": 0,
+      "still": 91,
+      "unknown": 91,
+      "different": 1,
+      "top": [
+        "Missing import react-router-dom",
+        60
+      ],
+      "transitions": [
+        {
+          "site": "web/tests/i18n-locale-search.test.ts:25",
+          "id": "bcf7f4cde3014f9d",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "web/tests/i18n-locale-search.test.ts:26",
+          "id": "10c0c28e6702de6e",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "web/tests/i18n-locale-search.test.ts:31",
+          "id": "b6082244d3af2707",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "web/tests/i18n-locale-search.test.ts:32",
+          "id": "e82d67df26fbdad9",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "web/tests/i18n-locale-search.test.ts:33",
+          "id": "5f14486131c1a921",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "web/tests/i18n-locale-search.test.ts:39",
+          "id": "66fb7116e8f1de57",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "web/tests/i18n-locale-search.test.ts:55",
+          "id": "2f83810b54cd4942",
+          "before": "different",
+          "after": "consistent"
+        }
+      ],
+      "lostEvidence": []
+    },
+    {
+      "project": "khoj-ai/khoj",
+      "revision": "df727c9994dabfe12139b5bbcb55bf05280306e9",
+      "testFiles": 0,
+      "parseErrors": 0,
+      "files": 127,
+      "before": 0,
+      "after": 0,
+      "priorUnknown": 0,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 0,
+      "unknown": 0,
+      "different": 0,
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "openfoodfacts/openfoodfacts-explorer",
+      "revision": "c4a38442ebc750ffbdbffeda4e80f035c8f4e711",
+      "testFiles": 60,
+      "parseErrors": 0,
+      "files": 202,
+      "before": 119,
+      "after": 119,
+      "priorUnknown": 23,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 10,
+      "excluded": 0,
+      "removed": 0,
+      "still": 23,
+      "unknown": 23,
+      "different": 0,
+      "top": [
+        "Missing import iso-639-1",
+        9
+      ],
+      "transitions": [
+        {
+          "site": "src/lib/languages.test.ts:41",
+          "id": "bbc8edec965f4f27",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:42",
+          "id": "96d6cc78c92d6129",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:43",
+          "id": "206c57f215dd673f",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:47",
+          "id": "05d64cafe704bf91",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:62",
+          "id": "42786df5e9544568",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:63",
+          "id": "f8298f70dfc0effa",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:64",
+          "id": "0facad8fb5fbc738",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:65",
+          "id": "c8e49766fbab0dfc",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:66",
+          "id": "1a8a88204f6ec2e7",
+          "before": "different",
+          "after": "consistent"
+        },
+        {
+          "site": "src/lib/languages.test.ts:67",
+          "id": "240580add75ffb74",
+          "before": "different",
+          "after": "consistent"
+        }
+      ],
+      "lostEvidence": [],
+      "note": "The original language-label tests mock Intl.DisplayNames. Replay uses Node locale data. These matching outputs do not establish equivalence with the original test harness."
+    },
+    {
+      "project": "johannesjo/super-productivity",
+      "revision": "35b62e34dd45a8dfd5f5ef1e33c95d423989934c",
+      "testFiles": 2114,
+      "parseErrors": 0,
+      "files": 4492,
+      "before": 1738,
+      "after": 1738,
+      "priorUnknown": 327,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 327,
+      "unknown": 327,
+      "different": 9,
+      "top": [
+        "unsupported runtime or exception",
+        214
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "getredash/redash",
+      "revision": "4b6a2fad4c304960cc3a3c97d38184a86f6335fc",
+      "testFiles": 141,
+      "parseErrors": 0,
+      "files": 663,
+      "before": 1,
+      "after": 1,
+      "priorUnknown": 10,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 10,
+      "unknown": 10,
+      "different": 0,
+      "top": [
+        "Missing import marked",
+        7
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "frappe/raven",
+      "revision": "169ea2223c3cf595b5c4a2663121af996a6b1fdf",
+      "testFiles": 125,
+      "parseErrors": 0,
+      "files": 1087,
+      "before": 254,
+      "after": 254,
+      "priorUnknown": 47,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 47,
+      "unknown": 47,
+      "different": 1,
+      "top": [
+        "browser fixture required or runtime exception",
+        33
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "nextcloud/spreed",
+      "revision": "1371bb611575508ea199595ddb89bc17bf68141a",
+      "testFiles": 104,
+      "parseErrors": 0,
+      "files": 437,
+      "before": 61,
+      "after": 61,
+      "priorUnknown": 4,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 4,
+      "unknown": 4,
+      "different": 0,
+      "top": [
+        "Missing import @nextcloud/router",
+        4
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "cypress-io/cypress-realworld-app",
+      "revision": "0729f68ac220f7cda4ad09c5693dba11d7c532c6",
+      "testFiles": 30,
+      "parseErrors": 0,
+      "files": 169,
+      "before": 0,
+      "after": 0,
+      "priorUnknown": 0,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 0,
+      "unknown": 0,
+      "different": 0,
+      "transitions": [],
+      "lostEvidence": []
+    }
+  ],
+  "totals": {
+    "before": 2474,
+    "after": 2474,
+    "priorUnknown": 521,
+    "recovered": 0,
+    "newlyCompleted": 0,
+    "lost": 0,
+    "changed": 17,
+    "excluded": 0,
+    "removed": 0,
+    "still": 521,
+    "unknown": 521,
+    "different": 11
+  }
+}

@@ -128,7 +128,7 @@ export function applicationLink(files){
   const key=JSON.stringify([path,requested])
   if(cache.has(key))return cache.get(key)
   if(path==='node:path'||path==='path'){
-   return 'const posix={sep:"/",delimiter:":"},win32={sep:String.fromCharCode(92),delimiter:";"};function strict(obj){return new Proxy(obj,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}})}exports.win32=strict(win32);exports.posix=strict(posix);exports.default=strict({win32:exports.win32,posix:exports.posix})'
+   return 'exports.join=(...parts)=>typeof __fixturePlatform==="string"?request("path-join",parts,__fixturePlatform):unavailable();const posix={sep:"/",delimiter:":"},win32={sep:String.fromCharCode(92),delimiter:";"};function strict(obj){return new Proxy(obj,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}})}exports.win32=strict(win32);exports.posix=strict(posix);exports.default=strict({win32:exports.win32,posix:exports.posix})'
   }
   // Only this pure string predicate is bridged. Constructors, generation and
   // arbitrary BSON methods remain unavailable to guest programs.
@@ -224,7 +224,7 @@ export function applicationLink(files){
   }).join('\n')+suffix
   const code=ts.transpileModule(source,{fileName:path.replace(/\.m([jt])s$/,'.$1s'),compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,removeComments:true}}).outputText
   if(/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(code))throw Error()
-  const result=/\bprocess\.env\b/.test(code)?'const process={env:__fixtureEnv};\n'+code:code
+  const result=/\bprocess\.(?:platform|env)\b/.test(code)?'const process={env:__fixtureEnv};\n'+code:code
   if(result===code&&/\bprocess\b/.test(code))throw Error()
   cache.set(key,result)
   return result

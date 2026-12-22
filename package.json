@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.22.6",
+  "version": "0.22.7",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {

@@ -1,3 +1,4 @@
+import {win32,posix} from 'node:path'
 import {domainToASCII} from 'node:url'
 import {createRequire} from 'node:module'
 const loadPackage=createRequire(import.meta.url)
@@ -10,6 +11,10 @@ export function answerRequest(raw,format){
  if(op==='utf8-length'){
   if(typeof x!=='string'||x.length>1024)throw Error()
   return Buffer.byteLength(x,'utf8')
+ }
+ if(op==='path-join'){
+  if(!Array.isArray(x)||x.length>32||!x.every(p=>typeof p==='string'&&p.length<=1024)||!['win32','linux','darwin'].includes(y))throw Error()
+  return (y==='win32'?win32:posix).join(...x)
  }
  if(op==='ascii-domain'){
   if(typeof x!=='string'||x.length>1024)throw Error()
@@ -46,6 +51,17 @@ export function answerRequest(raw,format){
    const seg=new Intl.Segmenter(y??undefined,z??undefined)
    return x===null?seg.resolvedOptions():Array.from(seg.segment(x),({input,...rest})=>rest)
   }catch{return null}
+ }
+ if(op==='displayNames'){
+  if(x!==null&&(typeof x!=='string'||x.length>128))throw Error()
+  const locales=y??'en-US'
+  if(![locales].flat().every(v=>typeof v==='string'&&v.length<=80))throw Error()
+  if(z!=null&&Object.values(z).some(v=>typeof v!=='string'))throw Error()
+  try{
+   const fmt=new Intl.DisplayNames(locales,z??undefined)
+   if(x===null)return {options:fmt.resolvedOptions()}
+   return {value:fmt.of(x)}
+  }catch(e){return {error:e.name}}
  }
  if(op==='zones'&&x==='timeZone')return Intl.supportedValuesOf('timeZone')
  if(op==='supported'&&typeof x==='string'&&x.length<=80){try{return Intl.NumberFormat.supportedLocalesOf(x)}catch{return null}}
@@ -135,6 +151,26 @@ JSON.parse=function(value,reviver){
  })
  if(index!==tokens.length)return unavailable()
  return result
+};
+Intl.DisplayNames=class DisplayNames{
+ #locale
+ #options
+ #result(data){
+  if(data.error==='TypeError')throw TypeError()
+  if(data.error)throw RangeError()
+  return data
+ }
+ constructor(locales,options){
+  if(locales===null||options===null)throw TypeError()
+  const opts=this.#result(request('displayNames',null,locales,options)).options
+  this.#locale=opts.locale
+  this.#options=opts
+ }
+ resolvedOptions(){return {...this.#options}}
+ of(code){
+  if(typeof code==='symbol')throw TypeError()
+  return this.#result(request('displayNames',String(code),this.#locale,this.#options)).value
+ }
 };
 Intl.Collator=class Collator{
  constructor(locale,options){this.compare=(a,b)=>request('collate',String(a),String(b),[locale,options])}

@@ -177,11 +177,23 @@ async function workspaceResults(){
  const picker=select('workspace-project'),detail=select('workspace-detail')
  try{
   const group=select('workspace-group')
-  const data=await Promise.all(['aliases56','fresh57','helpers54','fresh55','workspace52','fresh53'].map(async key=>{
-   const res=await fetch('/'+key+'.json')
-   if(!res.ok)throw Error()
-   return res.json()
+  const data=await Promise.all([...group.options].map(async option=>{
+   try{
+    const res=await fetch('/'+option.value+'.json')
+    if(!res.ok)throw Error()
+    const report=await res.json()
+    if(!Array.isArray(report.projects)||!report.totals)throw Error()
+    return report
+   }catch{
+    option.disabled=true
+    option.text+=' (unavailable)'
+    return null
+   }
   }))
+  const initial=new URL(location.href).searchParams
+  const index=[...group.options].findIndex((opt,i)=>opt.value===initial.get('run')&&data[i])
+  group.selectedIndex=index>=0?index:data.findIndex(Boolean)
+  if(group.selectedIndex<0)throw Error()
   let projects,totals
   function switchGroup(){
    projects=data[group.selectedIndex].projects
@@ -193,6 +205,12 @@ async function workspaceResults(){
   }
   function render(){
    const p=projects.find(x=>x.project===picker.value)??totals
+   const proof=new URL(location.pathname,location.origin)
+   proof.hash='workspace-results'
+   proof.searchParams.set('run',group.value)
+   if(p.project)proof.searchParams.set('project',p.project)
+   select('workspace-copy').dataset.url=proof.href
+   select('workspace-copy').textContent='Copy result link'
    detail.replaceChildren()
    function line(tag,message){
     const el=document.createElement(tag)
@@ -222,6 +240,10 @@ async function workspaceResults(){
    line('p',p.newlyCompleted+' new comparisons · '+p.lost+' lost · '+p.changed+' changed · '+p.excluded+' excluded by test markers · '+p.removed+' other removals')
    if(p.unknown)line('p',p.unknown+' examples still need evidence.')
    if(p.different)line('p',p.different+' results differ. Reproduce these in the original test environment before changing the app.')
+   for(const item of p.transitions??[]){
+    const link=line('a',item.before+' to '+item.after+' at '+item.site)
+    link.href='https://github.com/'+p.project+'/blob/'+p.revision+'/'+item.site.replace(/:(\d+)$/,'#L$1')
+   }
    for(const loss of p.lostEvidence??[]){
     const link=line('a','Earlier result was '+loss.status+'. Check '+loss.site+' ('+loss.reason+').')
     link.href='https://github.com/'+p.project+'/blob/'+p.revision+'/'+loss.site.replace(/:(\d+)$/,'#L$1')
@@ -238,6 +260,24 @@ async function workspaceResults(){
   picker.addEventListener('change',render)
   group.addEventListener('change',switchGroup)
   switchGroup()
+  if(index>=0&&projects.some(x=>x.project===initial.get('project'))){
+   picker.value=initial.get('project')
+   render()
+  }
+  const copy=select('workspace-copy')
+  copy.disabled=false
+  copy.addEventListener('click',async()=>{
+   const target=copy.dataset.url
+   try{
+    await navigator.clipboard.writeText(target)
+    if(target===copy.dataset.url)copy.textContent='Link copied'
+   }catch{
+    if(target===copy.dataset.url){
+     history.replaceState(null,'',target)
+     copy.textContent='Copy the address bar link'
+    }
+   }
+  })
  }catch{detail.textContent='Open the full comparisons below for the complete results.'}
 }
 workspaceResults()

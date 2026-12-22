@@ -1,0 +1,42 @@
+[
+  {
+    "project": "nextcloud/news",
+    "revision": "fb7d836326d5fcad23254b8738f46c4572e638f8"
+  },
+  {
+    "project": "suitenumerique/messages",
+    "revision": "1635d7b1547058667c9fe9852f0fd7ff7fd0a8ff"
+  },
+  {
+    "project": "usememos/memos",
+    "revision": "54cd4cbc8d91bee99e6b380dc3268e72c32f18ed"
+  },
+  {
+    "project": "khoj-ai/khoj",
+    "revision": "df727c9994dabfe12139b5bbcb55bf05280306e9"
+  },
+  {
+    "project": "openfoodfacts/openfoodfacts-explorer",
+    "revision": "c4a38442ebc750ffbdbffeda4e80f035c8f4e711"
+  },
+  {
+    "project": "johannesjo/super-productivity",
+    "revision": "35b62e34dd45a8dfd5f5ef1e33c95d423989934c"
+  },
+  {
+    "project": "getredash/redash",
+    "revision": "4b6a2fad4c304960cc3a3c97d38184a86f6335fc"
+  },
+  {
+    "project": "frappe/raven",
+    "revision": "169ea2223c3cf595b5c4a2663121af996a6b1fdf"
+  },
+  {
+    "project": "nextcloud/spreed",
+    "revision": "1371bb611575508ea199595ddb89bc17bf68141a"
+  },
+  {
+    "project": "cypress-io/cypress-realworld-app",
+    "revision": "0729f68ac220f7cda4ad09c5693dba11d7c532c6"
+  }
+]

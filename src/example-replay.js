@@ -1,3 +1,4 @@
+import {nodeTests} from './node-test-context.js'
 import {registryFixtures} from './array-fixture.js'
 import {namedFixtures} from './functional-fixtures.js'
 import {setupFor} from './replay-setup.js'
@@ -125,6 +126,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
  const engine=candidates.length||!onlyIds&&componentCases(files).length?await getQuickJS():null
  const link=applicationLink(files)
  const data=new Map(files.map(f=>[f.path,f]))
+ const nodeFallback=nodeTests(files)
  const textareaPrograms=new Map(),spies=new Map(),localePrograms=new Map(),blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
  // Parser startup should not consume the time reserved for unrelated tests.
  let end=Date.now()+60000
@@ -199,13 +201,21 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   // Only a path which completes without touching browser state is measurable.
   // Even a caught read or write poisons this isolated guest's result.
   if(guardBrowser&&program&&blocked.get(program)&&row.origin==='assertion'&&!candidate.unit&&!candidate.generated&&!candidate.retry){
+   const folded=nodeFallback(data.get(site.replace(/:\d+$/,'')),program)
+   row.environment=folded===program?'No browser state accessed':'Declared Node test environment'
+   program=folded
    program='for(const name of ["window","document","navigator","browser","chrome"])Object.defineProperty(globalThis,name,{get(){return unavailable()},set(){return unavailable()},configurable:false});\n'+program
-   row.environment='No browser state accessed'
   }
   if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
   if(program?.includes('__fixtureEnv')){
    const test=data.get(site.replace(/:\d+$/,''))?.content??''
-   if(/stubEnv\(|process\.env/.test(test)){
+   if(candidate.platform&&!candidate.caveat){
+    program='const __fixturePlatform='+encode(candidate.platform)+';const __testVars='+encode(candidate.env)+';'+program.replaceAll('const process={env:__fixtureEnv};','const process={platform:__fixturePlatform,env:new Proxy(__testVars,{get(t,k){return Object.hasOwn(t,k)?t[k]:unavailable()}})};')
+    row.environment='Synthetic platform '+candidate.platform+' with explicit test paths'
+   }else if(program.includes('process.platform')){
+    program=program.replaceAll('const process={env:__fixtureEnv};','const process={get platform(){return unavailable()},get env(){return unavailable()}};')
+    row.environment='Implicit platform unavailable'
+   }else if(/stubEnv\(|process\.env/.test(test)){
     // Allow explicit fixtures. Any implicit read, even inside a catch, invalidates this run.
     if(!program.includes('const process={env:__fixtureEnv};')){rows.push({...row,status:'unknown',reason:'requires per-test environment setup'});continue}
     program=program.replaceAll('const process={env:__fixtureEnv};','const process={get env(){return unavailable()}};')

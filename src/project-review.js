@@ -89,6 +89,11 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  if(priority.length)text.push('## Reproduce first','Run the original test with its normal setup and check the expected behavior before editing code.',...priority.slice(0,10).map(x=>'- '+x.site+' · '+x.symbol+' · '+x.id))
  const mocked=rows.filter(x=>x.testMocks)
  if(mocked.length)text.push(mocked.length+' comparisons use test-defined mock helpers. They check the caller only. Reproduce in the native test harness before attributing a failure to an integrated service.')
+ const contexts=new Map()
+ for(const row of rows){
+  if(measured(row.status)&&/^(Declared Node test environment|Synthetic platform |Isolated in-memory localStorage)/.test(row.environment??''))contexts.set(row.environment,(contexts.get(row.environment)??0)+1)
+ }
+ if(contexts.size)text.push('## Test setup used',...[...contexts].map(([name,n])=>'- '+name+' ('+n+' completed).'),'These comparisons use isolated test conditions. Confirm differences in the original test runner before editing the application.')
  const timed=rows.filter(x=>x.fixture)
  if(timed.length)text.push(timed.length+' examples used recovered clock setup. Fixed dates use a synthetic UTC calendar. Check local timezone and browser events in the original test suite.')
  text.push(...describeFormatter({rows}))

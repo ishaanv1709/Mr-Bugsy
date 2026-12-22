@@ -48,10 +48,10 @@ try{
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
    const example=JSON.parse(readFileSync('public-demo/interface50.json'))
    assert.equal(example.version,'0.22.3')
-   for(const set of ['aliases56','fresh57','helpers54','fresh55','workspace52','fresh53']){
+   for(const set of ['context58','fresh59','aliases56','fresh57','helpers54','fresh55','workspace52','fresh53']){
    await page.selectOption('#workspace-group',set)
    const ledger=JSON.parse(readFileSync('public-demo/'+set+'.json'))
-   assert.equal(ledger.version,['aliases56','fresh57'].includes(set)?release.version:['helpers54','fresh55'].includes(set)?'0.22.5':'0.22.4')
+   assert.equal(ledger.version,['context58','fresh59'].includes(set)?release.version:['aliases56','fresh57'].includes(set)?'0.22.6':['helpers54','fresh55'].includes(set)?'0.22.5':'0.22.4')
    assert.deepEqual(await (await fetch(base+'/'+set+'.json')).json(),ledger)
    const controls=page.locator('#workspace-detail .workspace-jump')
    const gain=ledger.projects.slice().sort((a,b)=>(b.after-b.before)-(a.after-a.before))[0]
@@ -67,6 +67,21 @@ try{
     if(p.example)assert((await page.getAttribute('#workspace-detail a','href')).includes(p.revision))
    }
    }
+   await page.selectOption('#workspace-group','context58')
+   await page.selectOption('#workspace-project','nextcloud/photos')
+   await page.click('#workspace-copy')
+   await page.waitForFunction(()=>document.querySelector('#workspace-copy').textContent==='Link copied')
+   const proofURL=new URL(await page.evaluate(()=>navigator.clipboard.readText()))
+   assert.equal(proofURL.searchParams.get('project'),'nextcloud/photos')
+   assert.equal(proofURL.searchParams.get('run'),'context58')
+   const linked=await browser.newPage({viewport:{width,height:900}})
+   await linked.route('**/fresh53.json',route=>route.abort())
+   await linked.goto(proofURL.href)
+   await linked.waitForFunction(()=>document.querySelector('#workspace-project').value==='nextcloud/photos')
+   assert.equal(await linked.locator('#workspace-group option[value=fresh53]').isDisabled(),true)
+   assert.equal(await linked.textContent('#workspace-detail strong'),await page.textContent('#workspace-detail strong'))
+   await linked.close()
+   await page.bringToFront()
    assert.deepEqual(await (await fetch(base+'/interface50.json')).json(),example)
    for(const [label,output] of [['b, a','b, a'],['10, 2','2, 10']]){
     await page.selectOption('#order-input',{label})
