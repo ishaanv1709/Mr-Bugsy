@@ -26,5 +26,24 @@ try{
  assert(data.browserEvidence.after.rows.every(x=>x.passed))
  assert.equal((await call('simulate_recovery',{checkpoint:true,retry:true,deduplicate:true,waitForReceipt:true,rejectStale:true})).results.length,8)
  assert((await call('review_product_copy',{copy:'<h1>Book shows</h1>',audiences:['fans']})).report.summary)
- const course=await call('replay_course_demo',{});assert.equal(course.before.accessAfterRecovery,false);assert.equal(course.after.accessAfterRecovery,true);assert.equal(course.after.newsletter,false);console.log('All four remote tool calls passed')
+ const course=await call('replay_course_demo',{});assert.equal(course.before.accessAfterRecovery,false);assert.equal(course.after.accessAfterRecovery,true);assert.equal(course.after.newsletter,false);
+ const before={fulfillment:'failed',activation:'passed'},after={fulfillment:'passed',activation:'failed'}
+ const report=await call('review_saas_product',{outcomes:before})
+ assert.equal(report.first.id,'fulfillment')
+ const diff=await call('compare_audit_reports',{before,after})
+ assert.equal(diff.transitions[0].change,'regressed')
+ assert.equal(diff.transitions[1].change,'reported fixed')
+ const partial={activation:'passed'}
+ const lost=await call('decide_release',{outcomes:partial,previous:before})
+ assert.deepEqual(lost.unverifiedPriorFailures,['fulfillment'])
+ assert.equal(lost.verdict,'Hold release')
+ assert.equal((await call('review_fde',{visible:'completed',provider:'pending',effects:2})).duplicate,true)
+ const policy={checkpoint:true,deduplicate:false,retry:true,waitForReceipt:false,rejectStale:false}
+ const movie=await call('rehearse_recovery',{policy})
+ assert.equal(movie.scenarios.length,8)
+ assert(movie.scenarios.every(x=>x.before.ok===false&&x.recovered.ok))
+ const q=await call('prepare_repair',{rules:['floor','round'].map(round=>({round,price:1,unit:10})),min:30,max:40,examples:[{input:30,expected:3},{input:40,expected:4}]})
+ assert.equal(q.question.input,35)
+ for(const outcomes of [{},{activation:'source text'},{...before,source:'example'}])assert.equal((await client.callTool({name:'review_saas_product',arguments:{outcomes}})).isError,true)
+ console.log('All ten hosted calls and invalid outcome checks passed')
 }finally{await client.close();server?.close()}

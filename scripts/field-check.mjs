@@ -22,6 +22,12 @@ for(const width of [1360,390,320]){
  if(process.env.SHOTS)await page.screenshot({animations:"disabled",path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
  assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
+ const url=page.locator('#connector .code').first()
+ await url.locator('.copy').click()
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://saas-audit-mcp-demo.vercel.app/api/mcp')
+ const icon=await page.request.get(base+'/bugsy-icon.png')
+ assert(icon.ok() && (await icon.body()).length<10240)
+ assert((await page.locator('#connector .pane:visible').innerText()).includes('Server URL'))
  for(const btn of await page.locator('.tabs button').all()){await btn.click();for(const code of await btn.locator('xpath=../..').locator('.pane:visible .code').all()){await code.locator('.copy').click();assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r',''),await code.locator('code').textContent())}}
  await page.fill('input[type=search]','docker');assert(await page.locator('aside a[href="#native"]').isVisible())}
  if(path==='demo'){
