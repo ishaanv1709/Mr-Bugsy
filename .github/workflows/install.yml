@@ -64,6 +64,11 @@ jobs:
           # default cache path so the child can discover its headless shell.
           if [ "$RUNNER_OS" = macOS ]; then
             npx playwright install --only-shell chromium
+            # Direct journey checks require an explicit executable. The MCP child
+            # resolves the same shell via its default Playwright cache.
+            MCP_BROWSER_PATH=$(find "$HOME/Library/Caches/ms-playwright" -type f -name chrome-headless-shell -print -quit)
+            test -x "$MCP_BROWSER_PATH"
+            export MCP_BROWSER_PATH
           else
             npx playwright install chromium
           fi
