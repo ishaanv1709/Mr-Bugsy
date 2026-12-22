@@ -1,3 +1,4 @@
+import {featureContext} from './feature-context.js'
 import {fixtureValues} from './fixture-values.js'
 import {testFlags} from './test-flags.js'
 import {scenario} from './scenario-replay.js'
@@ -72,11 +73,15 @@ export function projectExamples(files,extra=false){
   const withFlags=extra?testFlags(s,ast):x=>x
   function record(ref,node,args,expected){
    if(!ref||candidates.length>=750){skipped++;return}
+   const feature=extra?featureContext(node,ref,refs):{}
+   if(!feature){skipped++;return}
    const context=extra?testContext(ts,node,ref,refs,a=>literal(a,0,true)):{}
    const identity=[ref,args,expected]
+   if(feature.absentIntl)identity.push(feature)
+   if(node.expression?.name?.text==='toStrictEqual'&&expected&&typeof expected==='object')identity.push('strict')
    if(context.setup?.length)identity.push(context.setup)
    const id=createHash('sha256').update(JSON.stringify(identity,(_,v)=>v===undefined?"\u0000undefined#":Number.isNaN(v)?"\u0000nan#":Object.is(v,-0)?"\u0000negativeZero#":v)).digest('hex').slice(0,16)
-   const item=withFlags({...ref,...context,id,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected},node)
+   const item=withFlags({...ref,...context,...feature,id,matcher:node.expression?.name?.text,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected},node)
    if(seen.has(item.id))return
    seen.add(item.id)
    candidates.push(item)

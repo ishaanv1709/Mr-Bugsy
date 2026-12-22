@@ -34,7 +34,8 @@
         "tailwind-merge": "3.7.3",
         "typescript": "5.9.3",
         "yaml": "2.9.1",
-        "zod": "^4.6.7"
+        "zod": "^4.6.7",
+        "lossless-json": "4.3.0"
       },
       "bin": {
         "mr-bugsy-proof": "bin/proof.mjs",
@@ -1250,6 +1251,12 @@
       "funding": {
         "url": "https://github.com/sponsors/colinhacks"
       }
+    },
+    "node_modules/lossless-json": {
+      "version": "4.3.0",
+      "resolved": "https://registry.npmjs.org/lossless-json/-/lossless-json-4.3.0.tgz",
+      "integrity": "sha512-ToxOC+SsduRmdSuoLZLYAr5zy1Qu7l5XhmPWM3zefCZ5IcrzW/h108qbJUKfOlDlhvhjUK84+8PSVX0kxnit0g==",
+      "license": "MIT"
     }
   }
 }

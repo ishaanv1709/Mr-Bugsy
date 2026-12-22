@@ -1,0 +1,462 @@
+{
+  "version": "0.20.0-preview.8",
+  "node": "v24.14.1",
+  "icu": "78.2",
+  "projects": [
+    {
+      "project": "langfuse/langfuse",
+      "revision": "a0d8479b35101abe8214061345a8a6b88df5d711",
+      "digest": "37d9dd02344fda778af331f79810799ee6a5caaa8f5ff0ae927afc11cd45b9a2",
+      "before": {
+        "executedContracts": 23,
+        "linked": 91,
+        "attempted": 86,
+        "compared": 62,
+        "consistent": 60,
+        "different": 2,
+        "unknown": 29,
+        "skipped": 149
+      },
+      "after": {
+        "executedContracts": 24,
+        "linked": 91,
+        "attempted": 86,
+        "compared": 67,
+        "consistent": 67,
+        "different": 0,
+        "unknown": 24,
+        "skipped": 149
+      },
+      "gained": [
+        {
+          "site": "packages/shared/src/utils/stringChecks.test.ts:69",
+          "symbol": "truncate",
+          "id": "b429b3562e603b6f",
+          "status": "consistent"
+        },
+        {
+          "site": "packages/shared/src/utils/stringChecks.test.ts:70",
+          "symbol": "truncate",
+          "id": "2c9598ec340c1ff1",
+          "status": "consistent"
+        },
+        {
+          "site": "packages/shared/src/utils/stringChecks.test.ts:74",
+          "symbol": "truncate",
+          "id": "7a1914a24d46e040",
+          "status": "consistent"
+        },
+        {
+          "site": "packages/shared/src/utils/stringChecks.test.ts:101",
+          "symbol": "truncate",
+          "id": "dc80ed464e09f16d",
+          "status": "consistent"
+        },
+        {
+          "site": "packages/shared/src/utils/stringChecks.test.ts:105",
+          "symbol": "truncate",
+          "id": "9a308b041f03c001",
+          "status": "consistent"
+        }
+      ],
+      "lost": [],
+      "focus": [
+        {
+          "site": "packages/shared/src/utils/json.test.ts:30",
+          "symbol": "parseJsonPrioritised",
+          "id": "2959931905be56d9",
+          "status": "consistent"
+        },
+        {
+          "site": "packages/shared/src/utils/json.test.ts:55",
+          "symbol": "parseJsonPrioritised",
+          "id": "8a2c3610f347af5b",
+          "status": "consistent"
+        }
+      ]
+    },
+    {
+      "project": "appsmithorg/appsmith",
+      "revision": "5af68d14a35ae259c2d94c8d8a6ac9e873a5f693",
+      "digest": "4ea4e68c524e883f5d269dc7ac0377de5031d5afa2657c7278fd28a07fbe644a",
+      "before": {
+        "executedContracts": 48,
+        "linked": 262,
+        "attempted": 258,
+        "compared": 197,
+        "consistent": 195,
+        "different": 2,
+        "unknown": 65,
+        "skipped": 259
+      },
+      "after": {
+        "executedContracts": 48,
+        "linked": 262,
+        "attempted": 258,
+        "compared": 197,
+        "consistent": 196,
+        "different": 1,
+        "unknown": 65,
+        "skipped": 259
+      },
+      "gained": [],
+      "lost": [],
+      "focus": [
+        {
+          "site": "app/client/src/utils/WidgetPropsUtils.test.tsx:52",
+          "symbol": "getDraggingSpacesFromBlocks",
+          "id": "5cd8396f6616b73d",
+          "status": "consistent"
+        },
+        {
+          "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:77",
+          "symbol": "getGroupSeparator",
+          "id": "a2086d8e99bedadc",
+          "status": "different"
+        }
+      ]
+    },
+    {
+      "project": "tldraw/tldraw",
+      "revision": "4ef85f2787670b6eaaf5e4f94786dac1bac9bd93",
+      "digest": "807671a690063cb2b8b3c6bdfe8f852c5848547ec741e9d2bbe194b038e80a96",
+      "before": {
+        "executedContracts": 38,
+        "linked": 189,
+        "attempted": 180,
+        "compared": 142,
+        "consistent": 142,
+        "different": 0,
+        "unknown": 47,
+        "skipped": 187
+      },
+      "after": {
+        "executedContracts": 38,
+        "linked": 190,
+        "attempted": 181,
+        "compared": 144,
+        "consistent": 144,
+        "different": 0,
+        "unknown": 46,
+        "skipped": 187
+      },
+      "gained": [
+        {
+          "site": "packages/utils/src/lib/string.test.ts:18",
+          "symbol": "getFirstCharacter",
+          "id": "a10023d754d88d5f",
+          "status": "consistent"
+        },
+        {
+          "site": "packages/utils/src/lib/string.test.ts:71",
+          "symbol": "getFirstCharacter",
+          "id": "343e6903f7e08340",
+          "status": "consistent",
+          "absentIntl": "Segmenter"
+        },
+        {
+          "site": "packages/utils/src/lib/string.test.ts:77",
+          "symbol": "getFirstCharacter",
+          "id": "db8b93c0c7314396",
+          "status": "consistent",
+          "absentIntl": "Segmenter"
+        }
+      ],
+      "lost": [
+        {
+          "site": "packages/utils/src/lib/string.test.ts:77",
+          "symbol": "getFirstCharacter",
+          "id": "0275cae1ea2501c2",
+          "status": "consistent"
+        }
+      ],
+      "focus": [
+        {
+          "site": "packages/utils/src/lib/string.test.ts:18",
+          "symbol": "getFirstCharacter",
+          "id": "a10023d754d88d5f",
+          "status": "consistent"
+        },
+        {
+          "site": "packages/utils/src/lib/string.test.ts:77",
+          "symbol": "getFirstCharacter",
+          "id": "db8b93c0c7314396",
+          "status": "consistent",
+          "absentIntl": "Segmenter"
+        }
+      ]
+    }
+  ],
+  "repair": {
+    "project": "appsmithorg/appsmith",
+    "revision": "5af68d14a35ae259c2d94c8d8a6ac9e873a5f693",
+    "source": "app/client/src/widgets/InputWidget/component/utilities.ts",
+    "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:77",
+    "scope": "In-memory proposal only. Original, proposed, original. No upstream writes.",
+    "beforeParts": [
+      {
+        "type": "integer",
+        "value": "1000"
+      },
+      {
+        "type": "decimal",
+        "value": ","
+      },
+      {
+        "type": "fraction",
+        "value": "1"
+      }
+    ],
+    "afterParts": [
+      {
+        "type": "integer",
+        "value": "10"
+      },
+      {
+        "type": "group",
+        "value": "."
+      },
+      {
+        "type": "integer",
+        "value": "000"
+      },
+      {
+        "type": "decimal",
+        "value": ","
+      },
+      {
+        "type": "fraction",
+        "value": "1"
+      }
+    ],
+    "outcomes": [
+      "different",
+      "consistent",
+      "different"
+    ],
+    "trials": [
+      {
+        "summary": {
+          "executedContracts": 3,
+          "linked": 10,
+          "attempted": 6,
+          "compared": 6,
+          "consistent": 5,
+          "different": 1,
+          "unknown": 4,
+          "skipped": 0
+        },
+        "cases": [
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:23",
+            "symbol": "formatCurrencyNumber",
+            "id": "9d7c3b241b198de8",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:28",
+            "symbol": "formatCurrencyNumber",
+            "id": "7bea14386cec6d75",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:33",
+            "symbol": "formatCurrencyNumber",
+            "id": "8febc9d2821a2152",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:38",
+            "symbol": "formatCurrencyNumber",
+            "id": "02047a9a2deb4ee1",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:46",
+            "symbol": "limitDecimalValue",
+            "id": "2d886fc11a5ef6d9",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:51",
+            "symbol": "limitDecimalValue",
+            "id": "98bcdcd37aafc483",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:59",
+            "symbol": "getDecimalSeparator",
+            "id": "9f3e3358f5232cdd",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:64",
+            "symbol": "getDecimalSeparator",
+            "id": "d58a7a1be4f9f788",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:72",
+            "symbol": "getGroupSeparator",
+            "id": "ab68d3d26cddfca4",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:77",
+            "symbol": "getGroupSeparator",
+            "id": "a2086d8e99bedadc",
+            "status": "different"
+          }
+        ]
+      },
+      {
+        "summary": {
+          "executedContracts": 3,
+          "linked": 10,
+          "attempted": 6,
+          "compared": 6,
+          "consistent": 6,
+          "different": 0,
+          "unknown": 4,
+          "skipped": 0
+        },
+        "cases": [
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:23",
+            "symbol": "formatCurrencyNumber",
+            "id": "9d7c3b241b198de8",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:28",
+            "symbol": "formatCurrencyNumber",
+            "id": "7bea14386cec6d75",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:33",
+            "symbol": "formatCurrencyNumber",
+            "id": "8febc9d2821a2152",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:38",
+            "symbol": "formatCurrencyNumber",
+            "id": "02047a9a2deb4ee1",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:46",
+            "symbol": "limitDecimalValue",
+            "id": "2d886fc11a5ef6d9",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:51",
+            "symbol": "limitDecimalValue",
+            "id": "98bcdcd37aafc483",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:59",
+            "symbol": "getDecimalSeparator",
+            "id": "9f3e3358f5232cdd",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:64",
+            "symbol": "getDecimalSeparator",
+            "id": "d58a7a1be4f9f788",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:72",
+            "symbol": "getGroupSeparator",
+            "id": "ab68d3d26cddfca4",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:77",
+            "symbol": "getGroupSeparator",
+            "id": "a2086d8e99bedadc",
+            "status": "consistent"
+          }
+        ]
+      },
+      {
+        "summary": {
+          "executedContracts": 3,
+          "linked": 10,
+          "attempted": 6,
+          "compared": 6,
+          "consistent": 5,
+          "different": 1,
+          "unknown": 4,
+          "skipped": 0
+        },
+        "cases": [
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:23",
+            "symbol": "formatCurrencyNumber",
+            "id": "9d7c3b241b198de8",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:28",
+            "symbol": "formatCurrencyNumber",
+            "id": "7bea14386cec6d75",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:33",
+            "symbol": "formatCurrencyNumber",
+            "id": "8febc9d2821a2152",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:38",
+            "symbol": "formatCurrencyNumber",
+            "id": "02047a9a2deb4ee1",
+            "status": "unknown"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:46",
+            "symbol": "limitDecimalValue",
+            "id": "2d886fc11a5ef6d9",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:51",
+            "symbol": "limitDecimalValue",
+            "id": "98bcdcd37aafc483",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:59",
+            "symbol": "getDecimalSeparator",
+            "id": "9f3e3358f5232cdd",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:64",
+            "symbol": "getDecimalSeparator",
+            "id": "d58a7a1be4f9f788",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:72",
+            "symbol": "getGroupSeparator",
+            "id": "ab68d3d26cddfca4",
+            "status": "consistent"
+          },
+          {
+            "site": "app/client/src/widgets/InputWidget/component/utilities.test.ts:77",
+            "symbol": "getGroupSeparator",
+            "id": "a2086d8e99bedadc",
+            "status": "different"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -3,6 +3,24 @@ export function answerRequest(raw,format){
  if(raw.length>12000)throw Error()
  const [op,x,y,z]=JSON.parse(raw)
  if(typeof op!=='string')return format(raw)
+ if(op==='tokens'){
+  if(typeof x!=='string')throw Error()
+  const tokens=[]
+  JSON.parse(x,(key,value,context)=>{
+   if(tokens.length>=512||!context)throw Error()
+   tokens.push([key,context.source??null])
+   return value
+  })
+  return tokens
+ }
+ if(op==='segments'){
+  if(x!==null&&(typeof x!=='string'||x.length>1024))throw Error()
+  if(y!==null&&typeof y!=='string'&&!Array.isArray(y))throw Error()
+  try{
+   const seg=new Intl.Segmenter(y??undefined,z??undefined)
+   return x===null?seg.resolvedOptions():Array.from(seg.segment(x),({input,...rest})=>rest)
+  }catch{return null}
+ }
  if(op==='zones'&&x==='timeZone')return Intl.supportedValuesOf('timeZone')
  if(op==='supported'&&typeof x==='string'&&x.length<=80){try{return Intl.NumberFormat.supportedLocalesOf(x)}catch{return null}}
  if(op==='url'){
@@ -70,6 +88,36 @@ function btoa(value){const r=request('btoa',String(value));if(r===null)throw Err
 function atob(value){const r=request('atob',String(value));if(r===null)throw Error('invalid base64 text');return r}
 class TextEncoder{encode(s=''){return new Uint8Array(request('utf8',String(s)))}}
 const Intl={supportedValuesOf(key){if(key!=='timeZone')return unavailable();return request('zones',key)}};
+const originalParse=JSON.parse;
+JSON.parse=function(value,reviver){
+ if(typeof reviver!=='function')return originalParse(value)
+ const text=String(value)
+ originalParse(text)
+ const tokens=request('tokens',text)
+ let index=0
+ const result=originalParse(text,function(key,v){
+  const token=tokens[index++]
+  if(!token||key!==token[0])return unavailable()
+  const src=token[1]
+  if(src===null&&(!v||typeof v!=='object')||src!==null&&!Object.is(v,originalParse(src)))return unavailable()
+  return reviver.call(this,key,v,src===null?{}:{source:src})
+ })
+ if(index!==tokens.length)return unavailable()
+ return result
+};
+Intl.Segmenter=class Segmenter{
+ constructor(locale,options){
+  this.opts=request('segments',null,locale,options)
+  if(!this.opts)throw RangeError()
+ }
+ resolvedOptions(){return {...this.opts}}
+ segment(value){
+  const input=String(value),rows=request('segments',input,this.opts.locale,{granularity:this.opts.granularity})
+  if(!rows)return unavailable()
+  const item=row=>({...row,input})
+  return {*[Symbol.iterator](){for(const row of rows)yield item(row)},containing(i){i=Math.trunc(Number(i))||0;if(i>=0&&i<input.length)return item(rows.findLast(r=>r.index<=i))}}
+ }
+};
 for(const [name,op] of [['NumberFormat','number'],['DateTimeFormat','date']]){
  Intl[name]=function(locale,options){
   const opts=request(op,null,locale,options);if(opts.invalid)throw RangeError()

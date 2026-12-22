@@ -53,6 +53,15 @@ function guestLiteral(value){
  if(value&&typeof value==='object')return '{'+Object.entries(value).map(([k,v])=>'['+JSON.stringify(k)+']:'+guestLiteral(v)).join(',')+'}'
  return JSON.stringify(value)
 }
+function equivalent(item,actual){
+ if((item.scenario?.matcher??item.matcher)!=='toEqual')return isDeepStrictEqual(item.expected,actual)
+ function normalize(x){
+  if(Array.isArray(x))return x.map(normalize)
+  if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).filter(([,v])=>v!==undefined).map(([k,v])=>[k,normalize(v)]))
+  return x
+ }
+ return isDeepStrictEqual(normalize(item.expected),normalize(actual))
+}
 function invoke(engine,program,item,end,answers=[]){
  const vm=engine.newContext()
  vm.runtime.setMemoryLimit(16*1024*1024)
@@ -93,7 +102,7 @@ function invoke(engine,program,item,end,answers=[]){
   }
   const actual=restore(JSON.parse(raw))
   if(item.html)return {htmlText:componentText(actual)}
-  return {...(clockUTC?{clockUTC}:{}),preview:raw.length<=200?actual:'withheld',status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
+  return {...(clockUTC?{clockUTC}:{}),preview:raw.length<=200?actual:'withheld',status:equivalent(item,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
 }
@@ -155,7 +164,10 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
 
   if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
-  if(/\bIntl\.Segmenter\b/.test(program))row.contextWarning='Guest lacks Intl.Segmenter. This checks fallback behavior only.'
+  if(candidate.absentIntl){
+   row.absentIntl=candidate.absentIntl
+   program='delete Intl['+JSON.stringify(candidate.absentIntl)+'];\n'+program
+  }
   if(candidate.scenario){
    const {matcher,clock,fields}=candidate.scenario
    row.scenario={matcher,clock,fields}
