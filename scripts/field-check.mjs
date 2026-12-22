@@ -14,13 +14,13 @@ const browser=await chromium.launch()
 try{
 for(const width of [1360,390,320]){
  const page=await browser.newPage({viewport:{width,height:895},permissions:['clipboard-read','clipboard-write']})
- page.setDefaultTimeout(30000)
+ page.setDefaultTimeout(30000);if(width===320)await page.emulateMedia({reducedMotion:'reduce'})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  for(const path of ['','docs','demo']){
  await page.goto(base+'/'+(path?path+'/':''));await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)))
  if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
- assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));await page.focus('#units');await page.keyboard.press('ArrowLeft');assert((await page.locator('#delta').innerText()).includes('same'));await page.click('#jump');assert.equal(await page.inputValue('#units'),'35');await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
+ assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('p').isVisible())}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
  for(const btn of await page.locator('.tabs button').all()){await btn.click();for(const code of await btn.locator('xpath=../..').locator('.pane:visible .code').all()){await code.locator('.copy').click();assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r',''),await code.locator('code').textContent())}}
  await page.fill('input[type=search]','docker');assert(await page.locator('aside a[href="#native"]').isVisible())}

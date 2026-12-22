@@ -45,20 +45,14 @@ if($('#projects'))fetch('/native64.json').then(r=>r.json()).then(({projects})=>{
  }}
  el.onchange()
 }).catch(()=>$('#results').textContent='Could not load results. Open the download below.')
-if($('#units')){
- const slider=$('#units')
- slider.oninput=()=>{
- const n=Number(slider.value),a=Math.floor(n/10),b=Math.round(n/10)
- const credits=v=>v+' credit'+(v===1?'':'s')
- $('#usage').textContent=n+' units'
- $('#down').textContent=credits(a)
- $('#near').textContent=credits(b)
- $('#delta').textContent=a===b?'Both rules charge the same amount here.':'The customer pays 1 extra credit with the second rule.'
- }
- $('#jump').onclick=()=>{slider.value=35;slider.oninput()}
+if($('.modes')){
  const answers=[Array.from($('.answer').children,x=>x.innerHTML),['What if a customer retries a payment?','The confirmation screen timed out. The payment provider still shows a completed order.','<b>Next step</b> Check the existing order before accepting another payment.'],['Can one workspace see another’s files?','The public page shows a workspace selector. That alone cannot establish who can read the files.','<b>Next step</b> Review the server’s access rules and request evidence from staging.']]
  const modes=all('.modes button')
  modes.forEach((btn,i)=>btn.onclick=()=>{
+ const panel=$('.answer')
+ panel.classList.remove('reveal')
+ void panel.offsetWidth
+ panel.classList.add('reveal')
  modes.forEach(b=>b.setAttribute('aria-pressed',b===btn))
  answers[i].forEach((text,j)=>$('.answer').children[j].innerHTML=text)
  })
