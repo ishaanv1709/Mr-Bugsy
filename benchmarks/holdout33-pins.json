@@ -1,0 +1,42 @@
+[
+  {
+    "project": "apache/superset",
+    "revision": "063ffb18c5c912d0a00b395f6bd734b98b1146b2"
+  },
+  {
+    "project": "supabase/supabase",
+    "revision": "35a26f3d3341efbf568946a9e70f968d27d99580"
+  },
+  {
+    "project": "growthbook/growthbook",
+    "revision": "fd4de07dc32187f56c9d3666bcc79815b4a919a7"
+  },
+  {
+    "project": "backstage/backstage",
+    "revision": "12e573f871b952a5b9253eec43d8cca4e15264cd"
+  },
+  {
+    "project": "langgenius/dify",
+    "revision": "f8e44e219cda75f5bae9d8b97e84dd48efac2f50"
+  },
+  {
+    "project": "zulip/zulip",
+    "revision": "dcf516d90cc40abc3d1e252524a999853943d78a"
+  },
+  {
+    "project": "open-webui/open-webui",
+    "revision": "8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4"
+  },
+  {
+    "project": "flowiseai/flowise",
+    "revision": "9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb"
+  },
+  {
+    "project": "datahub-project/datahub",
+    "revision": "3191eaa23cda89b95a9c11efaf7171e5e31d24c3"
+  },
+  {
+    "project": "bitwarden/clients",
+    "revision": "b10107cf332fc78f2cd91126d124881a11d36848"
+  }
+]
