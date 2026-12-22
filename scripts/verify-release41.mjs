@@ -33,9 +33,11 @@ try{
     const blocks=page.locator('#start .code-block:visible')
     assert.equal(await blocks.count(),2)
     await blocks.first().locator('button').click()
-    await page.waitForFunction(async prefix=>(await navigator.clipboard.readText()).startsWith(prefix),cmd+' mcp add ')
+    await page.waitForFunction(async prefix=>(await navigator.clipboard.readText()).includes(prefix),'saas-audit-doctor && '+cmd+' mcp add ')
     const text=await page.evaluate(()=>navigator.clipboard.readText())
-    assert(text.includes(release.package)&&text.endsWith(' --simple'))
+    const pkg='npx -y --package=https://saas-audit-mcp-demo.vercel.app'+release.package
+    const options=cmd==='claude'?'--scope user --transport stdio ':''
+    assert.equal(text,pkg+' -c "saas-audit-doctor && '+cmd+' mcp add '+options+'saas-audit-mcp -- '+pkg+' saas-audit-mcp --simple"')
    }
    await page.getByRole('button',{name:'Copy First review',exact:true}).click()
    await page.waitForFunction(async()=>(await navigator.clipboard.readText()).startsWith('Use Mr Bugsy to review this folder.'))
