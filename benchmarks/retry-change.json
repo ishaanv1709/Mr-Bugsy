@@ -1,0 +1,296 @@
+{
+  "project": "midday-ai/midday",
+  "revision": "51587319f26a0ffaa9dfccab1920373cb65689b7",
+  "path": "packages/documents/src/utils/retry.ts",
+  "scope": "Simulated local change of maxRetries from 2 to 1 followed by restoration. No external operation was performed.",
+  "regressed": {
+    "counts": {
+      "recovered": 0,
+      "regressed": 1,
+      "still different": 0,
+      "unchanged": 2,
+      "unverified": 0
+    },
+    "rows": [
+      {
+        "id": "4a057d4d68e7ec70",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "path": "packages/documents/src/utils/retry.ts",
+        "symbol": "retryCall",
+        "before": "consistent",
+        "after": "consistent",
+        "oldOutput": {
+          "attempts": 1
+        },
+        "newOutput": {
+          "attempts": 1
+        },
+        "state": "unchanged"
+      },
+      {
+        "id": "8beba1a6135ff9fc",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "path": "packages/documents/src/utils/retry.ts",
+        "symbol": "retryCall",
+        "before": "consistent",
+        "after": "consistent",
+        "oldOutput": {
+          "attempts": 2
+        },
+        "newOutput": {
+          "attempts": 2
+        },
+        "state": "unchanged"
+      },
+      {
+        "id": "9e3945d89b40a44e",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "path": "packages/documents/src/utils/retry.ts",
+        "symbol": "retryCall",
+        "before": "consistent",
+        "after": "different",
+        "oldOutput": {
+          "attempts": 3
+        },
+        "newOutput": {
+          "attempts": 2
+        },
+        "state": "regressed"
+      }
+    ],
+    "observations": [
+      {
+        "id": "4a057d4d68e7ec70",
+        "path": "packages/documents/src/utils/retry.ts",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "symbol": "retryCall",
+        "origin": "catalog/integration-timeouts",
+        "catalogId": "integration-timeouts",
+        "vector": 0,
+        "args": [
+          {
+            "failuresBeforeSuccess": 0
+          }
+        ],
+        "expected": {
+          "attempts": 1
+        },
+        "attempted": true,
+        "status": "consistent",
+        "retryTrace": {
+          "profile": "TimeoutError",
+          "failuresBeforeSuccess": 0,
+          "attempts": 1,
+          "returned": true,
+          "scheduled": 0
+        },
+        "observed": {
+          "attempts": 1
+        }
+      },
+      {
+        "id": "8beba1a6135ff9fc",
+        "path": "packages/documents/src/utils/retry.ts",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "symbol": "retryCall",
+        "origin": "catalog/integration-timeouts",
+        "catalogId": "integration-timeouts",
+        "vector": 1,
+        "args": [
+          {
+            "failuresBeforeSuccess": 1
+          }
+        ],
+        "expected": {
+          "attempts": 2
+        },
+        "attempted": true,
+        "status": "consistent",
+        "retryTrace": {
+          "profile": "TimeoutError",
+          "failuresBeforeSuccess": 1,
+          "attempts": 2,
+          "returned": true,
+          "scheduled": 1
+        },
+        "observed": {
+          "attempts": 2
+        }
+      },
+      {
+        "id": "9e3945d89b40a44e",
+        "path": "packages/documents/src/utils/retry.ts",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "symbol": "retryCall",
+        "origin": "catalog/integration-timeouts",
+        "catalogId": "integration-timeouts",
+        "vector": 2,
+        "args": [
+          {
+            "failuresBeforeSuccess": 9
+          }
+        ],
+        "expected": {
+          "attempts": 3
+        },
+        "attempted": true,
+        "status": "different",
+        "retryTrace": {
+          "profile": "TimeoutError",
+          "failuresBeforeSuccess": 9,
+          "attempts": 2,
+          "returned": false,
+          "scheduled": 1
+        },
+        "observed": {
+          "attempts": 2
+        }
+      }
+    ]
+  },
+  "recovered": {
+    "counts": {
+      "recovered": 1,
+      "regressed": 0,
+      "still different": 0,
+      "unchanged": 2,
+      "unverified": 0
+    },
+    "rows": [
+      {
+        "id": "4a057d4d68e7ec70",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "path": "packages/documents/src/utils/retry.ts",
+        "symbol": "retryCall",
+        "before": "consistent",
+        "after": "consistent",
+        "oldOutput": {
+          "attempts": 1
+        },
+        "newOutput": {
+          "attempts": 1
+        },
+        "state": "unchanged"
+      },
+      {
+        "id": "8beba1a6135ff9fc",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "path": "packages/documents/src/utils/retry.ts",
+        "symbol": "retryCall",
+        "before": "consistent",
+        "after": "consistent",
+        "oldOutput": {
+          "attempts": 2
+        },
+        "newOutput": {
+          "attempts": 2
+        },
+        "state": "unchanged"
+      },
+      {
+        "id": "9e3945d89b40a44e",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "path": "packages/documents/src/utils/retry.ts",
+        "symbol": "retryCall",
+        "before": "different",
+        "after": "consistent",
+        "oldOutput": {
+          "attempts": 2
+        },
+        "newOutput": {
+          "attempts": 3
+        },
+        "state": "recovered"
+      }
+    ],
+    "observations": [
+      {
+        "id": "4a057d4d68e7ec70",
+        "path": "packages/documents/src/utils/retry.ts",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "symbol": "retryCall",
+        "origin": "catalog/integration-timeouts",
+        "catalogId": "integration-timeouts",
+        "vector": 0,
+        "args": [
+          {
+            "failuresBeforeSuccess": 0
+          }
+        ],
+        "expected": {
+          "attempts": 1
+        },
+        "attempted": true,
+        "status": "consistent",
+        "retryTrace": {
+          "profile": "TimeoutError",
+          "failuresBeforeSuccess": 0,
+          "attempts": 1,
+          "returned": true,
+          "scheduled": 0
+        },
+        "observed": {
+          "attempts": 1
+        }
+      },
+      {
+        "id": "8beba1a6135ff9fc",
+        "path": "packages/documents/src/utils/retry.ts",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "symbol": "retryCall",
+        "origin": "catalog/integration-timeouts",
+        "catalogId": "integration-timeouts",
+        "vector": 1,
+        "args": [
+          {
+            "failuresBeforeSuccess": 1
+          }
+        ],
+        "expected": {
+          "attempts": 2
+        },
+        "attempted": true,
+        "status": "consistent",
+        "retryTrace": {
+          "profile": "TimeoutError",
+          "failuresBeforeSuccess": 1,
+          "attempts": 2,
+          "returned": true,
+          "scheduled": 1
+        },
+        "observed": {
+          "attempts": 2
+        }
+      },
+      {
+        "id": "9e3945d89b40a44e",
+        "path": "packages/documents/src/utils/retry.ts",
+        "site": "packages/documents/src/utils/retry.ts:5",
+        "symbol": "retryCall",
+        "origin": "catalog/integration-timeouts",
+        "catalogId": "integration-timeouts",
+        "vector": 2,
+        "args": [
+          {
+            "failuresBeforeSuccess": 9
+          }
+        ],
+        "expected": {
+          "attempts": 3
+        },
+        "attempted": true,
+        "status": "consistent",
+        "retryTrace": {
+          "profile": "TimeoutError",
+          "failuresBeforeSuccess": 9,
+          "attempts": 3,
+          "returned": false,
+          "scheduled": 2
+        },
+        "observed": {
+          "attempts": 3
+        }
+      }
+    ]
+  }
+}

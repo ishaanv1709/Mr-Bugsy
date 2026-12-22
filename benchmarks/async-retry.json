@@ -1,0 +1,638 @@
+[
+  {
+    "project": "mattermost/mattermost",
+    "revision": "909513e958230e26a2f5652025b686dbfca6e036",
+    "digest": "7bd3044bd06a4e8c8846f44addd0aa4cd9c256b31cae0e4bf4f12eff990e5b59",
+    "files": 497,
+    "priorControls": 1,
+    "completed": [
+      "display-encoding",
+      "integration-timeouts"
+    ],
+    "retry": {
+      "id": "integration-timeouts",
+      "status": "different",
+      "compared": 3,
+      "different": 1,
+      "required": 3,
+      "observations": [
+        {
+          "id": "4bfe9f20d7d7f528",
+          "path": "webapp/channels/src/utils/chunk_load.ts",
+          "site": "webapp/channels/src/utils/chunk_load.ts:31",
+          "symbol": "retryChunkLoad",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 0,
+          "args": [
+            {
+              "failuresBeforeSuccess": 0
+            }
+          ],
+          "expected": {
+            "attempts": 1
+          },
+          "sourceModules": [
+            "webapp/channels/src/utils/chunk_load.ts"
+          ],
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "ChunkLoadError",
+            "failuresBeforeSuccess": 0,
+            "attempts": 1,
+            "returned": true,
+            "scheduled": 0
+          },
+          "observed": {
+            "attempts": 1
+          }
+        },
+        {
+          "id": "20711f54b9e682e3",
+          "path": "webapp/channels/src/utils/chunk_load.ts",
+          "site": "webapp/channels/src/utils/chunk_load.ts:31",
+          "symbol": "retryChunkLoad",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 1,
+          "args": [
+            {
+              "failuresBeforeSuccess": 1
+            }
+          ],
+          "expected": {
+            "attempts": 2
+          },
+          "sourceModules": [
+            "webapp/channels/src/utils/chunk_load.ts"
+          ],
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "ChunkLoadError",
+            "failuresBeforeSuccess": 1,
+            "attempts": 2,
+            "returned": true,
+            "scheduled": 1
+          },
+          "observed": {
+            "attempts": 2
+          }
+        },
+        {
+          "id": "4063d1fe8ffe2eaa",
+          "path": "webapp/channels/src/utils/chunk_load.ts",
+          "site": "webapp/channels/src/utils/chunk_load.ts:31",
+          "symbol": "retryChunkLoad",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 2,
+          "args": [
+            {
+              "failuresBeforeSuccess": 9
+            }
+          ],
+          "expected": {
+            "attempts": 3
+          },
+          "sourceModules": [
+            "webapp/channels/src/utils/chunk_load.ts"
+          ],
+          "attempted": true,
+          "status": "different",
+          "retryTrace": {
+            "profile": "ChunkLoadError",
+            "failuresBeforeSuccess": 9,
+            "attempts": 2,
+            "returned": false,
+            "scheduled": 1
+          },
+          "observed": {
+            "attempts": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "project": "midday-ai/midday",
+    "revision": "51587319f26a0ffaa9dfccab1920373cb65689b7",
+    "digest": "cc19cc8002069441d6247a0c3fc36fde38b4e2a29f4ddbf50e586e921d6192fc",
+    "files": 600,
+    "priorControls": 1,
+    "completed": [
+      "display-encoding",
+      "integration-timeouts"
+    ],
+    "retry": {
+      "id": "integration-timeouts",
+      "status": "consistent",
+      "compared": 3,
+      "different": 0,
+      "required": 3,
+      "observations": [
+        {
+          "id": "4a057d4d68e7ec70",
+          "path": "packages/documents/src/utils/retry.ts",
+          "site": "packages/documents/src/utils/retry.ts:5",
+          "symbol": "retryCall",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 0,
+          "args": [
+            {
+              "failuresBeforeSuccess": 0
+            }
+          ],
+          "expected": {
+            "attempts": 1
+          },
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 0,
+            "attempts": 1,
+            "returned": true,
+            "scheduled": 0
+          },
+          "observed": {
+            "attempts": 1
+          }
+        },
+        {
+          "id": "8beba1a6135ff9fc",
+          "path": "packages/documents/src/utils/retry.ts",
+          "site": "packages/documents/src/utils/retry.ts:5",
+          "symbol": "retryCall",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 1,
+          "args": [
+            {
+              "failuresBeforeSuccess": 1
+            }
+          ],
+          "expected": {
+            "attempts": 2
+          },
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 1,
+            "attempts": 2,
+            "returned": true,
+            "scheduled": 1
+          },
+          "observed": {
+            "attempts": 2
+          }
+        },
+        {
+          "id": "9e3945d89b40a44e",
+          "path": "packages/documents/src/utils/retry.ts",
+          "site": "packages/documents/src/utils/retry.ts:5",
+          "symbol": "retryCall",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 2,
+          "args": [
+            {
+              "failuresBeforeSuccess": 9
+            }
+          ],
+          "expected": {
+            "attempts": 3
+          },
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 9,
+            "attempts": 3,
+            "returned": false,
+            "scheduled": 2
+          },
+          "observed": {
+            "attempts": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "project": "posthog/posthog",
+    "revision": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+    "digest": "65abbfa37c05c52b66a7db94292178f1e4779e37c26d232e240154458091df47",
+    "files": 600,
+    "priorControls": 1,
+    "completed": [
+      "display-encoding",
+      "integration-timeouts"
+    ],
+    "retry": {
+      "id": "integration-timeouts",
+      "status": "consistent",
+      "compared": 3,
+      "different": 0,
+      "required": 3,
+      "observations": [
+        {
+          "id": "096542a224d511db",
+          "path": "nodejs/src/common/utils/retries.ts",
+          "site": "nodejs/src/common/utils/retries.ts:70",
+          "symbol": "retryIfRetriable",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 0,
+          "args": [
+            {
+              "failuresBeforeSuccess": 0
+            }
+          ],
+          "expected": {
+            "attempts": 1
+          },
+          "sourceModules": [
+            "nodejs/src/common/utils/retries.ts",
+            "nodejs/src/common/utils/utils.ts"
+          ],
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 0,
+            "attempts": 1,
+            "returned": true,
+            "scheduled": 0
+          },
+          "observed": {
+            "attempts": 1
+          }
+        },
+        {
+          "id": "61564211a16765c6",
+          "path": "nodejs/src/common/utils/retries.ts",
+          "site": "nodejs/src/common/utils/retries.ts:70",
+          "symbol": "retryIfRetriable",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 1,
+          "args": [
+            {
+              "failuresBeforeSuccess": 1
+            }
+          ],
+          "expected": {
+            "attempts": 2
+          },
+          "sourceModules": [
+            "nodejs/src/common/utils/retries.ts",
+            "nodejs/src/common/utils/utils.ts"
+          ],
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 1,
+            "attempts": 2,
+            "returned": true,
+            "scheduled": 1
+          },
+          "observed": {
+            "attempts": 2
+          }
+        },
+        {
+          "id": "1b524075dbf0fc90",
+          "path": "nodejs/src/common/utils/retries.ts",
+          "site": "nodejs/src/common/utils/retries.ts:70",
+          "symbol": "retryIfRetriable",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 2,
+          "args": [
+            {
+              "failuresBeforeSuccess": 9
+            }
+          ],
+          "expected": {
+            "attempts": 3
+          },
+          "sourceModules": [
+            "nodejs/src/common/utils/retries.ts",
+            "nodejs/src/common/utils/utils.ts"
+          ],
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 9,
+            "attempts": 3,
+            "returned": false,
+            "scheduled": 2
+          },
+          "observed": {
+            "attempts": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "project": "outline/outline",
+    "revision": "4cfd20ef180b1c80301667266802e3ccaf9c0264",
+    "digest": "007f548544ad72d8371f47c68f40fbce6cf1ff83d45bc13167d7212af66871e5",
+    "files": 600,
+    "priorControls": 1,
+    "completed": [
+      "display-encoding"
+    ],
+    "retry": {
+      "id": "integration-timeouts",
+      "status": "incomplete",
+      "compared": 0,
+      "different": 0,
+      "required": 3,
+      "observations": [
+        {
+          "id": "5e939265e55b6d21",
+          "path": "server/storage/database.ts",
+          "site": "server/storage/database.ts:201",
+          "symbol": "retryOnUniqueConstraintError",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 0,
+          "args": [
+            {
+              "failuresBeforeSuccess": 0
+            }
+          ],
+          "expected": {
+            "attempts": 1
+          },
+          "sourceModules": [
+            "server/storage/database.ts",
+            "server/logging/Logger.ts",
+            "server/logging/Metrics.ts"
+          ],
+          "status": "unknown",
+          "reason": "requires per-test environment setup"
+        },
+        {
+          "id": "c7abf92c4fdbe8f0",
+          "path": "server/storage/database.ts",
+          "site": "server/storage/database.ts:201",
+          "symbol": "retryOnUniqueConstraintError",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 1,
+          "args": [
+            {
+              "failuresBeforeSuccess": 1
+            }
+          ],
+          "expected": {
+            "attempts": 2
+          },
+          "sourceModules": [
+            "server/storage/database.ts",
+            "server/logging/Logger.ts",
+            "server/logging/Metrics.ts"
+          ],
+          "status": "unknown",
+          "reason": "requires per-test environment setup"
+        },
+        {
+          "id": "83aca9298880ff01",
+          "path": "server/storage/database.ts",
+          "site": "server/storage/database.ts:201",
+          "symbol": "retryOnUniqueConstraintError",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 2,
+          "args": [
+            {
+              "failuresBeforeSuccess": 9
+            }
+          ],
+          "expected": {
+            "attempts": 3
+          },
+          "sourceModules": [
+            "server/storage/database.ts",
+            "server/logging/Logger.ts",
+            "server/logging/Metrics.ts"
+          ],
+          "status": "unknown",
+          "reason": "requires per-test environment setup"
+        }
+      ]
+    }
+  },
+  {
+    "project": "formbricks/formbricks",
+    "revision": "5f7615d6dd86d19152bd7e440c60ae26d4e84578",
+    "digest": "3314688d7c5ce0e3249d2c888fe962294eee89210622b2c681bad86a19a13f78",
+    "files": 600,
+    "priorControls": 1,
+    "completed": [
+      "display-encoding"
+    ],
+    "retry": {
+      "id": "integration-timeouts",
+      "status": "incomplete",
+      "compared": 1,
+      "different": 0,
+      "required": 3,
+      "observations": [
+        {
+          "id": "9cd60ed9fd920d31",
+          "path": "packages/database/src/errors.ts",
+          "site": "packages/database/src/errors.ts:120",
+          "symbol": "retryOnTransactionConflict",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 0,
+          "args": [
+            {
+              "failuresBeforeSuccess": 0
+            }
+          ],
+          "expected": {
+            "attempts": 1
+          },
+          "sourceModules": [
+            "packages/database/src/errors.ts",
+            "packages/database/types/error.ts",
+            "packages/database/src/prisma.ts"
+          ],
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 0,
+            "attempts": 1,
+            "returned": true,
+            "scheduled": 0
+          },
+          "observed": {
+            "attempts": 1
+          }
+        },
+        {
+          "id": "1814689644094036",
+          "path": "packages/database/src/errors.ts",
+          "site": "packages/database/src/errors.ts:120",
+          "symbol": "retryOnTransactionConflict",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 1,
+          "args": [
+            {
+              "failuresBeforeSuccess": 1
+            }
+          ],
+          "expected": {
+            "attempts": 2
+          },
+          "sourceModules": [
+            "packages/database/src/errors.ts",
+            "packages/database/types/error.ts",
+            "packages/database/src/prisma.ts"
+          ],
+          "attempted": true,
+          "status": "unknown",
+          "reason": "unrecognized completion or external dependency"
+        },
+        {
+          "id": "e2465bdaad78eec3",
+          "path": "packages/database/src/errors.ts",
+          "site": "packages/database/src/errors.ts:120",
+          "symbol": "retryOnTransactionConflict",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 2,
+          "args": [
+            {
+              "failuresBeforeSuccess": 9
+            }
+          ],
+          "expected": {
+            "attempts": 3
+          },
+          "sourceModules": [
+            "packages/database/src/errors.ts",
+            "packages/database/types/error.ts",
+            "packages/database/src/prisma.ts"
+          ],
+          "attempted": true,
+          "status": "unknown",
+          "reason": "unrecognized completion or external dependency"
+        }
+      ]
+    }
+  },
+  {
+    "project": "dubinc/dub",
+    "revision": "d491d094ff6d0285916338ce9df27a21690df4e8",
+    "digest": "2363fb92a4b178ff2455bd6745ffd435456fe5feb67f4a82f3921a8a34bed09a",
+    "files": 600,
+    "priorControls": 1,
+    "completed": [
+      "display-encoding"
+    ],
+    "retry": {
+      "id": "integration-timeouts",
+      "status": "incomplete",
+      "compared": 1,
+      "different": 0,
+      "required": 3,
+      "observations": [
+        {
+          "id": "c990b748acd7a967",
+          "path": "apps/web/lib/api/utils/with-prisma-retry.ts",
+          "site": "apps/web/lib/api/utils/with-prisma-retry.ts:23",
+          "symbol": "withPrismaRetry",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 0,
+          "args": [
+            {
+              "failuresBeforeSuccess": 0
+            }
+          ],
+          "expected": {
+            "attempts": 1
+          },
+          "sourceModules": [
+            "apps/web/lib/api/utils/with-prisma-retry.ts",
+            "packages/utils/src/index.ts"
+          ],
+          "attempted": true,
+          "status": "consistent",
+          "retryTrace": {
+            "profile": "TimeoutError",
+            "failuresBeforeSuccess": 0,
+            "attempts": 1,
+            "returned": true,
+            "scheduled": 0
+          },
+          "observed": {
+            "attempts": 1
+          }
+        },
+        {
+          "id": "705f2e042335305a",
+          "path": "apps/web/lib/api/utils/with-prisma-retry.ts",
+          "site": "apps/web/lib/api/utils/with-prisma-retry.ts:23",
+          "symbol": "withPrismaRetry",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 1,
+          "args": [
+            {
+              "failuresBeforeSuccess": 1
+            }
+          ],
+          "expected": {
+            "attempts": 2
+          },
+          "sourceModules": [
+            "apps/web/lib/api/utils/with-prisma-retry.ts",
+            "packages/utils/src/index.ts"
+          ],
+          "attempted": true,
+          "status": "unknown",
+          "reason": "unrecognized completion or external dependency"
+        },
+        {
+          "id": "593b5520d675c46b",
+          "path": "apps/web/lib/api/utils/with-prisma-retry.ts",
+          "site": "apps/web/lib/api/utils/with-prisma-retry.ts:23",
+          "symbol": "withPrismaRetry",
+          "origin": "catalog/integration-timeouts",
+          "catalogId": "integration-timeouts",
+          "vector": 2,
+          "args": [
+            {
+              "failuresBeforeSuccess": 9
+            }
+          ],
+          "expected": {
+            "attempts": 3
+          },
+          "sourceModules": [
+            "apps/web/lib/api/utils/with-prisma-retry.ts",
+            "packages/utils/src/index.ts"
+          ],
+          "attempted": true,
+          "status": "unknown",
+          "reason": "unrecognized completion or external dependency"
+        }
+      ]
+    }
+  }
+]

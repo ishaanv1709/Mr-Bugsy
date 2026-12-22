@@ -1,3 +1,4 @@
+import {retryEntries} from '../async-retry.js'
 import ts from 'typescript'
 import {scenarios} from './scenarios.js'
 import {createHash} from 'node:crypto'
@@ -81,7 +82,15 @@ export function fixedCases(files){
   for(const n of tree.statements){
    const defs=ts.isFunctionDeclaration(n)?[[n.name,n]]:ts.isVariableStatement(n)?n.declarationList.declarations.map(d=>[d.name,d.initializer]):[]
    for(const [name,fn] of defs){
-    if(!name||!ts.isIdentifier(name)||!fn||!(ts.isArrowFunction(fn)||ts.isFunctionExpression(fn)||ts.isFunctionDeclaration(fn))||!fn.body||fn.asteriskToken||fn.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword))continue
+    if(!name||!ts.isIdentifier(name)||!fn||!(ts.isArrowFunction(fn)||ts.isFunctionExpression(fn)||ts.isFunctionDeclaration(fn))||!fn.body||fn.asteriskToken)continue
+    if(fn.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword)){
+     const entries=retryEntries(tree,path,n,name,fn)
+     if(entries){
+      if(!groups.has('integration-timeouts'))groups.set('integration-timeouts',[])
+      groups.get('integration-timeouts').push(entries)
+     }
+     continue
+    }
     const sig=signature(fn)
     if(!sig)continue
     const label=canon(name.text),keys=returnKeys(fn),props=objectKeys(fn)

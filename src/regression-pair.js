@@ -41,7 +41,7 @@ export async function pairedExamples(files,base,after){
  const rows=[]
  for(const r of right.rows){
   const prior=left.get(r.id)
-  if(!prior||!differences.includes(r.path)||r.path!==prior.path||r.symbol!==prior.symbol||r.site!==prior.site||r.origin!=='assertion')continue
+  if(!prior||!differences.includes(r.path)||r.path!==prior.path||r.symbol!==prior.symbol||r.site!==prior.site||!(r.origin==='assertion'||r.retryTrace&&prior.retryTrace))continue
   const matched=prior.status!=='unknown'&&r.status!=='unknown'
   const state=!matched?'unverified':prior.status===r.status?(r.status==='different'?'still different':'unchanged'):r.status==='consistent'?'recovered':'regressed'
   rows.push({id:r.id,site:r.site,path:r.path,symbol:r.symbol,before:prior.status,after:r.status,...(r.clockUTC?{clockUTC:r.clockUTC}:{}),oldOutput:prior.observed,newOutput:r.observed,state})

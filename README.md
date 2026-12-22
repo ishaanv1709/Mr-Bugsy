@@ -1,5 +1,11 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Will a retry actually recover?
+
+Run `npm run demo:retry` from the installed project checkout with Git and Node 24. It downloads one pinned Midday source file if absent, verifies its digest, changes the retry limit in a temporary Git repository and checks the restoration. You get two Markdown reports in the printed folder.
+
+With approved function replay, Bugsy can run an exported async retry wrapper with a synthetic operation. It counts actual calls on immediate success, one failure, and persistent failure. A virtual timer advances waits without contacting the provider. Run `node bin/review.mjs . --compare-parent` to compare a policy change. The [six-project evidence](RETRY-REPORT.md) separates incomplete bindings and policy differences from confirmed regressions.
+
 ### Why did a test stay unknown?
 
 An isolated example may depend on project constants, libraries, browser state or data prepared by a test fixture. The runner can include up to 80 more direct imports beyond its regular 600-file sample. A referenced module can be up to 384 KB within the 24 MB total. Missing inputs remain unverified. See [same-input results and separate dependency expansion](DEPENDENCY-REPORT.md).

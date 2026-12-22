@@ -1,11 +1,22 @@
 // Suppress project values in text reports. Keep line references and evidence type.
 export function renderContext(replay){
  const rows=replay?.rows??[]
+ const retries=rows.filter(r=>r.catalogId==='integration-timeouts'&&(r.retryTrace||r.reason))
  const configured=rows.filter(r=>r.setup?.length&&r.status!=='unknown')
  const uncertain=rows.filter(r=>r.isolatedDifference)
  const different=rows.filter(r=>r.status==='different'&&r.origin==='assertion')
- if(!(configured.length||uncertain.length||different.length))return []
+ if(!(retries.length||configured.length||uncertain.length||different.length))return []
  const messages=['## What the examples showed']
+ if(retries.length){
+  messages.push('### What happens when an operation fails?')
+  messages.push(retries[0].site+' · '+retries[0].symbol+' · original callback with a simulated dependency and virtual timers. No live jobs or measured latency.')
+  for(const row of retries){
+   const trace=row.retryTrace
+   if(!trace){messages.push('- Unverified · '+row.reason);continue}
+   messages.push('- '+(trace.failuresBeforeSuccess===0?'Immediate success':trace.failuresBeforeSuccess===1?'One transient failure':'Persistent failure')+' · '+trace.attempts+' attempts, reference '+row.expected.attempts+' · '+(trace.returned?'returned the success receipt':'stopped with the injected error')+' · '+trace.profile)
+  }
+  if(retries.some(x=>x.status==='different'))messages.push('Confirm the intended retry limit. A lower limit can end recovery sooner. A higher limit can delay feedback. Check for a safe retry or clear recovery action in the app before changing the limit.')
+ }
  if(configured.length)messages.push(configured.length+' comparisons ran after applying the settings from their own tests. Each ran in a fresh copy of the module.')
  if(different.length){
   messages.push(different.length+' isolated results disagreed with the project’s tests. Reproduce the examples with the project’s normal fixtures before editing the app.')

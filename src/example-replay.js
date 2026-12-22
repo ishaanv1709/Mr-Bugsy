@@ -1,3 +1,4 @@
+import {runRetry} from './async-retry.js'
 import {wrapScenario} from './scenario-replay.js'
 import {api,answerRequest} from './runtime-bridge.js'
 import {applicationLink,needsBrowser} from './application-link.js'
@@ -149,7 +150,7 @@ export async function replayExamples(files,{browser=true}={}){
    row.scenario={matcher,clock,fields}
    program=wrapScenario(program,candidate)
   }
-  const result=invoke(engine,program,candidate,end)
+  const result=candidate.retry?runRetry(engine,program,candidate,end):invoke(engine,program,candidate,end)
   if((candidate.generated||candidate.catalogId)&&result.status!=='unknown')result.observed=result.preview
   delete result.preview
   if(result.status==='different'&&row.contextWarning){
