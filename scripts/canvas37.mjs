@@ -41,4 +41,3 @@ for(const [i,dir] of [process.env.BUGSY_PREVIOUS||'.migration-runs/release32/pac
  }finally{await client.close()}
 }
 writeFileSync('benchmarks/canvas37.json',JSON.stringify({project:row.project,revision:row.revision,files,receipts},null,2)+'\n')
-
