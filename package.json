@@ -117,7 +117,8 @@
     "benchmarks/fresh-apps*.json",
     "scripts/locale-proof.mjs",
     "FUNCTIONAL-PROOF.md",
-    "benchmarks/functional-proof29.json"
+    "benchmarks/functional-proof29.json",
+    "benchmarks/functional-proof30.json"
   ],
   "engines": {
     "node": ">=20"

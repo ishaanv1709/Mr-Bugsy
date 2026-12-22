@@ -27,6 +27,20 @@ console.log('Appsmith',revision,'Node',process.version,'ICU',process.versions.ic
 console.log('Italian grouping at 1000.1 and 10000.1',probe(1000.1)??'absent',probe(10000.1)??'absent')
 for(const [label,entry] of [['original',original],['proposed',proposed],['restored',original]]){
  const r=await replayExamples([entry,tests],{browser:false})
+ assert.equal(r.summary.compared,10)
+ assert.equal(r.summary.unknown,0)
+ const shadow=r.rows.filter(x=>x.formatterComparison)
+ assert.equal(shadow.length,8)
+ assert(shadow.every(x=>x.formatterComparison.status==='consistent'))
+ const digits=r.rows.find(x=>x.site.endsWith(':38'))
+ assert.equal(digits.formatterComparison.native,'1,234,560.98')
+ assert.equal(digits.formatterComparison.mock,'1,234,560.981')
+ assert(digits.formatterComparison.masked)
+ console.log(label,'native',r.summary.consistent+'/10','mocked formatter',shadow.length+'/8')
+ for(const row of shadow.filter(x=>x.formatterComparison.masked)){
+  const v=row.formatterComparison
+  console.log(row.site,'mock',JSON.stringify(v.mock),'native',JSON.stringify(v.native))
+ }
  const results=r.rows.filter(x=>x.symbol==='getGroupSeparator')
  const status=line=>results.find(x=>x.site.endsWith(':'+line))?.status
  assert.equal(status(72),'consistent')

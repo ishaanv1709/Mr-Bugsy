@@ -1,5 +1,9 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### What did the test mock hide?
+
+Run `npm run demo:locale` from the installed checkout on Node 24. Mr Bugsy compares a pinned Appsmith formatter mock with real number formatting. The mock agrees on all eight calls. Two native outputs differ on ICU 78.2. [See both outputs, the proposed fix and the remaining rounding decision](FUNCTIONAL-PROOF.md).
+
 ### Did the agent change the test to make it pass?
 
 Run `npm run demo:expectations` with Git and Node 24 from the installed checkout. Bugsy verifies two pinned Appwrite files, changes a support schedule and its tests in a disposable copy, then replays the earlier expectations. All 15 current examples pass. Two weekday checks still show a change. See the [reproduction and ten-project retention audit](RETENTION-REPORT.md).

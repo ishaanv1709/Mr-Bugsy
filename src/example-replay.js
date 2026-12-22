@@ -1,3 +1,4 @@
+import {localeOnly,localeSource,formatterSpy,compareFormatter} from './format-context.js'
 import {runRetry} from './async-retry.js'
 import {wrapScenario} from './scenario-replay.js'
 import {api,answerRequest} from './runtime-bridge.js'
@@ -114,7 +115,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
  const engine=candidates.length||componentCases(files).length?await getQuickJS():null
  const link=applicationLink(files)
  const data=new Map(files.map(f=>[f.path,f]))
- const blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
+ const spies=new Map(),localePrograms=new Map(),blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
  const end=Date.now()+60000
  for(const candidate of candidates){
   const {id,path,site,symbol,args}=candidate
@@ -153,7 +154,14 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   if(program&&!blocked.has(program))blocked.set(program,/\b(?:document|navigator|window|chrome|browser)\b/.test(program)&&needsBrowser(program))
   if(program&&blocked.get(program)&&!candidate.unit&&data.has(path)){
    const local=link(data.get(path),symbol,setup,flags)
-   if(local&&!needsBrowser(local.program)){program=local.program;row.sourceModules=local.used;blocked.set(program,false)}
+   if(local&&(!needsBrowser(local.program)||localeOnly(local.program))){program=local.program;row.sourceModules=local.used;blocked.set(program,needsBrowser(program))}
+  }
+  if(program&&blocked.get(program)&&row.origin==='assertion'&&!candidate.unit){
+   if(!localePrograms.has(program))localePrograms.set(program,localeOnly(program))
+   if(localePrograms.get(program)){
+    program=localeSource+program
+    row.environment='Synthetic navigator locale en-US'
+   }
   }
   if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
   if(program?.includes('__fixtureEnv')){
@@ -175,6 +183,12 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   }
   const result=candidate.retry?runRetry(engine,program,candidate,end):invoke(engine,program,candidate,end)
   if((candidate.generated||candidate.catalogId)&&result.status!=='unknown')result.observed=result.preview
+  if(row.origin==='assertion'&&!candidate.unit&&Date.now()<end){
+   const file=site.replace(/:\d+$/,'')
+   if(!spies.has(file))spies.set(file,formatterSpy(data.get(file)))
+   const comparison=compareFormatter(spies.get(file),program,candidate,result,p=>invoke(engine,p,candidate,end))
+   if(comparison)row.formatterComparison=comparison
+  }
   delete result.preview
   if(result.status==='different'&&row.contextWarning){
    rows.push({...row,attempted:true,status:'unknown',reason:row.contextWarning,isolatedDifference:true})
@@ -215,6 +229,14 @@ export async function addReplay(report,files,options){
     suggestedFix:row.fix??(row.origin==='email compatibility'?'Align server and form validation with the supported address policy.':'Use integer minor units and verify the displayed amount.'),
     acceptance:'Replay this input after the change and confirm the approved result in the application.',confidence:'Observed in an isolated function with synthetic inputs. Customer impact remains unverified.'}
  })
+ for(const r of replay.rows.filter(x=>x.formatterComparison?.masked)){
+  const x=r.formatterComparison
+  issues.push({title:'A formatter mock hides a different result',customerImpact:'A customer may see a different number or separator from the one your test promises.',
+   evidence:r.site+' '+r.symbol+' used '+JSON.stringify(x.mock)+' with the test formatter and '+JSON.stringify(x.native)+' with native formatting. Mock at '+x.site+'.',
+   suggestedFix:'Keep one assertion with the real formatter. Verify locale, grouping thresholds and fraction digit options before changing the expected result.',
+   acceptance:'Run the same input with the real formatter and confirm the intended display for each supported locale.',
+   confidence:'Observed on Node '+process.version+' with ICU '+process.versions.icu+'. No live browser session.'})
+ }
  if(issues.length)report.measuredFinding=issues[0]
  if(issues.length&&report.decision!=='Hold for review'&&!['critical','high'].includes(report.first?.priority))report.first=issues[0]
  if((replay.summary.different||replay.forms.conflicts)&&report.decision==='No blocker in this sample')report.decision='Verify before launch'

@@ -6,7 +6,7 @@ import {StdioClientTransport} from '@modelcontextprotocol/client/stdio'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 const read=p=>JSON.parse(readFileSync(p))
-const pkg=resolve(process.env.BUGSY_PACKAGE||'.migration-runs/release29/check/package')
+const pkg=resolve(process.env.BUGSY_PACKAGE||'.migration-runs/release29/final/package')
 const {replayExamples}=await import(pathToFileURL(resolve(pkg,'src/example-replay.js')))
 const report={version:read(pkg+'/package.json').version,node:process.version,icu:process.versions.icu,projects:[]}
 const client=new Client({name:'product-evidence',version:'1.0.0'},{versionNegotiation:{mode:'auto'}})

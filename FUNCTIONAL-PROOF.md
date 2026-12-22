@@ -1,29 +1,30 @@
-# Italian number grouping in Appsmith
+# What a passing formatter mock can hide
 
-Mr Bugsy preview.8 reproduced an inconsistency between the [pinned implementation](https://github.com/appsmithorg/appsmith/blob/5af68d14a35ae259c2d94c8d8a6ac9e873a5f693/app/client/src/widgets/InputWidget/component/utilities.ts#L106) and [its test](https://github.com/appsmithorg/appsmith/blob/5af68d14a35ae259c2d94c8d8a6ac9e873a5f693/app/client/src/widgets/InputWidget/component/utilities.test.ts#L77). Node 24.14.1 with ICU 78.2 uses no thousands separator for 1000.1 in Italian. The helper consequently returns its comma fallback. The test expects a period. That can make the grouping symbol indistinguishable from the decimal symbol. No deployed customer impact was measured.
+Mr Bugsy replayed ten examples from a [pinned Appsmith test file](https://github.com/appsmithorg/appsmith/blob/5af68d14a35ae259c2d94c8d8a6ac9e873a5f693/app/client/src/widgets/InputWidget/component/utilities.test.ts#L8). Eight use a mocked number formatter. All eight matched with the mock. Two disagreed with the real Node formatter. The two other examples matched without a formatter.
 
 ## Reproduce
 
-With dependencies installed, run `node scripts/locale-proof.mjs --download`. This downloads only the pinned helper and test, verifies their SHA-256 digests, and runs isolated calls. No Appsmith installation is needed. For an offline run set APPSMITH_FOLDER to the checkout with original line endings and omit --download. Locale data varies with runtime. The demo reports the installed Node and ICU versions and checks against native number formatting.
+From an installed checkout on Node 24, run `npm run demo:locale`. The demo fetches the helper and test from the pinned revision, verifies both SHA-256 digests and uses a separate isolated context for each call. To run offline, set APPSMITH_FOLDER to the pinned checkout with original line endings and run `node scripts/locale-proof.mjs`.
 
-## Proposed change
+## What someone entering a number might see
 
-Use 10000.1 as the grouping probe. This exposes the group token on this runtime. All edits were in memory.
+| Example | Test formatter | Native formatter | What to do |
+|---|---|---|---|
+| [Two decimal places](https://github.com/appsmithorg/appsmith/blob/5af68d14a35ae259c2d94c8d8a6ac9e873a5f693/app/client/src/widgets/InputWidget/component/utilities.test.ts#L38) | 1,234,560.981 | 1,234,560.98 | Decide whether the display should round to two places. The mock ignores the requested fraction limit. Keep a native assertion for this choice. |
+| [Italian thousands separator](https://github.com/appsmithorg/appsmith/blob/5af68d14a35ae259c2d94c8d8a6ac9e873a5f693/app/client/src/widgets/InputWidget/component/utilities.test.ts#L77) | Period | Comma | The helper falls back to a comma when no group appears. Use a five-digit probe and verify grouping separately from decimal punctuation. |
 
-| Input | English | Italian | Compared assertions agreeing | Unknown |
-|---|---|---|---:|---:|
-| Original | Pass | Different | 5/6 | 4 |
-| Larger probe | Pass | Pass | 6/6 | 4 |
-| Original restored | Pass | Different | 5/6 | 4 |
+On Node 24.14.1 with ICU 78.2, the Italian formatter supplies no group token for 1000.1. It supplies a period for 10000.1. The [helper](https://github.com/appsmithorg/appsmith/blob/5af68d14a35ae259c2d94c8d8a6ac9e873a5f693/app/client/src/widgets/InputWidget/component/utilities.ts#L106) uses the smaller probe. Locale behavior may differ across runtimes.
 
-## Runtime verification
+| In-memory version | Native agreements | Mock agreements | Unknown native examples |
+|---|---:|---:|---:|
+| Original | 8/10 | 8/8 | 0 |
+| Five-digit grouping probe | 9/10 | 8/8 | 0 |
+| Original restored | 8/10 | 8/8 | 0 |
 
-Only the three affected samples were replayed through MCP. These are follow-up tests on known code. No new blind cohort was used. The original 60-control result has not been remeasured across all 20.
+The second pass adds no coverage credit. The grouping proposal leaves the precision decision open. No upstream files, tests or user data were changed. The result concerns the display helper alone. No stored amount, charge or deployed user session was checked.
 
-| Project | Completed before | Completed after | Unknown after | Differences after |
-|---|---:|---:|---:|---:|
-| Langfuse | 62 | 67 | 24 | 0 |
-| Appsmith | 197 | 197 | 65 | 1 |
-| tldraw | 142 | 144 | 46 | 0 |
+## What the MCP does automatically
 
-Langfuse now gets numeric source tokens in JSON revivers and uses a pinned lossless-json 4.3.0 library in isolation. Appsmith's drag calculation passes the non-strict equality check with its undefined field. For tldraw, segmentation and the explicit fallback both ran. One earlier case ID was replaced when the missing feature was included in its identity. Read benchmarks/functional-proof29.json for exact sites, digests, outcomes and dropped IDs. These results cover individual functions. The full applications were not installed or launched.
+With function replay enabled, Mr Bugsy detects supported top-level Jest and Vitest formatter spies. It replays a bounded arrow implementation in the isolated runtime. Read-only navigator language access gets a synthetic en-US locale. Other browser APIs still require fixtures. When the mock matches and the real formatter disagrees, the report includes the example location, mock location, and both display values for short numeric strings. Other text is withheld. Complex hooks, mock resets and missing dependencies can prevent a comparison. This is isolated function replay, not an execution of the full upstream suite.
+
+The preview.9 receipts are in benchmarks/functional-proof30.json. Preview.8 results remain in benchmarks/functional-proof29.json. No unseen cohort was added for this follow-up.
