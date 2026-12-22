@@ -1,11 +1,12 @@
 {
-  "version": "0.18.0",
-  "sha256": "4be3701a4a9e0503a7c03dcdfd4f4e8eb65bec9856a9136f0664d890a48cd48f",
-  "package": "/saas-audit-mcp-0.18.0.tgz",
+  "version": "0.20.0",
+  "sha256": "ab2ff7cd5169fd3f456c3d0bb00b5322d5ff645945f0f7ab903679ce56f7a5de",
+  "package": "/saas-audit-mcp-0.20.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
-    "platform": "Ubuntu, Node 24, Chromium",
-    "passed": 177,
+    "platform": "Windows, Node 24, clean package installation",
+    "scope": "Project replay and runtime regression suite",
+    "passed": 45,
     "skipped": 0
   },
   "synthetic": {
@@ -35,7 +36,7 @@
       "tunedDetected": 13
     }
   },
-  "limitations": "AI-labeled fixtures. No measured founder outcomes.",
+  "limitations": "Project examples are separate from synthetic controls. Earlier fixture studies and preflight are historical. No measured founder outcomes.",
   "repairStudy": {
     "synthetic": true,
     "correctPerArm": 144,
@@ -1082,5 +1083,16 @@
     "scope": "Source models on selected upstream fixes. Invoice reads use an in-memory fixture only.",
     "invoiceWriteStatus": "untested",
     "report": "/rewind.json"
+  },
+  "functional": {
+    "before": 1190,
+    "after": 1271,
+    "recovered": 17,
+    "gained": 81,
+    "unknown": 324,
+    "different": 0,
+    "report": "/examples.json",
+    "demo": "/demo/#examples",
+    "scope": "Ten previously seen public samples. Isolated comparisons only."
   }
 }

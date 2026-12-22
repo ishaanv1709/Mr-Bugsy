@@ -28,9 +28,9 @@ export async function projectReview(files,baseline){
  const eligible=candidates.filter(c=>!c.origin&&!c.catalogId&&!c.generated&&!c.unit&&!excluded.test(c.path+' '+c.symbol+' '+c.site))
  const ids=new Set(eligible.map(c=>c.id))
  const replay=await replayExamples(source,{browser:false,onlyIds:ids})
- const rows=replay.rows.map(({id,path,symbol,site,status,attempted,reason,environment,contextWarning,formatterComparison})=>{
+ const rows=replay.rows.map(({id,path,symbol,site,status,attempted,reason,fixture,environment,contextWarning,formatterComparison})=>{
   if(!ids.delete(id)||measured(status)&&!attempted)throw Error('Unexpected or unexecuted example.')
-  return {id,path,symbol,site,status,attempted:!!attempted,reason,environment,contextWarning,formatterComparison}
+  return {id,path,symbol,site,status,attempted:!!attempted,reason,fixture,environment,contextWarning,formatterComparison}
  })
  if(ids.size)throw Error('Incomplete example ledger.')
  const outcomes=rows.map(({id,status})=>({id,status}))
@@ -50,6 +50,8 @@ export async function projectReview(files,baseline){
   if(delta.lost.length)text.push('Check removed tests, changed expectations and missing dependencies before treating these cases as fixed. Lost IDs include '+delta.lost.slice(0,8).join(', ')+'.')
  }
  if(priority.length)text.push('## Reproduce first','Run the original test with its normal setup and check the expected behavior before editing code.',...priority.slice(0,10).map(x=>'- '+x.site+' · '+x.symbol+' · '+x.id))
+ const timed=rows.filter(x=>x.fixture)
+ if(timed.length)text.push(timed.length+' examples used recovered clock setup. Fixed dates use a synthetic UTC calendar. Check local timezone and browser events in the original test suite.')
  text.push(...describeFormatter({rows}))
  if(reasons.size)text.push('## Missing evidence',...[...reasons].sort((a,b)=>b[1]-a[1]).map(([label,n])=>'- '+n+' · '+label))
  if(!rows.length)text.push('No supported literal assertions were linked. Check whether the test files and their imported source modules are both in this folder.')

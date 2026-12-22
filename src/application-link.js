@@ -18,7 +18,7 @@ export function needsBrowser(code){
  return missing
 }
 export function applicationLink(files){
- const allowed=new Set(['bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  const barrels=barrelResolver(files,map)
  function resolve(path,spec){
@@ -64,7 +64,7 @@ export function applicationLink(files){
   if(allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
    if(names.length!==requested.length)throw Error()
-   const contents=path==='lodash-es'
+   const contents=path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
    const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
@@ -80,7 +80,13 @@ export function applicationLink(files){
   const defs=new Map(),keep=new Set(),names=new Set(requested)
   for(const n of tree.statements){
    if(ts.isImportDeclaration(n)||ts.isExportDeclaration(n)){if(ts.isExportDeclaration(n)&&!n.moduleSpecifier&&n.exportClause?.elements&&!n.exportClause.elements.some(x=>requested.includes(x.name.text)))continue;keep.add(n);continue}
-   if(ts.isVariableStatement(n))for(const d of n.declarationList.declarations)if(ts.isIdentifier(d.name))defs.set(d.name.text,n)
+   if(ts.isVariableStatement(n))for(const d of n.declarationList.declarations){
+    function bind(name){
+     if(ts.isIdentifier(name))defs.set(name.text,n)
+     else for(const child of name.elements)if(ts.isBindingElement(child))bind(child.name)
+    }
+    bind(d.name)
+   }
    if(n.name?.text)defs.set(n.name.text,n)
    if(ts.isExportAssignment(n)||n.modifiers?.some(m=>m.kind===ts.SyntaxKind.DefaultKeyword))defs.set('default',n)
   }
@@ -142,7 +148,7 @@ export function applicationLink(files){
     const props=[...new Set([...code.matchAll(new RegExp('\\b'+local.replaceAll('$','\\$')+'\\.(\\w+)','g'))].map(z=>z[1]))]
     if(next&&props.length)refs.push('if(s==='+JSON.stringify(spec)+')return load('+add(next,props)+');')
    }
-   parts[id]='function(exports,load){const module={exports};function require(s){'+refs.join('')+'return load(-1)}\n'+code+'\n;if(module.exports!==exports)Object.assign(exports,module.exports)}'
+   parts[id]='function(exports,load){const module={exports};function require(s){'+refs.join('')+'return new Proxy({},{get(){return unavailable(s)}})}\n'+code+'\n;if(module.exports!==exports)Object.assign(exports,module.exports)}'
    return id
   }
   if(add(file.path,[symbol,...setup.filter(x=>!x.spec).map(x=>x.symbol)])!==0)return

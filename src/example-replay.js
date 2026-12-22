@@ -1,3 +1,4 @@
+import {clockFixture,withClock} from './replay-clock.js'
 import {localeOnly,localeSource,formatterSpy,compareFormatter} from './format-context.js'
 import {runRetry} from './async-retry.js'
 import {wrapScenario} from './scenario-replay.js'
@@ -79,12 +80,16 @@ function invoke(engine,program,item,end,answers=[]){
  let handle
  try{
   const setup=(item.setup??[]).map(x=>'if(module.exports['+encode(x.slot??x.symbol)+'](...'+guestLiteral(x.args)+')?.then)throw Error();').join('')
-  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result,(_,v)=>v===undefined?"~u":typeof v==="string"&&v.startsWith("~")?"~"+v:v);return output.length<=4096?'+(item.scenario?.clock?'String(__instant)+"|"+output':'output')+':""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
+  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result,(_,v)=>v===undefined?"~u":typeof v==="string"&&v.startsWith("~")?"~"+v:v);return output.length<=4096?'+(item.scenario?.clock?'String(__instant)+"|"+output':'output')+':""}finally{if(pending)throw pending;if(unsupported){if(missingImport)return "!missing:"+missingImport;throw Error()}}})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
   if(answer.error&&!expired&&vm.typeof(handle)==='string'&&answers.length<24&&Date.now()<deadline){const request=vm.getString(handle);return invoke(engine,program,item,deadline,[...answers,[request,answerRequest(request,formatRequest)]])}
   if(answer.error||vm.typeof(handle)!=='string')return {status:'unknown',reason:expired||Date.now()>=deadline?'deadline':'unsupported runtime or exception'}
   let raw=vm.getString(handle)
+  if(raw.startsWith('!missing:')){
+   const spec=raw.slice(9)
+   return {status:'unknown',reason:/^[a-zA-Z0-9_@./-]{1,128}$/.test(spec)&&program.includes(JSON.stringify(spec))?'Missing import '+spec:'Missing module'}
+  }
   let clockUTC
   if(item.scenario?.clock&&raw.includes('|')){
    const separator=raw.indexOf('|')
@@ -184,6 +189,10 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
    const {matcher,clock,fields}=candidate.scenario
    row.scenario={matcher,clock,fields}
    program=wrapScenario(program,candidate)
+  }
+  if(onlyIds&&row.origin==='assertion'&&!candidate.retry){
+   const fixture=clockFixture(data.get(site.replace(/:\d+$/,'')),site,data.get(path)?.content??'')
+   if(fixture){program=withClock(program,fixture);row.fixture=fixture;if(fixture.time!==undefined)row.environment='Synthetic UTC calendar'}
   }
   const result=candidate.retry?runRetry(engine,program,candidate,end):invoke(engine,program,candidate,end)
   if((candidate.generated||candidate.catalogId)&&result.status!=='unknown')result.observed=result.preview

@@ -3,6 +3,10 @@ export function answerRequest(raw,format){
  if(raw.length>12000)throw Error()
  const [op,x,y,z]=JSON.parse(raw)
  if(typeof op!=='string')return format(raw)
+ if(op==='collate'){
+  if(typeof x!=='string'||typeof y!=='string'||!Array.isArray(z)||z.length!==2)throw Error()
+  return x.localeCompare(y,z[0]??undefined,z[1]??undefined)
+ }
  if(op==='tokens'){
   if(typeof x!=='string')throw Error()
   const tokens=[]
@@ -53,13 +57,18 @@ export function answerRequest(raw,format){
  throw Error()
 }
 export const api=String.raw`
-let pending,unsupported=false;
+let pending,unsupported=false,missingImport;
 function request(...args){
  const key=JSON.stringify(args);
  if(replies[cursor]?.[0]===key)return replies[cursor++][1];
  pending??=key;throw pending
 }
-function unavailable(){unsupported=true;throw Error()}
+const nativeCompare=String.prototype.localeCompare;
+String.prototype.localeCompare=function(other,locale,options){
+ if(locale===undefined&&options===undefined)return nativeCompare.call(this,other)
+ return request('collate',String(this),String(other),[locale,options])
+};
+function unavailable(spec){if(typeof spec==="string")missingImport=spec;unsupported=true;throw Error()}
 class URLSearchParams {
  constructor(x=''){this.items=request('params',x,'entries')}
  get(k){return this.items.find(e=>e[0]===k)?.[1]??null}

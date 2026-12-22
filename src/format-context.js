@@ -10,6 +10,7 @@ export function localeOnly(program){
   if(ts.isIdentifier(n)&&['document','navigator','window','chrome','browser'].includes(n.text)){
    const p=n.parent
    if(ts.isPropertyAccessExpression(p)&&p.name===n)return
+   if(n.text==='navigator'&&ts.isTypeOfExpression(p))return
    if(n.text!=='navigator'||!ts.isPropertyAccessExpression(p)||!['language','languages'].includes(p.name.text))ok=false
    else used=true
   }

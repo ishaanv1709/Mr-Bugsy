@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.18.0",
+  "version": "0.20.0",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -121,7 +121,8 @@
     "benchmarks/functional-proof30.json",
     "benchmarks/currency32-pins.json",
     "scripts/currency-proof.mjs",
-    "WORKSPACE-PROOF.md"
+    "WORKSPACE-PROOF.md",
+    "REPLAY-RESULTS.md"
   ],
   "engines": {
     "node": ">=20"
@@ -152,6 +153,7 @@
     "@modelcontextprotocol/server": "^2.6.0",
     "@sindresorhus/transliterate": "3.0.0",
     "@sniptt/guards": "0.2.0",
+    "bignumber.js": "11.1.5",
     "change-case": "5.4.4",
     "chrono-node": "2.10.3",
     "clsx": "2.1.1",
@@ -161,7 +163,12 @@
     "dayjs": "1.11.23",
     "esbuild": "0.25.12",
     "escape-string-regexp": "5.0.0",
+    "lodash": "4.17.23",
     "lodash-es": "4.17.23",
+    "lodash.omit": "4.5.0",
+    "lossless-json": "4.3.0",
+    "millify": "6.1.0",
+    "numeral": "2.0.6",
     "parse5": "7.3.0",
     "playwright": "^1.66.1",
     "qs": "6.14.2",
@@ -169,12 +176,11 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rrule": "2.8.1",
+    "semver": "7.7.3",
     "tailwind-merge": "3.7.3",
     "typescript": "5.9.3",
     "yaml": "2.9.1",
-    "zod": "^4.6.7",
-    "lossless-json": "4.3.0",
-    "bignumber.js": "11.1.5"
+    "zod": "^4.6.7"
   },
   "homepage": "https://saas-audit-mcp-demo.vercel.app/",
   "repository": {
