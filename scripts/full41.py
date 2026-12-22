@@ -2,7 +2,7 @@
 import tarfile,json,urllib.request,concurrent.futures,os,pathlib,gzip,hashlib,re,time
 base=pathlib.Path(os.environ['BUGSY_FULL'])
 base.mkdir(exist_ok=True,parents=True)
-pins=json.load(open('benchmarks/holdout'+os.environ['BUGSY_UNSEEN']+'-pins.json' if os.getenv('BUGSY_UNSEEN') in ('42','43') else 'benchmarks/holdout37-pins.json',encoding='utf-8-sig'))
+pins=json.load(open('benchmarks/holdout'+os.environ['BUGSY_UNSEEN']+'-pins.json' if os.getenv('BUGSY_UNSEEN') in ('42','43','45') else 'benchmarks/holdout37-pins.json',encoding='utf-8-sig'))
 def fetch(item):
  i,p=item
  out=base/f'{i}.jsonl.gz'

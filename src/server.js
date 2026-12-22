@@ -47,11 +47,12 @@ async function loadInput(args){
 }
 
 async function review(args,options={}){
+  if(args.behavior_baseline&&args.replay_examples!=='whole')throw Error('behavior_baseline requires whole project replay.')
   if(['whole','project'].includes(args.replay_examples)){
-    if(!['folder','github'].includes(args.source_type)||Object.keys(args).some(k=>!['source','source_type','functional_baseline','replay_examples'].includes(k)&&args[k]!==undefined))throw Error('Project replay takes only a folder or GitHub source and an optional functional_baseline.')
+    if(!['folder','github'].includes(args.source_type)||Object.keys(args).some(k=>!['source','source_type','functional_baseline','behavior_baseline','replay_examples'].includes(k)&&args[k]!==undefined))throw Error('Project replay takes only a folder or GitHub source and optional comparison baselines.')
     const whole=args.replay_examples==='whole'
     const {files}=whole?{files:args.source_type==='folder'?await filesFromFolder(args.source,'whole'):await sourceFromGithub(args.source,undefined,'whole')}:await loadInput(args)
-    return (await import('./project-review.js')).projectReview(files,args.functional_baseline,whole)
+    return (await import('./project-review.js')).projectReview(files,args.functional_baseline,whole,args.behavior_baseline)
   }
   if(args.functional_baseline)throw Error('functional_baseline requires project replay.')
   const {files,pages}=await loadInput(args);
@@ -98,8 +99,9 @@ const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewSchema=z.object({
   role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
   compare_parent:z.boolean().optional().describe("For a local Git folder, compare HEAD^ and current files including prior expectations removed or rewritten. Requires replay_examples approval."),
+  behavior_baseline:z.array(z.object({id:z.string().regex(/^[0-9a-f]{16}$/),status:z.enum(['agrees','disagrees','unknown']),fingerprint:z.string().regex(/^[0-9a-f]{16}$/).optional()}).strict().refine(c=>(c.status==='unknown')===(c.fingerprint===undefined))).max(100).optional().describe('Reuse hypotheses.outcomes from the same project in whole mode. Compare generated inputs separately from authored tests.'),
   functional_baseline:z.array(z.object({id:z.string().regex(/^[0-9a-f]{16}$/),status:z.enum(['consistent','different','unknown'])}).strict()).max(100000).optional().describe('Prior project-mode outcomes from this same source. Reports newly different and missing comparisons separately.'),
-  replay_examples:z.union([z.literal(true),z.literal('functions'),z.literal('project'),z.literal('whole')]).optional().describe('With approval, whole indexes all supported JS/TS sources in a folder, local .jsonl.gz index or GitHub repository. Project runs only project-authored functional examples on folder or GitHub source with optional functional_baseline. No other review flags in project mode. With approval, functions replays linked project code and React text rendering in bounded QuickJS. True adds offline Chromium field checks. No project install, host code execution or live requests.'),
+  replay_examples:z.union([z.literal(true),z.literal('functions'),z.literal('project'),z.literal('whole')]).optional().describe('With approval, whole indexes all supported JS/TS sources in a folder, local .jsonl.gz index or GitHub repository. Whole also reports generated behavior hypotheses separately. Project runs only project-authored functional examples on folder or GitHub source with optional functional_baseline. No other review flags in project mode. With approval, functions replays linked project code and React text rendering in bounded QuickJS. True adds offline Chromium field checks. No project install, host code execution or live requests.'),
   rehearse:z.boolean().optional().describe('Include eight synthetic customer recovery comparisons and duplicate effect tests.'),
   ownership:z.object({aOwn:z.boolean(),bOwn:z.boolean(),aOther:z.boolean().nullable(),bOther:z.boolean().nullable()}).strict().optional().describe('Existing disposable test marker observations only. No credentials.'),
   receipts:z.array(z.object({id:z.string().regex(/^[a-zA-Z0-9_.-]{1,72}$/),provider:z.enum(['pending','failed','confirmed','unknown']),visible:z.enum(['pending','failed','completed']),effects:z.number().int().min(0).max(100000)}).strict()).max(100).optional(),

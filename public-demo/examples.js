@@ -57,3 +57,30 @@ async function start(){
  render()
 }
 start().catch(()=>{select('example-intro').textContent='The example records could not load. Open the downloadable report below.'})
+
+async function decisionProof(){
+ const r=await fetch('/behavior-proof.json')
+ if(!r.ok)return
+ const proof=await r.json()
+ const panel=select('decision-proof'),output=select('decision-results')
+ if(!panel||proof.symbol!=='median'||JSON.stringify(proof.args)!=='[[1,3,5,7]]'||proof.observed.length!==4)return
+ panel.hidden=false
+ const buttons=panel.querySelectorAll('[data-median]')
+ for(const button of buttons)button.onclick=()=>{
+  for(const option of buttons)option.setAttribute('aria-pressed',String(option===button))
+  const choice=Number(button.dataset.median)
+  const count=proof.observed.filter(o=>o.actual===choice).length
+  const summary=document.createElement('p'),list=document.createElement('ul')
+  summary.textContent=count+' of '+proof.observed.length+' helpers returned your choice of '+choice+'. '+proof.question
+  for(const item of proof.observed){
+   const [path,line]=item.site.split(':')
+   const li=document.createElement('li'),a=document.createElement('a')
+   a.href='https://github.com/'+proof.project+'/blob/'+proof.revision+'/'+path.split('/').map(encodeURIComponent).join('/')+'#L'+line
+   a.textContent=path.split('/').at(-1)+' · line '+line
+   li.append(a,' returned '+item.actual)
+   list.append(li)
+  }
+  output.replaceChildren(summary,list)
+ }
+}
+decisionProof().catch(()=>{})

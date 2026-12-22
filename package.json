@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.21.1",
+  "version": "0.22.0",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -123,7 +123,9 @@
     "scripts/currency-proof.mjs",
     "WORKSPACE-PROOF.md",
     "REPLAY-RESULTS.md",
-    "FUNCTIONAL-RESULTS.md"
+    "FUNCTIONAL-RESULTS.md",
+    "BEHAVIOR-RESULTS.md",
+    "BEHAVIOR-FOLLOWUP.md"
   ],
   "engines": {
     "node": ">=20"

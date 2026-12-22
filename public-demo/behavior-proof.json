@@ -1,0 +1,34 @@
+{
+  "project": "stirling-tools/stirling-pdf",
+  "revision": "cb1274f4d695757bcf6731028892b96ac2b9271b",
+  "symbol": "median",
+  "args": [
+    [
+      1,
+      3,
+      5,
+      7
+    ]
+  ],
+  "rule": "Numeric median",
+  "observed": [
+    {
+      "site": "frontend/src/editor/core/tools/pdfTextEditor/commands/bidiLineEdit.ts:385",
+      "actual": 3
+    },
+    {
+      "site": "frontend/src/editor/core/tools/pdfTextEditor/commands/tableHelpers.ts:253",
+      "actual": 5
+    },
+    {
+      "site": "frontend/src/editor/core/tools/pdfTextEditor/util/median.ts:2",
+      "actual": 4
+    },
+    {
+      "site": "frontend/src/editor/core/tools/pdfTextEditor/util/tableStyle.ts:41",
+      "actual": 5
+    }
+  ],
+  "question": "For even lists, should each caller use the lower middle, upper middle, or average?",
+  "acceptance": "Confirm the intended result for each caller and save this input as a regression case."
+}

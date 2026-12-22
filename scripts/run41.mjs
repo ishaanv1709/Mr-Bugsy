@@ -22,7 +22,7 @@ for(const i of (process.argv.length>2?process.argv.slice(2).map(Number):pins.map
  try{
   await client.connect(new StdioClientTransport({command:process.execPath,args:['--max-old-space-size=2750',resolve(process.env.BUGSY_PACKAGE||'.','mcp.js'),'--simple']}),{timeout:120000})
   const version=client.getServerVersion().version
-  assert.equal(version,process.env.BUGSY_VERSION||'0.21.1')
+  assert.equal(version,process.env.BUGSY_VERSION||'0.22.0')
   console.log('Start',i,meta.project,meta.eligible)
   const reply=await client.callTool({name:'review_saas_product',arguments:{source_type:'folder',source,replay_examples:'whole',...(unseen?{}:{functional_baseline:baseline[i].outcomes})}},{timeout:1800000})
   assert(!reply.isError,reply.content[0].text.slice(0,220))

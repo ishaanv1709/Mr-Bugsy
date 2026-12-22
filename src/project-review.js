@@ -1,3 +1,4 @@
+import {behaviorExamples} from './behavior-examples.js'
 import {createHash} from 'node:crypto'
 import {projectExamples} from './project-examples.js'
 import {replayExamples} from './example-replay.js'
@@ -22,7 +23,7 @@ export function changes(before,after){
  return delta
 }
 
-export async function projectReview(files,baseline,whole=false){
+export async function projectReview(files,baseline,whole=false,behaviorBaseline){
  const source=files.replayFiles??files
  const {candidates,skipped}=projectExamples(source,true,whole)
  const eligible=candidates.filter(c=>!c.origin&&!c.catalogId&&!c.generated&&!c.unit&&!excluded.test(c.path+' '+c.symbol+' '+c.site))
@@ -46,7 +47,7 @@ export async function projectReview(files,baseline,whole=false){
  const digest=createHash('sha256')
  for(const f of [...source].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0))digest.update(JSON.stringify([f.path,f.content]))
  const revision=digest.digest('hex')
- const verdict=delta?.regressed.length||delta?.lost.length?'Review changes before shipping':!summary.compared?'No examples completed':summary.different?'Reproduce differences':summary.unknown?'Partial evidence':'Sampled expectations matched'
+ let verdict=delta?.regressed.length||delta?.lost.length?'Review changes before shipping':!summary.compared?'No examples completed':summary.different?'Reproduce differences':summary.unknown?'Partial evidence':'Sampled expectations matched'
  const scope=(whole?'Whole JS/TS source index. '+summary.skippedSources+' unreadable or oversized source entries. ':'')+'Project examples only. Isolated function calls omit the full test harness. Setup and dependencies may differ. No production, catalog or security assurance.'
  const reasons=new Map()
  for(const r of rows)if(!measured(r.status))reasons.set(r.reason??'Unresolved',1+(reasons.get(r.reason??'Unresolved')??0))
@@ -64,6 +65,32 @@ export async function projectReview(files,baseline,whole=false){
  text.push(...describeFormatter({rows}))
  if(reasons.size)text.push('## Missing evidence',...[...reasons].sort((a,b)=>b[1]-a[1]).map(([label,n])=>'- '+n+' · '+label))
  if(!rows.length)text.push('No supported literal assertions were linked. Check whether the test files and their imported source modules are both in this folder.')
+ const hypotheses=whole?await behaviorExamples(source,behaviorBaseline):null
+ if(hypotheses?.disagrees||hypotheses?.delta?.lost.length||hypotheses?.delta?.changed.length){
+  verdict+=' · Review generated behavior'
+  text[0]='# '+verdict
+ }
+ if(hypotheses?.limited)text.push('Generated checks reached their budget. Some helpers may be untested.')
+ if(hypotheses?.delta){
+  const d=hypotheses.delta
+  text.push('## Generated behavior since last run',d.changed.length+' changed outputs · '+d.lost.length+' lost · '+d.recovered.length+' recovered · '+d.added.length+' added')
+  if(d.lost.length)text.push('Previously completed examples missing or unavailable: '+d.lost.slice(0,8).join(', ')+'. Check renamed helpers, unavailable dependencies and the execution budget.')
+  for(const change of d.changed.slice(0,8)){
+   const r=hypotheses.rows.find(x=>x.id===change.id)
+   text.push(r.site+' · '+r.symbol+' '+JSON.stringify(r.args)+' · '+change.from+' → '+change.to+' · now '+JSON.stringify(r.actual))
+  }
+ }
+ if(hypotheses?.disagreements.length){
+  text.push('## Same input, different behavior','These helpers may serve different purposes. Confirm the rule before editing either implementation.')
+  for(const d of hypotheses.disagreements.slice(0,4))text.push(d.symbol+' · '+JSON.stringify(d.args)+'\n'+d.observed.map(o=>'- '+o.site+' returned '+JSON.stringify(o.actual)).join('\n')+'\n'+d.question+' '+d.acceptance)
+ }
+ if(hypotheses?.rows.length){
+  text.push('## Generated behavior checks',hypotheses.scope,hypotheses.completed+' ran · '+hypotheses.agrees+' agreed · '+hypotheses.disagrees+' disagreed · '+hypotheses.unknown+' unknown'+(hypotheses.limited?' · budget reached':''))
+  text.push('Reuse hypotheses.outcomes as behavior_baseline on the next whole-project run to compare these same inputs.')
+  const ordered=['disagrees','agrees','unknown'].flatMap(status=>hypotheses.rows.filter(r=>r.status===status))
+  for(const r of ordered.slice(0,8))text.push('- '+r.site+' · '+r.symbol+' · '+r.rule+' · inputs '+JSON.stringify(r.args)+' · expected '+JSON.stringify(r.expected)+' · observed '+(r.status==='unknown'?'unknown':JSON.stringify(r.actual)))
+  if(hypotheses.disagrees)text.push('Ask the owner which result is intended, add the agreed example to the project tests and rerun the same input.')
+ }
  text.push('No edits made. To compare a later run of this same project, reuse the returned outcomes as functional_baseline.')
- return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,outcomes,delta,rows}}
+ return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,outcomes,delta,rows,...(whole?{hypotheses}:{})}}
 }

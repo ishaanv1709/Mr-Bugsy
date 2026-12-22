@@ -1,0 +1,42 @@
+[
+  {
+    "project": "drawdb-io/drawdb",
+    "revision": "a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef"
+  },
+  {
+    "project": "heyform/heyform",
+    "revision": "cfc578f688f03807833d6703e284c2238d9d47b5"
+  },
+  {
+    "project": "plankanban/planka",
+    "revision": "b899c99ab4eba3c504ea020f2d1f5ec3673b275d"
+  },
+  {
+    "project": "mattermost/focalboard",
+    "revision": "a84bbb65e32edf972856b329417096ac413518e9"
+  },
+  {
+    "project": "TypeCellOS/BlockNote",
+    "revision": "f70cbc1d92f91a53bac1712683e00aacc646e4c0"
+  },
+  {
+    "project": "ueberdosis/tiptap",
+    "revision": "31e6bf12141aeab8624138ed8f8568961a2fa452"
+  },
+  {
+    "project": "firefly-iii/firefly-iii",
+    "revision": "0c0fd18ba9ebe6d32bff54971aa283d72324df7e"
+  },
+  {
+    "project": "freeCodeCamp/chapter",
+    "revision": "5d74f386c6c943004a2503101aa559dbe8d636d0"
+  },
+  {
+    "project": "appflowy-io/appflowy-web",
+    "revision": "8bea7994a80c53933377e1098723bbd2be6f6cdf"
+  },
+  {
+    "project": "logseq/logseq",
+    "revision": "d3d52af0a66401c6bd8eff32d77e4fe42738f8ed"
+  }
+]

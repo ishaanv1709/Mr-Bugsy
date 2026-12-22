@@ -99,3 +99,9 @@ footer{background:var(--ink);color:#eeeae1}.footer-inner{min-height:160px;displa
 #example-list span{font-size:14px}
 
 #example-reasons[hidden]{display:none}#example-reasons{margin-top:12px}#example-blocker{width:100%;min-width:0}#example-reasons label{width:min(100%,38rem);grid-template-columns:minmax(0,1fr)}
+
+#decision-proof{border-bottom:1px solid #ffffff36;margin-bottom:30px;padding-bottom:18px}
+#decision-proof [role=group]{display:flex;flex-wrap:wrap;gap:8px}
+#decision-proof button{border:1px solid #ffae87;background:transparent;color:#ffae87;padding:10px 15px;border-radius:8px;cursor:pointer;font:inherit}
+#decision-proof button:is(:hover,[aria-pressed=true]){background:#ffae87;color:var(--dark)}
+#decision-results a{color:inherit;text-decoration:underline}

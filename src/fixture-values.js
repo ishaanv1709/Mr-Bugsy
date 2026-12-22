@@ -40,6 +40,20 @@ export function fixtureValues(node,call,expected,literal){
    if(!base||typeof base!=='object'||!['number','string'].includes(typeof key)||!Object.hasOwn(base,key))stop()
    return base[key]
   }
+  // Array-to-record builders are interpreted as literal data only. Each
+  // callback has a fresh lexical scope and consumes the shared read budget.
+  if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text==='map'&&n.arguments.length===1){
+   const source=next(n.expression.expression),fn=n.arguments[0]
+   if(!Array.isArray(source)||source.length>24||!ts.isArrowFunction(fn)||fn.modifiers?.length||fn.parameters.length<1||fn.parameters.length>2||ts.isBlock(fn.body))stop()
+   if(fn.parameters.some(p=>p.initializer||p.dotDotDotToken||!ts.isIdentifier(p.name)))stop()
+   if(new Set(fn.parameters.map(p=>p.name.text)).size!==fn.parameters.length)stop()
+   return source.map((entry,index)=>{
+    const inner=new Map(scope)
+    inner.set(fn.parameters[0].name.text,entry)
+    if(fn.parameters.length===2)inner.set(fn.parameters[1].name.text,index)
+    return read(fn.body,inner,depth+1)
+   })
+  }
   if(ts.isCallExpression(n)&&scope===local&&ts.isIdentifier(n.expression)&&!local.has(n.expression.text)){
    const f=factories.get(n.expression.text)
    if(!f?.body||f.modifiers?.length||f.asteriskToken||f.parameters.length<n.arguments.length)stop()
