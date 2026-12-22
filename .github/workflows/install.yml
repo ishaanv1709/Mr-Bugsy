@@ -60,7 +60,17 @@ jobs:
           npm run benchmark:holdout
           npm run benchmark:investigation
           npm run benchmark:apps
+          if [ "$RUNNER_OS" = macOS ]; then
+            export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/bugsy-browsers"
+          fi
           npx playwright install chromium
+          if [ "$RUNNER_OS" = macOS ]; then
+            # Full Chromium can fail Page.captureScreenshot on hosted Intel Macs.
+            MCP_BROWSER_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) -print -quit)
+            test -x "$MCP_BROWSER_PATH"
+            export MCP_BROWSER_PATH
+            echo "Using $MCP_BROWSER_PATH"
+          fi
           node --test test/releases.test.js
           npm run proof
           if [ "$(node -p "process.versions.node.split('.')[0]")" = 24 ]; then node bin/repair.mjs demo; node bin/repair.mjs showcase; node bin/repair.mjs contracts demo; node bin/repair.mjs contracts auto-demo; node bin/review.mjs --demo --rewind; node --test test/rewind.test.js test/project-examples.test.js test/rehearsal.test.js; node --test test/founder.test.js test/next-example.test.js test/paths-to-value.test.js; node --test test/contracts.test.js test/auto-bind.test.js; fi
