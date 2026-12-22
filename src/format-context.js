@@ -75,3 +75,30 @@ export function describeFormatter(replay){
    return '- '+r.site+' · '+r.symbol+' · mock '+JSON.stringify(x.mock)+' · native '+JSON.stringify(x.native)+' · mock defined at '+x.site
   })]
 }
+
+export function textareaOnly(program){
+ if(!program.includes('textarea'))return false
+ const ast=ts.createSourceFile('example.js',program,ts.ScriptTarget.Latest,true)
+ let seen=false,ok=!ast.parseDiagnostics.length
+ function visit(n){
+  if(!ok)return
+  if(ts.isIdentifier(n)&&['document','navigator','window','chrome','browser'].includes(n.text)){
+   const p=n.parent
+   if(ts.isPropertyAccessExpression(p)&&p.name===n)return
+   const call=p.parent
+   if(n.text==='document'&&ts.isPropertyAccessExpression(p)&&p.name.text==='createElement'&&ts.isCallExpression(call)&&call.expression===p&&call.arguments.length===1&&ts.isStringLiteral(call.arguments[0])&&call.arguments[0].text==='textarea')seen=true
+   else ok=false
+  }
+  ts.forEachChild(n,visit)
+ }
+ visit(ast)
+ return ok&&seen
+}
+export const textareaSource=`const document={createElement(tag){
+ if(tag!=='textarea')return unavailable()
+ let value=''
+ return new Proxy({},{
+  get(t,k){if(k==='value')return value;return unavailable()},
+  set(t,k,v){if(k!=='innerHTML')return unavailable();value=request('textarea',v===null?'':String(v));return true}
+ })
+}};\n`

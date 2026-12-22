@@ -66,7 +66,8 @@ export function formatRequest(raw){
  if(!Number.isFinite(number))throw Error()
  const safe=Object.create(null)
  for(const [k,v] of Object.entries(options??{})){
-  if(k==='roundingMode'&&v==='trunc'){safe[k]=v;continue}
+  if(k==='notation'&&['standard','compact','scientific','engineering'].includes(v)||k==='compactDisplay'&&['long','short'].includes(v)){safe[k]=v;continue}
+   if(k==='roundingMode'&&v==='trunc'){safe[k]=v;continue}
   if(!['minimumFractionDigits','maximumFractionDigits','minimumSignificantDigits','maximumSignificantDigits','useGrouping','minimumIntegerDigits'].includes(k)||!['boolean','number'].includes(typeof v))throw Error()
   safe[k]=v
  }

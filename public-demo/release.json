@@ -1,12 +1,12 @@
 {
-  "version": "0.20.0",
-  "sha256": "ab2ff7cd5169fd3f456c3d0bb00b5322d5ff645945f0f7ab903679ce56f7a5de",
-  "package": "/saas-audit-mcp-0.20.0.tgz",
+  "version": "0.20.1",
+  "sha256": "eaaf23f0e5dac94f67952face88d84d563fc159ff0c4f691b2251fea0a5a9eb5",
+  "package": "/saas-audit-mcp-0.20.1.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows, Node 24, clean package installation",
     "scope": "Project replay and runtime regression suite",
-    "passed": 45,
+    "passed": 54,
     "skipped": 0
   },
   "synthetic": {
@@ -1085,14 +1085,15 @@
     "report": "/rewind.json"
   },
   "functional": {
-    "before": 1190,
-    "after": 1271,
-    "recovered": 17,
-    "gained": 81,
-    "unknown": 324,
+    "before": 1271,
+    "after": 1440,
+    "gained": 169,
+    "consistent": 1440,
     "different": 0,
+    "unknown": 155,
+    "baseline": "0.20.0",
     "report": "/examples.json",
     "demo": "/demo/#examples",
-    "scope": "Ten previously seen public samples. Isolated comparisons only."
+    "scope": "Same ten public samples, up to 600 files per project. Each was replayed through the MCP folder tool. These isolated comparisons do not start the full apps or measure the 60 security controls."
   }
 }

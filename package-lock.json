@@ -1,27 +1,34 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "saas-audit-mcp",
-      "version": "0.20.0",
+      "version": "0.20.1",
       "license": "MIT",
       "dependencies": {
         "@axe-core/playwright": "^4.14.1",
+        "@elastic/datemath": "5.0.3",
         "@modelcontextprotocol/client": "^2.6.0",
         "@modelcontextprotocol/server": "^2.6.0",
         "@sindresorhus/transliterate": "3.0.0",
         "@sniptt/guards": "0.2.0",
+        "@wordpress/hooks": "5.4.1",
+        "antlr4ng": "3.0.16",
         "bignumber.js": "11.1.5",
         "change-case": "5.4.4",
         "chrono-node": "2.10.3",
         "clsx": "2.1.1",
         "colord": "2.14.1",
+        "cronstrue": "3.9.0",
         "date-fns": "4.4.0",
         "date-fns-tz": "3.2.0",
         "dayjs": "1.11.23",
+        "deepmerge": "4.3.1",
+        "druid-query-toolkit": "1.9.0",
+        "es-toolkit": "1.44.0",
         "esbuild": "0.25.12",
         "escape-string-regexp": "5.0.0",
         "lodash": "4.17.23",
@@ -29,6 +36,7 @@
         "lodash.omit": "4.5.0",
         "lossless-json": "4.3.0",
         "millify": "6.1.0",
+        "moment": "2.30.1",
         "numeral": "2.0.6",
         "parse5": "7.3.0",
         "playwright": "^1.66.1",
@@ -40,7 +48,8 @@
         "semver": "7.7.3",
         "tailwind-merge": "3.7.3",
         "typescript": "5.9.3",
-        "yaml": "2.9.1",
+        "uri-js": "4.4.1",
+        "yaml": "2.8.2",
         "zod": "^4.6.7"
       },
       "bin": {
@@ -68,6 +77,24 @@
       "peerDependencies": {
         "playwright-core": ">= 1.0.0"
       }
+    },
+    "node_modules/@elastic/datemath": {
+      "version": "5.0.3",
+      "resolved": "https://registry.npmjs.org/@elastic/datemath/-/datemath-5.0.3.tgz",
+      "integrity": "sha512-8Hbr1Uyjm5OcYBfEB60K7sCP6U3IXuWDaLaQmYv3UxgI4jqBWbakoemwWvsqPVUvnwEjuX6z7ghPZbefs8xiaA==",
+      "license": "Apache-2.0",
+      "dependencies": {
+        "tslib": "^1.9.3"
+      },
+      "peerDependencies": {
+        "moment": "^2.24.0"
+      }
+    },
+    "node_modules/@elastic/datemath/node_modules/tslib": {
+      "version": "1.14.1",
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-1.14.1.tgz",
+      "integrity": "sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==",
+      "license": "0BSD"
     },
     "node_modules/@esbuild/aix-ppc64": {
       "version": "0.25.12",
@@ -603,6 +630,15 @@
         "npm": ">=7"
       }
     },
+    "node_modules/@wordpress/hooks": {
+      "version": "5.4.1",
+      "resolved": "https://registry.npmjs.org/@wordpress/hooks/-/hooks-5.4.1.tgz",
+      "integrity": "sha512-bGBbOg29fi240SRjdJlztA03qNxJPkWaeu7l47TCuN36ZsLDu/7Npb1YYmjbbDklpNleWpks65Hu1zHDHd0JbA==",
+      "license": "GPL-2.0-or-later",
+      "engines": {
+        "node": ">=22.13.0"
+      }
+    },
     "node_modules/ansi-regex": {
       "version": "5.0.1",
       "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
@@ -626,6 +662,12 @@
       "funding": {
         "url": "https://github.com/chalk/ansi-styles?sponsor=1"
       }
+    },
+    "node_modules/antlr4ng": {
+      "version": "3.0.16",
+      "resolved": "https://registry.npmjs.org/antlr4ng/-/antlr4ng-3.0.16.tgz",
+      "integrity": "sha512-DQuJkC7kX3xunfF4K2KsWTSvoxxslv+FQp/WHQZTJSsH2Ec3QfFmrxC3Nky2ok9yglXn6nHM4zUaVDxcN5f6kA==",
+      "license": "BSD-3-Clause"
     },
     "node_modules/axe-core": {
       "version": "4.14.1",
@@ -733,6 +775,15 @@
       "integrity": "sha512-oAnRdUZtIoONz9y5JZEM/Ogg4m/eYIvpCvzFZIFOPfraLqVYTmevf61yeIhcLq/9EXztGOwF4O36pCu143BqGw==",
       "license": "MIT"
     },
+    "node_modules/cronstrue": {
+      "version": "3.9.0",
+      "resolved": "https://registry.npmjs.org/cronstrue/-/cronstrue-3.9.0.tgz",
+      "integrity": "sha512-T3S35zmD0Ai2B4ko6+mEM+k9C6tipe2nB9RLiGT6QL2Wn0Vsn2cCZAC8Oeuf4CaE00GZWVdpYitbpWCNlIWqdA==",
+      "license": "MIT",
+      "bin": {
+        "cronstrue": "bin/cli.js"
+      }
+    },
     "node_modules/cross-spawn": {
       "version": "7.1.2",
       "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
@@ -771,6 +822,24 @@
       "resolved": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz",
       "integrity": "sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==",
       "license": "MIT"
+    },
+    "node_modules/deepmerge": {
+      "version": "4.3.1",
+      "resolved": "https://registry.npmjs.org/deepmerge/-/deepmerge-4.3.1.tgz",
+      "integrity": "sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/druid-query-toolkit": {
+      "version": "1.9.0",
+      "resolved": "https://registry.npmjs.org/druid-query-toolkit/-/druid-query-toolkit-1.9.0.tgz",
+      "integrity": "sha512-Cwi15wiwpJIb952VoiXxGflRzpEm/W9LwJ1W2YekkUlJ3gDMM0Tk7053M1zfIdxC7nNc7orN68QE0tQDwGF/Yw==",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">= 14.17.0"
+      }
     },
     "node_modules/dunder-proto": {
       "version": "1.0.1",
@@ -833,6 +902,16 @@
       "engines": {
         "node": ">= 0.4"
       }
+    },
+    "node_modules/es-toolkit": {
+      "version": "1.44.0",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.44.0.tgz",
+      "integrity": "sha512-6penXeZalaV88MM3cGkFZZfOoLGWshWWfdy0tWw/RlVVyhvMaWSBTOvXNeiW3e5FwdS5ePW0LGEu17zT139ktg==",
+      "license": "MIT",
+      "workspaces": [
+        "docs",
+        "benchmarks"
+      ]
     },
     "node_modules/esbuild": {
       "version": "0.25.12",
@@ -1078,6 +1157,15 @@
         "millify": "bin/millify"
       }
     },
+    "node_modules/moment": {
+      "version": "2.30.1",
+      "resolved": "https://registry.npmjs.org/moment/-/moment-2.30.1.tgz",
+      "integrity": "sha512-uEmtNhbDOrWPFS+hdjFCBfy9f2YoyzRpwcl+DqpC6taX21FzsTLQVbMV/W7PzNSX6x/bhC1zA3c2UQ5NzH6how==",
+      "license": "MIT",
+      "engines": {
+        "node": "*"
+      }
+    },
     "node_modules/numeral": {
       "version": "2.0.6",
       "resolved": "https://registry.npmjs.org/numeral/-/numeral-2.0.6.tgz",
@@ -1154,6 +1242,15 @@
       },
       "engines": {
         "node": ">=20"
+      }
+    },
+    "node_modules/punycode": {
+      "version": "2.3.1",
+      "resolved": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
+      "integrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=6"
       }
     },
     "node_modules/qs": {
@@ -1401,6 +1498,15 @@
         "node": ">=14.17"
       }
     },
+    "node_modules/uri-js": {
+      "version": "4.4.1",
+      "resolved": "https://registry.npmjs.org/uri-js/-/uri-js-4.4.1.tgz",
+      "integrity": "sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==",
+      "license": "BSD-2-Clause",
+      "dependencies": {
+        "punycode": "^2.1.0"
+      }
+    },
     "node_modules/which": {
       "version": "2.0.2",
       "resolved": "https://registry.npmjs.org/which/-/which-2.0.2.tgz",
@@ -1443,9 +1549,9 @@
       }
     },
     "node_modules/yaml": {
-      "version": "2.9.1",
-      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
-      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+      "version": "2.8.2",
+      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.8.2.tgz",
+      "integrity": "sha512-mplynKqc1C2hTVYxd0PU2xQAc22TI1vShAYGksCCfxbn/dFwnHTNi1bvYsBTkhdUNtGIf5xNOg938rrSSYvS9A==",
       "license": "ISC",
       "bin": {
         "yaml": "bin.mjs"

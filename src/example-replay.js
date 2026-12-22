@@ -1,5 +1,6 @@
+import {setupFor} from './replay-setup.js'
 import {clockFixture,withClock} from './replay-clock.js'
-import {localeOnly,localeSource,formatterSpy,compareFormatter} from './format-context.js'
+import {textareaOnly,textareaSource,localeOnly,localeSource,formatterSpy,compareFormatter} from './format-context.js'
 import {runRetry} from './async-retry.js'
 import {wrapScenario} from './scenario-replay.js'
 import {api,answerRequest} from './runtime-bridge.js'
@@ -71,9 +72,11 @@ function invoke(engine,program,item,end,answers=[]){
  // A host pause during cold WASM startup must not consume the whole guest budget.
  // Keep a hard wall limit, a CPU bound and the enclosing run deadline.
  const started=process.cpuUsage()
- const deadline=Math.min(end,Date.now()+1500)
+ const parser=item.parserRuntime===true
+ const deadline=Math.min(end,Date.now()+(parser?4500:1500))
  let expired=false
  vm.runtime.setInterruptHandler(()=>{
+  if(parser)return expired=Date.now()>=deadline
   const cpu=process.cpuUsage(started)
   return expired=Date.now()>=deadline||cpu.user+cpu.system>=200000
  })
@@ -121,7 +124,9 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
  const link=applicationLink(files)
  const data=new Map(files.map(f=>[f.path,f]))
  const spies=new Map(),localePrograms=new Map(),blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
- const end=Date.now()+60000
+ // Parser startup should not consume the time reserved for unrelated tests.
+ let end=Date.now()+60000
+ let parserBudget=90000
  for(const candidate of candidates){
   const {id,path,site,symbol,args}=candidate
   const row={id,path,site,symbol,origin:candidate.origin??'assertion'}
@@ -129,10 +134,13 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   if(candidate.catalogId)Object.assign(row,{catalogId:candidate.catalogId,vector:candidate.vector,symbol:candidate.declaration,args,expected:candidate.expected})
   if(candidate.generated)Object.assign(row,{symbol:candidate.declaration,args,expected:candidate.expected,fix:candidate.fix})
   const setup=candidate.setup?.map(({symbol,spec,from},index)=>({symbol,...(spec?{spec,from,slot:'__bugsySetup'+index}:{})}))??[]
-  const flags=candidate.flags??[]
+  const context=onlyIds&&row.origin==='assertion'?setupFor(data.get(site.replace(/:\d+$/,'')),site,path):undefined
+  if(context?.unsupported){rows.push({...row,status:'unknown',reason:'unsupported test setup'});continue}
+  const hooks=context?.hooks??[]
+  const flags=candidate.flags??context?.flags??[]
   if(flags.length){row.testFlags=flags;row.withoutFlags=candidate.withoutFlags}
-  const shared=flags.length||setup.some(x=>x.spec)
-  if(shared)candidate.setup=candidate.setup.map((x,i)=>({...x,...setup[i]}))
+  const shared=hooks.length||flags.length||setup.some(x=>x.spec)
+  if(shared)candidate.setup=(candidate.setup??[]).map((x,i)=>({...x,...setup[i]}))
   if(setup.length)row.setup=setup.map(x=>x.symbol)
   if(candidate.caveat)row.contextWarning=candidate.caveat
   if(candidate.caveat==='requires global fixture'){rows.push({...row,status:'unknown',reason:candidate.caveat});continue}
@@ -142,7 +150,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   if(!program&&!candidate.unit&&data.has(path)){
    if(!shared&&!bundles.has(path))bundles.set(path,bundle(data.get(path),files))
    const linked=shared?null:bundles.get(path)
-   if(linked){program=linked.program;row.dependencies=linked.used}
+   if(linked&&(!onlyIds||!(/\bprocess\b/.test(linked.program)))){program=linked.program;row.dependencies=linked.used}
   }
   if(!program&&!candidate.unit&&data.has(path)){
    const key=JSON.stringify([path,symbol])
@@ -151,22 +159,30 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
    if(program)row.extracted=true
   }
   if(!program&&!candidate.unit&&data.has(path)){
-   const key='linked:'+JSON.stringify([path,symbol,setup,flags])
-   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup,flags))
+   const key='linked:'+JSON.stringify([path,symbol,setup,flags,hooks])
+   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup,flags,hooks))
    const linked=bundles.get(key)
    if(linked){program=linked.program;row.sourceModules=linked.used}
   }
   if(program&&!blocked.has(program))blocked.set(program,/\b(?:document|navigator|window|chrome|browser)\b/.test(program)&&needsBrowser(program))
   if(program&&blocked.get(program)&&!candidate.unit&&data.has(path)){
-   const local=link(data.get(path),symbol,setup,flags)
+   const local=link(data.get(path),symbol,setup,flags,hooks)
    if(local&&(!needsBrowser(local.program)||localeOnly(local.program))){program=local.program;row.sourceModules=local.used;blocked.set(program,needsBrowser(program))}
   }
   if(program&&blocked.get(program)&&row.origin==='assertion'&&!candidate.unit){
    if(!localePrograms.has(program))localePrograms.set(program,localeOnly(program))
-   if(localePrograms.get(program)){
-    program=localeSource+program
-    row.environment='Synthetic navigator locale en-US'
+   if(onlyIds&&textareaOnly(program)){
+    program=textareaSource+program
+    row.environment='HTML textarea decoding via parse5'
+   }else if(localePrograms.get(program)){
+    const locale=context?.locale??'en-US'
+    program=localeSource.replaceAll('en-US',locale)+program
+    row.environment=(context?.locale?'Test':'Synthetic')+' navigator locale '+locale
    }
+  }
+  if(program&&context?.code&&(!blocked.get(program)||context.browser)){
+   program=context.code+program
+   row.environment='Explicit test fixture'
   }
   if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
   if(program?.includes('__fixtureEnv')){
@@ -194,7 +210,16 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
    const fixture=clockFixture(data.get(site.replace(/:\d+$/,'')),site,data.get(path)?.content??'')
    if(fixture){program=withClock(program,fixture);row.fixture=fixture;if(fixture.time!==undefined)row.environment='Synthetic UTC calendar'}
   }
-  const result=candidate.retry?runRetry(engine,program,candidate,end):invoke(engine,program,candidate,end)
+  const isParser=!!row.sourceModules?.some(name=>name==='antlr4ng'||name==='druid-query-toolkit')
+  if(isParser)candidate.parserRuntime=true
+  if(isParser&&parserBudget<=0){rows.push({...row,status:'unknown',reason:'parser budget'});continue}
+  const start=Date.now()
+  const result=candidate.retry?runRetry(engine,program,candidate,end):invoke(engine,program,candidate,isParser?start+parserBudget:end)
+  if(isParser){
+   const elapsed=Date.now()-start
+   parserBudget-=elapsed
+   end+=elapsed
+  }
   if((candidate.generated||candidate.catalogId)&&result.status!=='unknown')result.observed=result.preview
   if(row.origin==='assertion'&&!candidate.unit&&Date.now()<end){
    const file=site.replace(/:\d+$/,'')

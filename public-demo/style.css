@@ -97,3 +97,5 @@ footer{background:var(--ink);color:#eeeae1}.footer-inner{min-height:160px;displa
 #example-list{list-style:none;padding:0}
 #example-list li{display:flex;flex-wrap:wrap;justify-content:space-between;padding:14px 0;gap:8px;border-top:1px solid #49615a}
 #example-list span{font-size:14px}
+
+#example-reasons[hidden]{display:none}#example-reasons{margin-top:12px}#example-blocker{width:100%;min-width:0}#example-reasons label{width:min(100%,38rem);grid-template-columns:minmax(0,1fr)}

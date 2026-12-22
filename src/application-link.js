@@ -18,7 +18,7 @@ export function needsBrowser(code){
  return missing
 }
 export function applicationLink(files){
- const allowed=new Set(['lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['druid-query-toolkit','@wordpress/hooks','antlr4ng','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  const barrels=barrelResolver(files,map)
  function resolve(path,spec){
@@ -63,11 +63,11 @@ export function applicationLink(files){
   }
   if(allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
-   if(names.length!==requested.length)throw Error()
-   const contents=path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
+   if(path!=='antlr4ng'&&names.length!==requested.length)throw Error()
+   const contents=path==='antlr4ng'?'export * from "antlr4ng"':path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
-   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','yaml'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
    cache.set(key,code)
    return code
   }
@@ -79,7 +79,7 @@ export function applicationLink(files){
   }
   const defs=new Map(),keep=new Set(),names=new Set(requested)
   for(const n of tree.statements){
-   if(ts.isImportDeclaration(n)||ts.isExportDeclaration(n)){if(ts.isExportDeclaration(n)&&!n.moduleSpecifier&&n.exportClause?.elements&&!n.exportClause.elements.some(x=>requested.includes(x.name.text)))continue;keep.add(n);continue}
+   if(ts.isImportDeclaration(n)||ts.isExportDeclaration(n)){if(ts.isExportDeclaration(n)&&n.exportClause?.elements&&!n.exportClause.elements.some(x=>requested.includes(x.name.text)))continue;keep.add(n);continue}
    if(ts.isVariableStatement(n))for(const d of n.declarationList.declarations){
     function bind(name){
      if(ts.isIdentifier(name))defs.set(name.text,n)
@@ -100,7 +100,17 @@ export function applicationLink(files){
    const n=defs.get(name)
    if(n&&!keep.has(n)){keep.add(n);visit(n)}
   }
-  const source=tree.statements.filter(n=>keep.has(n)).map(n=>n.getText()).join('\n')
+  // Retain only explicitly exported shorthand entries of a single CommonJS object.
+  let suffix=''
+  const objects=tree.statements.filter(n=>ts.isExpressionStatement(n)&&ts.isBinaryExpression(n.expression)&&n.expression.left.getText()==='module.exports')
+  if(objects.length===1&&objects[0].expression.operatorToken.kind===ts.SyntaxKind.EqualsToken){
+   const rhs=objects[0].expression.right
+   if(ts.isObjectLiteralExpression(rhs)&&rhs.properties.every(p=>ts.isShorthandPropertyAssignment(p))){
+    const fields=rhs.properties.filter(p=>requested.includes(p.name.text)).map(p=>p.name.text)
+    if(fields.length)suffix='\nmodule.exports={'+fields.join(',')+'};'
+   }
+  }
+  const source=tree.statements.filter(n=>keep.has(n)).map(n=>n.getText()).join('\n')+suffix
   const code=ts.transpileModule(source,{fileName:path.replace(/\.m([jt])s$/,'.$1s'),compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,removeComments:true}}).outputText
   if(/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(code))throw Error()
   const result=/\bprocess\.env\b/.test(code)?'const process={env:__fixtureEnv};\n'+code:code
@@ -108,12 +118,21 @@ export function applicationLink(files){
   cache.set(key,result)
   return result
  }
- return (file,symbol,setup=[],flags=[])=>{
+ return (file,symbol,setup=[],flags=[],hooks=[])=>{
   const ids=new Map(),parts=[],used=[]
   const external=setup.filter(x=>x.spec).map(x=>({...x,target:resolve(x.from,x.spec)}))
   if(external.some(x=>!x.target))return
   let size=0
   function add(path,requested){
+   // Keep parser classes and token identities shared across all generated imports.
+   if(path==='@wordpress/hooks'&&hooks.length)requested=['applyFilters','addFilter']
+   if(path==='antlr4ng')requested=['*runtime*']
+   // A visitor and its parser must see the same constructor for instanceof.
+   // Compile all public classes of a grammar together, once per guest.
+   if(map.get(path)?.content.includes('antlr4ng')){
+    const classes=ast(path)?.statements.filter(n=>ts.isClassDeclaration(n)&&n.name&&n.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword)).map(n=>n.name.text)??[]
+    if(classes.length&&requested.every(k=>classes.includes(k)))requested=classes
+   }
    requested=[...new Set([...requested,...external.filter(x=>x.target===path).map(x=>x.symbol)])]
    const key=JSON.stringify([path,requested])
    if(ids.has(key))return ids.get(key)
@@ -146,6 +165,11 @@ export function applicationLink(files){
     }
     const next=allowed.has(spec)||spec==='node:path'||spec==='path'?spec:resolve(path,spec)
     const props=[...new Set([...code.matchAll(new RegExp('\\b'+local.replaceAll('$','\\$')+'\\.(\\w+)','g'))].map(z=>z[1]))]
+    if(next==='antlr4ng'&&props.length){
+     const runtime=add(next,props)
+     if(runtime>=0)refs.push('if(s==="antlr4ng")return new Proxy({},{get(_,key){return load('+runtime+')[key]}});')
+     continue
+    }
     if(next&&props.length)refs.push('if(s==='+JSON.stringify(spec)+')return load('+add(next,props)+');')
    }
    parts[id]='function(exports,load){const module={exports};function require(s){'+refs.join('')+'return new Proxy({},{get(){return unavailable(s)}})}\n'+code+'\n;if(module.exports!==exports)Object.assign(exports,module.exports)}'
@@ -153,7 +177,10 @@ export function applicationLink(files){
   }
   if(add(file.path,[symbol,...setup.filter(x=>!x.spec).map(x=>x.symbol)])!==0)return
   if(external.some(x=>used.filter(p=>p===x.target).length!==1))return
-  const config=external.map(x=>'Object.defineProperty(entry,'+JSON.stringify(x.slot)+',{value:load('+used.indexOf(x.target)+')['+JSON.stringify(x.symbol)+']});').join('')
+  const hookModule=used.indexOf('@wordpress/hooks')
+  if(hooks.length&&hookModule<0)return
+  const registration=hooks.map(([name,ns,action])=>'load('+hookModule+').addFilter('+JSON.stringify(name)+','+JSON.stringify(ns)+','+action+');').join('')
+  const config=registration+external.map(x=>'Object.defineProperty(entry,'+JSON.stringify(x.slot)+',{value:load('+used.indexOf(x.target)+')['+JSON.stringify(x.symbol)+']});').join('')
   return {used,program:'module.exports=(()=>{const parts=['+parts.join(',')+'],cache=[];function load(i){if(!cache[i]){const out={};cache[i]=new Proxy(out,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});if(i>=0)parts[i](out,load)}return cache[i]}const entry=load(0);'+config+'return entry})();'}
  }
 }

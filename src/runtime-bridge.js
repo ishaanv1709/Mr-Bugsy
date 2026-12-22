@@ -1,8 +1,15 @@
+import {parseFragment,defaultTreeAdapter as tree} from 'parse5'
 // Pure, bounded operations only. The guest cannot access host objects, files or networking.
 export function answerRequest(raw,format){
  if(raw.length>12000)throw Error()
  const [op,x,y,z]=JSON.parse(raw)
  if(typeof op!=='string')return format(raw)
+ if(op==='textarea'){
+  if(typeof x!=='string'||x.length>4096)throw Error()
+  const fragment=parseFragment(tree.createElement('textarea','http://www.w3.org/1999/xhtml',[]),x)
+  if(fragment.childNodes.some(n=>!tree.isTextNode(n)))throw Error()
+  return fragment.childNodes.map(n=>n.value).join('')
+ }
  if(op==='collate'){
   if(typeof x!=='string'||typeof y!=='string'||!Array.isArray(z)||z.length!==2)throw Error()
   return x.localeCompare(y,z[0]??undefined,z[1]??undefined)
@@ -113,6 +120,9 @@ JSON.parse=function(value,reviver){
  })
  if(index!==tokens.length)return unavailable()
  return result
+};
+Intl.Collator=class Collator{
+ constructor(locale,options){this.compare=(a,b)=>request('collate',String(a),String(b),[locale,options])}
 };
 Intl.Segmenter=class Segmenter{
  constructor(locale,options){
