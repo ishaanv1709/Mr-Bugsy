@@ -45,5 +45,22 @@ try{
  const q=await call('prepare_repair',{rules:['floor','round'].map(round=>({round,price:1,unit:10})),min:30,max:40,examples:[{input:30,expected:3},{input:40,expected:4}]})
  assert.equal(q.question.input,35)
  for(const outcomes of [{},{activation:'source text'},{...before,source:'example'}])assert.equal((await client.callTool({name:'review_saas_product',arguments:{outcomes}})).isError,true)
- console.log('All ten hosted calls and invalid outcome checks passed')
+ const funnel=await call('review_product_engineering',{counts:[100,90,50,45,40],baseline:[100,80,70,60,50]})
+ assert.equal(funnel.current.largestLoss.to,'setup')
+ assert(funnel.activationDelta<0)
+ const row={arrival:'passed',signup:'passed',setup:'passed',activation:'passed',return:'passed'}
+ const journey=await call('review_audience_journey',{before:[row],current:[{...row,activation:'failed',return:'unknown'}]})
+ assert.deepEqual(journey.audiences[0].regressions,['activation'])
+ assert.deepEqual(journey.audiences[0].lostEvidence,['return'])
+ const examples=[{input:30,expected:3},{input:35,expected:4}]
+ for(const round of ['floor','round']){
+  const check=await call('review_business_rules',{examples,rule:{price:1,unit:10,round}})
+  assert.equal(check.failures,round==='floor'?1:0)
+ }
+ const generated=await call('generate_regression_tests',{examples})
+ assert.equal(generated.cases,2)
+ assert(generated.source.includes('calculate(35),4'))
+ assert.equal((await client.callTool({name:'generate_regression_tests',arguments:{examples:[...examples,{input:35,expected:3}]}})).isError,true)
+ assert.equal((await client.callTool({name:'review_product_engineering',arguments:{counts:[0,1,1,1,1]}})).isError,true)
+ console.log('All 14 hosted tools passed')
 }finally{await client.close();server?.close()}
