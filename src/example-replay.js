@@ -166,8 +166,12 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
   if(program?.includes('__fixtureEnv')){
    const test=data.get(site.replace(/:\d+$/,''))?.content??''
-   if(/stubEnv\(|process\.env/.test(test)){rows.push({...row,status:'unknown',reason:'requires per-test environment setup'});continue}
-   row.environment='Empty synthetic environment'
+   if(/stubEnv\(|process\.env/.test(test)){
+    // Allow explicit fixtures. Any implicit read, even inside a catch, invalidates this run.
+    if(!program.includes('const process={env:__fixtureEnv};')){rows.push({...row,status:'unknown',reason:'requires per-test environment setup'});continue}
+    program=program.replaceAll('const process={env:__fixtureEnv};','const process={get env(){return unavailable()}};')
+    row.environment='Implicit environment unavailable'
+   }else row.environment='Empty synthetic environment'
   }
   if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
 

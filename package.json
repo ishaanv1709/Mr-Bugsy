@@ -118,7 +118,10 @@
     "scripts/locale-proof.mjs",
     "FUNCTIONAL-PROOF.md",
     "benchmarks/functional-proof29.json",
-    "benchmarks/functional-proof30.json"
+    "benchmarks/functional-proof30.json",
+    "benchmarks/currency32-pins.json",
+    "scripts/currency-proof.mjs",
+    "WORKSPACE-PROOF.md"
   ],
   "engines": {
     "node": ">=20"
@@ -140,7 +143,8 @@
     "proof": "node bin/proof.mjs",
     "benchmark:investigation": "node scripts/investigation-benchmark.mjs",
     "benchmark:apps": "node scripts/benchmark-apps.mjs",
-    "demo:locale": "node scripts/locale-proof.mjs --download"
+    "demo:locale": "node scripts/locale-proof.mjs --download",
+    "demo:currency": "node scripts/currency-proof.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -169,7 +173,8 @@
     "typescript": "5.9.3",
     "yaml": "2.9.1",
     "zod": "^4.6.7",
-    "lossless-json": "4.3.0"
+    "lossless-json": "4.3.0",
+    "bignumber.js": "11.1.5"
   },
   "homepage": "https://saas-audit-mcp-demo.vercel.app/",
   "repository": {

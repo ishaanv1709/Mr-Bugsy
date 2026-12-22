@@ -1,3 +1,4 @@
+import {barrelResolver} from './workspace-exports.js'
 import {buildSync} from 'esbuild'
 import ts from 'typescript'
 import {sourceRoot} from './source-root.js'
@@ -17,9 +18,12 @@ export function needsBrowser(code){
  return missing
 }
 export function applicationLink(files){
- const allowed=new Set(['lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
+ const barrels=barrelResolver(files,map)
  function resolve(path,spec){
+  const workspace=barrels.resolve(path,spec)
+  if(workspace?.manifest)return workspace.path
   const direct=locate(path,spec)
   if(direct?.length)return direct.length===1?direct[0]:null
   const roots=[]
@@ -108,6 +112,17 @@ export function applicationLink(files){
    const key=JSON.stringify([path,requested])
    if(ids.has(key))return ids.get(key)
    if(parts.length>=15)return -1
+   const targets=requested.length?barrels.select(path,requested):null
+   if(targets){
+    const id=parts.length
+    ids.set(key,id);parts.push('');used.push(path)
+    const body=targets.map(([name,target])=>{
+     const prop=JSON.stringify(name)
+     return 'Object.defineProperty(exports,'+prop+',{get:()=>load('+add(target,[name])+')['+prop+']});'
+    })
+    parts[id]='function(exports,load){'+body.join('')+'}'
+    return id
+   }
    let code
    try{code=compiled(path,requested)}catch{return -1}
    if(!code||(size+=code.length)>650000)return -1

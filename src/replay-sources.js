@@ -1,3 +1,4 @@
+import {expandWorkspace} from './workspace-exports.js'
 import {sourceRoot} from './source-root.js'
 import {readdir,readFile,lstat} from 'node:fs/promises'
 import {join,posix} from 'node:path'
@@ -56,6 +57,23 @@ export async function replaySources(root,skip){
   }
  }
  for(const key of ordered){if(result.size>=(ordered.length>ceiling?600:ceiling))break;await add(key)}
+ if(ordered.length>ceiling){
+  let budget=8000000,reads=0
+  const cache=new Map()
+  await expandWorkspace(paths,result,async key=>{
+   if(cache.has(key))return cache.get(key)
+   const p=paths.get(key)
+   if(!p||++reads>1800)return
+   try{
+    const st=await lstat(p)
+    if(!st.isFile()||st.size>100000||st.size>budget)return
+    budget-=st.size
+    const item={path:key,content:await readFile(p,'utf8')}
+    cache.set(key,item)
+    return item
+   }catch{}
+  },add)
+ }
  const weights=new Map()
  for(const {path,content} of result.values()){
   const stem=path.replace(/\.(spec|test)\.[cm]?[jt]sx?$/,'')

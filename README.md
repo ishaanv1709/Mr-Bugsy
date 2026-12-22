@@ -1,5 +1,9 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Can it follow a payment calculation across packages?
+
+Run `npm run demo:currency` on Node 24. Replay 16 pinned currency examples, change the multiplier in memory, then restore it. [See the workspace evidence](WORKSPACE-PROOF.md).
+
 ### What did the test mock hide?
 
 Run `npm run demo:locale` from the installed checkout on Node 24. Mr Bugsy compares a pinned Appsmith formatter mock with real number formatting. The mock agrees on all eight calls. Two native outputs differ on ICU 78.2. [See both outputs, the proposed fix and the remaining rounding decision](FUNCTIONAL-PROOF.md).
