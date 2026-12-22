@@ -1,0 +1,14 @@
+[
+  {
+    "project": "directus/directus",
+    "revision": "a7420163e1ffb83d82946797fd870a9fff8e8f57"
+  },
+  {
+    "project": "strapi/strapi",
+    "revision": "15cf6daf166463b0b59692b249c02fde0bb02326"
+  },
+  {
+    "project": "actualbudget/actual",
+    "revision": "079d936af60b3eb696c945b2979de41e2694444a"
+  }
+]

@@ -43,6 +43,14 @@ function prepare(file){
 function encode(v){
  return JSON.stringify(v).replaceAll('<','\\u003c')
 }
+function guestLiteral(value){
+ if(value===undefined)return 'void 0'
+ if(Number.isNaN(value))return '(0/0)'
+ if(Object.is(value,-0))return '-0'
+ if(Array.isArray(value))return '['+value.map(guestLiteral).join(',')+']'
+ if(value&&typeof value==='object')return '{'+Object.entries(value).map(([k,v])=>'['+JSON.stringify(k)+']:'+guestLiteral(v)).join(',')+'}'
+ return JSON.stringify(value)
+}
 function invoke(engine,program,item,end,answers=[]){
  const vm=engine.newContext()
  vm.runtime.setMemoryLimit(16*1024*1024)
@@ -51,13 +59,14 @@ function invoke(engine,program,item,end,answers=[]){
  vm.runtime.setInterruptHandler(()=>Date.now()>=deadline)
  let handle
  try{
-  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;const result=module.exports['+encode(item.symbol)+'](...'+encode(item.args)+'); if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?output:""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
+  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result)return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?output:""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
   if(answer.error&&vm.typeof(handle)==='string'&&answers.length<24&&Date.now()<deadline){const request=vm.getString(handle);return invoke(engine,program,item,deadline,[...answers,[request,answerRequest(request,formatRequest)]])}
   if(answer.error||vm.typeof(handle)!=='string')return {status:'unknown',reason:Date.now()>=deadline?'deadline':'unsupported runtime or exception'}
   const raw=vm.getString(handle)
   if(!raw)return {status:'unknown',reason:'output too large'}
+  if(raw==='TypeError'||raw==='NaN'||raw==='undefined')return {status:(raw==='NaN'&&Number.isNaN(item.expected))||(raw==='undefined'&&item.expected===undefined)?'consistent':'different',observed:raw}
   const actual=JSON.parse(raw)
   if(item.html)return {htmlText:componentText(actual)}
   return {preview:raw.length<=200?actual:'withheld',status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}

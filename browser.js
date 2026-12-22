@@ -1,3 +1,4 @@
+import {flowRecorder} from './src/flow-observations.js'
 import { chromium } from 'playwright';
 import { existsSync } from 'node:fs';
 import { safeUrl } from './core.js';
@@ -22,7 +23,7 @@ export async function runJourney({url,steps,authorized,capture_screenshot=false}
   const context=await browser.newContext({ignoreHTTPSErrors:false,serviceWorkers:'block'});
   const page=await context.newPage();
   page.setDefaultTimeout(10000);
-  const results=[];
+  const results=[]; const flow=flowRecorder(start.origin);let phase=0;flow.observe(page,()=>phase);
   let failedAt=null;
   try{
     await page.route('**/*',async route=>{
@@ -35,7 +36,7 @@ export async function runJourney({url,steps,authorized,capture_screenshot=false}
       }catch{return route.abort();}
     });
     await page.goto(start.href,{waitUntil:'domcontentloaded',timeout:15000});
-    for(let i=0;i<steps.length;i++){
+    for(let i=0;i<steps.length;i++){phase=i+1;
       const step=steps[i],began=Date.now();let control;
       try{
         if(!step||typeof step!=='object')throw new Error('Step must be an object.');
@@ -76,7 +77,7 @@ export async function runJourney({url,steps,authorized,capture_screenshot=false}
       }
     }
     const screenshot=capture_screenshot===true?(await page.screenshot({type:'png',fullPage:false,mask:[page.locator('input,textarea,[contenteditable=true]')]})).toString('base64'):null;
-    return {startUrl:start.href,passed:failedAt===null,failedAt,steps:results,pageTitle:await page.title(),finalUrl:page.url(),screenshot,scope:'Headless browser journey on an authorized staging app. Field values are omitted from the text result.'};
+    return {flow:await flow.finish(results),startUrl:start.href,passed:failedAt===null,failedAt,steps:results,pageTitle:await page.title(),finalUrl:page.url(),screenshot,scope:'Headless browser journey on an authorized staging app. Field values are omitted from the text result.'};
   }finally{await context.close();await browser.close();}
 }
 

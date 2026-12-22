@@ -7,9 +7,12 @@ import {createHash} from 'node:crypto'
 
 // Lift a conservative literal subset of existing project tests. No eval or imports.
 const fail=()=>{throw Error('unsupported literal')}
-function literal(n,level=0){
+function literal(n,level=0,special=false){
  if(!n||level>8)fail()
- const next=x=>literal(x,level+1)
+ const next=x=>literal(x,level+1,special)
+ if(special&&ts.isIdentifier(n)&&n.text==="undefined")return undefined
+ if(special&&ts.isIdentifier(n)&&n.text==="NaN")return NaN
+ if(ts.isAsExpression(n)||ts.isSatisfiesExpression(n))return next(n.expression)
  if(ts.isParenthesizedExpression(n))return next(n.expression)
  if(ts.isStringLiteralLike(n)&&n.text.length<=150)return n.text
  if(ts.isNumericLiteral(n)&&Number.isFinite(+n.text))return +n.text
@@ -64,7 +67,7 @@ export function projectExamples(files,extra=false){
   if(!refs.size)continue
   function record(ref,node,args,expected){
    if(!ref||candidates.length>=750){skipped++;return}
-   const id=createHash('sha256').update(JSON.stringify([ref,args,expected])).digest('hex').slice(0,16)
+   const id=createHash('sha256').update(JSON.stringify([ref,args,expected],(_,v)=>v===undefined?"\u0000undefined#":Number.isNaN(v)?"\u0000nan#":Object.is(v,-0)?"\u0000negativeZero#":v)).digest('hex').slice(0,16)
    if(seen.has(id))return
    seen.add(id)
    candidates.push({...ref,id,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected})
@@ -81,9 +84,9 @@ export function projectExamples(files,extra=false){
     const op=n.expression.getText()
     let subject,expect
     if(/^(?:assert\.(?:is|equal|strictEqual|deepStrictEqual)|t\.(?:is|deepEqual))$/.test(op))[subject,expect]=n.arguments
-    if(ts.isPropertyAccessExpression(n.expression)&&['toBe','toEqual','toStrictEqual'].includes(n.expression.name.text)&&ts.isCallExpression(n.expression.expression)&&n.expression.expression.expression.getText()==='expect'){
+    if(ts.isPropertyAccessExpression(n.expression)&&['toBe','toEqual','toStrictEqual',...(extra?['toBeNull','toBeUndefined','toBeNaN']:[])].includes(n.expression.name.text)&&ts.isCallExpression(n.expression.expression)&&n.expression.expression.expression.getText()==='expect'){
      subject=n.expression.expression.arguments[0]
-     expect=n.arguments[0]
+     expect=({toBeNull:ts.factory.createNull(),toBeUndefined:ts.factory.createIdentifier('undefined'),toBeNaN:ts.factory.createIdentifier('NaN')})[n.expression.name.text]??n.arguments[0]
     }
     if(subject&&ts.isIdentifier(subject)&&ts.isExpressionStatement(n.parent)&&ts.isBlock(n.parent.parent)){
      const previous=n.parent.parent.statements[n.parent.parent.statements.indexOf(n.parent)-1]
@@ -93,7 +96,7 @@ export function projectExamples(files,extra=false){
      }
     }
     if(subject&&ts.isCallExpression(subject)&&refs.has(subject.expression.getText())){
-     try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a)),literal(expect))}catch{skipped++}
+     try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a,0,extra)),literal(expect,0,extra))}catch{skipped++}
     }
     if(tables.has(op)&&n.arguments[0]&&ts.isObjectLiteralExpression(n.arguments[0])){
      const prop=k=>n.arguments[0].properties.find(p=>p.name?.getText()===k)?.initializer
