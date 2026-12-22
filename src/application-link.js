@@ -97,8 +97,11 @@ export function applicationLink(files){
  }
  return (file,symbol,setup=[])=>{
   const ids=new Map(),parts=[],used=[]
+  const external=setup.filter(x=>x.spec).map(x=>({...x,target:resolve(x.from,x.spec)}))
+  if(external.some(x=>!x.target))return
   let size=0
   function add(path,requested){
+   requested=[...new Set([...requested,...external.filter(x=>x.target===path).map(x=>x.symbol)])]
    const key=JSON.stringify([path,requested])
    if(ids.has(key))return ids.get(key)
    if(parts.length>=15)return -1
@@ -117,7 +120,9 @@ export function applicationLink(files){
    parts[id]='function(exports,load){const module={exports};function require(s){'+refs.join('')+'return load(-1)}\n'+code+'\n;if(module.exports!==exports)Object.assign(exports,module.exports)}'
    return id
   }
-  if(add(file.path,[symbol,...setup])!==0)return
-  return {used,program:'module.exports=(()=>{const parts=['+parts.join(',')+'],cache=[];function load(i){if(!cache[i]){const out={};cache[i]=new Proxy(out,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});if(i>=0)parts[i](out,load)}return cache[i]}return load(0)})();'}
+  if(add(file.path,[symbol,...setup.filter(x=>!x.spec).map(x=>x.symbol)])!==0)return
+  if(external.some(x=>used.filter(p=>p===x.target).length!==1))return
+  const config=external.map(x=>'Object.defineProperty(entry,'+JSON.stringify(x.slot)+',{value:load('+used.indexOf(x.target)+')['+JSON.stringify(x.symbol)+']});').join('')
+  return {used,program:'module.exports=(()=>{const parts=['+parts.join(',')+'],cache=[];function load(i){if(!cache[i]){const out={};cache[i]=new Proxy(out,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});if(i>=0)parts[i](out,load)}return cache[i]}const entry=load(0);'+config+'return entry})();'}
  }
 }

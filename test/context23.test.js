@@ -21,3 +21,8 @@ test('workspace imports and path constants run with a pinned library and no file
  const ambiguous=await run(src,checks,[...files,{...files[0],path:'packages/other-core/src/math.ts'}])
  assert.equal(ambiguous.rows[0].status,'unknown')
 })
+
+test('settings must affect the same imported module as the assertion',async()=>{
+ const r=await run("import {read} from '@org/core/prefs'; export function value(){return read()}","import {setPref} from '@org/core/prefs'; import {value} from './value';it('configured',()=>{setPref(3);expect(value()).toBe(3)});it('default',()=>{expect(value()).toBe(1)})",[{path:'packages/example-core/src/prefs.ts',content:"let n=1;export function setPref(x){n=x}export function read(){return n}"}])
+ assert.equal(r.summary.consistent,2,JSON.stringify(r.rows))
+})

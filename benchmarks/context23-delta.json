@@ -1,0 +1,1178 @@
+[
+  {
+    "project": "directus/directus",
+    "digest": "3e7d6e16493eea69679d5104de151741e13f4414964fd6c7c57c84944da87da9",
+    "recovered": [
+      {
+        "id": "895cfa7328c824c1",
+        "reason": "unsupported runtime or exception",
+        "path": "api/src/database/helpers/fn/json/postgres-json-path.ts",
+        "symbol": "buildPostgresJsonPath",
+        "site": "api/src/database/helpers/fn/json/postgres-json-path.test.ts:103"
+      },
+      {
+        "id": "06be4702cefbb897",
+        "reason": "unsupported runtime or exception",
+        "path": "api/src/database/helpers/fn/json/postgres-json-path.ts",
+        "symbol": "buildPostgresJsonPath",
+        "site": "api/src/database/helpers/fn/json/postgres-json-path.test.ts:107"
+      },
+      {
+        "id": "e790989ae9bb0971",
+        "reason": "unsupported runtime or exception",
+        "path": "api/src/database/helpers/fn/json/postgres-json-path.ts",
+        "symbol": "buildPostgresJsonPath",
+        "site": "api/src/database/helpers/fn/json/postgres-json-path.test.ts:114"
+      },
+      {
+        "id": "62f5b8f05ddab3a9",
+        "reason": "unsupported runtime or exception",
+        "path": "api/src/database/helpers/fn/json/postgres-json-path.ts",
+        "symbol": "buildPostgresJsonPath",
+        "site": "api/src/database/helpers/fn/json/postgres-json-path.test.ts:121"
+      },
+      {
+        "id": "c83f02e427883ebe",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/utils/shared/get-fields-from-template.ts",
+        "symbol": "getFieldsFromTemplate",
+        "site": "packages/utils/shared/get-fields-from-template.test.ts:6"
+      },
+      {
+        "id": "aaddd8579ff5eb6d",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/utils/shared/get-fields-from-template.ts",
+        "symbol": "getFieldsFromTemplate",
+        "site": "packages/utils/shared/get-fields-from-template.test.ts:7"
+      },
+      {
+        "id": "db198096ec34b20c",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/utils/shared/get-fields-from-template.ts",
+        "symbol": "getFieldsFromTemplate",
+        "site": "packages/utils/shared/get-fields-from-template.test.ts:8"
+      },
+      {
+        "id": "58ed1ea99bde80ee",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/utils/shared/get-fields-from-template.ts",
+        "symbol": "getFieldsFromTemplate",
+        "site": "packages/utils/shared/get-fields-from-template.test.ts:12"
+      }
+    ],
+    "lost": [],
+    "excluded": [],
+    "changed": [],
+    "bySite": [],
+    "missingSetup": []
+  },
+  {
+    "project": "strapi/strapi",
+    "digest": "5e83556de71f72063f445d4b9bc2da7eff7c2a258c206d767d30432805f1ebd6",
+    "recovered": [
+      {
+        "id": "7bc77dc19c75a20c",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:19"
+      },
+      {
+        "id": "206076e2a8b10f67",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:21"
+      },
+      {
+        "id": "68bae58b17e1488f",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:25"
+      },
+      {
+        "id": "1ec8ea0d36a4174b",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:30"
+      },
+      {
+        "id": "c511ba072b82df17",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:31"
+      },
+      {
+        "id": "89ae18716cd48d85",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:36"
+      },
+      {
+        "id": "13da2dceeb5b074e",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:37"
+      },
+      {
+        "id": "84e72ce682bd4842",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:41"
+      },
+      {
+        "id": "cd04dac46aef0bb8",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:42"
+      },
+      {
+        "id": "4f94f561706451fa",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:46"
+      },
+      {
+        "id": "0af62027aa2fc93f",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:47"
+      },
+      {
+        "id": "4662d936717251fd",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/core/core/src/utils/filepath-to-prop-path.ts",
+        "symbol": "filePathToPropPath",
+        "site": "packages/core/core/src/utils/__tests__/filepath-to-prop-path.vitest.test.ts:54"
+      }
+    ],
+    "lost": [],
+    "excluded": [],
+    "changed": [],
+    "bySite": [],
+    "missingSetup": []
+  },
+  {
+    "project": "actualbudget/actual",
+    "digest": "6ca60bae0591f29c40d848fa6a0567c72a2cf1595ee31db4d91f8bd86ce55caa",
+    "recovered": [
+      {
+        "id": "efa62905498c4e15",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalRingProgress",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:41"
+      },
+      {
+        "id": "0ce5fda8e4d0296d",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalRingProgress",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:43"
+      },
+      {
+        "id": "47b9d24dd6d27c55",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalRingProgress",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:44"
+      },
+      {
+        "id": "d831fd76e495f368",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalProgress",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:63"
+      },
+      {
+        "id": "6f457480c520ae1d",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalProgress",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:65"
+      },
+      {
+        "id": "8e4e31420ff3d198",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:129"
+      },
+      {
+        "id": "a0e5f213d9d90fd6",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:130"
+      },
+      {
+        "id": "23326d80bc4bf619",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:131"
+      },
+      {
+        "id": "f470c6223baebcce",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:132"
+      },
+      {
+        "id": "8c840078ffd4fe44",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:137"
+      },
+      {
+        "id": "81f2cd9251b91ef2",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:138"
+      },
+      {
+        "id": "27a5798412cc47be",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:140"
+      },
+      {
+        "id": "70a70a277893ea2a",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:144"
+      },
+      {
+        "id": "0cf46a0c71535068",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalDifference",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:146"
+      },
+      {
+        "id": "4cc4e3eba164ca1e",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalRingProgress",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:147"
+      },
+      {
+        "id": "0391fd4bc1e1534a",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/desktop-client/src/components/budget/util.ts",
+        "symbol": "getGoalRingProgress",
+        "site": "packages/desktop-client/src/components/budget/util.test.ts:148"
+      }
+    ],
+    "lost": [
+      {
+        "id": "0a4f26dc7875a73b",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:14",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "40a19952c94f3b1b",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:15",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "120a9b9f1598c49a",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:24",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "aeecf28af2e7c709",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:25",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "4449a4b38131b9d0",
+        "site": "packages/loot-core/src/shared/util.test.ts:169",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5b386a366e991e21",
+        "site": "packages/loot-core/src/shared/util.test.ts:170",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "73e20dcb89971872",
+        "site": "packages/loot-core/src/shared/util.test.ts:171",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0715a9bb018f43c0",
+        "site": "packages/loot-core/src/shared/util.test.ts:172",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "32adfe746194e6fc",
+        "site": "packages/loot-core/src/shared/util.test.ts:173",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "4cb7e6da1defbbcf",
+        "site": "packages/loot-core/src/shared/util.test.ts:174",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "c4778b2153a4ebcf",
+        "site": "packages/loot-core/src/shared/util.test.ts:175",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "591b428851e1d557",
+        "site": "packages/loot-core/src/shared/util.test.ts:195",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "09a65fe22d04d83d",
+        "site": "packages/loot-core/src/shared/util.test.ts:196",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "7662ec7b7d1f5db6",
+        "site": "packages/loot-core/src/shared/util.test.ts:197",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "898b692b33229162",
+        "site": "packages/loot-core/src/shared/util.test.ts:198",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ca948273713c420a",
+        "site": "packages/loot-core/src/shared/util.test.ts:204",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "b10526a4c8cb6851",
+        "site": "packages/loot-core/src/shared/util.test.ts:205",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "8fbd94a132d2daf0",
+        "site": "packages/loot-core/src/shared/util.test.ts:219",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "36e1c5a1df8ac0ef",
+        "site": "packages/loot-core/src/shared/util.test.ts:220",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "f337aa7221996f34",
+        "site": "packages/loot-core/src/shared/util.test.ts:221",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "5d4d5f6b0452795e",
+        "site": "packages/loot-core/src/shared/util.test.ts:222",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "257062018a66d01f",
+        "site": "packages/loot-core/src/shared/util.test.ts:228",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "ce3dde22c6259f2e",
+        "site": "packages/loot-core/src/shared/util.test.ts:229",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "0dc8ffdef83106c7",
+        "site": "packages/loot-core/src/shared/util.test.ts:235",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "e37cb1f6baa8e3d9",
+        "site": "packages/loot-core/src/shared/util.test.ts:236",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "ed379d1f21518cc3",
+        "site": "packages/loot-core/src/shared/util.test.ts:239",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "f95cc88442e11540",
+        "site": "packages/loot-core/src/shared/util.test.ts:240",
+        "path": "packages/loot-core/src/shared/util.ts",
+        "symbol": "currencyToAmount",
+        "origin": "assertion",
+        "status": "consistent"
+      }
+    ],
+    "excluded": [
+      {
+        "id": "0a4f26dc7875a73b",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:14",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "40a19952c94f3b1b",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:15",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "120a9b9f1598c49a",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:24",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      },
+      {
+        "id": "aeecf28af2e7c709",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:25",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "origin": "assertion",
+        "status": "different"
+      }
+    ],
+    "changed": [],
+    "bySite": [
+      {
+        "current": {
+          "id": "a2e9d428e61f66e2",
+          "site": "packages/loot-core/src/shared/util.test.ts:169",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "4449a4b38131b9d0",
+          "site": "packages/loot-core/src/shared/util.test.ts:169",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "833b3e210398e471",
+          "site": "packages/loot-core/src/shared/util.test.ts:170",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "5b386a366e991e21",
+          "site": "packages/loot-core/src/shared/util.test.ts:170",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "32e6651014a79e0f",
+          "site": "packages/loot-core/src/shared/util.test.ts:171",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "73e20dcb89971872",
+          "site": "packages/loot-core/src/shared/util.test.ts:171",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "db33fddffb0988ce",
+          "site": "packages/loot-core/src/shared/util.test.ts:172",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "0715a9bb018f43c0",
+          "site": "packages/loot-core/src/shared/util.test.ts:172",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "930f68784904f762",
+          "site": "packages/loot-core/src/shared/util.test.ts:173",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "32adfe746194e6fc",
+          "site": "packages/loot-core/src/shared/util.test.ts:173",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "f1c8975c9a077bd5",
+          "site": "packages/loot-core/src/shared/util.test.ts:174",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "4cb7e6da1defbbcf",
+          "site": "packages/loot-core/src/shared/util.test.ts:174",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "d84dcabc984f9056",
+          "site": "packages/loot-core/src/shared/util.test.ts:175",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "c4778b2153a4ebcf",
+          "site": "packages/loot-core/src/shared/util.test.ts:175",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "8aae3e209ac37934",
+          "site": "packages/loot-core/src/shared/util.test.ts:195",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "591b428851e1d557",
+          "site": "packages/loot-core/src/shared/util.test.ts:195",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "2a05be1f03c1129b",
+          "site": "packages/loot-core/src/shared/util.test.ts:196",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "09a65fe22d04d83d",
+          "site": "packages/loot-core/src/shared/util.test.ts:196",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "cff3c3e4bdd3519a",
+          "site": "packages/loot-core/src/shared/util.test.ts:197",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "7662ec7b7d1f5db6",
+          "site": "packages/loot-core/src/shared/util.test.ts:197",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "77dbb8bc52a50db8",
+          "site": "packages/loot-core/src/shared/util.test.ts:198",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "898b692b33229162",
+          "site": "packages/loot-core/src/shared/util.test.ts:198",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "d5fd2c91dc3af207",
+          "site": "packages/loot-core/src/shared/util.test.ts:203",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "833dd922735ac9ac",
+          "site": "packages/loot-core/src/shared/util.test.ts:204",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "ca948273713c420a",
+          "site": "packages/loot-core/src/shared/util.test.ts:204",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "bfba41a5dc98247a",
+          "site": "packages/loot-core/src/shared/util.test.ts:205",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "b10526a4c8cb6851",
+          "site": "packages/loot-core/src/shared/util.test.ts:205",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "2ef7445b02e3456b",
+          "site": "packages/loot-core/src/shared/util.test.ts:206",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "3618a718602692a5",
+          "site": "packages/loot-core/src/shared/util.test.ts:207",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "cb9094a9d2e91aea",
+          "site": "packages/loot-core/src/shared/util.test.ts:208",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "9b43d1c15abe2ed0",
+          "site": "packages/loot-core/src/shared/util.test.ts:209",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "0be19a8f13ecb410",
+          "site": "packages/loot-core/src/shared/util.test.ts:219",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "8fbd94a132d2daf0",
+          "site": "packages/loot-core/src/shared/util.test.ts:219",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "0e13daf7c17fd446",
+          "site": "packages/loot-core/src/shared/util.test.ts:220",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "36e1c5a1df8ac0ef",
+          "site": "packages/loot-core/src/shared/util.test.ts:220",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "0fff3fff7a524b17",
+          "site": "packages/loot-core/src/shared/util.test.ts:221",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "f337aa7221996f34",
+          "site": "packages/loot-core/src/shared/util.test.ts:221",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "5a4f2d36ede70f9c",
+          "site": "packages/loot-core/src/shared/util.test.ts:222",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "5d4d5f6b0452795e",
+          "site": "packages/loot-core/src/shared/util.test.ts:222",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "2018a5c34fb0bece",
+          "site": "packages/loot-core/src/shared/util.test.ts:228",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "257062018a66d01f",
+          "site": "packages/loot-core/src/shared/util.test.ts:228",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "5fbe376c1f6f0236",
+          "site": "packages/loot-core/src/shared/util.test.ts:229",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "ce3dde22c6259f2e",
+          "site": "packages/loot-core/src/shared/util.test.ts:229",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      },
+      {
+        "current": {
+          "id": "333770cd91254ea7",
+          "site": "packages/loot-core/src/shared/util.test.ts:234",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "0daa59a4a0fa11b2",
+          "site": "packages/loot-core/src/shared/util.test.ts:235",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "0dc8ffdef83106c7",
+          "site": "packages/loot-core/src/shared/util.test.ts:235",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "different"
+        }
+      },
+      {
+        "current": {
+          "id": "8b5fe2515eb9137a",
+          "site": "packages/loot-core/src/shared/util.test.ts:236",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "e37cb1f6baa8e3d9",
+          "site": "packages/loot-core/src/shared/util.test.ts:236",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "different"
+        }
+      },
+      {
+        "current": {
+          "id": "52e0ae4eaec56015",
+          "site": "packages/loot-core/src/shared/util.test.ts:237",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "6efe5760b0be5101",
+          "site": "packages/loot-core/src/shared/util.test.ts:238",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        }
+      },
+      {
+        "current": {
+          "id": "069c5808b9748cf2",
+          "site": "packages/loot-core/src/shared/util.test.ts:239",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "ed379d1f21518cc3",
+          "site": "packages/loot-core/src/shared/util.test.ts:239",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "different"
+        }
+      },
+      {
+        "current": {
+          "id": "d8e56612ebd2353e",
+          "site": "packages/loot-core/src/shared/util.test.ts:240",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent",
+          "setup": [
+            "setNumberFormat"
+          ]
+        },
+        "prior": {
+          "id": "f95cc88442e11540",
+          "site": "packages/loot-core/src/shared/util.test.ts:240",
+          "path": "packages/loot-core/src/shared/util.ts",
+          "symbol": "currencyToAmount",
+          "origin": "assertion",
+          "status": "consistent"
+        }
+      }
+    ],
+    "missingSetup": [
+      {
+        "id": "0a4f26dc7875a73b",
+        "reason": "requires asynchronous setup or a mock",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:14",
+        "isolatedDifference": true
+      },
+      {
+        "id": "40a19952c94f3b1b",
+        "reason": "requires asynchronous setup or a mock",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:15",
+        "isolatedDifference": true
+      },
+      {
+        "id": "120a9b9f1598c49a",
+        "reason": "requires asynchronous setup or a mock",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:24",
+        "isolatedDifference": true
+      },
+      {
+        "id": "aeecf28af2e7c709",
+        "reason": "requires asynchronous setup or a mock",
+        "path": "packages/loot-core/src/server/db/mappings.ts",
+        "symbol": "getMapping",
+        "site": "packages/loot-core/src/server/db/mappings.test.ts:25",
+        "isolatedDifference": true
+      }
+    ]
+  },
+  {
+    "project": "nocobase/nocobase",
+    "digest": "25d2daf9422fa1da177c39825969a2db1167dcc0454abaf8d5347802e20b3c76",
+    "recovered": [],
+    "lost": [],
+    "excluded": [],
+    "changed": [],
+    "bySite": [],
+    "missingSetup": []
+  },
+  {
+    "project": "appwrite/console",
+    "digest": "3e605403420bc0518dc5e4194dc4dcc5d464e0c9455b3d342cf85e2bc269ccd2",
+    "recovered": [],
+    "lost": [],
+    "excluded": [],
+    "changed": [],
+    "bySite": [],
+    "missingSetup": []
+  }
+]

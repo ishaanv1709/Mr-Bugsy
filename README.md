@@ -1,5 +1,9 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Did the example run with the right settings?
+
+Bugsy can replay literal configuration calls from the same test before running its assertion. It uses a fresh module for each example. If an isolated mismatch depends on a detected mock or asynchronous setup, the report shows which fixture to restore and keeps it out of defect counts. See the [paired results and limitations](CONTEXT-REPORT.md). This checks a subset of local examples. It does not run the full project test harness.
+
 ### Did the change actually fix the customer example?
 
 Ask your agent to **review this local Git folder, compare current examples with the parent revision, and show the most important changed result, the evidence and a retest.** Approve isolated replay when you want code to run. In this preview, use `review_saas_product` with `source_type: "folder"`, the absolute folder in `source`, `replay_examples: "functions"` and `compare_parent: true`. The CLI equivalent is `node bin/review.mjs . --compare-parent`.

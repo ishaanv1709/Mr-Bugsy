@@ -1,0 +1,1543 @@
+{
+  "scope": "Unseen test-enriched sample.  MCP over stdio. Source functions in QuickJS with synthetic inputs. Only calls returning comparable results counted. Static links, browser fields and models excluded.",
+  "totals": {
+    "fixed": 1,
+    "recovered": 0,
+    "projects": 2,
+    "executed": 2,
+    "previous": 0,
+    "compared": 23,
+    "consistent": 22,
+    "different": 1,
+    "unknown": 14
+  },
+  "rows": [
+    {
+      "resolved": [],
+      "unrecovered": [],
+      "unknown": [
+        {
+          "id": "a0f5b53408145235",
+          "reason": "requires per-test environment setup",
+          "path": "packages/app/agent-runner/src/lib/install.ts",
+          "symbol": "detectInstallation",
+          "site": "packages/app/agent-runner/tests/update.test.ts:119"
+        },
+        {
+          "id": "7f186839c171e9d9",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:132"
+        },
+        {
+          "id": "945434c2572ec2c2",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:133"
+        },
+        {
+          "id": "cf81df02f1221ac9",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:134"
+        },
+        {
+          "id": "0b9fd238834be75d",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:135"
+        },
+        {
+          "id": "847857ea58442c52",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:115"
+        },
+        {
+          "id": "935854f90d6e903a",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:116"
+        },
+        {
+          "id": "7584f36d0d783bcb",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:119"
+        },
+        {
+          "id": "4ece8de7f5f81476",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:120"
+        },
+        {
+          "id": "76e860517fb0ff97",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:121"
+        },
+        {
+          "id": "4aecebe18ef1629e",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-server/src/runtime/index.ts",
+          "symbol": "resolveAppRouting",
+          "site": "packages/app/app-server/tests/runtime-scope.test.ts:145"
+        },
+        {
+          "id": "5670ea328bdfb034",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/libs/drive/src/index.ts",
+          "symbol": "readMaxFileSizeMb",
+          "site": "packages/libs/drive/tests/upload-limits.test.ts:44"
+        },
+        {
+          "id": "003646dcfecf87d1",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/libs/drive/src/index.ts",
+          "symbol": "readMaxFileSizeMb",
+          "site": "packages/libs/drive/tests/upload-limits.test.ts:45"
+        }
+      ],
+      "fixed": {
+        "executed": 1,
+        "comparisons": 3,
+        "items": [
+          {
+            "id": "password-storage",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "login-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "signing-key",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "token-lifetime",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "record-ownership",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "input-schema",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "query-binding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "body-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "origin-policy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "response-fields",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-secret",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-role",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "data-protection",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "session-renewal",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "refresh-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "production-debug",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "error-boundary",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "browser-headers",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "dependency-health",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "audit-trail",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "client-secrets",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retired-builds",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "untrusted-templates",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "age-and-consent",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "font-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "replay-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "marketing-opt-out",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "admin-access",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "price-integrity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "order-idempotency",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "payment-confirmation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 5,
+            "observations": []
+          },
+          {
+            "id": "coupon-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "traffic-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "model-authority",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "display-encoding",
+            "status": "consistent",
+            "compared": 3,
+            "different": 0,
+            "required": 3,
+            "observations": [
+              {
+                "path": "ui-library/website/demo/components/page-header.tsx",
+                "site": "ui-library/website/demo/components/page-header.tsx:43",
+                "id": "5f0a73dddc538722",
+                "symbol": "Variant",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 0,
+                "args": [
+                  "A & B"
+                ],
+                "expected": {
+                  "textContent": "A & B"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "A & B"
+                }
+              },
+              {
+                "path": "ui-library/website/demo/components/page-header.tsx",
+                "site": "ui-library/website/demo/components/page-header.tsx:43",
+                "id": "353736a6f67ff56e",
+                "symbol": "Variant",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 1,
+                "args": [
+                  "<strong>demo</strong>"
+                ],
+                "expected": {
+                  "textContent": "<strong>demo</strong>"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "<strong>demo</strong>"
+                }
+              },
+              {
+                "path": "ui-library/website/demo/components/page-header.tsx",
+                "site": "ui-library/website/demo/components/page-header.tsx:43",
+                "id": "6dfcc4f71b969323",
+                "symbol": "Variant",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 2,
+                "args": [
+                  "中文"
+                ],
+                "expected": {
+                  "textContent": "中文"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "中文"
+                }
+              }
+            ]
+          },
+          {
+            "id": "file-safety",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "repository-hygiene",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "row-policies",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "reset-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "cache-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "integration-timeouts",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-capacity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "deploy-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "one-time-codes",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "order-quantity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 6,
+            "observations": []
+          },
+          {
+            "id": "capacity-model",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "hosting-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "state-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "worker-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "live-channels",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "service-boundaries",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "build-pipeline",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "monitoring",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retrieval-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "training-data",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "mcp-permissions",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "idle-polling",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "spend-guard",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "change-approval",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "account-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          }
+        ],
+        "scope": "All original vectors must return comparable outputs from one source declaration. Isolated examples do not establish deployed behavior."
+      },
+      "project": "nocobase/nocobase",
+      "revision": "5f049cc0d804054988cd7aaeaee95379a56b3eba",
+      "digest": "25d2daf9422fa1da177c39825969a2db1167dcc0454abaf8d5347802e20b3c76",
+      "excluded": [],
+      "files": 600,
+      "eligible": 9757,
+      "previous": null,
+      "fixedCandidates": 0,
+      "summary": {
+        "executedContracts": 8,
+        "linked": 31,
+        "attempted": 30,
+        "compared": 18,
+        "consistent": 18,
+        "different": 0,
+        "unknown": 13,
+        "skipped": 66
+      },
+      "contracts": [
+        {
+          "family": "assertion",
+          "path": "packages/app/agent-runner/src/lib/install.ts",
+          "symbol": "detectInstallation",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 4,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 5,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/app/app-server/src/runtime/index.ts",
+          "symbol": "resolveAppRouting",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envString",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/libs/drive/src/index.ts",
+          "symbol": "readMaxFileSizeMb",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 2,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "consistent": 2,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "widgetsFor",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoCallbackUrl",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "consistent": 4,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "React static render",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        }
+      ],
+      "differences": [],
+      "observations": [
+        {
+          "id": "d42f3ba34043a039",
+          "site": "packages/libs/config/tests/providers-and-parsers.test.ts:82",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envString",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bfef49fe9d51a4fa",
+          "site": "packages/plugins/app-plugin-agents/tests/format-run-wait.test.ts:156",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "d6de62fa4cc3f7c0",
+          "site": "packages/plugins/app-plugin-agents/tests/format-run-wait.test.ts:157",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bb8caa7083dd6c6e",
+          "site": "packages/plugins/app-plugin-agents/tests/format-run-wait.test.ts:158",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "be8b544a4994fe91",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:15",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9c7c76d58d9abcbe",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:25",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "51ad4eab0fa0f568",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:31",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "widgetsFor",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "af3efaec3b5439b0",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:69",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoCallbackUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bc510215f2596996",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:248",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ca8e81d1b8eefd4d",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:254",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "37df7a7db4c97046",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:255",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "baf32c2f4abac345",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:38",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b07cc2c9256f8dae",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:41",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "f46c36418e3ed111",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:44",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "df2895d6273d5987",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:45",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "5f0a73dddc538722",
+          "site": "ui-library/website/demo/components/page-header.tsx:43",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "353736a6f67ff56e",
+          "site": "ui-library/website/demo/components/page-header.tsx:43",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "6dfcc4f71b969323",
+          "site": "ui-library/website/demo/components/page-header.tsx:43",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "origin": "React static render",
+          "status": "consistent"
+        }
+      ]
+    },
+    {
+      "resolved": [],
+      "unrecovered": [],
+      "unknown": [
+        {
+          "id": "a15607947d43d6ba",
+          "reason": "unsupported runtime or exception",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:6"
+        }
+      ],
+      "fixed": {
+        "executed": 0,
+        "comparisons": 0,
+        "items": [
+          {
+            "id": "password-storage",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "login-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "signing-key",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "token-lifetime",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "record-ownership",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "input-schema",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "query-binding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "body-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "origin-policy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "response-fields",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-secret",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-role",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "data-protection",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "session-renewal",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "refresh-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "production-debug",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "error-boundary",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "browser-headers",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "dependency-health",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "audit-trail",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "client-secrets",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retired-builds",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "untrusted-templates",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "age-and-consent",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "font-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "replay-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "marketing-opt-out",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "admin-access",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "price-integrity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "order-idempotency",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "payment-confirmation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 5,
+            "observations": []
+          },
+          {
+            "id": "coupon-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "traffic-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "model-authority",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "display-encoding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "file-safety",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "repository-hygiene",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "row-policies",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "reset-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "cache-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "integration-timeouts",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-capacity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "deploy-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "one-time-codes",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "order-quantity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 6,
+            "observations": []
+          },
+          {
+            "id": "capacity-model",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "hosting-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "state-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "worker-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "live-channels",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "service-boundaries",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "build-pipeline",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "monitoring",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retrieval-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "training-data",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "mcp-permissions",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "idle-polling",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "spend-guard",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "change-approval",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "account-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          }
+        ],
+        "scope": "All original vectors must return comparable outputs from one source declaration. Isolated examples do not establish deployed behavior."
+      },
+      "project": "appwrite/console",
+      "revision": "843f17e6e0ebe1f6c6ef01efa1ec96ae9bb2f85c",
+      "digest": "3e605403420bc0518dc5e4194dc4dcc5d464e0c9455b3d342cf85e2bc269ccd2",
+      "excluded": [],
+      "files": 260,
+      "eligible": 425,
+      "previous": null,
+      "fixedCandidates": 0,
+      "summary": {
+        "executedContracts": 2,
+        "linked": 6,
+        "attempted": 6,
+        "compared": 5,
+        "consistent": 4,
+        "different": 1,
+        "unknown": 1,
+        "skipped": 0
+      },
+      "contracts": [
+        {
+          "family": "assertion",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 1,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "consistent": 1,
+          "different": 1,
+          "unknown": 0,
+          "executed": true
+        }
+      ],
+      "differences": [
+        {
+          "id": "d1f4dd73652ecb26",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:54",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "sourceModules": [
+            "src/routes/(console)/wizard/support/store.ts"
+          ],
+          "attempted": true,
+          "status": "different",
+          "observed": true
+        }
+      ],
+      "observations": [
+        {
+          "id": "dc233beebc45744f",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:15",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "a6362443e7e77db0",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:24",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "1f6471e35a745e3a",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:25",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "fd45217ec20140ad",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:27",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "d1f4dd73652ecb26",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:54",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "different"
+        }
+      ]
+    }
+  ]
+}

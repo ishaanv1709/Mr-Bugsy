@@ -66,7 +66,7 @@ function invoke(engine,program,item,end,answers=[]){
  })
  let handle
  try{
-  const setup=(item.setup??[]).map(x=>'if(module.exports['+encode(x.symbol)+'](...'+guestLiteral(x.args)+')?.then)throw Error();').join('')
+  const setup=(item.setup??[]).map(x=>'if(module.exports['+encode(x.slot??x.symbol)+'](...'+guestLiteral(x.args)+')?.then)throw Error();').join('')
   const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?output:""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
@@ -96,15 +96,17 @@ export async function replayExamples(files,{browser=true}={}){
   if(['decimal example','price-integrity arithmetic'].includes(candidate.origin)||candidate.origin==='email compatibility')Object.assign(row,{args,expected:candidate.expected})
   if(candidate.catalogId)Object.assign(row,{catalogId:candidate.catalogId,vector:candidate.vector,symbol:candidate.declaration,args,expected:candidate.expected})
   if(candidate.generated)Object.assign(row,{symbol:candidate.declaration,args,expected:candidate.expected,fix:candidate.fix})
-  const setup=candidate.setup?.map(x=>x.symbol)??[]
-  if(setup.length)row.setup=setup
+  const setup=candidate.setup?.map(({symbol,spec,from},index)=>({symbol,...(spec?{spec,from,slot:'__bugsySetup'+index}:{})}))??[]
+  const shared=setup.some(x=>x.spec)
+  if(shared)candidate.setup=candidate.setup.map((x,i)=>({...x,...setup[i]}))
+  if(setup.length)row.setup=setup.map(x=>x.symbol)
   if(candidate.caveat)row.contextWarning=candidate.caveat
   const k=candidate.unit??path
   if(!programs.has(k))programs.set(k,prepare(candidate.unit?{path:candidate.origin==='form-prop-forwarding'?'example.tsx':'example.ts',content:candidate.unit}:data.get(path)))
-  let program=programs.get(k)
+  let program=shared?null:programs.get(k)
   if(!program&&!candidate.unit&&data.has(path)){
-   if(!bundles.has(path))bundles.set(path,bundle(data.get(path),files))
-   const linked=bundles.get(path)
+   if(!shared&&!bundles.has(path))bundles.set(path,bundle(data.get(path),files))
+   const linked=shared?null:bundles.get(path)
    if(linked){program=linked.program;row.dependencies=linked.used}
   }
   if(!program&&!candidate.unit&&data.has(path)){
