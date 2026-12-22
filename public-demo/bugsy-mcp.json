@@ -6,8 +6,7 @@
       "args": [
         "-y",
         "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.25.0.tgz",
-        "saas-audit-mcp",
-        "--simple"
+        "saas-audit-mcp"
       ]
     }
   }
