@@ -15,7 +15,7 @@ const rows=[]
 let client
 async function connect(){
  client=new Client({name:'runtime-cohort',version:'1.0.0'},{versionNegotiation:{mode:'auto'}})
- await client.connect(new StdioClientTransport({command:process.execPath,args:[resolve(process.env.BUGSY_ENTRY??'mcp.js'),'--simple'],env:{...process.env,OPENAI_API_KEY:'',ANTHROPIC_API_KEY:''}}),{timeout:180000})
+ await client.connect(new StdioClientTransport({command:process.execPath,args:[resolve(process.env.BUGSY_ENTRY||'mcp.js'),'--simple'],env:{...process.env,OPENAI_API_KEY:'',ANTHROPIC_API_KEY:''}}),{timeout:180000})
 }
 try{
  for(const [i,before] of base.entries()){

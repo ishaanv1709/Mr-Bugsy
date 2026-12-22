@@ -1,0 +1,133 @@
+[
+  {
+    "project": "directus/directus",
+    "revision": "a7420163e1ffb83d82946797fd870a9fff8e8f57",
+    "digest": "3e7d6e16493eea69679d5104de151741e13f4414964fd6c7c57c84944da87da9",
+    "before": {
+      "executedContracts": 9,
+      "linked": 45,
+      "attempted": 42,
+      "compared": 26,
+      "consistent": 26,
+      "different": 0,
+      "unknown": 19,
+      "skipped": 159
+    },
+    "after": {
+      "executedContracts": 9,
+      "linked": 57,
+      "attempted": 54,
+      "compared": 27,
+      "consistent": 27,
+      "different": 0,
+      "unknown": 30,
+      "skipped": 150
+    },
+    "controls": [
+      0,
+      0
+    ],
+    "added": [
+      "1ff59e6b12cd27d4"
+    ],
+    "lost": [],
+    "flipped": [],
+    "resolved": []
+  },
+  {
+    "project": "strapi/strapi",
+    "revision": "15cf6daf166463b0b59692b249c02fde0bb02326",
+    "digest": "5e83556de71f72063f445d4b9bc2da7eff7c2a258c206d767d30432805f1ebd6",
+    "before": {
+      "executedContracts": 19,
+      "linked": 91,
+      "attempted": 90,
+      "compared": 59,
+      "consistent": 58,
+      "different": 1,
+      "unknown": 32,
+      "skipped": 312
+    },
+    "after": {
+      "executedContracts": 21,
+      "linked": 117,
+      "attempted": 116,
+      "compared": 76,
+      "consistent": 74,
+      "different": 2,
+      "unknown": 41,
+      "skipped": 308
+    },
+    "controls": [
+      1,
+      1
+    ],
+    "added": [
+      "a121ec8af8b21547",
+      "778d1f48743071af",
+      "84fd1986daac19c6",
+      "5d4370666b6b1678",
+      "613ef471854d0b2a",
+      "9c439a2036248e14",
+      "b83ad0f9b4da9626",
+      "1281f550d1df7a58",
+      "e65b212e7d732db0",
+      "4d96d7bd4fcbde83",
+      "b267ac37a3405b51",
+      "1cbf62ae3b300cdf",
+      "6a16c5aabf81b331",
+      "d4f0c41a3f8d04de",
+      "ad71db3a95b22842",
+      "c4c8b4d1267d209f",
+      "7d29e627925a5651"
+    ],
+    "lost": [],
+    "flipped": [],
+    "resolved": []
+  },
+  {
+    "project": "actualbudget/actual",
+    "revision": "079d936af60b3eb696c945b2979de41e2694444a",
+    "digest": "6ca60bae0591f29c40d848fa6a0567c72a2cf1595ee31db4d91f8bd86ce55caa",
+    "before": {
+      "executedContracts": 31,
+      "linked": 256,
+      "attempted": 256,
+      "compared": 222,
+      "consistent": 213,
+      "different": 9,
+      "unknown": 34,
+      "skipped": 148
+    },
+    "after": {
+      "executedContracts": 36,
+      "linked": 274,
+      "attempted": 271,
+      "compared": 231,
+      "consistent": 222,
+      "different": 9,
+      "unknown": 43,
+      "skipped": 171
+    },
+    "controls": [
+      1,
+      1
+    ],
+    "added": [
+      "6e8405ec9d4cee16",
+      "1f4647def04c0c2a",
+      "8cc084e289edf5cd",
+      "fd679d89dccfdc09",
+      "0030428ca28c4439",
+      "767841e27ece5643",
+      "f8970fa30acbf824",
+      "abf65b77e6fdd294",
+      "93e4ca0a907d5540"
+    ],
+    "lost": [],
+    "flipped": [],
+    "resolved": [
+      "6e8405ec9d4cee16"
+    ]
+  }
+]

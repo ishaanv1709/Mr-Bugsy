@@ -27,7 +27,7 @@ try{
  const pair=result.structuredContent?.founder?.regressionPair
  assert(pair,result.content[0].text.slice(0,300))
  console.log(root,pair.counts,pair.rows.filter(r=>r.state==='recovered').map(r=>[r.site,r.oldOutput,r.newOutput]))
- writeFileSync('benchmarks/midday-pair.json',JSON.stringify({project:'midday-ai/midday',parent,fix,scope:pair.scope,counts:pair.counts,rows:pair.rows},null,2)+'\n')
+ writeFileSync(process.env.BUGSY_ENTRY?root+'/result.json':'benchmarks/midday-pair.json',JSON.stringify({project:'midday-ai/midday',parent,fix,scope:pair.scope,counts:pair.counts,rows:pair.rows},null,2)+'\n')
  assert.equal(pair.rows.filter(r=>r.symbol==='formatAmountValue'&&r.state==='recovered').length,4)
  assert(result.content[0].text.includes('Did this revision fix'))
 }finally{await client.close()}

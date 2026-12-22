@@ -1,5 +1,14 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Did the change actually fix the customer example?
+
+Ask your agent to **review this local Git folder, compare current examples with the parent revision, and show the most important changed result, the evidence and a retest.** Approve isolated replay when you want code to run. In this preview, use `review_saas_product` with `source_type: "folder"`, the absolute folder in `source`, `replay_examples: "functions"` and `compare_parent: true`. The CLI equivalent is `node bin/review.mjs . --compare-parent`.
+
+Bugsy reads HEAD^ and the working folder. Current assertions run against both. Only shared assertions in changed source files with a result on each side can show a recovery or regression. Missing setup, inputs outside the sample, and unsupported dependencies can leave gaps. No checkout or edits required. See the [Midday reproduction](REVISION-REPORT.md) and [20-project sample](APPLICATION-REPORT.md).
+
+An explicitly authorized staging journey also records which same-origin responses failed and where an expected message appeared. If a write failed, verify the receipt before treating the message as proof. The journey can change staging data. Use disposable data. The recorder adds no requests. It excludes paths, bodies and cookies from its own report. Review ordinary journey URLs and screenshots separately before sharing.
+
+
 <p align="center">Review customer access, reliability and onboarding inside Codex or Claude Code.</p>
 
 <p align="center"><a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.18.0/saas-audit-mcp-0.18.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
