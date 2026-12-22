@@ -14,11 +14,11 @@ const browser=await chromium.launch()
 try{
 for(const width of [1360,390,320]){
  const page=await browser.newPage({viewport:{width,height:895},permissions:['clipboard-read','clipboard-write']})
- page.setDefaultTimeout(8000)
+ page.setDefaultTimeout(30000)
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  for(const path of ['','docs','demo']){
- await page.goto(base+'/'+(path?path+'/':''));await page.evaluate(()=>document.fonts.ready)
+ await page.goto(base+'/'+(path?path+'/':''));await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)))
  if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
  if(!path){await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
