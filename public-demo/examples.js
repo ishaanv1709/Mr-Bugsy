@@ -3,8 +3,10 @@ const select=id=>root.querySelector('#'+id)
 const project=select('example-project'),kind=select('example-kind'),list=select('example-list')
 const blocker=select('example-blocker')
 const filters={
- recovered:c=>c.original==='different'&&c.after==='consistent',
- gained:c=>c.before==='unknown'&&c.after!=='unknown',
+ baseline:c=>c.before!=='new',
+ added:c=>c.before==='new',
+ missed:c=>c.before!=='new'&&['absent','unknown'].includes(c.after),
+ gained:c=>c.before==='unknown'&&['different','consistent'].includes(c.after),
  unknown:c=>c.after==='unknown',
  different:c=>c.after==='different',
  all:()=>true
@@ -34,7 +36,7 @@ async function start(){
   }
   const data=projects.filter(p=>!project.value||p.project===project.value)
   const sum=key=>data.reduce((n,p)=>n+p.stats[key],0)
-  select('example-summary').textContent='0.20.0 → 0.20.1 · '+sum('before')+' → '+sum('after')+' completed · '+sum('unknown')+' unknown'
+  select('example-summary').textContent='Same examples · '+sum('before')+' → '+sum('after')+' of '+sum('original')+' completed. Whole index · '+sum('compared')+' of '+sum('eligible')+' completed across '+sum('files')+' files.'
   select('example-count').textContent=rows.length+' examples'
   list.replaceChildren()
   for(const {p,c} of rows.slice(0,visible)){
@@ -42,8 +44,8 @@ async function start(){
    const [path,line]=c.site.split(':')
    link.href='https://github.com/'+p.project+'/blob/'+p.revision+'/'+path.split('/').map(encodeURIComponent).join('/')+'#L'+line
    link.textContent=p.project+' / '+c.symbol+' · line '+line
-   const why=c.reason||c.previousReason&&('Previously blocked by '+c.previousReason)|| (c.fixture?.offset!==undefined?'Mocked timezone offset':c.fixture?.advance?'Elapsed test time':c.fixture?.time!==undefined?'Fixed UTC clock':c.original==='different'?'Numeric locale sorting':'')
-   note.textContent=(kind.value==='recovered'?c.original:c.before)+' → '+c.after+(why?' · '+why:'')
+   const why=c.reason||''
+   note.textContent=(c.before==='new'?'New example':c.before)+' → '+c.after+(why?' · '+why:'')
    row.append(link,note)
    list.append(row)
   }

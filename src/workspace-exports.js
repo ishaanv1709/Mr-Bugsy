@@ -23,7 +23,7 @@ export function workspaceIndex(files,paths){
    let value=pkg.exports?.[sub]??(sub==='.'?(pkg.exports??pkg.main):undefined)
    if(value&&typeof value==='object')value=value.source??value.import??value.default
    if(typeof value!=='string'||value.includes('..')||value.includes('*'))return
-   stem=posix.join(posix.dirname(path),value.replace(/^(?:\.\/)?(?:dist|lib|build)\//,'src/'))
+   stem=posix.join(posix.dirname(path),value.replace(/^(?:\.\/)?(?:dist|lib|build|target(?:\/node)?)\//,'src/'))
    manifest=path
   }
   stem=stem.replace(/\.m?js$/,'')

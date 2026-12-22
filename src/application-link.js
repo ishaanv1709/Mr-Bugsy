@@ -11,6 +11,7 @@ export function needsBrowser(code){
  const tree=ts.createSourceFile('body.js',code,ts.ScriptTarget.Latest,true)
  let missing=false
  function visit(n){
+  if(ts.isIdentifier(n)&&ts.isBindingElement(n.parent)&&n.parent.propertyName===n)return
   if(ts.isIdentifier(n)&&['document','navigator','window','chrome','browser'].includes(n.text)&&!(ts.isPropertyAccessExpression(n.parent)&&n.parent.name===n))missing=true
   if(!missing)ts.forEachChild(n,visit)
  }
@@ -18,7 +19,7 @@ export function needsBrowser(code){
  return missing
 }
 export function applicationLink(files){
- const allowed=new Set(['druid-query-toolkit','@wordpress/hooks','antlr4ng','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['pinyin-tone/v2','format-message','big.js','bson','@wordpress/deprecated','@wordpress/url','druid-query-toolkit','@wordpress/hooks','antlr4ng','semver/functions/valid','semver/functions/compare','semver/functions/coerce','semver/functions/gt','semver/functions/gte','semver/functions/lt','semver/functions/lte','semver/functions/parse','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  const barrels=barrelResolver(files,map)
  function resolve(path,spec){
@@ -61,6 +62,11 @@ export function applicationLink(files){
   if(path==='node:path'||path==='path'){
    return 'const posix={sep:"/",delimiter:":"},win32={sep:String.fromCharCode(92),delimiter:";"};function strict(obj){return new Proxy(obj,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}})}exports.win32=strict(win32);exports.posix=strict(posix);exports.default=strict({win32:exports.win32,posix:exports.posix})'
   }
+  // Only this pure string predicate is bridged. Constructors, generation and
+  // arbitrary BSON methods remain unavailable to guest programs.
+  if(path==='bson'&&requested.length===1&&requested[0]==='ObjectId'){
+   return 'exports.ObjectId=new Proxy({isValid(value){if(typeof value!=="string"||value.length>1024)return unavailable();return request("object-id-text",value)}},{get(t,k){return k==="isValid"?t.isValid:unavailable()}});'
+  }
   if(allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
    if(path!=='antlr4ng'&&names.length!==requested.length)throw Error()
@@ -95,7 +101,11 @@ export function applicationLink(files){
    if(ts.isIdentifier(n)&&!names.has(n.text))names.add(n.text)
    ts.forEachChild(n,visit)
   }
-  for(const n of keep)if(ts.isExportDeclaration(n))visit(n)
+  for(const n of keep)if(ts.isExportDeclaration(n)){
+   if(ts.isNamedExports(n.exportClause??n)){
+    for(const x of n.exportClause.elements)if(requested.includes(x.name.text))visit(x.propertyName??x.name)
+   }else visit(n)
+  }
   for(const name of names){
    const n=defs.get(name)
    if(n&&!keep.has(n)){keep.add(n);visit(n)}
@@ -110,7 +120,11 @@ export function applicationLink(files){
     if(fields.length)suffix='\nmodule.exports={'+fields.join(',')+'};'
    }
   }
-  const source=tree.statements.filter(n=>keep.has(n)).map(n=>n.getText()).join('\n')+suffix
+  const source=tree.statements.filter(n=>keep.has(n)).map(n=>{
+   if(!ts.isExportDeclaration(n)||!n.exportClause||!ts.isNamedExports(n.exportClause))return n.getText()
+   const members=n.exportClause.elements.filter(x=>requested.includes(x.name.text)).map(x=>x.getText())
+   return 'export '+(n.isTypeOnly?'type ':'')+'{'+members.join(',')+'}'+(n.moduleSpecifier?' from '+n.moduleSpecifier.getText():'')+';'
+  }).join('\n')+suffix
   const code=ts.transpileModule(source,{fileName:path.replace(/\.m([jt])s$/,'.$1s'),compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,removeComments:true}}).outputText
   if(/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(code))throw Error()
   const result=/\bprocess\.env\b/.test(code)?'const process={env:__fixtureEnv};\n'+code:code
@@ -170,7 +184,13 @@ export function applicationLink(files){
      if(runtime>=0)refs.push('if(s==="antlr4ng")return new Proxy({},{get(_,key){return load('+runtime+')[key]}});')
      continue
     }
-    if(next&&props.length)refs.push('if(s==='+JSON.stringify(spec)+')return load('+add(next,props)+');')
+    if(next&&props.length){
+     const target=add(next,props)
+     // Grammars often refer to unrelated display/translation modules. Resolve
+     // their named imports only when the isolated parser actually reads one.
+     if(code.includes('require("antlr4ng")')&&target>=0)refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({},{get(_,key){return load('+target+')[key]}});')
+     else refs.push('if(s==='+JSON.stringify(spec)+')return load('+target+');')
+    }
    }
    parts[id]='function(exports,load){const module={exports};function require(s){'+refs.join('')+'return new Proxy({},{get(){return unavailable(s)}})}\n'+code+'\n;if(module.exports!==exports)Object.assign(exports,module.exports)}'
    return id

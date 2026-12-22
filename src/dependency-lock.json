@@ -1,12 +1,12 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "saas-audit-mcp",
-      "version": "0.20.1",
+      "version": "0.21.0",
       "license": "MIT",
       "dependencies": {
         "@axe-core/playwright": "^4.14.1",
@@ -15,9 +15,13 @@
         "@modelcontextprotocol/server": "^2.6.0",
         "@sindresorhus/transliterate": "3.0.0",
         "@sniptt/guards": "0.2.0",
+        "@wordpress/deprecated": "5.4.1",
         "@wordpress/hooks": "5.4.1",
+        "@wordpress/url": "5.4.1",
         "antlr4ng": "3.0.16",
+        "big.js": "6.2.1",
         "bignumber.js": "11.1.5",
+        "bson": "7.3.4",
         "change-case": "5.4.4",
         "chrono-node": "2.10.3",
         "clsx": "2.1.1",
@@ -31,6 +35,7 @@
         "es-toolkit": "1.44.0",
         "esbuild": "0.25.12",
         "escape-string-regexp": "5.0.0",
+        "format-message": "6.2.4",
         "lodash": "4.17.23",
         "lodash-es": "4.17.23",
         "lodash.omit": "4.5.0",
@@ -39,6 +44,7 @@
         "moment": "2.30.1",
         "numeral": "2.0.6",
         "parse5": "7.3.0",
+        "pinyin-tone": "2.5.2",
         "playwright": "^1.66.1",
         "qs": "6.14.2",
         "quickjs-emscripten": "0.32.0",
@@ -630,10 +636,31 @@
         "npm": ">=7"
       }
     },
+    "node_modules/@wordpress/deprecated": {
+      "version": "5.4.1",
+      "resolved": "https://registry.npmjs.org/@wordpress/deprecated/-/deprecated-5.4.1.tgz",
+      "integrity": "sha512-UQ2d4lMskTqoRuAi9l8+/0X9XUn9dIZParrdB6IMFOirCovNybtfrMh4XXyQ7KR0xBQ1NUWEyk/nDtAu3a4ZEg==",
+      "license": "GPL-2.0-or-later",
+      "dependencies": {
+        "@wordpress/hooks": "^5.4.1"
+      },
+      "engines": {
+        "node": ">=22.13.0"
+      }
+    },
     "node_modules/@wordpress/hooks": {
       "version": "5.4.1",
       "resolved": "https://registry.npmjs.org/@wordpress/hooks/-/hooks-5.4.1.tgz",
       "integrity": "sha512-bGBbOg29fi240SRjdJlztA03qNxJPkWaeu7l47TCuN36ZsLDu/7Npb1YYmjbbDklpNleWpks65Hu1zHDHd0JbA==",
+      "license": "GPL-2.0-or-later",
+      "engines": {
+        "node": ">=22.13.0"
+      }
+    },
+    "node_modules/@wordpress/url": {
+      "version": "5.4.1",
+      "resolved": "https://registry.npmjs.org/@wordpress/url/-/url-5.4.1.tgz",
+      "integrity": "sha512-m/o5GhpNvTTzfbmhZipaclw3YaVgvvTJD0pbFc0cHL5s7kjIWcukbRG9VT7uwv4qbjq64yvQLJ94Z7kqJKfwqQ==",
       "license": "GPL-2.0-or-later",
       "engines": {
         "node": ">=22.13.0"
@@ -678,11 +705,33 @@
         "node": ">=4"
       }
     },
+    "node_modules/big.js": {
+      "version": "6.2.1",
+      "resolved": "https://registry.npmjs.org/big.js/-/big.js-6.2.1.tgz",
+      "integrity": "sha512-bCtHMwL9LeDIozFn+oNhhFoq+yQ3BNdnsLSASUxLciOb1vgvpHsIO1dsENiGMgbb4SkP5TrzWzRiLddn8ahVOQ==",
+      "license": "MIT",
+      "engines": {
+        "node": "*"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/bigjs"
+      }
+    },
     "node_modules/bignumber.js": {
       "version": "11.1.5",
       "resolved": "https://registry.npmjs.org/bignumber.js/-/bignumber.js-11.1.5.tgz",
       "integrity": "sha512-6WmzCNtUnfKpbozq+hOgWaZMMzORmYBwF1xZScyoIX3QRYWeKTtxxwDOW5tIz7C9BdjkIYHGTcelCLkXg0mndw==",
       "license": "MIT"
+    },
+    "node_modules/bson": {
+      "version": "7.3.4",
+      "resolved": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
+      "integrity": "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=20.19.0"
+      }
     },
     "node_modules/call-bind-apply-helpers": {
       "version": "1.0.2",
@@ -996,6 +1045,40 @@
         "node": ">=18.0.0"
       }
     },
+    "node_modules/format-message": {
+      "version": "6.2.4",
+      "resolved": "https://registry.npmjs.org/format-message/-/format-message-6.2.4.tgz",
+      "integrity": "sha512-/24zYeSRy2ZlEO2OIctm7jOHvMpoWf+uhqFCaqqyZKi1C229zAAy2E5vF4lSSaMH0a2kewPrOzq6xN4Yy7cQrw==",
+      "license": "MIT",
+      "dependencies": {
+        "format-message-formats": "^6.2.4",
+        "format-message-interpret": "^6.2.4",
+        "format-message-parse": "^6.2.4",
+        "lookup-closest-locale": "^6.2.0"
+      }
+    },
+    "node_modules/format-message-formats": {
+      "version": "6.2.4",
+      "resolved": "https://registry.npmjs.org/format-message-formats/-/format-message-formats-6.2.4.tgz",
+      "integrity": "sha512-smT/fAqBLqusWfWCKRAx6QBDAAbmYznWsIyTyk66COmvwt2Byiqd7SJe2ma9a5oV0kwRaOJpN/F4lr4YK/n6qQ==",
+      "license": "MIT"
+    },
+    "node_modules/format-message-interpret": {
+      "version": "6.2.4",
+      "resolved": "https://registry.npmjs.org/format-message-interpret/-/format-message-interpret-6.2.4.tgz",
+      "integrity": "sha512-dRvz9mXhITApyOtfuFEb/XqvCe1u6RMkQW49UJHXS8w2S8cAHCqq5LNDFK+QK6XVzcofROycLb/k1uybTAKt2w==",
+      "license": "MIT",
+      "dependencies": {
+        "format-message-formats": "^6.2.4",
+        "lookup-closest-locale": "^6.2.0"
+      }
+    },
+    "node_modules/format-message-parse": {
+      "version": "6.2.4",
+      "resolved": "https://registry.npmjs.org/format-message-parse/-/format-message-parse-6.2.4.tgz",
+      "integrity": "sha512-k7WqXkEzgXkW4wkHdS6Cv2Ou0rIFtiDelZjgoe1saW4p7FT7zS8OeAUpAekhormqzpeecR97e4vBft1zMsfFOQ==",
+      "license": "MIT"
+    },
     "node_modules/function-bind": {
       "version": "1.1.2",
       "resolved": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
@@ -1130,6 +1213,12 @@
       "deprecated": "This package is deprecated. Use destructuring assignment syntax instead.",
       "license": "MIT"
     },
+    "node_modules/lookup-closest-locale": {
+      "version": "6.2.0",
+      "resolved": "https://registry.npmjs.org/lookup-closest-locale/-/lookup-closest-locale-6.2.0.tgz",
+      "integrity": "sha512-/c2kL+Vnp1jnV6K6RpDTHK3dgg0Tu2VVp+elEiJpjfS1UyY7AjOYHohRug6wT0OpoX2qFgNORndE9RqesfVxWQ==",
+      "license": "MIT"
+    },
     "node_modules/lossless-json": {
       "version": "4.3.0",
       "resolved": "https://registry.npmjs.org/lossless-json/-/lossless-json-4.3.0.tgz",
@@ -1206,6 +1295,15 @@
       "license": "MIT",
       "engines": {
         "node": ">=8"
+      }
+    },
+    "node_modules/pinyin-tone": {
+      "version": "2.5.2",
+      "resolved": "https://registry.npmjs.org/pinyin-tone/-/pinyin-tone-2.5.2.tgz",
+      "integrity": "sha512-khBslfpnlaoHfTpb+uAzGw7gZgAi4Mm+jmWWxMPnLLjRSaxW2xLfpcwc1ej7DMm21z98MLhw4ZYiEO78OhmNvg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=14"
       }
     },
     "node_modules/pkce-challenge": {

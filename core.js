@@ -28,6 +28,11 @@ export async function fetchPublic(value,redirects=0) { if(redirects>5)throw new 
 function links(html,base) { const out=[]; for(const match of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["']/gi)){ try { const u=new URL(match[1],base); if(u.origin===new URL(base).origin && /^https?:$/.test(u.protocol) && !out.includes(u.href)) out.push(u.href); } catch {} } return out; }
 export async function crawl(url) { const start=await safeUrl(url); const queue=[start.href], seen=new Set(), pages=[]; while(queue.length&&pages.length<8){ const next=queue.shift(); if(seen.has(next))continue; seen.add(next); try { const page=await fetchPublic(next); if(new URL(page.url).origin!==start.origin)continue; pages.push(page); for(const link of links(page.html,page.url)) if(!seen.has(link)&&queue.length<25)queue.push(link); }catch(error){pages.push({url:next,status:0,error:error.message,headers:{},html:''});} } return pages; }
 export async function filesFromFolder(directory,replay=false){
+  if(replay==='whole'){
+   const files=await (await import('./src/whole-project.js')).wholeProject(directory)
+   Object.defineProperty(files,'coverage',{value:{analyzed:files.length}})
+   return files
+  }
   const output=[];
   const coverage={analyzed:0,excludedEntries:0,failedEntries:0,truncated:false};
   Object.defineProperty(output,'coverage',{value:coverage});

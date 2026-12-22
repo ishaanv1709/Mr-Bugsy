@@ -1,64 +1,137 @@
-# Mr Bugsy 0.20.1
+# Mr Bugsy 0.21.0 · Whole project replay
 
-Mr Bugsy 0.20.1 completed 1440 of 1,595 examples (90.3%). Version 0.20.0 completed 1,271 (79.7%). The new runtime measured 169 more examples and retained every earlier result. 0 outputs differ from expectations. 155 remain unknown.
+On the original 1,595 examples, completed comparisons went from 1,440 (90.3%) to 1478 (92.7%). 38 of the original 155 unknowns ran. 0 prior comparisons were lost and 0 changed outcome.
 
-Same ten public samples, up to 600 files per project. Each was replayed through the MCP folder tool. These isolated comparisons do not start the full apps or measure the 60 security controls.
+Across all ten pinned trees, Mr Bugsy indexed 48,182 supported source and configuration files. It completed 7083 of 8814 linked examples (80.4%). 21 outputs differed and 1731 remain unknown. Isolated function replay does not start the applications or measure the 60 security controls.
 
-| Project | 0.20.0 | 0.20.1 | Added | Agreed | Different | Unknown |
-|---|---:|---:|---:|---:|---:|---:|
-| [Unleash/unleash](https://github.com/Unleash/unleash/tree/6ee7b437c3bcacbba465bd35ce2948b77ad4eb08) | 195 | 201 | 6 | 201 | 0 | 4 |
-| [opensearch-project/OpenSearch-Dashboards](https://github.com/opensearch-project/OpenSearch-Dashboards/tree/c0579dae6fbeff0dc151a26f0e28d316f010ee8b) | 84 | 97 | 13 | 97 | 0 | 33 |
-| [dagster-io/dagster](https://github.com/dagster-io/dagster/tree/c3dc062102f203f52053d742a557c301b6adcb9c) | 181 | 251 | 70 | 251 | 0 | 19 |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp/tree/06265f1bdbce5a67dc718ed81c36df06151351af) | 149 | 154 | 5 | 154 | 0 | 11 |
-| [saleor/saleor-dashboard](https://github.com/saleor/saleor-dashboard/tree/ea202e9d9bac5e5e2b65e3a991f960c01be4a5f4) | 133 | 137 | 4 | 137 | 0 | 7 |
-| [instructure/canvas-lms](https://github.com/instructure/canvas-lms/tree/1c9f0bb8013ed69c4f2efe11fd483025469b7e6c) | 179 | 210 | 31 | 210 | 0 | 53 |
-| [apache/druid](https://github.com/apache/druid/tree/115b4f08e28e41ec894de0579ab467751e6d71cf) | 102 | 116 | 14 | 116 | 0 | 4 |
-| [gitpod-io/gitpod](https://github.com/gitpod-io/gitpod/tree/8e500df4443667d0d26b175c3056c5308d03c0cd) | 40 | 41 | 1 | 41 | 0 | 0 |
-| [discourse/discourse](https://github.com/discourse/discourse/tree/1ef3a178325303bb6ffe8fe6f73c206e10929af2) | 7 | 7 | 0 | 7 | 0 | 0 |
-| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce/tree/d185efada5b2e0a075d442d6e8c22ca609d0109c) | 201 | 226 | 25 | 226 | 0 | 24 |
-| **Total** | 1271 | 1440 | 169 | 1440 | 0 | 155 |
+| Project | Indexed files | Original completed before | Original completed now | Original unresolved | All completed | All linked | Different | Unknown |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Unleash/unleash](https://github.com/Unleash/unleash/tree/6ee7b437c3bcacbba465bd35ce2948b77ad4eb08) | 7026 | 201 | 202 | 3 | 595 | 781 | 3 | 186 |
+| [opensearch-project/OpenSearch-Dashboards](https://github.com/opensearch-project/OpenSearch-Dashboards/tree/c0579dae6fbeff0dc151a26f0e28d316f010ee8b) | 12651 | 97 | 101 | 29 | 2903 | 3464 | 10 | 561 |
+| [dagster-io/dagster](https://github.com/dagster-io/dagster/tree/c3dc062102f203f52053d742a557c301b6adcb9c) | 1961 | 251 | 259 | 11 | 368 | 402 | 0 | 34 |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp/tree/06265f1bdbce5a67dc718ed81c36df06151351af) | 1239 | 154 | 158 | 7 | 282 | 300 | 0 | 18 |
+| [saleor/saleor-dashboard](https://github.com/saleor/saleor-dashboard/tree/ea202e9d9bac5e5e2b65e3a991f960c01be4a5f4) | 5151 | 137 | 139 | 5 | 877 | 1039 | 0 | 162 |
+| [instructure/canvas-lms](https://github.com/instructure/canvas-lms/tree/1c9f0bb8013ed69c4f2efe11fd483025469b7e6c) | 10405 | 210 | 226 | 37 | 1123 | 1570 | 1 | 447 |
+| [apache/druid](https://github.com/apache/druid/tree/115b4f08e28e41ec894de0579ab467751e6d71cf) | 649 | 116 | 116 | 4 | 168 | 200 | 0 | 32 |
+| [gitpod-io/gitpod](https://github.com/gitpod-io/gitpod/tree/8e500df4443667d0d26b175c3056c5308d03c0cd) | 1310 | 41 | 41 | 0 | 41 | 41 | 0 | 0 |
+| [discourse/discourse](https://github.com/discourse/discourse/tree/1ef3a178325303bb6ffe8fe6f73c206e10929af2) | 4151 | 7 | 7 | 0 | 306 | 496 | 6 | 190 |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce/tree/d185efada5b2e0a075d442d6e8c22ca609d0109c) | 3639 | 226 | 229 | 21 | 420 | 521 | 1 | 101 |
+| Total | 48182 | 1440 | 1478 | 117 | 7083 | 8814 | 21 | 1731 |
 
-## What changed
+## Reading this report
 
-Generated parsers share a runtime inside each isolated example. The runner can load more pinned packages, follow destructured and CommonJS exports, use explicit per-test settings and decode textarea values with parse5. It never counts a missing import as a passing example. The original 17 discrepancies remain resolved under the recorded test conditions.
+The first comparison keeps the original IDs fixed. An absent ID counts as unresolved. The full index added 7219 distinct examples, of which 5605 completed. 0 original IDs were absent. Only completed calls count as execution. Unknown results never count as passes.
 
-## Remaining blockers
+The input was the same ten public Git commits as the previous sample. The archive reader examined 148,708 files. It selected JavaScript and TypeScript source and project manifests, skipping dependency folders, declaration files, non-code assets and unsupported languages. 0 supported paths were unreadable or larger than 16 MiB. This measures supported linked expectations, not every test in those repositories. The replay excludes security probes, uses isolated guests, does not run repository install scripts and can omit setup, browser state and service dependencies. Timing and installed library versions can affect results.
 
-- 24 · browser fixture required
-- 19 · Missing import @osd/antlr-grammar
-- 14 · Missing import @canvas/i18n
-- 10 · unsupported runtime or exception
-- 8 · Missing import @instructure/html-escape
-- 7 · Missing import ./generated/SelectionAutoCompleteParser
+## Outputs to reproduce in the original test harness
+
+These are differences in isolated execution. None is a confirmed defect in the upstream product.
+
+- Unleash/unleash · [valueFromInput at line 323](https://github.com/Unleash/unleash/blob/6ee7b437c3bcacbba465bd35ce2948b77ad4eb08/frontend/src/component/common/SchemaForm/schemaFormValues.test.ts#L323)
+- Unleash/unleash · [toDateTimeInputValue at line 332](https://github.com/Unleash/unleash/blob/6ee7b437c3bcacbba465bd35ce2948b77ad4eb08/frontend/src/component/common/SchemaForm/schemaFormValues.test.ts#L332)
+- Unleash/unleash · [matchPage at line 179](https://github.com/Unleash/unleash/blob/6ee7b437c3bcacbba465bd35ce2948b77ad4eb08/frontend/src/component/feedbackModule/CreateSurvey/triggerDraft.test.ts#L179)
+- opensearch-project/OpenSearch-Dashboards · [abortStreamingQuery at line 24](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/explore/public/application/utils/streaming/streaming_abort_registry.test.ts#L24)
+- opensearch-project/OpenSearch-Dashboards · [isStreamingQueryAbortable at line 64](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/explore/public/application/utils/streaming/streaming_abort_registry.test.ts#L64)
+- opensearch-project/OpenSearch-Dashboards · [isCurrentStreamingRun at line 81](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/explore/public/application/utils/streaming/streaming_abort_registry.test.ts#L81)
+- opensearch-project/OpenSearch-Dashboards · [abortAllStreamingQueries at line 92](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/explore/public/application/utils/streaming/streaming_abort_registry.test.ts#L92)
+- opensearch-project/OpenSearch-Dashboards · [supersedeOtherStreamingQueries at line 119](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/explore/public/application/utils/streaming/streaming_abort_registry.test.ts#L119)
+- opensearch-project/OpenSearch-Dashboards · [isStreamingQueryAbortable at line 124](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/explore/public/application/utils/streaming/streaming_abort_registry.test.ts#L124)
+- opensearch-project/OpenSearch-Dashboards · [supersedeStreamingQuery at line 165](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/explore/public/application/utils/streaming/streaming_abort_registry.test.ts#L165)
+- opensearch-project/OpenSearch-Dashboards · [readMigrationTourDismissed at line 243](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/workspace/public/components/workspace_initial/utils.test.ts#L243)
+- opensearch-project/OpenSearch-Dashboards · [expandAliases at line 267](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/console/public/lib/mappings/__tests__/mapping.test.ts#L267)
+- opensearch-project/OpenSearch-Dashboards · [getTypes at line 294](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/plugins/console/public/lib/mappings/__tests__/mapping.test.ts#L294)
+- instructure/canvas-lms · [scoreToGrade at line 113](https://github.com/instructure/canvas-lms/blob/1c9f0bb8013ed69c4f2efe11fd483025469b7e6c/packages/grading-utils/src/__tests__/index.test.js#L113)
+- discourse/discourse · [getNextArgNumber at line 46](https://github.com/discourse/discourse/blob/1ef3a178325303bb6ffe8fe6f73c206e10929af2/frontend/discourse/tests/unit/lib/dev-tools/console-logger-test.js#L46)
+- discourse/discourse · [getAbsoluteURL at line 26](https://github.com/discourse/discourse/blob/1ef3a178325303bb6ffe8fe6f73c206e10929af2/frontend/discourse/tests/unit/lib/get-url-test.js#L26)
+- discourse/discourse · [getAbsoluteURL at line 31](https://github.com/discourse/discourse/blob/1ef3a178325303bb6ffe8fe6f73c206e10929af2/frontend/discourse/tests/unit/lib/get-url-test.js#L31)
+- discourse/discourse · [getAbsoluteURL at line 35](https://github.com/discourse/discourse/blob/1ef3a178325303bb6ffe8fe6f73c206e10929af2/frontend/discourse/tests/unit/lib/get-url-test.js#L35)
+- discourse/discourse · [formatUsername at line 673](https://github.com/discourse/discourse/blob/1ef3a178325303bb6ffe8fe6f73c206e10929af2/frontend/discourse/tests/unit/lib/utilities-test.js#L673)
+- discourse/discourse · [normalizeChatSoundName at line 252](https://github.com/discourse/discourse/blob/1ef3a178325303bb6ffe8fe6f73c206e10929af2/plugins/chat/test/javascripts/unit/services/chat-audio-manager-test.js#L252)
+- woocommerce/woocommerce · [restoreAllModifiedBlockSettings at line 78](https://github.com/woocommerce/woocommerce/blob/d185efada5b2e0a075d442d6e8c22ca609d0109c/packages/js/email-editor/src/config-tools/test/config-tools.spec.ts#L78)
+
+## Unknowns by reason
+
+- 603 · unsupported runtime or exception
+- 348 · browser fixture required
+- 112 · Missing import ./core
+- 66 · requires dependencies or host features
+- 65 · Missing import url-join
+- 61 · Missing import ./spec/index.js
+- 36 · Missing import moment
+- 35 · Missing import pg-connection-string
+- 26 · Missing import ./dynamodb.svg
+- 26 · Missing import @reduxjs/toolkit
+- 20 · Missing import react-router
+- 19 · Missing import mathjs
+- 18 · Missing import moment-timezone
+- 17 · Missing import markdown-it
+- 17 · Missing import @wordpress/i18n
+- 15 · Missing import discourse-markdown-it/features/bbcode-block
+- 14 · Missing import @osd/ui-shared-deps/theme
+- 13 · Missing import url
+- 12 · Missing import crypto
+- 12 · Missing import psl
+- 12 · Missing import @instructure/ui-themes
+- 9 · Missing import @wordpress/data
+- 8 · Missing import @glideapps/glide-data-grid
+- 8 · Missing import @woocommerce/types
+- 7 · Missing import ./lang/en.json
 - 7 · Missing import @instructure/canvas-theme
-- 6 · Missing import @osd/i18n
-- 6 · Missing import @canvas/convert-case
-- 4 · Missing import ./utils/normalization
-- 4 · Missing import bson
+- 6 · Missing import debug
+- 6 · Missing import tinycolor2
+- 6 · Missing import discourse/lib/text
+- 6 · Missing import discourse/lib/get-url
+- 5 · Missing import ip-address
+- 5 · Missing import mime/lite
+- 5 · Missing import discourse/lib/url
+- 4 · Missing import assets/icons/sdks/Logo-android.svg
+- 4 · Missing import uuid
+- 4 · requires asynchronous setup or a mock
+- 4 · Missing import react
 - 4 · Missing import util/util
-- 4 · Missing import @wordpress/deprecated
+- 4 · Missing import react-intl
+- 4 · Missing import prop-types
+- 3 · Missing module
+- 3 · Missing import mustache
 - 3 · Missing import ../
+- 3 · Missing import ./anthropic.svg
+- 3 · Missing import rxjs
+- 3 · Missing import lucene
+- 3 · Missing import dompurify
 - 3 · Missing import ./css/Button.module.css
-- 3 · parser budget
-- 3 · Missing import @wordpress/url
-- 2 · Missing import crypto
-- 2 · deadline
-- 2 · Missing import ../../selection/generated/SelectionAutoCompleteParser
-- 2 · Missing import @dashboard/products/urls
-- 2 · Missing import @dashboard/graphql
-- 2 · requires dependencies or host features
-- 2 · Missing import ../../../../../../../i18n/postcode-validation-rules.json
+- 3 · Missing import validator/lib/isURL
+- 3 · Missing import redux-actions
+- 3 · Missing import zod
+- 3 · Missing import picomatch
+- 3 · Missing import locutus/php/strings/number_format
+- 3 · Missing import @woocommerce/settings
+- 2 · Missing import immer
+- 2 · Missing import monaco-editor/esm/vs/editor/editor.api
+- 2 · Missing import @saleor/app-sdk/app-bridge
+- 2 · Missing import lodash/difference
+- 2 · Missing import fuse.js
+- 2 · Missing import i18n-js
+- 2 · Missing import d3-array
+- 2 · Missing import discourse/lib/utilities
 - 2 · Missing import @wordpress/date
-- 2 · Missing import @wordpress/data
-- 1 · Missing import ./spec/index.js
-- 1 · Missing import constants/operators
-- 1 · Missing import ../common
-- 1 · Missing import @dashboard/collections/urls
-- 1 · Missing import @dashboard/categories/urls
+- 2 · Missing import ../../../../../../../i18n/postcode-validation-rules.json
+- 2 · Missing import history
+- 2 · Missing import @woocommerce/block-settings
+- 2 · Missing import @woocommerce/base-utils
+- 1 · Missing import ./microsoft_sql_server_light.svg
+- 1 · Missing import ../../../../opensearch_dashboards_utils/common/
+- 1 · Missing import react-redux
+- 1 · Missing import fs
 - 1 · Missing import graphql
-- 1 · Missing module
+- 1 · Missing import axios
+- 1 · deadline
 - 1 · Missing import @wordpress/rich-text
+- 1 · Missing import rememo
+- 1 · unsupported test setup
 
-## Verify
+## Reproduce
 
-[Explore individual assertions](https://saas-audit-mcp-demo.vercel.app/demo/#examples) or [download the comparison](https://saas-audit-mcp-demo.vercel.app/examples.json). Run node scripts/report40.mjs on the checkout to verify the receipts. For a new execution use Node 24, install dependencies, set BUGSY_SAMPLES to a new directory, then run python scripts/final28-sample.py --holdout37 and node scripts/transport40.mjs. The MCP replay checks each sample digest before execution. This run resumed after the first six verified projects when two Druid calls hit a deadline. The only engine change after the checkpoint added the SQL parser to the parser budget. The replay verified that the first six samples do not reference that dependency. Timing limits can change how many parser examples complete on a busy machine. A timeout is counted as unknown.
+Use Node 24 and Python 3. Install dependencies from the lockfile. Run `node scripts/report41.mjs` to recompute the report from the published receipts. For a fresh run set BUGSY_FULL to an empty working directory, run `python scripts/full41.py`, then `node scripts/run41.mjs` and `node scripts/report41.mjs --capture`. The last command replaces the local evidence and report. Preserve the original for comparison. Each project runs through review_saas_product with replay_examples set to whole.
+
+[Interactive results](https://saas-audit-mcp-demo.vercel.app/demo/#examples) · [Download all comparisons](https://saas-audit-mcp-demo.vercel.app/examples.json)

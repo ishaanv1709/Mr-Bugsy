@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+const base=process.argv[2]||'https://saas-audit-mcp-demo.vercel.app'
+const release=JSON.parse(readFileSync('public-demo/release.json'))
+const r=await fetch(base+'/release.json')
+assert.equal(r.status,200)
+assert.deepEqual(await r.json(),release)
+const data=JSON.parse(readFileSync('public-demo/examples.json'));assert.deepEqual(await (await fetch(base+'/examples.json')).json(),data);const urls=[base+release.package]
+if(process.argv.includes('--github'))urls.push(release.repository+'/releases/download/v'+release.version+release.package)
+for(const url of urls){
+ const res=await fetch(url)
+ assert.equal(res.status,200)
+ const hash=createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex')
+ assert.equal(hash,release.sha256)
+ console.log(url,hash)
+}
+const browser=await chromium.launch({headless:true})
+try{
+ for(const width of [390,1440]){
+ const page=await browser.newPage({viewport:{width,height:900}})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ for(const path of ['/','/docs/','/demo/#examples']){
+  const res=await page.goto(base+path,{waitUntil:'domcontentloaded'})
+  assert.equal(res.status(),200)
+  assert.equal(await page.locator('.header-download').getAttribute('href'),release.package)
+  if(path.includes('demo')){
+   await page.click('#proof-start')
+   await page.waitForFunction(()=>document.querySelector('#proof-score').textContent==='59 / 60')
+   await page.click('#proof-apply')
+   await page.waitForFunction(()=>document.querySelector('#proof-score').textContent.includes('60 / 60'))
+   console.log('Synthetic demo 59 to 60 confirmed')
+   await page.waitForSelector('#example-list li',{timeout:10000})
+   for(const [value,count] of [['baseline',data.totals.original],['missed',data.totals.remaining],['added',data.totals.newlyLinked],['unknown',data.totals.unknown],['gained',data.totals.gained],['different',data.totals.different],['all',data.totals.eligible+data.totals.absent]]){
+    await page.selectOption('#example-kind',value)
+    assert.equal(await page.textContent('#example-count'),count+' examples')
+   }
+   await page.selectOption('#example-kind','unknown')
+   await page.selectOption('#example-blocker',data.blockers[0][0])
+   assert.equal(await page.textContent('#example-count'),data.blockers[0][1]+' examples')
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1))
+   await page.selectOption('#example-project','Unleash/unleash')
+   await page.selectOption('#example-kind','gained')
+   assert.equal(await page.textContent('#example-count'),data.projects[0].stats.gained+' examples')
+   await page.selectOption('#example-kind','all')
+   await page.click('#example-more')
+   assert.equal(await page.locator('#example-list li').count(),35)
+  }
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+  console.log(width,path,'overflow',overflow)
+  assert(overflow<=1)
+ }
+ assert.deepEqual(errors,[])
+ await page.close()
+ }
+}finally{await browser.close()}

@@ -53,7 +53,7 @@ export function moduleIndex(files){
   const roots=spec.startsWith('.')?[path.join(path.dirname(from),spec)]:aliasPaths(configs.get(d),spec).map(p=>path.join(d,p))
   if(!roots.length&&typeof configs.get(d)?.compilerOptions?.baseUrl==='string'&&!spec.startsWith('@')&&!spec.includes(':')){
    const p=path.join(d,configs.get(d).compilerOptions.baseUrl,spec)
-   if(map.has(p)||[...map.keys()].some(k=>k.startsWith(p+'/')||k.startsWith(p+'.')))roots.push(p)
+   roots.push(p)
   }
   if(!roots.length)return null
   const hits=new Set()

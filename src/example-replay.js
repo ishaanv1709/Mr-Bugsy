@@ -73,7 +73,7 @@ function invoke(engine,program,item,end,answers=[]){
  // Keep a hard wall limit, a CPU bound and the enclosing run deadline.
  const started=process.cpuUsage()
  const parser=item.parserRuntime===true
- const deadline=Math.min(end,Date.now()+(parser?4500:1500))
+ const deadline=Math.min(end,Date.now()+(parser?9000:1500))
  let expired=false
  vm.runtime.setInterruptHandler(()=>{
   if(parser)return expired=Date.now()>=deadline
@@ -115,18 +115,18 @@ function invoke(engine,program,item,end,answers=[]){
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
 }
-export async function replayExamples(files,{browser=true,onlyIds=null}={}){
- const {candidates,skipped}=projectExamples(files,true)
+export async function replayExamples(files,{browser=true,onlyIds=null,linkedCases=null}={}){
+ const {candidates,skipped}=linkedCases?{candidates:[...linkedCases],skipped:0}:projectExamples(files,true)
  if(onlyIds)candidates.splice(0,candidates.length,...candidates.filter(x=>onlyIds.has(x.id)))
  const fixed=onlyIds?{entries:[],ambiguous:[]}:fixedCases(files)
  candidates.unshift(...fixed.entries)
- const engine=candidates.length||componentCases(files).length?await getQuickJS():null
+ const engine=candidates.length||!onlyIds&&componentCases(files).length?await getQuickJS():null
  const link=applicationLink(files)
  const data=new Map(files.map(f=>[f.path,f]))
  const spies=new Map(),localePrograms=new Map(),blocked=new Map(),programs=new Map(),bundles=new Map(),rows=[]
  // Parser startup should not consume the time reserved for unrelated tests.
  let end=Date.now()+60000
- let parserBudget=90000
+ let parserBudget=180000
  for(const candidate of candidates){
   const {id,path,site,symbol,args}=candidate
   const row={id,path,site,symbol,origin:candidate.origin??'assertion'}

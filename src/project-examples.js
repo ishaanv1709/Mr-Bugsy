@@ -45,7 +45,8 @@ function literal(n,level=0,special=false){
  if(ts.isArrayLiteralExpression(n)&&n.elements.length<=12)return n.elements.map(next)
  fail()
 }
-export function projectExamples(files,extra=false){
+export function projectExamples(files,extra=false,whole=false){
+ const limit=whole?Infinity:750
  const candidates=[],extended=[],seen=new Set(),{locate:direct,ast}=moduleIndex(files)
  const locate=extra?projectReferenceLookup(files,direct):direct
  let skipped=0
@@ -77,7 +78,7 @@ export function projectExamples(files,extra=false){
   const withFlags=extra?testFlags(s,ast):x=>x
   function record(ref,node,args,expected){
    const group=ref?.namespaceCall||ref?.commonCall?extended:candidates
-   if(!ref||group.length>=750){skipped++;return}
+   if(!ref||group.length>=limit){skipped++;return}
    const feature=extra?featureContext(node,ref,refs):{}
    if(!feature){skipped++;return}
    const context=extra?testContext(ts,node,ref,refs,a=>literal(a,0,true)):{}
@@ -105,7 +106,7 @@ export function projectExamples(files,extra=false){
      const scenarioItem=scenario(n,refs,a=>literal(a,0,true))
      const item=scenarioItem&&withFlags(scenarioItem,n)
      if(item){
-      if(!seen.has(item.id)&&candidates.length<750){
+      if(!seen.has(item.id)&&candidates.length<limit){
        seen.add(item.id)
        candidates.push({...item,site:f.path+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1)})
       }
@@ -161,9 +162,11 @@ export function projectExamples(files,extra=false){
  }
  if(extra){
   candidates.push(...extended)
+  if(!whole){
   const other=additionalExamples(files,literal)
   candidates.push(...other.entries,...runtimeCases(files))
   skipped+=other.skipped
+  }
  }
  return {count:candidates.length,skipped,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}
 }

@@ -24,7 +24,7 @@ export function clockFixture(file,site,source){
  for(const statement of statements){
   if(!ts.isExpressionStatement(statement))continue
   const s=statement.expression.getText()
-  const date=/^(?:jest|vi)\.setSystemTime\(new Date\(['"]([\dT:.Z+-]+Z)['"]\)\)$/.exec(s)
+  const date=/^(?:jest|vi)(?:\.useFakeTimers\(\))?\.setSystemTime\(\s*new Date\(\s*['"](\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z)?)['"]\s*\)\s*\)$/.exec(s)
   const zone=/^Date\.prototype\.getTimezoneOffset\s*=\s*(?:jest|vi)\.fn\(\(\)\s*=>\s*(-?\d+)\)$/.exec(s)
   const tick=/^(?:jest|vi)\.advanceTimersByTime\(([A-Z_][A-Z_0-9]*|\d+)(?:\s*-\s*(\d+))?\)$/.exec(s)
   if(date){time=Date.parse(date[1]);advance=0}

@@ -1,9 +1,15 @@
+import {createRequire} from 'node:module'
+const loadPackage=createRequire(import.meta.url)
 import {parseFragment,defaultTreeAdapter as tree} from 'parse5'
 // Pure, bounded operations only. The guest cannot access host objects, files or networking.
 export function answerRequest(raw,format){
  if(raw.length>12000)throw Error()
  const [op,x,y,z]=JSON.parse(raw)
  if(typeof op!=='string')return format(raw)
+ if(op==='object-id-text'){
+  if(typeof x!=='string'||x.length>1024)throw Error()
+  return loadPackage('bson').ObjectId.isValid(x)
+ }
  if(op==='textarea'){
   if(typeof x!=='string'||x.length>4096)throw Error()
   const fragment=parseFragment(tree.createElement('textarea','http://www.w3.org/1999/xhtml',[]),x)

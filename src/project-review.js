@@ -22,12 +22,19 @@ export function changes(before,after){
  return delta
 }
 
-export async function projectReview(files,baseline){
+export async function projectReview(files,baseline,whole=false){
  const source=files.replayFiles??files
- const {candidates,skipped}=projectExamples(source,true)
+ const {candidates,skipped}=projectExamples(source,true,whole)
  const eligible=candidates.filter(c=>!c.origin&&!c.catalogId&&!c.generated&&!c.unit&&!excluded.test(c.path+' '+c.symbol+' '+c.site))
  const ids=new Set(eligible.map(c=>c.id))
- const replay=await replayExamples(source,{browser:false,onlyIds:ids})
+ const replay={rows:[],summary:{compared:0,consistent:0,different:0,unknown:0}}
+ const batch=whole?200:Math.max(1,eligible.length)
+ for(let i=0;i<eligible.length;i+=batch){
+  const linkedCases=eligible.slice(i,i+batch)
+  const page=await replayExamples(source,{browser:false,onlyIds:ids,linkedCases})
+  for(const key of Object.keys(replay.summary))replay.summary[key]+=page.summary[key]
+  replay.rows.push(...page.rows)
+ }
  const rows=replay.rows.map(({id,path,symbol,site,status,attempted,reason,fixture,environment,contextWarning,formatterComparison})=>{
   if(!ids.delete(id)||measured(status)&&!attempted)throw Error('Unexpected or unexecuted example.')
   return {id,path,symbol,site,status,attempted:!!attempted,reason,fixture,environment,contextWarning,formatterComparison}
@@ -35,12 +42,12 @@ export async function projectReview(files,baseline){
  if(ids.size)throw Error('Incomplete example ledger.')
  const outcomes=rows.map(({id,status})=>({id,status}))
  const delta=baseline?changes(baseline,outcomes):null
- const summary={files:source.length,eligible:rows.length,compared:replay.summary.compared,consistent:replay.summary.consistent,different:replay.summary.different,unknown:replay.summary.unknown,skipped,excluded:candidates.length-eligible.length}
+ const summary={...(whole?{whole:true,skippedSources:source.skippedSources??0}:{}),files:source.length,eligible:rows.length,compared:replay.summary.compared,consistent:replay.summary.consistent,different:replay.summary.different,unknown:replay.summary.unknown,skipped,excluded:candidates.length-eligible.length}
  const digest=createHash('sha256')
  for(const f of [...source].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0))digest.update(JSON.stringify([f.path,f.content]))
  const revision=digest.digest('hex')
  const verdict=delta?.regressed.length||delta?.lost.length?'Review changes before shipping':!summary.compared?'No examples completed':summary.different?'Reproduce differences':summary.unknown?'Partial evidence':'Sampled expectations matched'
- const scope='Project examples only. Isolated function calls omit the full test harness. Setup and dependencies may differ. No production, catalog or security assurance.'
+ const scope=(whole?'Whole JS/TS source index. '+summary.skippedSources+' unreadable or oversized source entries. ':'')+'Project examples only. Isolated function calls omit the full test harness. Setup and dependencies may differ. No production, catalog or security assurance.'
  const reasons=new Map()
  for(const r of rows)if(!measured(r.status))reasons.set(r.reason??'Unresolved',1+(reasons.get(r.reason??'Unresolved')??0))
  const priority=rows.filter(x=>x.status==='different').sort((a,b)=>Number(delta?.regressed.includes(b.id)??false)-Number(delta?.regressed.includes(a.id)??false))
