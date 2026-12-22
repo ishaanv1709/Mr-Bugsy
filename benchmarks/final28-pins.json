@@ -1,0 +1,42 @@
+[
+  {
+    "project": "n8n-io/n8n",
+    "revision": "e01626969ac5db9c531597f63685de0c80aa84e7"
+  },
+  {
+    "project": "getsentry/sentry",
+    "revision": "a358f8d8b691f79910569fd19ef745195535d909"
+  },
+  {
+    "project": "immich-app/immich",
+    "revision": "91da5e36eb410e26ee699de945a23ff04fee8e05"
+  },
+  {
+    "project": "laurent22/joplin",
+    "revision": "a6bffeb7ef7a95ea4cf8d8d9da3ae50127c7fd0e"
+  },
+  {
+    "project": "excalidraw/excalidraw",
+    "revision": "9743fa54f920249a594305c9306e8204b6dbeaf7"
+  },
+  {
+    "project": "tldraw/tldraw",
+    "revision": "4ef85f2787670b6eaaf5e4f94786dac1bac9bd93"
+  },
+  {
+    "project": "metabase/metabase",
+    "revision": "dec465b87db15d5032b5f2fc4fcc6e7ad3aef865"
+  },
+  {
+    "project": "Budibase/budibase",
+    "revision": "f5fa8845b1c9796eafa3e65e2a7ecb552a8bf0a5"
+  },
+  {
+    "project": "ToolJet/ToolJet",
+    "revision": "6e01ba5b618b6d00bf25306ba3f66f313d957fb5"
+  },
+  {
+    "project": "payloadcms/payload",
+    "revision": "c3bb921197a77055b2870b1f63206c935adb3893"
+  }
+]
