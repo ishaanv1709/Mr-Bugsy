@@ -18,6 +18,9 @@ export function answerRequest(raw,format){
   if(y==='entries')return [...p]
   return p.toString()
  }
+ if((op==='btoa'||op==='atob')&&typeof x==='string'){
+  try{return op==='btoa'?btoa(x):atob(x)}catch{return null}
+ }
  if(op==='utf8'&&typeof x==='string')return [...new TextEncoder().encode(x)]
  if(op==='lower'&&typeof x==='string')return x.toLocaleLowerCase(y??'en-US')
  if(['number','date','numberParts','dateParts'].includes(op)){
@@ -63,6 +66,8 @@ class URL{
  toString(){return this.href}
  static canParse(x,b){try{new URL(x,b);return true}catch{return false}}
 }
+function btoa(value){const r=request('btoa',String(value));if(r===null)throw Error('invalid binary text');return r}
+function atob(value){const r=request('atob',String(value));if(r===null)throw Error('invalid base64 text');return r}
 class TextEncoder{encode(s=''){return new Uint8Array(request('utf8',String(s)))}}
 const Intl={supportedValuesOf(key){if(key!=='timeZone')return unavailable();return request('zones',key)}};
 for(const [name,op] of [['NumberFormat','number'],['DateTimeFormat','date']]){

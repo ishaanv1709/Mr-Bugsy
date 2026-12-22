@@ -1,5 +1,9 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Why did a test stay unknown?
+
+An isolated example may depend on project constants, libraries, browser state or data prepared by a test fixture. The runner can include up to 80 more direct imports beyond its regular 600-file sample. A referenced module can be up to 384 KB within the 24 MB total. Missing inputs remain unverified. See [same-input results and separate dependency expansion](DEPENDENCY-REPORT.md).
+
 ### Which customers would see the change?
 
 A support widget can return the right answer at noon and the wrong answer an hour before closing. Run `node bin/review.mjs . --compare-parent` from a local Git checkout with its tests. For supported synchronous examples, Bugsy replays the clock set by the test and reports the UTC weekday and time of each changed result. It also checks selected return fields, list lengths and contents. The [controlled regression](SCENARIO-REPORT.md) shows the change, its reversal and the matched source revisions.

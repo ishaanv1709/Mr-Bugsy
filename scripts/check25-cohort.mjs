@@ -9,7 +9,7 @@ const blind=true, batch=process.argv.includes('--fresh')?'check25':'context23'
 const prior=read('benchmarks/unseen-execution.json').rows
 const base=blind?read('benchmarks/'+batch+'-pins.json'):prior
 
-const out=batch+'-compare-'+(process.env.BUGSY_ENTRY?'before':'after')
+const out=process.argv.includes('--browser-text')?'check25-browser-text':batch+'-compare-'+(process.env.BUGSY_ENTRY?'before':'after')
 const dir=mkdtempSync(resolve('.migration-runs/run-'))
 const rows=[]
 let client

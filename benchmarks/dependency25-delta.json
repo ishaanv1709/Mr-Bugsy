@@ -1,0 +1,1099 @@
+[
+  {
+    "stage": "Runtime only",
+    "project": "posthog/posthog",
+    "revision": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+    "before": "65abbfa37c05c52b66a7db94292178f1e4779e37c26d232e240154458091df47",
+    "after": "65abbfa37c05c52b66a7db94292178f1e4779e37c26d232e240154458091df47",
+    "extra": [],
+    "recovered": [
+      {
+        "id": "d90c3c455caa1953",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/bin/ci-report/format.mjs",
+        "symbol": "totalComparison",
+        "site": "frontend/bin/ci-report/format.test.ts:5"
+      },
+      {
+        "id": "f0b127b8656bcef6",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/bin/ci-report/format.mjs",
+        "symbol": "markdownCell",
+        "site": "frontend/bin/ci-report/format.test.ts:22"
+      },
+      {
+        "id": "c16c1ccbb9d1a91d",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/bin/ci-report/format.mjs",
+        "symbol": "markdownCell",
+        "site": "frontend/bin/ci-report/format.test.ts:25"
+      },
+      {
+        "id": "919694b52e9f68cc",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:65"
+      },
+      {
+        "id": "85fbe746ed4816b3",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:66"
+      },
+      {
+        "id": "e830c8c675bbf2aa",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:67"
+      },
+      {
+        "id": "32c49cfe23493252",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:72"
+      },
+      {
+        "id": "6e179814cde1a230",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:73"
+      },
+      {
+        "id": "891a95102cf01c60",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:74"
+      },
+      {
+        "id": "9c21010056f9c0b5",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:79"
+      },
+      {
+        "id": "7175efff0016a584",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:80"
+      },
+      {
+        "id": "5c3522d7397e2a74",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:85"
+      },
+      {
+        "id": "9918f4a06b854e11",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:86"
+      },
+      {
+        "id": "b9a37a29ecb1f066",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:91"
+      },
+      {
+        "id": "09d8bd9c991a40b4",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:92"
+      },
+      {
+        "id": "31904d86a2299b2f",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:97"
+      },
+      {
+        "id": "58e1afb4ea754c0b",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:98"
+      },
+      {
+        "id": "1bc4cadf2ac8dd82",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseNaturalLanguage",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:407"
+      }
+    ],
+    "lost": [],
+    "changed": [],
+    "newUnknown": []
+  },
+  {
+    "stage": "Runtime only",
+    "project": "RocketChat/Rocket.Chat",
+    "revision": "b76e2724904a79212955158c6dbc66b3e6ee2754",
+    "before": "0fddbfb09b940f17ec7270661f1f6cdfe260dde5a6af5e07c0f4b4852f3706e7",
+    "after": "0fddbfb09b940f17ec7270661f1f6cdfe260dde5a6af5e07c0f4b4852f3706e7",
+    "extra": [],
+    "recovered": [
+      {
+        "id": "23ab9fdad7b4cfeb",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:6"
+      },
+      {
+        "id": "f129d18b6818cf80",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:11"
+      },
+      {
+        "id": "8dd313328b6d6180",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:16"
+      },
+      {
+        "id": "23cf48f38084cbd4",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:21"
+      },
+      {
+        "id": "4082e23c4ba57a3c",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:26"
+      },
+      {
+        "id": "9de285a3b7cf1d9f",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:31"
+      },
+      {
+        "id": "102df49108fe2c78",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:36"
+      },
+      {
+        "id": "e9b7136e4c42cc30",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:58"
+      }
+    ],
+    "lost": [],
+    "changed": [
+      {
+        "id": "72450f2fc8bf93a1",
+        "site": "packages/tools/src/timezone.spec.ts:50",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "45639511de8363f1",
+        "site": "packages/tools/src/timezone.spec.ts:52",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "22e1adaa4011aea5",
+        "site": "packages/tools/src/timezone.spec.ts:54",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      }
+    ],
+    "newUnknown": []
+  },
+  {
+    "stage": "Runtime plus imports",
+    "project": "posthog/posthog",
+    "revision": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+    "before": "65abbfa37c05c52b66a7db94292178f1e4779e37c26d232e240154458091df47",
+    "after": "56396cc2ff1553d460b1dfa56798b1e4483bd847911e9608a507cb605e86739f",
+    "extra": [
+      "frontend/src/lib/constants.tsx",
+      "frontend/src/lib/utils/objects.ts",
+      "frontend/src/scenes/insights/filters/ActionFilter/cleanSeriesNodes.ts",
+      "frontend/src/scenes/feature-flags/featureFlagLogic.ts",
+      "frontend/src/lib/logic/billing/billingLogic.tsx",
+      "frontend/src/lib/logic/billing/billingProductDisplayName.ts",
+      "frontend/src/lib/utils/numbers.ts",
+      "frontend/src/lib/utils/strings.ts",
+      "frontend/src/lib/dayjs.ts",
+      "frontend/src/lib/lemon-ui/LemonCalendar/LemonCalendar.tsx",
+      "frontend/src/lib/components/ChartFilter/isBoxPlotMissingProperty.ts",
+      "frontend/src/lib/api.ts",
+      "frontend/src/lib/colors.ts",
+      "frontend/src/lib/components/Errors/utils.ts",
+      "frontend/src/scenes/organizationLogic.tsx",
+      "frontend/src/scenes/userLogic.ts",
+      "frontend/src/lib/utils/dateFilters.ts",
+      "frontend/src/lib/utils/datetime.ts",
+      "frontend/src/lib/api.mock.ts",
+      "frontend/src/lib/brand/hoggies.tsx",
+      "frontend/src/lib/charts/chartErrorHandler.ts",
+      "frontend/src/lib/charts/hooks.ts",
+      "frontend/src/lib/components/BillingUpgradeCTA.tsx",
+      "frontend/src/lib/components/Cards/TextCard/WordArt/WordArtModal.tsx",
+      "frontend/src/lib/components/Hogfetti/Hogfetti.tsx",
+      "frontend/src/lib/components/IngestionControls/QuillMatchTypeTag.tsx",
+      "frontend/src/lib/components/ProductEmptyState/setupDetectionLogic.ts",
+      "frontend/src/lib/components/PropertyFilters/utils.ts",
+      "frontend/src/lib/components/RestrictedArea.tsx",
+      "frontend/src/lib/components/RichContentEditor/richContentText.ts",
+      "frontend/src/lib/components/RichContentEditor/types.ts",
+      "frontend/src/lib/components/Support/supportLogic.ts",
+      "frontend/src/lib/components/SupportedPlatforms/types.ts",
+      "frontend/src/lib/components/TaxonomicFilter/recentTaxonomicFiltersLogic.ts",
+      "frontend/src/lib/components/TaxonomicFilter/taxonomicFilterPinnedPropertiesLogic.ts",
+      "frontend/src/lib/hog.ts",
+      "frontend/src/lib/hooks/useAnimatedPresence.ts",
+      "frontend/src/lib/hooks/useFeatureFlag.ts",
+      "frontend/src/lib/hooks/useResizeObserver.ts",
+      "frontend/src/lib/insights/entityFilterNames.ts",
+      "frontend/src/lib/internalMetrics.ts",
+      "frontend/src/lib/lemon-ui/LemonBanner/index.ts",
+      "frontend/src/lib/lemon-ui/LemonButton/More.tsx",
+      "frontend/src/lib/lemon-ui/LemonButton/index.ts",
+      "frontend/src/lib/lemon-ui/LemonCollapse/index.ts",
+      "frontend/src/lib/lemon-ui/LemonField/index.ts",
+      "frontend/src/lib/lemon-ui/LemonLabel/LemonLabel.tsx",
+      "frontend/src/lib/lemon-ui/LemonSelect/index.ts",
+      "frontend/src/lib/lemon-ui/LemonTable/index.ts",
+      "frontend/src/lib/lemon-ui/LemonToast/LemonToast.tsx",
+      "frontend/src/lib/lemon-ui/LemonToast/index.ts",
+      "frontend/src/lib/lemon-ui/Link/index.ts",
+      "frontend/src/lib/lemon-ui/Popover/index.ts",
+      "frontend/src/lib/lemon-ui/Spinner/Spinner.tsx",
+      "frontend/src/lib/lemon-ui/Tooltip/index.ts",
+      "frontend/src/lib/lemon-ui/icons/index.ts",
+      "frontend/src/lib/logic/billing/companionProducts.ts",
+      "frontend/src/lib/logic/billing/usageLimits.ts",
+      "frontend/src/lib/logic/persistence.ts",
+      "frontend/src/lib/logic/preflightLogic.tsx",
+      "frontend/src/lib/logic/themeLogic.ts",
+      "frontend/src/lib/onboarding/utils.tsx",
+      "frontend/src/lib/scopes.tsx",
+      "frontend/src/lib/ui/QuillSurface/quillSurfaceContext.ts",
+      "frontend/src/lib/utils/colors.ts",
+      "frontend/src/lib/utils/css-classes.ts",
+      "frontend/src/lib/utils/dom.ts",
+      "frontend/src/lib/utils/durations.ts",
+      "frontend/src/lib/utils/events.ts",
+      "frontend/src/lib/utils/getAppContext.ts",
+      "frontend/src/lib/utils/guards.ts",
+      "frontend/src/lib/utils/hogql.ts",
+      "frontend/src/lib/utils/isChunkLoadError.ts",
+      "frontend/src/lib/utils/kea-logic-builders.ts",
+      "frontend/src/lib/utils/kea-router.ts",
+      "frontend/src/lib/utils/oauthClient.ts",
+      "frontend/src/lib/utils/permissioning.ts",
+      "frontend/src/lib/utils/retryImport.ts",
+      "frontend/src/lib/utils/time-tree.ts",
+      "frontend/src/lib/utils/url.ts"
+    ],
+    "recovered": [
+      {
+        "id": "d90c3c455caa1953",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/bin/ci-report/format.mjs",
+        "symbol": "totalComparison",
+        "site": "frontend/bin/ci-report/format.test.ts:5"
+      },
+      {
+        "id": "f0b127b8656bcef6",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/bin/ci-report/format.mjs",
+        "symbol": "markdownCell",
+        "site": "frontend/bin/ci-report/format.test.ts:22"
+      },
+      {
+        "id": "c16c1ccbb9d1a91d",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/bin/ci-report/format.mjs",
+        "symbol": "markdownCell",
+        "site": "frontend/bin/ci-report/format.test.ts:25"
+      },
+      {
+        "id": "c75eed118572b6a9",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/lib/components/DateFilter/jumpToTimestampUtils.ts",
+        "symbol": "parseTimestampInput",
+        "site": "frontend/src/lib/components/DateFilter/jumpToTimestampUtils.test.ts:37"
+      },
+      {
+        "id": "91ade7a7bf81a0ac",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:18"
+      },
+      {
+        "id": "991924eeec836d54",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:19"
+      },
+      {
+        "id": "d3fb465f9e88c2c1",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:32"
+      },
+      {
+        "id": "7ec490738db7c9d3",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:33"
+      },
+      {
+        "id": "193373d5ca92512e",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:46"
+      },
+      {
+        "id": "31adfd2c8732920c",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:59"
+      },
+      {
+        "id": "9c923214a549a2a3",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:60"
+      },
+      {
+        "id": "c46ef8504b693b56",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:73"
+      },
+      {
+        "id": "8f72f0b56b85299b",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:74"
+      },
+      {
+        "id": "7ee6b33de9aa0055",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:86"
+      },
+      {
+        "id": "7ef8c0a885e88d42",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:87"
+      },
+      {
+        "id": "10c1d77e98d8043e",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:97"
+      },
+      {
+        "id": "d44d8b4d03091973",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:98"
+      },
+      {
+        "id": "01387cf859a71363",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:111"
+      },
+      {
+        "id": "dee97c6fa6f01886",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:125"
+      },
+      {
+        "id": "d6995c428ec2fd2a",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:140"
+      },
+      {
+        "id": "2947676f4fab8151",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:141"
+      },
+      {
+        "id": "d213767da1871141",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:142"
+      },
+      {
+        "id": "84343767efb41654",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:156"
+      },
+      {
+        "id": "de3b1a924f8963a3",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:157"
+      },
+      {
+        "id": "71aa4cda3813e8cf",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:158"
+      },
+      {
+        "id": "bab9e320d3c0e950",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:171"
+      },
+      {
+        "id": "b56b7388d1d7018a",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:172"
+      },
+      {
+        "id": "b62062042944a4e9",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:173"
+      },
+      {
+        "id": "4b446b0f85017642",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:186"
+      },
+      {
+        "id": "426f7087ef9265c4",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:187"
+      },
+      {
+        "id": "99637eec02c5406b",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:188"
+      },
+      {
+        "id": "d17385c701c38186",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:198"
+      },
+      {
+        "id": "be9bbfaabb90a70f",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:199"
+      },
+      {
+        "id": "cd6a2f2c1342c971",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:212"
+      },
+      {
+        "id": "c7c735dc1d2472f5",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:213"
+      },
+      {
+        "id": "c13eb57cb34c8d38",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:228"
+      },
+      {
+        "id": "37aa1fed48024c70",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:229"
+      },
+      {
+        "id": "defdeff12c513adf",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:242"
+      },
+      {
+        "id": "0586683955cd97ba",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:243"
+      },
+      {
+        "id": "2a0279330f92ceb4",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:256"
+      },
+      {
+        "id": "6e080a29b4620fa7",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:257"
+      },
+      {
+        "id": "d3a2d3116b670322",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:270"
+      },
+      {
+        "id": "6fd99941f940abe2",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:271"
+      },
+      {
+        "id": "74209953db1b6857",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:284"
+      },
+      {
+        "id": "1da793c44a020305",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:335"
+      },
+      {
+        "id": "566cff55a0033306",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:389"
+      },
+      {
+        "id": "d48c2c230192547b",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:399"
+      },
+      {
+        "id": "a098bab5aa34b5a5",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.ts",
+        "symbol": "validateVariants",
+        "site": "frontend/src/scenes/experiments/ExperimentForm/variantsPanelValidation.test.ts:400"
+      },
+      {
+        "id": "919694b52e9f68cc",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:65"
+      },
+      {
+        "id": "85fbe746ed4816b3",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:66"
+      },
+      {
+        "id": "e830c8c675bbf2aa",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:67"
+      },
+      {
+        "id": "32c49cfe23493252",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:72"
+      },
+      {
+        "id": "6e179814cde1a230",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:73"
+      },
+      {
+        "id": "891a95102cf01c60",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:74"
+      },
+      {
+        "id": "9c21010056f9c0b5",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:79"
+      },
+      {
+        "id": "7175efff0016a584",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:80"
+      },
+      {
+        "id": "5c3522d7397e2a74",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:85"
+      },
+      {
+        "id": "9918f4a06b854e11",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:86"
+      },
+      {
+        "id": "b9a37a29ecb1f066",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:91"
+      },
+      {
+        "id": "09d8bd9c991a40b4",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:92"
+      },
+      {
+        "id": "31904d86a2299b2f",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:97"
+      },
+      {
+        "id": "58e1afb4ea754c0b",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:98"
+      },
+      {
+        "id": "85334874028a6580",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:103"
+      },
+      {
+        "id": "00f37dc4d47d2748",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseRRuleToState",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:104"
+      },
+      {
+        "id": "1bc4cadf2ac8dd82",
+        "reason": "unsupported runtime or exception",
+        "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+        "symbol": "parseNaturalLanguage",
+        "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:407"
+      }
+    ],
+    "lost": [],
+    "changed": [],
+    "newUnknown": [
+      {
+        "id": "a51a8232f3871f1f",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/lib/components/PropertyFilters/utils.ts",
+        "symbol": "propertyFilterTypeToTaxonomicFilterType",
+        "site": "frontend/src/lib/components/PropertyFilters/utils.test.ts:215"
+      },
+      {
+        "id": "0b75cd6a8cd3a229",
+        "reason": "unsupported runtime or exception",
+        "path": "frontend/src/lib/components/PropertyFilters/utils.ts",
+        "symbol": "breakdownFilterToTaxonomicFilterType",
+        "site": "frontend/src/lib/components/PropertyFilters/utils.test.ts:269"
+      }
+    ]
+  },
+  {
+    "stage": "Runtime plus imports",
+    "project": "RocketChat/Rocket.Chat",
+    "revision": "b76e2724904a79212955158c6dbc66b3e6ee2754",
+    "before": "0fddbfb09b940f17ec7270661f1f6cdfe260dde5a6af5e07c0f4b4852f3706e7",
+    "after": "0fddbfb09b940f17ec7270661f1f6cdfe260dde5a6af5e07c0f4b4852f3706e7",
+    "extra": [],
+    "recovered": [
+      {
+        "id": "23ab9fdad7b4cfeb",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:6"
+      },
+      {
+        "id": "f129d18b6818cf80",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:11"
+      },
+      {
+        "id": "8dd313328b6d6180",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:16"
+      },
+      {
+        "id": "23cf48f38084cbd4",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:21"
+      },
+      {
+        "id": "4082e23c4ba57a3c",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:26"
+      },
+      {
+        "id": "9de285a3b7cf1d9f",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:31"
+      },
+      {
+        "id": "102df49108fe2c78",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:36"
+      },
+      {
+        "id": "e9b7136e4c42cc30",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/http-router/src/parseQueryParams.ts",
+        "symbol": "parseQueryParams",
+        "site": "packages/http-router/src/parseQueryParams.test.ts:58"
+      }
+    ],
+    "lost": [],
+    "changed": [
+      {
+        "id": "72450f2fc8bf93a1",
+        "site": "packages/tools/src/timezone.spec.ts:50",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "45639511de8363f1",
+        "site": "packages/tools/src/timezone.spec.ts:52",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "22e1adaa4011aea5",
+        "site": "packages/tools/src/timezone.spec.ts:54",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      }
+    ],
+    "newUnknown": []
+  },
+  {
+    "stage": "Held out",
+    "project": "mattermost/mattermost",
+    "revision": "909513e958230e26a2f5652025b686dbfca6e036",
+    "before": "7bd3044bd06a4e8c8846f44addd0aa4cd9c256b31cae0e4bf4f12eff990e5b59",
+    "after": "7bd3044bd06a4e8c8846f44addd0aa4cd9c256b31cae0e4bf4f12eff990e5b59",
+    "extra": [],
+    "recovered": [
+      {
+        "id": "06e2a8bdea7c0c69",
+        "reason": "unsupported runtime or exception",
+        "path": "webapp/channels/src/components/admin_console/secure_connections/utils.ts",
+        "symbol": "isConfirmed",
+        "site": "webapp/channels/src/components/admin_console/secure_connections/utils.test.ts:17"
+      },
+      {
+        "id": "0a8890d3eeb1a0f8",
+        "reason": "unsupported runtime or exception",
+        "path": "webapp/channels/src/components/admin_console/secure_connections/utils.ts",
+        "symbol": "isConfirmed",
+        "site": "webapp/channels/src/components/admin_console/secure_connections/utils.test.ts:22"
+      }
+    ],
+    "lost": [],
+    "changed": [],
+    "newUnknown": []
+  },
+  {
+    "stage": "Held out",
+    "project": "grafana/grafana",
+    "revision": "7eebc8724258823de6726fc8b64567ebb24e7a68",
+    "before": "e7db2f1b5ffed26c4922d1f4ef4dc42f9de625ef37f0ceaf44cc229a64627b3a",
+    "after": "e7db2f1b5ffed26c4922d1f4ef4dc42f9de625ef37f0ceaf44cc229a64627b3a",
+    "extra": [],
+    "recovered": [],
+    "lost": [],
+    "changed": [],
+    "newUnknown": []
+  },
+  {
+    "stage": "Follow-up",
+    "project": "mattermost/mattermost",
+    "revision": "909513e958230e26a2f5652025b686dbfca6e036",
+    "before": "7bd3044bd06a4e8c8846f44addd0aa4cd9c256b31cae0e4bf4f12eff990e5b59",
+    "after": "7bd3044bd06a4e8c8846f44addd0aa4cd9c256b31cae0e4bf4f12eff990e5b59",
+    "extra": [],
+    "recovered": [],
+    "lost": [],
+    "changed": [],
+    "newUnknown": []
+  },
+  {
+    "stage": "Follow-up",
+    "project": "grafana/grafana",
+    "revision": "7eebc8724258823de6726fc8b64567ebb24e7a68",
+    "before": "e7db2f1b5ffed26c4922d1f4ef4dc42f9de625ef37f0ceaf44cc229a64627b3a",
+    "after": "e7db2f1b5ffed26c4922d1f4ef4dc42f9de625ef37f0ceaf44cc229a64627b3a",
+    "extra": [],
+    "recovered": [
+      {
+        "id": "369e96b277109907",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:70"
+      },
+      {
+        "id": "58c4f386ebec0903",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:74"
+      },
+      {
+        "id": "f67795575736b522",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:79"
+      },
+      {
+        "id": "b7affe6840fe460d",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:81"
+      },
+      {
+        "id": "ca9ac0d3386d6560",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:83"
+      },
+      {
+        "id": "ec24dd3f7685468e",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:89"
+      },
+      {
+        "id": "affdf4971e94d6ba",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:95"
+      },
+      {
+        "id": "7d7cb6333052c909",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:104"
+      },
+      {
+        "id": "5f263a2de168b909",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:105"
+      },
+      {
+        "id": "e47aa46c5e43f57e",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:106"
+      },
+      {
+        "id": "b176175b411c02f7",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:107"
+      },
+      {
+        "id": "8a779fbef5346545",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:108"
+      },
+      {
+        "id": "5e9b4ef98a3671eb",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:109"
+      },
+      {
+        "id": "9e0d156baaacecd7",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:113"
+      },
+      {
+        "id": "e22da5edae32c200",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:117"
+      },
+      {
+        "id": "df9174de47eb1d55",
+        "reason": "unsupported runtime or exception",
+        "path": "packages/grafana-alerting/src/grafana/api/util.ts",
+        "symbol": "base64UrlEncode",
+        "site": "packages/grafana-alerting/src/grafana/api/util.test.ts:118"
+      }
+    ],
+    "lost": [],
+    "changed": [],
+    "newUnknown": []
+  }
+]

@@ -46,3 +46,10 @@ test('only referenced larger source files enter replay and can affect a comparis
  write('logic/config.ts',source+' '.repeat(110000))
  assert.equal((await replaySources(root,new Set())).length,2)
 })
+
+test('browser text conversion preserves UTF-8 and rejects non-byte characters',async()=>{
+ const r=await run("export function demo(x){return btoa(String.fromCodePoint(...new TextEncoder().encode(x)))}","expect(demo('hello')).toBe('aGVsbG8=');expect(demo('€')).toBe('4oKs')")
+ assert.equal(r.summary.consistent,2,JSON.stringify(r.rows))
+ const invalid=await run("export function demo(x){return btoa(x)}","expect(demo('€')).toBe('4oKs')")
+ assert.equal(invalid.summary.unknown,1)
+})
