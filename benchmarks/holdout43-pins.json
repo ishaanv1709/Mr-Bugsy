@@ -1,0 +1,42 @@
+[
+  {
+    "project": "standardnotes/app",
+    "revision": "9cd8ddcf6aca08cca504310ad3b3aa144dc93079"
+  },
+  {
+    "project": "owncloud/web",
+    "revision": "b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3"
+  },
+  {
+    "project": "misskey-dev/misskey",
+    "revision": "ebc8d123535acb073a13b62fa26cb55b646097a6"
+  },
+  {
+    "project": "hedgedoc/hedgedoc",
+    "revision": "7b938256239d3da4d26c54364c680c27ee85fe11"
+  },
+  {
+    "project": "marktext/marktext",
+    "revision": "b35418715b83cc1f83b66014a1d12c52886966fb"
+  },
+  {
+    "project": "beekeeper-studio/beekeeper-studio",
+    "revision": "6ceb247157e8e0dc67a8175cb5f9d979b9b10a6d"
+  },
+  {
+    "project": "BookStackApp/BookStack",
+    "revision": "173fd868bc41f676d291984c444b8acca4537c36"
+  },
+  {
+    "project": "spacedriveapp/spacedrive",
+    "revision": "bf14e1c4a9209406c3bcb2a4888cbdaa3ca84d72"
+  },
+  {
+    "project": "carbon-app/carbon",
+    "revision": "3e9efcc506bdccb6d3834f66f30f8e883f80e49d"
+  },
+  {
+    "project": "openblocks-dev/openblocks",
+    "revision": "6be3679dd8404a9a59f239f591244de3c03217c3"
+  }
+]

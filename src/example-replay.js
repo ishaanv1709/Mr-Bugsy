@@ -1,3 +1,4 @@
+import {namedFixtures} from './functional-fixtures.js'
 import {setupFor} from './replay-setup.js'
 import {clockFixture,withClock} from './replay-clock.js'
 import {textareaOnly,textareaSource,localeOnly,localeSource,formatterSpy,compareFormatter} from './format-context.js'
@@ -115,7 +116,7 @@ function invoke(engine,program,item,end,answers=[]){
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
 }
-export async function replayExamples(files,{browser=true,onlyIds=null,linkedCases=null}={}){
+export async function replayExamples(files,{browser=true,onlyIds=null,linkedCases=null,guardBrowser=false}={}){
  const {candidates,skipped}=linkedCases?{candidates:[...linkedCases],skipped:0}:projectExamples(files,true)
  if(onlyIds)candidates.splice(0,candidates.length,...candidates.filter(x=>onlyIds.has(x.id)))
  const fixed=onlyIds?{entries:[],ambiguous:[]}:fixedCases(files)
@@ -139,7 +140,9 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   const hooks=context?.hooks??[]
   const flags=candidate.flags??context?.flags??[]
   if(flags.length){row.testFlags=flags;row.withoutFlags=candidate.withoutFlags}
-  const shared=hooks.length||flags.length||setup.some(x=>x.spec)
+  const mocks=guardBrowser&&!candidate.unit?namedFixtures(data.get(site.replace(/:\d+$/,'')),data.get(path)):[]
+  if(mocks.length)row.testMocks='Test-defined mock helpers: '+mocks.map(([name])=>name).join(', ')+'. This checks caller behavior only.'
+  const shared=mocks.length||hooks.length||flags.length||setup.some(x=>x.spec)
   if(shared)candidate.setup=(candidate.setup??[]).map((x,i)=>({...x,...setup[i]}))
   if(setup.length)row.setup=setup.map(x=>x.symbol)
   if(candidate.caveat)row.contextWarning=candidate.caveat
@@ -159,14 +162,14 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
    if(program)row.extracted=true
   }
   if(!program&&!candidate.unit&&data.has(path)){
-   const key='linked:'+JSON.stringify([path,symbol,setup,flags,hooks])
-   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup,flags,hooks))
+   const key='linked:'+JSON.stringify([path,symbol,setup,flags,hooks,mocks])
+   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup,flags,hooks,mocks))
    const linked=bundles.get(key)
    if(linked){program=linked.program;row.sourceModules=linked.used}
   }
   if(program&&!blocked.has(program))blocked.set(program,/\b(?:document|navigator|window|chrome|browser)\b/.test(program)&&needsBrowser(program))
   if(program&&blocked.get(program)&&!candidate.unit&&data.has(path)){
-   const local=link(data.get(path),symbol,setup,flags,hooks)
+   const local=link(data.get(path),symbol,setup,flags,hooks,mocks)
    if(local&&(!needsBrowser(local.program)||localeOnly(local.program))){program=local.program;row.sourceModules=local.used;blocked.set(program,needsBrowser(program))}
   }
   if(program&&blocked.get(program)&&row.origin==='assertion'&&!candidate.unit){
@@ -183,6 +186,12 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   if(program&&context?.code&&(!blocked.get(program)||context.browser)){
    program=context.code+program
    row.environment='Explicit test fixture'
+  }
+  // Only a path which completes without touching browser state is measurable.
+  // Even a caught read or write poisons this isolated guest's result.
+  if(guardBrowser&&program&&blocked.get(program)&&row.origin==='assertion'&&!candidate.unit&&!candidate.generated&&!candidate.retry){
+   program='for(const name of ["window","document","navigator","browser","chrome"])Object.defineProperty(globalThis,name,{get(){return unavailable()},set(){return unavailable()},configurable:false});\n'+program
+   row.environment='No browser state accessed'
   }
   if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
   if(program?.includes('__fixtureEnv')){
@@ -215,6 +224,10 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   if(isParser&&parserBudget<=0){rows.push({...row,status:'unknown',reason:'parser budget'});continue}
   const start=Date.now()
   const result=candidate.retry?runRetry(engine,program,candidate,end):invoke(engine,program,candidate,isParser?start+parserBudget:end)
+  if(row.environment==='No browser state accessed'&&result.status==='unknown'){
+   delete row.environment
+   if(result.reason==='unsupported runtime or exception')result.reason='browser fixture required or runtime exception'
+  }
   if(isParser){
    const elapsed=Date.now()-start
    parserBudget-=elapsed

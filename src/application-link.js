@@ -19,7 +19,7 @@ export function needsBrowser(code){
  return missing
 }
 export function applicationLink(files){
- const allowed=new Set(['pinyin-tone/v2','format-message','big.js','bson','@wordpress/deprecated','@wordpress/url','druid-query-toolkit','@wordpress/hooks','antlr4ng','semver/functions/valid','semver/functions/compare','semver/functions/coerce','semver/functions/gt','semver/functions/gte','semver/functions/lt','semver/functions/lte','semver/functions/parse','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['lodash/setWith','pluralize','jsonc-parser','url-join','moment','moment-timezone','psl','markdown-it','pinyin-tone/v2','format-message','big.js','bson','@wordpress/deprecated','@wordpress/url','druid-query-toolkit','@wordpress/hooks','antlr4ng','semver/functions/valid','semver/functions/compare','semver/functions/coerce','semver/functions/gt','semver/functions/gte','semver/functions/lt','semver/functions/lte','semver/functions/parse','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  const barrels=barrelResolver(files,map)
  function resolve(path,spec){
@@ -132,7 +132,7 @@ export function applicationLink(files){
   cache.set(key,result)
   return result
  }
- return (file,symbol,setup=[],flags=[],hooks=[])=>{
+ return (file,symbol,setup=[],flags=[],hooks=[],mocks=[])=>{
   const ids=new Map(),parts=[],used=[]
   const external=setup.filter(x=>x.spec).map(x=>({...x,target:resolve(x.from,x.spec)}))
   if(external.some(x=>!x.target))return
@@ -164,12 +164,18 @@ export function applicationLink(files){
    }
    let code
    try{code=compiled(path,requested)}catch{return -1}
-   if(!code||(size+=code.length)>650000)return -1
+   if(!code||(size+=code.length)>(path==='moment-timezone'||used.includes('moment-timezone')?1600000:650000))return -1
    const id=parts.length
    ids.set(key,id);parts.push('');used.push(path)
    const refs=[]
    for(const m of code.matchAll(/\b(?:var|const|let) (\w+) = require\("([^"\n]+)"\)/g)){
     const [,local,spec]=m
+    const mock=path===file.path&&mocks.find(([name])=>name===spec)
+    if(mock){
+     const fields=mock[1].map(([k,a,b])=>'['+JSON.stringify(k)+']:(x)=>'+JSON.stringify(a)+'+String(x)+'+JSON.stringify(b))
+     refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({'+fields.join(',')+'},{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});')
+     continue
+    }
     const settings=path===file.path?flags.filter(f=>f.spec===spec):[]
     if(settings.length){
      if(settings.length!==1)return -1

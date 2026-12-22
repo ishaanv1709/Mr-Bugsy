@@ -1,6 +1,14 @@
 name: Founder review
 on:
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS runner for this manual verification
+        type: choice
+        options:
+          - macos-latest
+          - macos-15-intel
+        default: macos-latest
   push:
     branches: [main]
     paths:
@@ -46,7 +54,7 @@ jobs:
       - run: node scripts/verify-browser-proof.mjs
 
   macos-paths:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.macos_runner || 'macos-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

@@ -27,6 +27,7 @@ try{
   assert.equal(res.status(),200)
   assert.equal(await page.locator('.header-download').getAttribute('href'),release.package)
   if(path.includes('demo')){
+   assert.equal(await page.locator('a[href$=\"/FUNCTIONAL-RESULTS.md\"]').count(),1)
    await page.click('#proof-start')
    await page.waitForFunction(()=>document.querySelector('#proof-score').textContent==='59 / 60')
    await page.click('#proof-apply')

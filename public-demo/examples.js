@@ -44,7 +44,7 @@ async function start(){
    const [path,line]=c.site.split(':')
    link.href='https://github.com/'+p.project+'/blob/'+p.revision+'/'+path.split('/').map(encodeURIComponent).join('/')+'#L'+line
    link.textContent=p.project+' / '+c.symbol+' · line '+line
-   const why=c.reason||''
+   const why=[c.reason,c.testMocks].filter(Boolean).join(' · ')
    note.textContent=(c.before==='new'?'New example':c.before)+' → '+c.after+(why?' · '+why:'')
    row.append(link,note)
    list.append(row)

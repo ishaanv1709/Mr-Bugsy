@@ -31,13 +31,13 @@ export async function projectReview(files,baseline,whole=false){
  const batch=whole?200:Math.max(1,eligible.length)
  for(let i=0;i<eligible.length;i+=batch){
   const linkedCases=eligible.slice(i,i+batch)
-  const page=await replayExamples(source,{browser:false,onlyIds:ids,linkedCases})
+  const page=await replayExamples(source,{browser:false,onlyIds:ids,linkedCases,guardBrowser:whole})
   for(const key of Object.keys(replay.summary))replay.summary[key]+=page.summary[key]
   replay.rows.push(...page.rows)
  }
- const rows=replay.rows.map(({id,path,symbol,site,status,attempted,reason,fixture,environment,contextWarning,formatterComparison})=>{
+ const rows=replay.rows.map(({id,path,symbol,site,status,attempted,reason,fixture,environment,testMocks,contextWarning,formatterComparison})=>{
   if(!ids.delete(id)||measured(status)&&!attempted)throw Error('Unexpected or unexecuted example.')
-  return {id,path,symbol,site,status,attempted:!!attempted,reason,fixture,environment,contextWarning,formatterComparison}
+  return {id,path,symbol,site,status,attempted:!!attempted,reason,fixture,environment,testMocks,contextWarning,formatterComparison}
  })
  if(ids.size)throw Error('Incomplete example ledger.')
  const outcomes=rows.map(({id,status})=>({id,status}))
@@ -57,6 +57,8 @@ export async function projectReview(files,baseline,whole=false){
   if(delta.lost.length)text.push('Check removed tests, changed expectations and missing dependencies before treating these cases as fixed. Lost IDs include '+delta.lost.slice(0,8).join(', ')+'.')
  }
  if(priority.length)text.push('## Reproduce first','Run the original test with its normal setup and check the expected behavior before editing code.',...priority.slice(0,10).map(x=>'- '+x.site+' · '+x.symbol+' · '+x.id))
+ const mocked=rows.filter(x=>x.testMocks)
+ if(mocked.length)text.push(mocked.length+' comparisons use test-defined mock helpers. They check the caller only. Reproduce in the native test harness before attributing a failure to an integrated service.')
  const timed=rows.filter(x=>x.fixture)
  if(timed.length)text.push(timed.length+' examples used recovered clock setup. Fixed dates use a synthetic UTC calendar. Check local timezone and browser events in the original test suite.')
  text.push(...describeFormatter({rows}))

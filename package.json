@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -122,7 +122,8 @@
     "benchmarks/currency32-pins.json",
     "scripts/currency-proof.mjs",
     "WORKSPACE-PROOF.md",
-    "REPLAY-RESULTS.md"
+    "REPLAY-RESULTS.md",
+    "FUNCTIONAL-RESULTS.md"
   ],
   "engines": {
     "node": ">=20"
@@ -175,16 +176,21 @@
     "esbuild": "0.25.12",
     "escape-string-regexp": "5.0.0",
     "format-message": "6.2.4",
+    "jsonc-parser": "3.3.1",
     "lodash": "4.17.23",
     "lodash-es": "4.17.23",
     "lodash.omit": "4.5.0",
     "lossless-json": "4.3.0",
+    "markdown-it": "14.1.1",
     "millify": "6.1.0",
     "moment": "2.30.1",
+    "moment-timezone": "0.6.0",
     "numeral": "2.0.6",
     "parse5": "7.3.0",
     "pinyin-tone": "2.5.2",
     "playwright": "^1.66.1",
+    "pluralize": "8.0.0",
+    "psl": "1.15.0",
     "qs": "6.14.2",
     "quickjs-emscripten": "0.32.0",
     "react": "19.3.1",
@@ -194,6 +200,7 @@
     "tailwind-merge": "3.7.3",
     "typescript": "5.9.3",
     "uri-js": "4.4.1",
+    "url-join": "4.0.1",
     "yaml": "2.8.2",
     "zod": "^4.6.7"
   },

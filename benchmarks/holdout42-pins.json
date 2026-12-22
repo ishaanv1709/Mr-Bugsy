@@ -1,0 +1,42 @@
+[
+  {
+    "project": "refinedev/refine",
+    "revision": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467"
+  },
+  {
+    "project": "openreplay/openreplay",
+    "revision": "db06ee5e5293b43b9f56c3071aa45b1fb6a2f3a6"
+  },
+  {
+    "project": "keystonejs/keystone",
+    "revision": "72a585a2590c966450f2f3e74cbdbf4d013d8afd"
+  },
+  {
+    "project": "docusealco/docuseal",
+    "revision": "9147d81883d646429e0f069a3d31e0cda8a376c5"
+  },
+  {
+    "project": "stirling-tools/stirling-pdf",
+    "revision": "cb1274f4d695757bcf6731028892b96ac2b9271b"
+  },
+  {
+    "project": "louislam/uptime-kuma",
+    "revision": "40e3957cdcfda5ae4e32750d8f723bfa664123d3"
+  },
+  {
+    "project": "ether/etherpad-lite",
+    "revision": "0073ba5987e1d5cbf8076058ec226f0e798ab0bb"
+  },
+  {
+    "project": "gitbutlerapp/gitbutler",
+    "revision": "a409761525e209efeae5ca8f92589cd6300ec49e"
+  },
+  {
+    "project": "requarks/wiki",
+    "revision": "70207488017e2ddbcf62ed2c564a7496e793fb3c"
+  },
+  {
+    "project": "plausible/analytics",
+    "revision": "5fbe5520760acdf55271966f6a91176897879fdc"
+  }
+]
