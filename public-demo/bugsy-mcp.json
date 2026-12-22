@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "saas-audit-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz",
+        "saas-audit-mcp",
+        "--simple"
+      ]
+    }
+  }
+}
