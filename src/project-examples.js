@@ -1,3 +1,4 @@
+import {chaiExample} from './chai-example.js'
 import {mountedExample} from './mounted-example.js'
 import {projectReferenceLookup} from './project-references.js'
 import {commonImports,shadowed} from './common-imports.js'
@@ -53,7 +54,7 @@ export function projectExamples(files,extra=false,whole=false){
  const discovery={testFiles:0,parseErrors:0}
  let skipped=0
  for(const f of files){
-  if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec|unit|check)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
+  if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec|unit|check|cy)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
   discovery.testFiles++
   const s=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
   if(s.parseDiagnostics.length){discovery.parseErrors++;continue}
@@ -128,8 +129,8 @@ export function projectExamples(files,extra=false,whole=false){
    }
    if(onlyDisabled)return ts.forEachChild(n,visit)
    if(ts.isCallExpression(n)){
-    if(extra&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text.startsWith('to')){
-     const scenarioItem=scenario(n,refs,a=>literal(a,0,true))
+    if(extra&&ts.isPropertyAccessExpression(n.expression)&&(n.expression.name.text.startsWith('to')||['eq','equal','equals'].includes(n.expression.name.text))){
+     const scenarioItem=chaiExample(n,refs,a=>literal(a))??scenario(n,refs,a=>literal(a,0,true))
      const item=scenarioItem&&withFlags(scenarioItem,n)
      if(item){
       if(!seen.has(item.id)&&candidates.length<limit){

@@ -3,7 +3,7 @@ import ts from 'typescript'
 // Read only literal clock setup in the containing test and enclosing hooks.
 // The original test file never executes in the host.
 export function clockFixture(file,site,source){
- if(!file||!/(setSystemTime|getTimezoneOffset|advanceTimersByTime)/.test(file.content))return
+ if(!file||!/(setSystemTime|mockDate|getTimezoneOffset|advanceTimersByTime)/.test(file.content))return
  const tree=ts.createSourceFile(file.path,file.content,ts.ScriptTarget.Latest,true)
  const line=Number(site.split(':').at(-1))-1
  const contains=n=>tree.getLineAndCharacterOfPosition(n.getStart()).line<=line&&tree.getLineAndCharacterOfPosition(n.end).line>=line
@@ -20,10 +20,14 @@ export function clockFixture(file,site,source){
  }
  if(!local?.statements)return
  const statements=[...setup,...local.statements.filter(x=>tree.getLineAndCharacterOfPosition(x.end).line<line)]
- let time,offset,advance=0
+ let time,offset,advance=0,jasmine=false
  for(const statement of statements){
   if(!ts.isExpressionStatement(statement))continue
   const s=statement.expression.getText()
+  if(s==='jasmine.clock().install()'){jasmine=true;continue}
+  if(s==='jasmine.clock().uninstall()')return
+  const mock=/^jasmine\.clock\(\)\.mockDate\(\s*new Date\(\s*['"](\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z?)['"]\s*\)\s*\)$/.exec(s)
+  if(mock&&jasmine){time=Date.parse(mock[1].endsWith('Z')?mock[1]:mock[1]+'Z');advance=0;continue}
   const date=/^(?:jest|vi)(?:\.useFakeTimers\(\))?\.setSystemTime\(\s*new Date\(\s*['"](\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z)?)['"]\s*\)\s*\)$/.exec(s)
   const zone=/^Date\.prototype\.getTimezoneOffset\s*=\s*(?:jest|vi)\.fn\(\(\)\s*=>\s*(-?\d+)\)$/.exec(s)
   const tick=/^(?:jest|vi)\.advanceTimersByTime\(([A-Z_][A-Z_0-9]*|\d+)(?:\s*-\s*(\d+))?\)$/.exec(s)
@@ -39,7 +43,7 @@ export function clockFixture(file,site,source){
    n-=Number(tick[2]??0)
    if(n<0||!Number.isSafeInteger(n))return
    advance+=n
-  }else if(/setSystemTime|getTimezoneOffset|advanceTimers|useRealTimers/.test(s))return
+  }else if(/mockDate|setSystemTime|getTimezoneOffset|advanceTimers|useRealTimers/.test(s))return
  }
  if(time===undefined&&offset===undefined&&!advance)return
  if(time!==undefined&&!Number.isFinite(time)||Math.abs(offset)>1440||advance>86400000)return

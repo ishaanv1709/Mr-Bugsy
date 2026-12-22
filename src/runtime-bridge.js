@@ -96,6 +96,7 @@ export function answerRequest(raw,format){
 }
 export const api=String.raw`
 let pending,unsupported=false,missingImport;
+const console=Object.freeze(Object.fromEntries(['log','info','debug','warn','error','trace','group','groupEnd','groupCollapsed','dir','table','time','timeEnd'].map(key=>[key,()=>{}])));
 function request(...args){
  const key=JSON.stringify(args);
  if(replies[cursor]?.[0]===key)return replies[cursor++][1];

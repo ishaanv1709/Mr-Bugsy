@@ -1,0 +1,1427 @@
+{
+  "version": "0.22.8",
+  "projects": [
+    {
+      "project": "automatisch/automatisch",
+      "revision": "41f3c56a163103cae761bb44f03638cb84e859ee",
+      "evidence": [],
+      "remaining": [
+        {
+          "site": "packages/backend/src/helpers/user-ability.test.js:37",
+          "id": "01b06fa61d07e0cc",
+          "symbol": "default",
+          "reason": "Missing import @casl/ability"
+        },
+        {
+          "site": "packages/backend/src/helpers/user-ability.test.js:44",
+          "id": "e5f4752b3840af0d",
+          "symbol": "default",
+          "reason": "Missing import @casl/ability"
+        }
+      ],
+      "differences": [],
+      "testFiles": 419,
+      "parseErrors": 0,
+      "files": 2739,
+      "before": 0,
+      "after": 0,
+      "priorUnknown": 2,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 2,
+      "unknown": 2,
+      "different": 0,
+      "top": [
+        "Missing import @casl/ability",
+        2
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "getsentry/spotlight",
+      "revision": "5942c688ce681fb966090020d35228ab5f72c324",
+      "evidence": [],
+      "remaining": [
+        {
+          "site": "packages/spotlight/src/server/routes/__tests__/server.test.ts:461",
+          "id": "6b4dbd214b94692b",
+          "symbol": "getDnsCacheSize",
+          "reason": "requires asynchronous setup or a mock"
+        },
+        {
+          "site": "packages/spotlight/src/server/utils/__tests__/docker-compose.test.ts:71",
+          "id": "cbf5a6704a42913d",
+          "symbol": "parseExplicitDockerCompose",
+          "reason": "Missing module"
+        },
+        {
+          "site": "packages/spotlight/src/server/utils/__tests__/docker-compose.test.ts:113",
+          "id": "7e261c5cd7e1c8d2",
+          "symbol": "parseExplicitDockerCompose",
+          "reason": "Missing module"
+        }
+      ],
+      "differences": [],
+      "testFiles": 34,
+      "parseErrors": 0,
+      "files": 294,
+      "before": 24,
+      "after": 24,
+      "priorUnknown": 3,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 3,
+      "unknown": 3,
+      "different": 0,
+      "top": [
+        "Missing module",
+        2
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "taigaio/taiga-front",
+      "revision": "da8afa50b2a59c3aaec78854c0ae8145a16e6cd8",
+      "evidence": [],
+      "remaining": [],
+      "differences": [],
+      "testFiles": 1,
+      "parseErrors": 0,
+      "files": 101,
+      "before": 0,
+      "after": 0,
+      "priorUnknown": 0,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 0,
+      "unknown": 0,
+      "different": 0,
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "photoprism/photoprism",
+      "revision": "206bbce1ba595416ef00dd6f77d4db3d5b1c9612",
+      "evidence": [],
+      "remaining": [
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:220",
+          "id": "c862e11b17439873",
+          "symbol": "logicalName",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:221",
+          "id": "f56383e56d79ab6c",
+          "symbol": "logicalName",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:222",
+          "id": "f0237e4337b959d3",
+          "symbol": "logicalName",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:223",
+          "id": "b09bee284dd7de5f",
+          "symbol": "logicalName",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:224",
+          "id": "684c3a0632b5ca67",
+          "symbol": "logicalName",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:450",
+          "id": "76a2b1dcd6d92af9",
+          "symbol": "serviceWorkerOptions",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:451",
+          "id": "3540b90d3116be1a",
+          "symbol": "serviceWorkerOptions",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/build/vite-plugins.test.js:452",
+          "id": "6153332b2a7881fe",
+          "symbol": "serviceWorkerOptions",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "frontend/tests/vitest/locales.test.js:141",
+          "id": "3e4c9075b30d0df8",
+          "symbol": "VuetifyLocale",
+          "reason": "Missing import app/session"
+        },
+        {
+          "site": "frontend/tests/vitest/locales.test.js:142",
+          "id": "5417412fe965aa6c",
+          "symbol": "VuetifyLocale",
+          "reason": "Missing import app/session"
+        },
+        {
+          "site": "frontend/tests/vitest/locales.test.js:144",
+          "id": "6bf8cdc0af74bef3",
+          "symbol": "VuetifyLocale",
+          "reason": "Missing import app/session"
+        },
+        {
+          "site": "frontend/tests/vitest/locales.test.js:145",
+          "id": "91331bf58c393365",
+          "symbol": "VuetifyLocale",
+          "reason": "Missing import app/session"
+        },
+        {
+          "site": "frontend/tests/vitest/locales.test.js:146",
+          "id": "2497ce3ce22cba84",
+          "symbol": "VuetifyLocale",
+          "reason": "Missing import app/session"
+        },
+        {
+          "site": "frontend/tests/vitest/locales.test.js:147",
+          "id": "dca783ee7027bdc7",
+          "symbol": "VuetifyLocale",
+          "reason": "Missing import app/session"
+        }
+      ],
+      "differences": [],
+      "testFiles": 199,
+      "parseErrors": 0,
+      "files": 300,
+      "before": 25,
+      "after": 25,
+      "priorUnknown": 14,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 14,
+      "unknown": 14,
+      "different": 0,
+      "top": [
+        "unsupported runtime or exception",
+        8
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "siyuan-note/siyuan",
+      "revision": "b490d02338e40b2e3b48f92120b0db8f63d99c82",
+      "evidence": [
+        {
+          "site": "app/src/protyle/upload/htmlEmbeddedAssets.test.ts:61",
+          "id": "6dd2cd82df01ed88",
+          "symbol": "createBase64ImageFile",
+          "before": "unsupported runtime or exception",
+          "after": "consistent"
+        }
+      ],
+      "remaining": [
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:290",
+          "id": "db5f2ddf336f3a8b",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:291",
+          "id": "1f8e8cf769a74980",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:293",
+          "id": "3853caced0d16389",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:295",
+          "id": "1f26393dd56cd08a",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:297",
+          "id": "31e88fbf1f02ce8f",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:299",
+          "id": "73cf5a0da1426b23",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:302",
+          "id": "1870fe76759cea7e",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/remote/remoteKernel.test.ts:310",
+          "id": "0d6c0bbeda3515bf",
+          "symbol": "getUnsafeRemoteChromiumSwitchName",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/shared/crashHistory.test.ts:28",
+          "id": "9dba7aad8e8d19db",
+          "symbol": "readAppCrashInfo",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/electron/window/appMenu.test.ts:90",
+          "id": "b1f3535a0db3bac0",
+          "symbol": "applyMacAppMenu",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/electron/window/appMenu.test.ts:91",
+          "id": "6b63c1641dcb9860",
+          "symbol": "applyMacAppMenu",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:101",
+          "id": "56f182e7a6bfe40c",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:107",
+          "id": "4927d841430d833a",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:112",
+          "id": "55b0c2e9015ab579",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:114",
+          "id": "0348473b08d31101",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:116",
+          "id": "ba2670a6a70ec6ab",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:138",
+          "id": "16c38a8611702f11",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:179",
+          "id": "2449834d511ca7ef",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:185",
+          "id": "e4327e8930a0838a",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:925",
+          "id": "9a5fd49391be5b5e",
+          "symbol": "getEntryParentPath",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/emoji/iconValue.test.ts:87",
+          "id": "8adb5374d8de20b6",
+          "symbol": "normalizeRecentIconValue",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/emoji/iconValue.test.ts:99",
+          "id": "41bb9a2bad04927c",
+          "symbol": "bindDynamicIconTarget",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/protyle/lite/mobileToolbar.test.ts:101",
+          "id": "f01e5e7922696980",
+          "symbol": "getMobileToolbarProtyle",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/src/protyle/render/av/calendar/date.test.ts:118",
+          "id": "8eb44f8fb59187c4",
+          "symbol": "getCalendarInterval",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/src/protyle/render/av/color.test.ts:54",
+          "id": "598caa78bcb6ce66",
+          "symbol": "getNextAVOptionColor",
+          "reason": "unsupported configuration arguments"
+        },
+        {
+          "site": "app/src/protyle/render/av/color.test.ts:55",
+          "id": "700b155861c1958b",
+          "symbol": "getNextAVOptionColor",
+          "reason": "unsupported configuration arguments"
+        },
+        {
+          "site": "app/src/protyle/render/av/color.test.ts:111",
+          "id": "bb9492b685291d4d",
+          "symbol": "getAVColorStyle",
+          "reason": "unsupported configuration arguments"
+        },
+        {
+          "site": "app/src/protyle/render/av/color.test.ts:113",
+          "id": "85fb89e530cd2af2",
+          "symbol": "getAVBackgroundColor",
+          "reason": "unsupported configuration arguments"
+        },
+        {
+          "site": "app/src/protyle/render/av/lunarCalendar.test.ts:26",
+          "id": "20202c03f9572651",
+          "symbol": "lunarToSolar",
+          "reason": "Missing import ../../../../../kernel/av/lunar_calendar_data.json"
+        },
+        {
+          "site": "app/src/protyle/render/av/lunarCalendar.test.ts:27",
+          "id": "b7d611802ce6402f",
+          "symbol": "lunarToSolar",
+          "reason": "Missing import ../../../../../kernel/av/lunar_calendar_data.json"
+        },
+        {
+          "site": "app/src/protyle/util/performance.test.ts:7",
+          "id": "05b7f66b0198b470",
+          "symbol": "beginPerformance",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/src/protyle/wysiwyg/codeBlockUtil.test.ts:29",
+          "id": "9a560841262a6040",
+          "symbol": "getCodeTabSpacesLabel",
+          "reason": "browser fixture required or runtime exception"
+        }
+      ],
+      "differences": [
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:797",
+          "id": "09540c7f23fbfff1",
+          "symbol": "isEntryOrderSortable"
+        },
+        {
+          "site": "app/src/config/entryVisibility/catalog.test.ts:798",
+          "id": "0c2510a96b4f9e62",
+          "symbol": "isEntryOrderSortable"
+        },
+        {
+          "site": "app/src/plugin/EventBus.test.ts:34",
+          "id": "225658de1a14501e",
+          "symbol": "hasPluginSubscriber"
+        },
+        {
+          "site": "app/src/config/tabs/accountUi.test.ts:89",
+          "id": "ed459ef695463994",
+          "symbol": "getCloudLoginUserName"
+        }
+      ],
+      "testFiles": 1607,
+      "parseErrors": 0,
+      "files": 3313,
+      "before": 1278,
+      "after": 1279,
+      "priorUnknown": 33,
+      "recovered": 1,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 32,
+      "unknown": 32,
+      "different": 4,
+      "top": [
+        "unsupported runtime or exception",
+        12
+      ],
+      "transitions": [],
+      "lostEvidence": [],
+      "example": {
+        "id": "6dd2cd82df01ed88",
+        "site": "app/src/protyle/upload/htmlEmbeddedAssets.test.ts:61",
+        "symbol": "createBase64ImageFile",
+        "status": "consistent",
+        "attempted": true
+      }
+    },
+    {
+      "project": "bluesky-social/social-app",
+      "revision": "e7fde459877f5c3c8406e9872682076a9f609279",
+      "evidence": [],
+      "remaining": [
+        {
+          "site": "__tests__/lib/string.test.ts:1068",
+          "id": "225398c5bf0246e6",
+          "symbol": "parseStarterPackUri",
+          "reason": "Missing import @atproto/syntax"
+        },
+        {
+          "site": "__tests__/lib/string.test.ts:1076",
+          "id": "cac57bd6a89df898",
+          "symbol": "parseStarterPackUri",
+          "reason": "Missing import @atproto/syntax"
+        },
+        {
+          "site": "__tests__/lib/string.test.ts:1081",
+          "id": "0b042348865edd18",
+          "symbol": "parseStarterPackUri",
+          "reason": "Missing import @atproto/syntax"
+        },
+        {
+          "site": "__tests__/lib/string.test.ts:1133",
+          "id": "3b897b6b47d8d248",
+          "symbol": "klipyUrlToBskyGifUrl",
+          "reason": "Missing import @sentry/react-native"
+        },
+        {
+          "site": "__tests__/lib/string.test.ts:1139",
+          "id": "3e095c854a8c4fcb",
+          "symbol": "klipyUrlToBskyGifUrl",
+          "reason": "Missing import @sentry/react-native"
+        },
+        {
+          "site": "bskylink/src/safelinkSubdomains.test.ts:43",
+          "id": "7990682dd167844a",
+          "symbol": "domainLookupOrder",
+          "reason": "Missing import tldts"
+        },
+        {
+          "site": "bskylink/src/safelinkSubdomains.test.ts:51",
+          "id": "e04e10f8c6d7efad",
+          "symbol": "domainLookupOrder",
+          "reason": "Missing import tldts"
+        },
+        {
+          "site": "bskylink/src/safelinkSubdomains.test.ts:58",
+          "id": "62870b147bf85ba4",
+          "symbol": "domainLookupOrder",
+          "reason": "Missing import tldts"
+        },
+        {
+          "site": "bskylink/src/safelinkSubdomains.test.ts:64",
+          "id": "9dbdd4e5f37f1e9e",
+          "symbol": "domainLookupOrder",
+          "reason": "Missing import tldts"
+        },
+        {
+          "site": "bskylink/src/safelinkSubdomains.test.ts:65",
+          "id": "5ededf11b037ef4d",
+          "symbol": "domainLookupOrder",
+          "reason": "Missing import tldts"
+        },
+        {
+          "site": "bskylink/src/safelinkSubdomains.test.ts:66",
+          "id": "e36ff10c7fe121a9",
+          "symbol": "domainLookupOrder",
+          "reason": "Missing import tldts"
+        },
+        {
+          "site": "bskylink/src/safelinkSubdomains.test.ts:70",
+          "id": "0907ca1e5388b0d2",
+          "symbol": "domainLookupOrder",
+          "reason": "Missing import tldts"
+        },
+        {
+          "site": "src/alf/util/flatten.test.ts:7",
+          "id": "32675927a6da9711",
+          "symbol": "extractPadding",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/alf/util/flatten.test.ts:33",
+          "id": "9c2305226294b795",
+          "symbol": "extractPadding",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/alf/util/flatten.test.ts:44",
+          "id": "3599eef9da115e82",
+          "symbol": "extractPadding",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/analytics/identifiers/device.test.ts:24",
+          "id": "47e97329f3e9f664",
+          "symbol": "getDeviceId",
+          "reason": "Missing import react-native-mmkv"
+        },
+        {
+          "site": "src/components/ShareDialog/share.test.ts:213",
+          "id": "b0cd1847b04cec1c",
+          "symbol": "needsPaste",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/components/ShareDialog/share.test.ts:214",
+          "id": "9eac4ae616e99c52",
+          "symbol": "needsPaste",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/components/ShareDialog/share.test.ts:216",
+          "id": "a777f0d74c9257ce",
+          "symbol": "needsPaste",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/components/ShareDialog/share.test.ts:223",
+          "id": "b93663f67e74432e",
+          "symbol": "hasPasteFallback",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/components/ShareDialog/share.test.ts:224",
+          "id": "ad30d3ba8009e58f",
+          "symbol": "hasPasteFallback",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/components/ShareDialog/share.test.ts:226",
+          "id": "2d2527ea4cf7de3a",
+          "symbol": "hasPasteFallback",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/components/moderation/ReportDialog/utils/parseReportSubject.test.ts:55",
+          "id": "0e5e3178e8d7d330",
+          "symbol": "parseReportSubject",
+          "reason": "Missing module"
+        },
+        {
+          "site": "src/lib/api/feed/__tests__/utils.test.ts:63",
+          "id": "cde52535f68ca24c",
+          "symbol": "createBskyFeedHeaders",
+          "reason": "Missing import react-native-mmkv"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:7",
+          "id": "aa7353ef0aa49dfa",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:8",
+          "id": "15e1a1ee2e273acb",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:9",
+          "id": "1f6065b93e9b3ea9",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:13",
+          "id": "21c174a3794b000e",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:14",
+          "id": "02624c88352d3ca0",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:15",
+          "id": "0c472e75f5efdc70",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:19",
+          "id": "2aab394379010064",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:20",
+          "id": "b04f5d1ca611bd7a",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:21",
+          "id": "9ca00e1bbfa7e9d0",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:22",
+          "id": "22829a7aa97f6da3",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:23",
+          "id": "d3db36728daa25e4",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:24",
+          "id": "0662967452da8841",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:25",
+          "id": "823f3b9370e34193",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:29",
+          "id": "d600c53e0f2d9977",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/haptics/__tests__/android.test.ts:30",
+          "id": "6952102b07f34975",
+          "symbol": "resolveAndroidHaptic",
+          "reason": "Missing import react-native"
+        },
+        {
+          "site": "src/lib/routes/topics.test.ts:7",
+          "id": "6251cb3942160528",
+          "symbol": "makeTopicLink",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "src/lib/strings/__tests__/bidi.test.ts:31",
+          "id": "5de1e057827244b2",
+          "symbol": "forceLTR",
+          "reason": "requires prior state mutation"
+        },
+        {
+          "site": "src/lib/strings/__tests__/errors.test.ts:121",
+          "id": "b80cee269de50aa5",
+          "symbol": "cleanError",
+          "reason": "Missing import @atproto/lex"
+        },
+        {
+          "site": "src/lib/strings/__tests__/gifVideoSources.test.ts:39",
+          "id": "f55ce39be1f276e5",
+          "symbol": "gifVideoSources",
+          "reason": "requires prior state mutation"
+        },
+        {
+          "site": "src/logger/sentry/network-errors.test.ts:121",
+          "id": "1f418e9f65e58a91",
+          "symbol": "dropExpectedNetworkErrors",
+          "reason": "Missing import @atproto/lex"
+        },
+        {
+          "site": "src/types/bsky/__tests__/post.test.ts:192",
+          "id": "0d3318e9920a5746",
+          "symbol": "parseEmbed",
+          "reason": "Missing module"
+        },
+        {
+          "site": "src/types/bsky/__tests__/post.test.ts:196",
+          "id": "c71b46e74ad1bb9b",
+          "symbol": "parseEmbed",
+          "reason": "Missing module"
+        },
+        {
+          "site": "src/types/bsky/__tests__/starterPack.test.ts:78",
+          "id": "d12ceb96d4b43883",
+          "symbol": "isBasicView",
+          "reason": "Missing module"
+        },
+        {
+          "site": "src/types/bsky/__tests__/starterPack.test.ts:95",
+          "id": "9893cace41a85322",
+          "symbol": "isView",
+          "reason": "Missing module"
+        }
+      ],
+      "differences": [
+        {
+          "site": "src/alf/breakpoints.test.tsx:174",
+          "id": "8fafe48dac4bf0cb",
+          "symbol": "shouldCenterNativeTabletContent"
+        }
+      ],
+      "testFiles": 287,
+      "parseErrors": 0,
+      "files": 2582,
+      "before": 320,
+      "after": 320,
+      "priorUnknown": 48,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 48,
+      "unknown": 48,
+      "different": 1,
+      "top": [
+        "Missing import react-native",
+        24
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "zammad/zammad",
+      "revision": "8ae20139786827880e03828351e6b1f1a40f83e8",
+      "evidence": [],
+      "remaining": [
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/image.spec.ts:54",
+          "id": "e43933b0fff6d0ca",
+          "symbol": "imageElement",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/image.spec.ts:55",
+          "id": "2717ffa61d762d1a",
+          "symbol": "imageElement",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/paste.spec.ts:27",
+          "id": "57ab361f81a4b231",
+          "symbol": "cleanPastedHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/paste.spec.ts:35",
+          "id": "b25948f755a86fe3",
+          "symbol": "cleanPastedHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/paste.spec.ts:57",
+          "id": "7c601e22f2dfcd52",
+          "symbol": "cleanPastedHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/paste.spec.ts:61",
+          "id": "3e33088c1726a191",
+          "symbol": "cleanPastedHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/paste.spec.ts:78",
+          "id": "a7dc5874a93ee091",
+          "symbol": "cleanPastedHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/paste.spec.ts:84",
+          "id": "adb579f5e22bb690",
+          "symbol": "cleanPastedHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/storage.spec.ts:21",
+          "id": "04f8be2a8486ca26",
+          "symbol": "storedUnsentMessage",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/storage.spec.ts:39",
+          "id": "8117e35912d764df",
+          "symbol": "storedUnsentMessage",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/chat-widget/__tests__/storage.spec.ts:49",
+          "id": "4f3e8483d24d7fc2",
+          "symbol": "storedUnsentMessage",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/desktop/components/Search/QuickSearch/QuickSearchResultList/__tests__/QuickSearchResultList.spec.ts:407",
+          "id": "cbef8963bf49354c",
+          "symbol": "consumeSearchFieldFocusRequest",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/desktop/composables/__tests__/useFormSubmitShortcut.spec.ts:142",
+          "id": "f50c00a47c6af1d6",
+          "symbol": "findFocusedFormNode",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/apps/desktop/entities/chat/composables/__tests__/useChatAgentName.spec.ts:19",
+          "id": "73d00a3b11295cc4",
+          "symbol": "useChatAgentName",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/apps/desktop/entities/chat/composables/__tests__/useChatAgentName.spec.ts:31",
+          "id": "ee67f34ecfeded79",
+          "symbol": "useChatAgentName",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/apps/desktop/entities/chat/stores/__tests__/chatAgent.spec.ts:140",
+          "id": "02445c9c03fa2e07",
+          "symbol": "getChatAgentStateUpdatesSubscriptionHandler",
+          "reason": "Missing import graphql-tag"
+        },
+        {
+          "site": "app/frontend/apps/desktop/entities/cti/composables/__tests__/useCtiCallPickup.spec.ts:218",
+          "id": "0679721486be3d04",
+          "symbol": "getCtiCallPickupSubscriptionHandler",
+          "reason": "Missing import graphql-tag"
+        },
+        {
+          "site": "app/frontend/apps/desktop/pages/knowledge-base/composables/__tests__/useKnowledgeBaseSorting.spec.ts:23",
+          "id": "14da689380436e3a",
+          "symbol": "useKnowledgeBaseSorting",
+          "reason": "Missing import vue"
+        },
+        {
+          "site": "app/frontend/apps/desktop/pages/knowledge-base/utils/__tests__/knowledgeBaseBreadcrumbItems.spec.ts:34",
+          "id": "972cca048c19df8e",
+          "symbol": "knowledgeBaseBreadcrumbItems",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/apps/desktop/pages/knowledge-base/utils/__tests__/knowledgeBaseBrowsedTitle.spec.ts:41",
+          "id": "e39cde88bae196aa",
+          "symbol": "knowledgeBaseBrowsedTitle",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/apps/desktop/stores/__tests__/appUsage-running.spec.ts:38",
+          "id": "c2950f662f5b5848",
+          "symbol": "useAppUsageStore",
+          "reason": "Missing import pinia"
+        },
+        {
+          "site": "app/frontend/apps/desktop/stores/__tests__/appUsage-running.spec.ts:43",
+          "id": "976b5f7d3045d71e",
+          "symbol": "useAppUsageStore",
+          "reason": "Missing import pinia"
+        },
+        {
+          "site": "app/frontend/apps/desktop/stores/__tests__/appUsage-running.spec.ts:44",
+          "id": "6891b7fa950c49b9",
+          "symbol": "useAppUsageStore",
+          "reason": "Missing import pinia"
+        },
+        {
+          "site": "app/frontend/apps/desktop/stores/__tests__/appUsage-running.spec.ts:45",
+          "id": "7f6c34e719ead5a7",
+          "symbol": "useAppUsageStore",
+          "reason": "Missing import pinia"
+        },
+        {
+          "site": "app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/__tests__/inlineImageUploads.spec.ts:29",
+          "id": "170a7a4c762381f1",
+          "symbol": "getInlineImageUpload",
+          "reason": "Missing import vue"
+        },
+        {
+          "site": "app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/__tests__/inlineImageUploads.spec.ts:30",
+          "id": "28a29287361f7af3",
+          "symbol": "getInlineImageUpload",
+          "reason": "Missing import vue"
+        },
+        {
+          "site": "app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/__tests__/inlineImageUploads.spec.ts:31",
+          "id": "7daa74b2750da118",
+          "symbol": "getInlineImageUpload",
+          "reason": "Missing import vue"
+        },
+        {
+          "site": "app/frontend/shared/components/Form/fields/FieldEditor/features/image-handler/__tests__/inlineImageUploads.spec.ts:37",
+          "id": "6e425542f5ead3bb",
+          "symbol": "getInlineImageUpload",
+          "reason": "Missing import vue"
+        },
+        {
+          "site": "app/frontend/shared/components/Form/fields/FieldRecipient/features/__tests__/filterValueValidators.spec.ts:18",
+          "id": "eea68623fbac5c7f",
+          "symbol": "emailFilterValueValidator",
+          "reason": "Missing import @formkit/rules"
+        },
+        {
+          "site": "app/frontend/shared/composables/useKeyboardEventBus/__tests__/keyboardCombination.spec.ts:33",
+          "id": "9b35dc7671735106",
+          "symbol": "normalizeKeyboardCombination",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/shared/composables/useKeyboardEventBus/__tests__/keyboardCombination.spec.ts:39",
+          "id": "4fc0bd33fc448fd4",
+          "symbol": "normalizeKeyboardCombination",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/shared/composables/useKeyboardShortcut/__tests__/keyboardShortcutKeys.spec.ts:91",
+          "id": "02d8eee8e1b736da",
+          "symbol": "toKeyboardShortcutAttribute",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/shared/composables/useKeyboardShortcut/__tests__/keyboardShortcutKeys.spec.ts:95",
+          "id": "47fdb81f9250a9e5",
+          "symbol": "toKeyboardShortcutAttribute",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/shared/composables/useKeyboardShortcut/__tests__/useKeyboardShortcutHint.spec.ts:49",
+          "id": "b4b020932748b8f9",
+          "symbol": "useKeyboardShortcutHint",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/frontend/shared/composables/useKeyboardShortcut/__tests__/useKeyboardShortcutHint.spec.ts:53",
+          "id": "090c5d9149ca4301",
+          "symbol": "useKeyboardShortcutHint",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/frontend/shared/entities/user/utils/__tests__/isSystemUser.spec.ts:14",
+          "id": "a8b863b5afeca3fa",
+          "symbol": "isSystemUser",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/shared/entities/user/utils/__tests__/isSystemUser.spec.ts:15",
+          "id": "fe8f388319fc2542",
+          "symbol": "isSystemUser",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/shared/entities/user/utils/__tests__/isSystemUser.spec.ts:23",
+          "id": "1ca4c91e8cacfac8",
+          "symbol": "isSystemUserId",
+          "reason": "Missing module"
+        },
+        {
+          "site": "app/frontend/shared/i18n/__tests__/dates.spec.ts:72",
+          "id": "f62c071e2e9a1b82",
+          "symbol": "getISODatetime",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/frontend/shared/i18n/__tests__/dates.spec.ts:74",
+          "id": "6aec8f95ba2b168b",
+          "symbol": "getISODatetime",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/frontend/shared/i18n/__tests__/dates.spec.ts:76",
+          "id": "c3a22f27aea287d4",
+          "symbol": "getISODatetime",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "app/frontend/shared/utils/__tests__/browser.spec.ts:18",
+          "id": "076d31f26f10f673",
+          "symbol": "generateFingerprint",
+          "reason": "Missing import ua-parser-js"
+        },
+        {
+          "site": "app/frontend/shared/utils/__tests__/helpers.spec.ts:84",
+          "id": "656ef478061a5ef0",
+          "symbol": "ensureImagesKeepAspectRatio",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/shared/utils/__tests__/helpers.spec.ts:103",
+          "id": "e98ac2b88e3db25c",
+          "symbol": "ensureImagesKeepAspectRatio",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/shared/utils/__tests__/helpers.spec.ts:110",
+          "id": "e47d4d213ed04360",
+          "symbol": "ensureImagesKeepAspectRatio",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/shared/utils/__tests__/helpers.spec.ts:111",
+          "id": "a21262c0a7764d53",
+          "symbol": "ensureImagesKeepAspectRatio",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "app/frontend/shared/utils/__tests__/helpers.spec.ts:129",
+          "id": "b297e853a096d291",
+          "symbol": "ensureImagesKeepAspectRatio",
+          "reason": "browser fixture required or runtime exception"
+        }
+      ],
+      "differences": [],
+      "testFiles": 1140,
+      "parseErrors": 0,
+      "files": 3208,
+      "before": 111,
+      "after": 111,
+      "priorUnknown": 47,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 47,
+      "unknown": 47,
+      "different": 0,
+      "top": [
+        "browser fixture required or runtime exception",
+        18
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "pixelfed/pixelfed",
+      "revision": "8cd05c5a756b85c8c60737194f41d7e26e015a7a",
+      "evidence": [],
+      "remaining": [
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:51",
+          "id": "2797127b319c317e",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:52",
+          "id": "fe60efe1fcb6d710",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:53",
+          "id": "3ee2bde9ff4a823c",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:54",
+          "id": "a906b57df1a238d5",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:55",
+          "id": "a065e066a99af7d0",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:56",
+          "id": "5a1d91b45f13e362",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:60",
+          "id": "7d822c222f8be86b",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/i18n.test.ts:61",
+          "id": "b91f1eb66610fa9c",
+          "symbol": "resolveLocale",
+          "reason": "unsupported runtime or exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:18",
+          "id": "e9ae5a9f88f44b96",
+          "symbol": "parseText",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:22",
+          "id": "7d55fb86d0f1137e",
+          "symbol": "parseText",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:45",
+          "id": "4343c32dd1367fbd",
+          "symbol": "parseText",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:72",
+          "id": "83b7436845b3b4c0",
+          "symbol": "parseText",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:81",
+          "id": "608ac63bcb23c314",
+          "symbol": "parseText",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:87",
+          "id": "b501ceb62e0883ab",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:98",
+          "id": "b96f2dd89ef133cf",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:108",
+          "id": "56f26cac146ba567",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:114",
+          "id": "b06fad01c1d6aebf",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:127",
+          "id": "27ae05a05fbcd3f5",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:136",
+          "id": "cd39073ead856119",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:151",
+          "id": "bf163255409d4061",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:157",
+          "id": "c26d2c60662b2e80",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:161",
+          "id": "e54b6f6189dfe6f1",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:164",
+          "id": "d6c8d77208782245",
+          "symbol": "parseHtml",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:210",
+          "id": "fa0983dc972be4d9",
+          "symbol": "parseRich",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:211",
+          "id": "dbdc14d3375a2594",
+          "symbol": "parseRich",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "resources/js/__tests__/richText.test.ts:212",
+          "id": "784c8db26a5f68d7",
+          "symbol": "parseRich",
+          "reason": "browser fixture required or runtime exception"
+        }
+      ],
+      "differences": [],
+      "testFiles": 19,
+      "parseErrors": 0,
+      "files": 291,
+      "before": 147,
+      "after": 147,
+      "priorUnknown": 26,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 26,
+      "unknown": 26,
+      "different": 0,
+      "top": [
+        "browser fixture required or runtime exception",
+        18
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "kanboard/kanboard",
+      "revision": "1c102fffdf78de1bba8d5947c0d65d35baa0acf3",
+      "evidence": [],
+      "remaining": [],
+      "differences": [],
+      "testFiles": 0,
+      "parseErrors": 0,
+      "files": 2,
+      "before": 0,
+      "after": 0,
+      "priorUnknown": 0,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 0,
+      "unknown": 0,
+      "different": 0,
+      "transitions": [],
+      "lostEvidence": []
+    },
+    {
+      "project": "penpot/penpot",
+      "revision": "b20d4130b1bfa93525568c3063ea284b36bceb7f",
+      "evidence": [],
+      "remaining": [
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/bootstrap.spec.ts:31",
+          "id": "a5f31ac9948d9d63",
+          "symbol": "bootstrapSES",
+          "reason": "requires global fixture"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/create-modal.spec.ts:57",
+          "id": "4c4d28a1ac603892",
+          "symbol": "createModal",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/create-modal.spec.ts:58",
+          "id": "f954c914e45d1c28",
+          "symbol": "createModal",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/create-modal.spec.ts:68",
+          "id": "c670eeeb60aa27e4",
+          "symbol": "createModal",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/create-modal.spec.ts:69",
+          "id": "bdcce204c203f9d3",
+          "symbol": "createModal",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/create-modal.spec.ts:104",
+          "id": "da740fe0e435cd24",
+          "symbol": "createModal",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/create-modal.spec.ts:105",
+          "id": "fb31d2b36202b82e",
+          "symbol": "createModal",
+          "reason": "browser fixture required or runtime exception"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/validate-url.spec.ts:32",
+          "id": "ce23910d8e2a4c7d",
+          "symbol": "getPenpotOrigin",
+          "reason": "requires dependencies or host features"
+        },
+        {
+          "site": "plugins/libs/plugins-runtime/src/lib/validate-url.spec.ts:53",
+          "id": "9247ddbd70cb1eb7",
+          "symbol": "isPenpotOrigin",
+          "reason": "requires dependencies or host features"
+        }
+      ],
+      "differences": [],
+      "testFiles": 197,
+      "parseErrors": 0,
+      "files": 696,
+      "before": 18,
+      "after": 18,
+      "priorUnknown": 9,
+      "recovered": 0,
+      "newlyCompleted": 0,
+      "lost": 0,
+      "changed": 0,
+      "excluded": 0,
+      "removed": 0,
+      "still": 9,
+      "unknown": 9,
+      "different": 0,
+      "top": [
+        "browser fixture required or runtime exception",
+        6
+      ],
+      "transitions": [],
+      "lostEvidence": []
+    }
+  ],
+  "totals": {
+    "before": 1923,
+    "after": 1924,
+    "priorUnknown": 182,
+    "recovered": 1,
+    "newlyCompleted": 0,
+    "lost": 0,
+    "changed": 0,
+    "excluded": 0,
+    "removed": 0,
+    "still": 181,
+    "unknown": 181,
+    "different": 5
+  }
+}

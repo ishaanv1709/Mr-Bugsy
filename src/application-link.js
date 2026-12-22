@@ -12,7 +12,7 @@ const requirePinned=createRequire(import.meta.url)
 const {dependencies}=requirePinned('../package.json')
 const runtimes=new Map(['vue','ssf','i18next','js-yaml','json5','svelte/store','svelte','zod','acorn','acorn-walk','css-tree','papaparse','chroma-js'].map(spec=>[spec,spec.split('/')[0]]))
 runtimes.set('zustand/vanilla','zustand')
-for(const name of ['@codemirror/state','@codemirror/language','fast-diff','@lezer/highlight','@haraka/email-address','decimal.js-light','emoji-regex','ramda','inflection','decimal.js'])runtimes.set(name,name)
+for(const name of ['@codemirror/state','@codemirror/language','fast-diff','@lezer/highlight','@haraka/email-address','react-router-dom','css-color-names','iso-639-1','iso-3166-1','decimal.js-light','emoji-regex','ramda','inflection','decimal.js'])runtimes.set(name,name)
 runtimes.set('@codemirror/legacy-modes/mode/yaml','@codemirror/legacy-modes')
 for(const key of ['isObject','clone','memoize','isEmpty','set','cloneDeep','get','isEqual','merge','omit','pick','debounce','unset','has','isPlainObject']){
  for(const suffix of ['','.js'])if(!['isEqual','memoize'].includes(key)||suffix)runtimes.set('lodash/'+key+suffix,'lodash')
@@ -72,6 +72,7 @@ export function applicationLink(files){
     if(!pkg)return false
     const range=pkg.dependencies?.[name]??pkg.devDependencies?.[name]??pkg.peerDependencies?.[name]
     if(name==='lodash'&&typeof range==='string'&&!satisfies(version,range)&&satisfies(dependencies.lodash418.slice('npm:lodash@'.length),range))return 'lodash418/'+spec.slice(7)
+    if(spec==='acorn'&&typeof range==='string'&&dependencies.acorn816==='npm:acorn@'+range)return 'acorn816'
     if(spec==='zod'&&typeof range==='string'&&dependencies.zod3==='npm:zod@'+range)return 'zod3'
     if(range!==undefined)return typeof range==='string'&&satisfies(version,range)
    }
@@ -141,14 +142,15 @@ export function applicationLink(files){
    JSON.parse(raw)
    return 'exports.default=JSON.parse('+JSON.stringify(raw)+');'
   }
-  if(path==='zod3'||path.startsWith('lodash418/')&&runtimes.has('lodash/'+path.slice(10))||allowed.has(path)){
+  if(path==='acorn816'||path==='zod3'||path.startsWith('lodash418/')&&runtimes.has('lodash/'+path.slice(10))||allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
    if(path!=='antlr4ng'&&names.length!==requested.length)throw Error()
+   if(path==='react-router-dom'&&names.some(n=>!['matchPath','generatePath','resolvePath','createPath','parsePath'].includes(n)))throw Error()
    if(path==='vue'&&names.some(n=>!['shallowRef','ref','reactive','unref','isRef','computed','toRaw'].includes(n)))throw Error()
    const contents=path==='vue'?'export {'+names.join(',')+'} from "@vue/reactivity"':path==='antlr4ng'?'export * from "antlr4ng"':path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
-   let code=buildSync({external:path==='@haraka/email-address'?['node:url']:[],stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','@codemirror/language','vue','yaml','json5','i18next','ssf','js-yaml','papaparse','svelte','svelte/store'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   let code=buildSync({external:path==='@haraka/email-address'?['node:url']:[],stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['react-router-dom','@wordpress/hooks','@codemirror/language','vue','yaml','json5','i18next','ssf','js-yaml','papaparse','svelte','svelte/store'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
    if(path==='@haraka/email-address'){
     if(!code.includes('require("node:url")'))throw Error()
     code='const Buffer={byteLength:(x,e)=>typeof x==="string"&&x.length<=1024&&e==="utf8"?request("utf8-length",x):unavailable()};'+code.replaceAll('require("node:url")','({domainToASCII:x=>typeof x==="string"&&x.length<=1024?request("ascii-domain",x):unavailable()})')
@@ -223,7 +225,17 @@ export function applicationLink(files){
    return 'export '+(n.isTypeOnly?'type ':'')+'{'+members.join(',')+'}'+(n.moduleSpecifier?' from '+n.moduleSpecifier.getText():'')+';'
   }).join('\n')+suffix
   const code=ts.transpileModule(source,{fileName:path.replace(/\.m([jt])s$/,'.$1s'),compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,removeComments:true}}).outputText
-  if(/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(code))throw Error()
+  if(/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(code)){
+   // Data such as /failed to fetch/ is not a reference to a runtime API.
+   const tree=ts.createSourceFile('slice.js',code,ts.ScriptTarget.Latest,true)
+   if(tree.parseDiagnostics.length)throw Error()
+   function check(node){
+    if(ts.isRegularExpressionLiteral(node))return
+    if(!node.getChildCount(tree)&&/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(node.getText(tree)))throw Error()
+    ts.forEachChild(node,check)
+   }
+   check(tree)
+  }
   const result=/\bprocess\.(?:platform|env)\b/.test(code)?'const process={env:__fixtureEnv};\n'+code:code
   if(result===code&&/\bprocess\b/.test(code))throw Error()
   cache.set(key,result)
@@ -294,6 +306,7 @@ export function applicationLink(files){
     }
     if(next&&props.length){
      const target=add(next,props)
+     if(target<0)continue
      // Preserve lazy loading at the original slice boundary. Grammars also
      // reference display-only modules during initialization. Resolve
      // their named imports only when the isolated parser actually reads one.

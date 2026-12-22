@@ -1,0 +1,42 @@
+[
+  {
+    "project": "automatisch/automatisch",
+    "revision": "41f3c56a163103cae761bb44f03638cb84e859ee"
+  },
+  {
+    "project": "getsentry/spotlight",
+    "revision": "5942c688ce681fb966090020d35228ab5f72c324"
+  },
+  {
+    "project": "taigaio/taiga-front",
+    "revision": "da8afa50b2a59c3aaec78854c0ae8145a16e6cd8"
+  },
+  {
+    "project": "photoprism/photoprism",
+    "revision": "206bbce1ba595416ef00dd6f77d4db3d5b1c9612"
+  },
+  {
+    "project": "siyuan-note/siyuan",
+    "revision": "b490d02338e40b2e3b48f92120b0db8f63d99c82"
+  },
+  {
+    "project": "bluesky-social/social-app",
+    "revision": "e7fde459877f5c3c8406e9872682076a9f609279"
+  },
+  {
+    "project": "zammad/zammad",
+    "revision": "8ae20139786827880e03828351e6b1f1a40f83e8"
+  },
+  {
+    "project": "pixelfed/pixelfed",
+    "revision": "8cd05c5a756b85c8c60737194f41d7e26e015a7a"
+  },
+  {
+    "project": "kanboard/kanboard",
+    "revision": "1c102fffdf78de1bba8d5947c0d65d35baa0acf3"
+  },
+  {
+    "project": "penpot/penpot",
+    "revision": "b20d4130b1bfa93525568c3063ea284b36bceb7f"
+  }
+]

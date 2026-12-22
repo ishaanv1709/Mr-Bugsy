@@ -112,3 +112,11 @@ footer{background:var(--ink);color:#eeeae1}.footer-inner{min-height:160px;displa
 
 .workspace-jump{font:inherit;font-weight:600;background:transparent;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-align:left;display:block;min-height:44px;padding:8px 0;border:0;overflow-wrap:anywhere}
 .workspace-jump:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.case-list{margin:1rem 0;border-top:1px solid currentColor;max-width:100%}
+.case-list summary{cursor:pointer;padding:14px 0;font-weight:650}
+.case-list input{font:inherit;width:min(100%,32rem);box-sizing:border-box;color:inherit;background:transparent;border:1px solid currentColor;padding:.65rem .8rem;border-radius:8px}
+.case-list small{display:block;margin:.75rem 0}
+.case-list ol{padding-left:1.5rem}
+.case-list li{padding:.5rem 0;overflow-wrap:anywhere}
+.case-list .workspace-jump[hidden]{display:none}

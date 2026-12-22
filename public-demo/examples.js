@@ -250,6 +250,50 @@ async function workspaceResults(){
    }
    if(p.note)line('p',p.note)
    if(p.top)line('p','Most frequent blocker · '+p.top[0]+' ('+p.top[1]+')')
+   function cases(key){
+    if(p.project)return p[key]
+    return projects.flatMap(project=>(project[key]??[]).map(row=>({...row,project:project.project,revision:project.revision})))
+   }
+   for(const [label,items] of [['Newly completed',cases('evidence')],['Reproduce first',cases('differences')],['Still unresolved',cases('remaining')]]){
+
+    if(!items?.length)continue
+    const panel=line('details','')
+    panel.className='case-list'
+    const summary=document.createElement('summary')
+    summary.textContent=label+' ('+items.length+')'
+    const search=document.createElement('input')
+    search.type='search'
+    search.placeholder='Find a project, helper, file or reason'
+    search.setAttribute('aria-label','Filter '+label.toLowerCase())
+    const list=document.createElement('ol')
+    const count=document.createElement('small')
+    count.setAttribute('role','status')
+    const more=document.createElement('button')
+    more.type='button'
+    more.className='workspace-jump'
+    more.textContent='Show more'
+    panel.append(summary,search,count,list,more)
+    function display(limit){
+     const q=search.value.trim().toLowerCase()
+     const matches=items.filter(r=>[r.project,r.site,r.symbol,r.reason,r.before,r.after,r.id].join(' ').toLowerCase().includes(q))
+     list.replaceChildren()
+     for(const r of matches.slice(0,limit)){
+      const li=document.createElement('li')
+      const a=document.createElement('a')
+      a.href='https://github.com/'+(r.project??p.project)+'/blob/'+(r.revision??p.revision)+'/'+r.site.split('/').map(encodeURIComponent).join('/').replace(/%3A(\d+)$/,'#L$1')
+      a.textContent=(r.project?r.project+' / ':'')+r.symbol+' / '+r.site
+      const reason=document.createElement('div')
+      reason.textContent=r.reason??(r.before?r.before+' to '+r.after:'Output differed in isolation. Run this test with its original setup.')
+      li.append(a,reason)
+      list.append(li)
+     }
+     count.textContent=matches.length?'Showing '+list.children.length+' of '+matches.length:'No matching examples'
+     more.hidden=matches.length<=limit
+    }
+    panel.addEventListener('toggle',()=>{if(panel.open)display(5)})
+    search.addEventListener('input',()=>display(5))
+    more.addEventListener('click',()=>display(list.children.length+10))
+   }
    if(p.example){
     const {site,symbol,status}=p.example
     const link=line('a',symbol+' · '+(status==='different'?'verify this difference':'open the matched test')+' ↗')

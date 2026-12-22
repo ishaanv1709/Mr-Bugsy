@@ -48,10 +48,10 @@ try{
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
    const example=JSON.parse(readFileSync('public-demo/interface50.json'))
    assert.equal(example.version,'0.22.3')
-   for(const set of ['context58','fresh59','aliases56','fresh57','helpers54','fresh55','workspace52','fresh53']){
+   for(const set of ['helpers60','fresh61','context58','fresh59','aliases56','fresh57','helpers54','fresh55','workspace52','fresh53']){
    await page.selectOption('#workspace-group',set)
    const ledger=JSON.parse(readFileSync('public-demo/'+set+'.json'))
-   assert.equal(ledger.version,['context58','fresh59'].includes(set)?release.version:['aliases56','fresh57'].includes(set)?'0.22.6':['helpers54','fresh55'].includes(set)?'0.22.5':'0.22.4')
+   assert.equal(ledger.version,['helpers60','fresh61'].includes(set)?release.version:['context58','fresh59'].includes(set)?'0.22.7':['aliases56','fresh57'].includes(set)?'0.22.6':['helpers54','fresh55'].includes(set)?'0.22.5':'0.22.4')
    assert.deepEqual(await (await fetch(base+'/'+set+'.json')).json(),ledger)
    const controls=page.locator('#workspace-detail .workspace-jump')
    const gain=ledger.projects.slice().sort((a,b)=>(b.after-b.before)-(a.after-a.before))[0]
@@ -67,6 +67,24 @@ try{
     if(p.example)assert((await page.getAttribute('#workspace-detail a','href')).includes(p.revision))
    }
    }
+   await page.selectOption('#workspace-group','helpers60')
+   const allCases=page.locator('#workspace-detail .case-list').first()
+   await allCases.locator('summary').click()
+   await allCases.locator('input').fill('codex-team/editor.js')
+   await allCases.locator('li').first().waitFor()
+   assert.match(await allCases.locator('a').first().getAttribute('href'),/codex-team\/editor\.js/)
+   await page.selectOption('#workspace-project','codex-team/editor.js')
+   const group=page.locator('.case-list').first()
+   await group.locator('summary').click()
+   await group.locator('li').first().waitFor()
+   assert.equal(await group.locator('li').count(),5)
+   assert.match(await group.locator('a').first().getAttribute('href'),/utils.cy.ts#L\d+$/)
+   await group.locator('button').click()
+   assert.equal(await group.locator('li').count(),7)
+   await group.locator('input').fill('missing-value-abc')
+   assert.equal(await group.locator('li').count(),0)
+   await group.locator('input').fill('isfunction')
+   assert.equal(await group.locator('li').count(),5)
    await page.selectOption('#workspace-group','context58')
    await page.selectOption('#workspace-project','nextcloud/photos')
    await page.click('#workspace-copy')
