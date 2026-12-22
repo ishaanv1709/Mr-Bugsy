@@ -1,3 +1,4 @@
+import {wrapScenario} from './scenario-replay.js'
 import {api,answerRequest} from './runtime-bridge.js'
 import {applicationLink,needsBrowser} from './application-link.js'
 import {runComponents,componentCases,componentText} from './component-execution.js'
@@ -135,6 +136,11 @@ export async function replayExamples(files,{browser=true}={}){
   if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
 
   if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
+  if(candidate.scenario){
+   const {matcher,clock,fields}=candidate.scenario
+   row.scenario={matcher,clock,fields}
+   program=wrapScenario(program,candidate)
+  }
   const result=invoke(engine,program,candidate,end)
   if((candidate.generated||candidate.catalogId)&&result.status!=='unknown')result.observed=result.preview
   delete result.preview

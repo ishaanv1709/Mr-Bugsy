@@ -1,3 +1,4 @@
+import {scenario} from './scenario-replay.js'
 import {testContext} from './test-context.js'
 import {runtimeCases} from './runtime-catalog.js'
 import {additionalExamples} from './extra-examples.js'
@@ -85,6 +86,16 @@ export function projectExamples(files,extra=false){
   }
   function visit(n){
    if(ts.isCallExpression(n)){
+    if(extra&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text.startsWith('to')){
+     const item=scenario(n,refs,a=>literal(a,0,true))
+     if(item){
+      if(!seen.has(item.id)&&candidates.length<750){
+       seen.add(item.id)
+       candidates.push({...item,site:f.path+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1)})
+      }
+      return
+     }
+    }
     const op=n.expression.getText()
     let subject,expect
     if(/^(?:assert\.(?:is|equal|strictEqual|deepStrictEqual)|t\.(?:is|deepEqual))$/.test(op))[subject,expect]=n.arguments
