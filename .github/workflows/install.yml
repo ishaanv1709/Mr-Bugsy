@@ -60,16 +60,12 @@ jobs:
           npm run benchmark:holdout
           npm run benchmark:investigation
           npm run benchmark:apps
+          # The stdio client forwards a restricted environment. Keep Playwright's
+          # default cache path so the child can discover its headless shell.
           if [ "$RUNNER_OS" = macOS ]; then
-            export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/bugsy-browsers"
-          fi
-          npx playwright install chromium
-          if [ "$RUNNER_OS" = macOS ]; then
-            # Full Chromium can fail Page.captureScreenshot on hosted Intel Macs.
-            MCP_BROWSER_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) -print -quit)
-            test -x "$MCP_BROWSER_PATH"
-            export MCP_BROWSER_PATH
-            echo "Using $MCP_BROWSER_PATH"
+            npx playwright install --only-shell chromium
+          else
+            npx playwright install chromium
           fi
           node --test test/releases.test.js
           npm run proof
