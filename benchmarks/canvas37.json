@@ -1,0 +1,153 @@
+{
+  "project": "instructure/canvas-lms",
+  "revision": "1c9f0bb8013ed69c4f2efe11fd483025469b7e6c",
+  "files": [
+    [
+      "ui/shared/grading/__tests__/GradeInputHelper.test.js",
+      "4f93e0d62e3590a0b1361eb119441c91beb1742d88119293318882ec2ae13356"
+    ],
+    [
+      "ui/shared/grading/GradeInputHelper.ts",
+      "42145e3b56bbf1c339d0e64e30d722297af7374db3f3970c7791350c261678d4"
+    ]
+  ],
+  "receipts": [
+    {
+      "version": "0.20.0-preview.10",
+      "summary": {
+        "executedContracts": 0,
+        "linked": 0,
+        "attempted": 0,
+        "compared": 0,
+        "consistent": 0,
+        "different": 0,
+        "unknown": 0,
+        "skipped": 0
+      },
+      "added": []
+    },
+    {
+      "version": "0.20.0-preview.12",
+      "summary": {
+        "executedContracts": 2,
+        "linked": 18,
+        "attempted": 18,
+        "compared": 18,
+        "consistent": 18,
+        "different": 0,
+        "unknown": 0,
+        "skipped": 0
+      },
+      "added": [
+        {
+          "id": "8e9ba41a49f17aa7",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:35"
+        },
+        {
+          "id": "16d509bf559cd384",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:39"
+        },
+        {
+          "id": "adde768f5532091d",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:43"
+        },
+        {
+          "id": "e630d009b32b9e1f",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:47"
+        },
+        {
+          "id": "fcbef4d99b68145b",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:51"
+        },
+        {
+          "id": "ac7ef46fd9f36fb3",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:55"
+        },
+        {
+          "id": "1112c21249afc8e4",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:59"
+        },
+        {
+          "id": "529c907342cd8e95",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:63"
+        },
+        {
+          "id": "d93a597788fca4d1",
+          "symbol": "isExcused",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:67"
+        },
+        {
+          "id": "345f7fe6b0aa89f1",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:73"
+        },
+        {
+          "id": "08e587dee6ada2f0",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:77"
+        },
+        {
+          "id": "431bb7e26362100f",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:81"
+        },
+        {
+          "id": "d84e3ac85582e0d9",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:85"
+        },
+        {
+          "id": "f44eca02692127b4",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:89"
+        },
+        {
+          "id": "d619dba89da7922c",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:93"
+        },
+        {
+          "id": "5a02ebe9affe0cc0",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:97"
+        },
+        {
+          "id": "245bd54b03584617",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:101"
+        },
+        {
+          "id": "402aac41d369dc6f",
+          "symbol": "isMissing",
+          "status": "consistent",
+          "site": "ui/shared/grading/__tests__/GradeInputHelper.test.js:105"
+        }
+      ]
+    }
+  ]
+}
