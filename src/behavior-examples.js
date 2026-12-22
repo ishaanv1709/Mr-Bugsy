@@ -1,3 +1,4 @@
+import {interfaceExamples} from './interface-examples.js'
 import ts from 'typescript'
 import {buildSync} from 'esbuild'
 import {createHash} from 'node:crypto'
@@ -135,9 +136,10 @@ export async function behaviorExamples(files,baseline){
  const rows=[],seen=new Set()
  const end=Date.now()+5000
  let limited=false,engine
- outer:for(const file of [...files].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)){
+ const ordered=[...files].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
+ outer:for(const discover of [targets,interfaceExamples])for(const file of ordered){
   if(Date.now()>=end){limited=true;break}
-  for(const {name,owner,line,examples,js} of targets(file)){
+  for(const {name,owner,line,examples,js} of discover(file,excluded)){
    engine??=await getQuickJS()
    for(const c of examples){
     if(rows.length>=100||Date.now()>=end){limited=true;break outer}

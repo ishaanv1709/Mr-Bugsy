@@ -135,7 +135,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   if(['decimal example','price-integrity arithmetic'].includes(candidate.origin)||candidate.origin==='email compatibility')Object.assign(row,{args,expected:candidate.expected})
   if(candidate.catalogId)Object.assign(row,{catalogId:candidate.catalogId,vector:candidate.vector,symbol:candidate.declaration,args,expected:candidate.expected})
   if(candidate.generated)Object.assign(row,{symbol:candidate.declaration,args,expected:candidate.expected,fix:candidate.fix})
-  const setup=candidate.setup?.map(({symbol,spec,from},index)=>({symbol,...(spec?{spec,from,slot:'__bugsySetup'+index}:{})}))??[]
+  const setup=candidate.scenario?.bindings??candidate.setup?.map(({symbol,spec,from},index)=>({symbol,...(spec?{spec,from,slot:'__bugsySetup'+index}:{})}))??[]
   const context=onlyIds&&row.origin==='assertion'?setupFor(data.get(site.replace(/:\d+$/,'')),site,path):undefined
   if(context?.unsupported){rows.push({...row,status:'unknown',reason:'unsupported test setup'});continue}
   const hooks=context?.hooks??[]
@@ -144,8 +144,8 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   const mocks=guardBrowser&&!candidate.unit?namedFixtures(data.get(site.replace(/:\d+$/,'')),data.get(path)):[]
   if(guardBrowser&&!candidate.unit)mocks.push(...registryFixtures(data.get(site.replace(/:\d+$/,'')),data.get(path),site,data))
   if(mocks.length)row.testMocks='Test-defined mock helpers: '+mocks.map(([name])=>name).join(', ')+'. This checks caller behavior only.'
-  const shared=mocks.length||hooks.length||flags.length||setup.some(x=>x.spec)
-  if(shared)candidate.setup=(candidate.setup??[]).map((x,i)=>({...x,...setup[i]}))
+  const shared=candidate.scenario?.bindings?.length||mocks.length||hooks.length||flags.length||setup.some(x=>x.spec)
+  if(shared&&!candidate.scenario?.bindings)candidate.setup=(candidate.setup??[]).map((x,i)=>({...x,...setup[i]}))
   if(setup.length)row.setup=setup.map(x=>x.symbol)
   if(candidate.caveat)row.contextWarning=candidate.caveat
   if(candidate.caveat==='requires global fixture'){rows.push({...row,status:'unknown',reason:candidate.caveat});continue}

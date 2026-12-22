@@ -78,7 +78,7 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  const reasons=new Map()
  for(const r of rows)if(!measured(r.status))reasons.set(r.reason??'Unresolved',1+(reasons.get(r.reason??'Unresolved')??0))
  const priority=rows.filter(x=>x.status==='different').sort((a,b)=>Number(delta?.regressed.includes(b.id)??false)-Number(delta?.regressed.includes(a.id)??false))
- const firstAction=nextStep(priority,rows,delta,reasons)
+ let firstAction=nextStep(priority,rows,delta,reasons)
  const text=['# '+verdict,summary.compared+' completed · '+summary.consistent+' matched · '+summary.different+' different · '+summary.unknown+' unknown · '+summary.files+' files',scope]
  if(firstAction)text.push('## What to check first',firstAction.message)
  if(delta){
@@ -94,6 +94,13 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  if(reasons.size)text.push('## Missing evidence',...[...reasons].sort((a,b)=>b[1]-a[1]).map(([label,n])=>'- '+n+' · '+label))
  if(!rows.length)text.push('No supported literal assertions were linked. Check whether the test files and their imported source modules are both in this folder.')
  const hypotheses=whole?await behaviorExamples(source,behaviorBaseline):null
+ if(hypotheses?.disagrees&&!firstAction){
+  const r=hypotheses.rows.find(x=>x.status==='disagrees')
+  const order=r.mode==='order'&&Array.isArray(r.actual)
+  const evidence=order?'Input IDs '+JSON.stringify(r.args[0].map(x=>x.id))+' came back as '+JSON.stringify(r.actual.map(i=>r.args[0][i]?.id??'(unmatched)'))+'.':'Input '+JSON.stringify(r.args)+' gave '+JSON.stringify(r.actual)+' under the proposed rule “'+r.rule+'”.'
+  firstAction={kind:'hypothesis',id:r.id,site:r.site,message:r.site+' · '+r.symbol+'. '+evidence+' '+(order?'Check whether the UI depends on the original order. If it does, retain an explicit ordered ID list and rerun this round trip.':'Confirm the intended behavior with the owner and save the chosen result as a project test.')+' This generated example needs confirmation.'}
+  text.splice(3,0,'## Question to resolve',firstAction.message)
+ }
  if(hypotheses?.disagrees||hypotheses?.delta?.lost.length||hypotheses?.delta?.changed.length){
   verdict+=' · Review generated behavior'
   text[0]='# '+verdict

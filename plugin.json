@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saas-audit-mcp",
-  "version": "0.22.2",
+  "version": "0.22.3",
   "description": "Review SaaS security, reliability, and product journeys from your coding agent.",
   "homepage": "https://saas-audit-mcp-demo.vercel.app/",
   "license": "MIT",

@@ -46,10 +46,27 @@ try{
   if(path.includes('demo')){
    assert.equal(await page.locator('a[href$=\"/FUNCTIONAL-RESULTS.md\"]').count(),1)
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
+   const example=JSON.parse(readFileSync('public-demo/interface50.json'))
+   assert.equal(example.version,release.version)
+   assert.deepEqual(await (await fetch(base+'/interface50.json')).json(),example)
+   for(const [label,output] of [['b, a','b, a'],['10, 2','2, 10']]){
+    await page.selectOption('#order-input',{label})
+    assert.equal(await page.textContent('#order-detail strong'),label+' → '+output)
+    assert((await page.getAttribute('#order-detail a','href')).endsWith('/lib/history/index.js#L98'))
+   }
+   const extra=JSON.parse(readFileSync('public-demo/fresh51.json'))
+   assert.deepEqual(await (await fetch(base+'/fresh51.json')).json(),extra)
+   await page.click('#order-proof summary')
+   for(const p of example.projects.concat(extra.projects)){
+    await page.selectOption('#interface-project',p.project)
+    const summary=await page.textContent('#interface-summary')
+    assert(summary.includes(p.before+' → '+p.after+'.'))
+    assert(summary.includes(p.generated+' generated UI'))
+   }
    for(const group of ['replay48','fresh49']){
    const paired=JSON.parse(readFileSync('public-demo/'+group+'.json'))
    await page.selectOption('#latest-group',group)
-   assert.equal(paired.version,release.version)
+   assert.equal(paired.version,'0.22.2')
    assert.deepEqual(await (await fetch(base+'/'+group+'.json')).json(),paired)
    for(const p of paired.projects){
     await page.selectOption('#latest-project',p.project)

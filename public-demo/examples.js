@@ -131,3 +131,44 @@ async function latestResults(){
  }catch{detail.textContent='The comparison could not load. Use the full report below.'}
 }
 latestResults()
+
+async function orderProof(){
+ const input=select('order-input'),detail=select('order-detail')
+ try{
+  const res=await fetch('/interface50.json')
+  if(!res.ok)throw Error()
+  const {order,projects}=await res.json()
+  const rows=order.filter(r=>r.project==='hackmdio/codimd'&&r.helper==='parseHistoryToArray'&&r.input.length===2)
+  if(!rows.length)throw Error()
+  rows.forEach((r,i)=>input.add(new Option(r.input.join(', '),String(i))))
+  function render(){
+   const r=rows[input.selectedIndex]
+   const returned=r.positions.map(i=>r.input[i]??'(changed)')
+   const title=document.createElement('strong'),note=document.createElement('p'),link=document.createElement('a')
+   title.textContent=r.input.join(', ')+' → '+returned.join(', ')
+   note.textContent=JSON.stringify(returned)===JSON.stringify(r.input)?'The original order survived this conversion.':'These IDs changed places. If the UI must preserve insertion order, store the ordered IDs separately and rerun this input.'
+   link.href='https://github.com/'+r.project+'/blob/'+r.revision+'/'+r.site.replace(/:(\d+)$/,'#L$1')
+   link.textContent='Inspect '+r.helper+' ↗'
+   detail.replaceChildren(title,note,link)
+  }
+  input.disabled=false
+  input.selectedIndex=rows.findIndex(r=>r.input[0]==='10')
+  input.addEventListener('change',render)
+  render()
+  const selectProject=select('interface-project'),summary=select('interface-summary')
+  try{
+   const extra=await (await fetch('/fresh51.json')).json()
+   const all=projects.concat(extra.projects)
+   for(const [index,p] of all.entries())selectProject.add(new Option((index<projects.length?'Follow-up · ':'Fresh · ')+p.project,p.project))
+   function show(){
+    const p=all[selectProject.selectedIndex]
+    summary.textContent='Project assertions completed: '+p.before+' → '+p.after+'. '+p.unknown+' unresolved. '+(p.after===0?'No demonstrated authored coverage. ':'')+'Separately, '+p.generated+' generated UI examples ran across '+p.sites+' helper locations. '+p.questions+' suggested rules need confirmation.'
+   }
+   selectProject.disabled=false
+   selectProject.value='frappe/helpdesk'
+   selectProject.addEventListener('change',show)
+   show()
+  }catch{summary.textContent='Open the reports above to compare projects.'}
+ }catch{detail.textContent='Open the ten-project follow-up to view the recorded results.'}
+}
+orderProof()

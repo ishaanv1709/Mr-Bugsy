@@ -1,0 +1,196 @@
+{
+  "version": "0.22.3",
+  "projects": [
+    {
+      "project": "getlago/lago-front",
+      "revision": "fd003b7e986f758873a1f72ad27707ed89058099",
+      "before": 681,
+      "after": 681,
+      "unknown": 87,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 0,
+      "sites": 0,
+      "questions": 0
+    },
+    {
+      "project": "kanbn/kan",
+      "revision": "e6c23e74b20bda73ca37e6f4f9cb7df40f75bb00",
+      "before": 33,
+      "after": 33,
+      "unknown": 11,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 0,
+      "sites": 0,
+      "questions": 0
+    },
+    {
+      "project": "giscus/giscus",
+      "revision": "3d6430237108ca4ee3eb6a1a20595201c09c72d5",
+      "before": 0,
+      "after": 0,
+      "unknown": 0,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 5,
+      "sites": 1,
+      "questions": 0
+    },
+    {
+      "project": "silverbulletmd/silverbullet",
+      "revision": "005e079cd98f218f3c32fad41ce4f58a2d1668c5",
+      "before": 1084,
+      "after": 1084,
+      "unknown": 108,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 4,
+      "sites": 1,
+      "questions": 0
+    },
+    {
+      "project": "hackmdio/codimd",
+      "revision": "b1188a5648a23d970b9ad58612376e6602431f6f",
+      "before": 0,
+      "after": 0,
+      "unknown": 0,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 4,
+      "sites": 1,
+      "questions": 1
+    },
+    {
+      "project": "azimuttapp/azimutt",
+      "revision": "3f79c2971a8a3be62ccf6003eb17a7ded7640897",
+      "before": 478,
+      "after": 478,
+      "unknown": 259,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 4,
+      "sites": 1,
+      "questions": 0
+    },
+    {
+      "project": "frappe/helpdesk",
+      "revision": "78aff543c417202239580b058826e0c1ace91afe",
+      "before": 0,
+      "after": 25,
+      "unknown": 0,
+      "gained": 25,
+      "lost": 0,
+      "changed": 0,
+      "generated": 0,
+      "sites": 0,
+      "questions": 0
+    },
+    {
+      "project": "getodk/central-frontend",
+      "revision": "792921613ec6000e2b350fd8ba85b7c7f9e31fe1",
+      "before": 12,
+      "after": 12,
+      "unknown": 0,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 0,
+      "sites": 0,
+      "questions": 0
+    },
+    {
+      "project": "getmaxun/maxun",
+      "revision": "ccadb6f243bd315cceb5d527ff2cc1ecb2b8e0c3",
+      "before": 0,
+      "after": 0,
+      "unknown": 0,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 6,
+      "sites": 1,
+      "questions": 0
+    },
+    {
+      "project": "Peppermint-Lab/peppermint",
+      "revision": "ba6e2179f9409db76abeb9a3007a262160e24628",
+      "before": 0,
+      "after": 0,
+      "unknown": 0,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "generated": 52,
+      "sites": 13,
+      "questions": 0
+    }
+  ],
+  "totals": {
+    "before": 2288,
+    "after": 2313,
+    "gained": 25,
+    "lost": 0,
+    "changed": 0,
+    "unknown": 465,
+    "generated": 75,
+    "sites": 18,
+    "questions": 1
+  },
+  "order": [
+    {
+      "project": "hackmdio/codimd",
+      "revision": "b1188a5648a23d970b9ad58612376e6602431f6f",
+      "site": "lib/history/index.js:98",
+      "helper": "parseHistoryToArray",
+      "input": [],
+      "positions": []
+    },
+    {
+      "project": "hackmdio/codimd",
+      "revision": "b1188a5648a23d970b9ad58612376e6602431f6f",
+      "site": "lib/history/index.js:98",
+      "helper": "parseHistoryToArray",
+      "input": [
+        "a"
+      ],
+      "positions": [
+        0
+      ]
+    },
+    {
+      "project": "hackmdio/codimd",
+      "revision": "b1188a5648a23d970b9ad58612376e6602431f6f",
+      "site": "lib/history/index.js:98",
+      "helper": "parseHistoryToArray",
+      "input": [
+        "b",
+        "a"
+      ],
+      "positions": [
+        0,
+        1
+      ]
+    },
+    {
+      "project": "hackmdio/codimd",
+      "revision": "b1188a5648a23d970b9ad58612376e6602431f6f",
+      "site": "lib/history/index.js:98",
+      "helper": "parseHistoryToArray",
+      "input": [
+        "10",
+        "2"
+      ],
+      "positions": [
+        1,
+        0
+      ]
+    }
+  ]
+}

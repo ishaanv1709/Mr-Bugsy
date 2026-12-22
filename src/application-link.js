@@ -9,7 +9,7 @@ import {moduleIndex} from './bind-project.js'
 
 const requirePinned=createRequire(import.meta.url)
 const {dependencies}=requirePinned('../package.json')
-const runtimes=new Map(['ssf','i18next','js-yaml','json5','svelte/store','svelte','zod','acorn','acorn-walk','css-tree','papaparse','chroma-js'].map(spec=>[spec,spec.split('/')[0]]))
+const runtimes=new Map(['vue','ssf','i18next','js-yaml','json5','svelte/store','svelte','zod','acorn','acorn-walk','css-tree','papaparse','chroma-js'].map(spec=>[spec,spec.split('/')[0]]))
 for(const path of Object.keys(requirePinned('date-fns/package.json').exports)){
  if(/^\.\/locale\/[a-z]{2,3}(?:-[A-Z]{2,3})?$/.test(path))runtimes.set('date-fns/'+path.slice(2),'date-fns')
 }
@@ -57,7 +57,7 @@ export function applicationLink(files){
  }
  function compatible(path,spec){
   if(!runtimes.has(spec))return true
-  const name=runtimes.get(spec),version=dependencies[name]
+  const name=runtimes.get(spec),version=dependencies[name==='vue'?'@vue/reactivity':name]
   let dir=posix.dirname(path)
   for(;;){
    if(manifests.has(dir)){
@@ -132,10 +132,11 @@ export function applicationLink(files){
   if(allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
    if(path!=='antlr4ng'&&names.length!==requested.length)throw Error()
-   const contents=path==='antlr4ng'?'export * from "antlr4ng"':path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
+   if(path==='vue'&&names.some(n=>!['shallowRef','ref','reactive','unref','isRef','computed','toRaw'].includes(n)))throw Error()
+   const contents=path==='vue'?'export {'+names.join(',')+'} from "@vue/reactivity"':path==='antlr4ng'?'export * from "antlr4ng"':path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
-   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','yaml','json5','i18next','ssf','js-yaml','papaparse','svelte','svelte/store'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','vue','yaml','json5','i18next','ssf','js-yaml','papaparse','svelte','svelte/store'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
    if(path==='@wordpress/deprecated'){const quiet='const console=Object.freeze({warn(){}});'+code;cache.set(key,quiet);return quiet}
    cache.set(key,code)
    return code

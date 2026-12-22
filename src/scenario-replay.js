@@ -117,5 +117,6 @@ export function scenario(n,refs,literal){
 export function wrapScenario(program,item){
  const {clock:timed,source}=item.scenario
  const key=JSON.stringify(item.symbol)
- return (timed?clock+';((Date)=>{':'(()=>{')+'\n'+program+'\n;const __subject=module.exports['+key+'];'+source+';module.exports={['+key+']:()=>__run(__subject)};})('+(timed?'__TestDate':'')+');'
+ const locals=(item.scenario.bindings??[]).map(x=>'const '+x.local+'=module.exports['+JSON.stringify(x.symbol)+'];').join('')
+ return (timed?clock+';((Date)=>{':'(()=>{')+'\n'+program+'\n;const __subject=module.exports['+key+'];'+locals+source+';module.exports={['+key+']:()=>__run(__subject)};})('+(timed?'__TestDate':'')+');'
 }

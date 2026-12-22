@@ -1,3 +1,4 @@
+import {mountedExample} from './mounted-example.js'
 import {projectReferenceLookup} from './project-references.js'
 import {commonImports,shadowed} from './common-imports.js'
 import {featureContext} from './feature-context.js'
@@ -51,9 +52,10 @@ export function projectExamples(files,extra=false,whole=false){
  const locate=extra?projectReferenceLookup(files,direct):direct
  let skipped=0
  for(const f of files){
-  if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
+  if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec|unit|check)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
   const s=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
   if(s.parseDiagnostics.length)continue
+  const strictAssert=s.statements.some(stmt=>ts.isImportDeclaration(stmt)&&!stmt.importClause?.isTypeOnly&&stmt.importClause?.name?.text==='assert'&&['node:assert/strict','assert/strict'].includes(stmt.moduleSpecifier.text))
   const refs=new Map(),tables=new Map(),namespaces=new Map()
   const common=extra?commonImports(s,refs,namespaces,locate,ast):null
   for(const n of s.statements){
@@ -115,6 +117,37 @@ export function projectExamples(files,extra=false,whole=false){
     }
     const op=n.expression.getText()
     let subject,expect
+    if(extra&&strictAssert&&/^assert(?:\.|$)/.test(op)&&shadowed(n,'assert'))return
+    if(extra&&strictAssert&&op.startsWith('assert.')){
+     const item=mountedExample(n,refs,x=>literal(x))
+     if(item){
+      if(!seen.has(item.id)&&candidates.length<limit){
+       seen.add(item.id)
+       candidates.push({...item,site:f.path+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1)})
+      }
+      return
+     }
+    }
+    if(extra&&strictAssert&&op==='assert.deepEqual')[subject,expect]=n.arguments
+    if(extra&&strictAssert&&['assert','assert.ok'].includes(op)&&n.arguments.length){
+     const condition=n.arguments[0]
+     if(ts.isBinaryExpression(condition)&&['>','>=','<','<=','===','!=='].includes(condition.operatorToken.getText())){
+      const {left,right}=condition
+      if(ts.isCallExpression(left)&&ts.isIdentifier(left.expression)&&refs.has(left.expression.text)&&!shadowed(left,left.expression.text)){
+       try{
+        const name=left.expression.text
+        const call=x=>'fn(...'+JSON.stringify(x.arguments.map(v=>literal(v)))+')'
+        const rhs=ts.isCallExpression(right)&&right.expression.getText()===name?call(right):JSON.stringify(literal(right))
+        const source='function __run(fn){return ('+call(left)+condition.operatorToken.getText()+rhs+')}'
+        const ref=refs.get(name)
+        const id=createHash('sha256').update(JSON.stringify([ref,'node-comparison',source])).digest('hex').slice(0,16)
+        const item=withFlags({...ref,id,expected:true,args:[],scenario:{source,matcher:'assert.ok',fields:[]},site:f.path+':'+(s.getLineAndCharacterOfPosition(n.getStart()).line+1)},n)
+        if(item&&!seen.has(item.id)&&candidates.length<limit){seen.add(item.id);candidates.push(item)}
+       }catch{skipped++}
+       return
+      }
+     }
+    }
     if(/^(?:assert\.(?:is|equal|strictEqual|deepStrictEqual)|t\.(?:is|deepEqual))$/.test(op))[subject,expect]=n.arguments
     if(ts.isPropertyAccessExpression(n.expression)&&['toBe','toEqual','toStrictEqual',...(extra?['toBeNull','toBeUndefined','toBeNaN']:[])].includes(n.expression.name.text)&&ts.isCallExpression(n.expression.expression)&&n.expression.expression.expression.getText()==='expect'){
      subject=n.expression.expression.arguments[0]
@@ -135,6 +168,7 @@ export function projectExamples(files,extra=false,whole=false){
      }else if(common?.has(expr.getText())&&shadowed(subject,expr.getText()))subject=null
     }
     if(subject&&ts.isCallExpression(subject)&&refs.has(subject.expression.getText())){
+     if(extra&&strictAssert&&shadowed(subject,subject.expression.getText())){skipped++;return}
      try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a,0,extra)),literal(expect,0,extra))}catch{
       try{
        if(!extra||!['toEqual','toStrictEqual'].includes(n.expression.name?.text)||subject!==n.expression.expression.arguments[0])throw Error()
