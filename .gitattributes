@@ -9,3 +9,4 @@ benchmarks/blind-repair/private.sha256 -text
 benchmarks/blind-repair/submissions/** -text
 src/guard.js -text
 benchmarks/blind-repair/drift/** -text
+src/native/*.sh text eol=lf

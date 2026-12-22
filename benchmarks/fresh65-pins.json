@@ -1,0 +1,42 @@
+[
+  {
+    "project": "snipe/snipe-it",
+    "revision": "4e27ccee2afe3e5176ac801b5f4a07dd652be011"
+  },
+  {
+    "project": "wallabag/wallabag",
+    "revision": "6f4f7a96fb9368f37a9d4cd5b1c33f3bd278312f"
+  },
+  {
+    "project": "koel/koel",
+    "revision": "daaaeb3ae088d6ef664e6a2b3578f6126983e8da"
+  },
+  {
+    "project": "invoiceninja/invoiceninja",
+    "revision": "40a67c46068791a36990b208e1f189a3cf83e392"
+  },
+  {
+    "project": "django-oscar/django-oscar",
+    "revision": "4890ee2a01465c6a4cf0b69302081606b1ee9eac"
+  },
+  {
+    "project": "pretix/pretix",
+    "revision": "b73cea601ad6fdefaea0c42937e35ca5ba82f7f7"
+  },
+  {
+    "project": "paperless-ngx/paperless-ngx",
+    "revision": "af44a00277e43df512029852ea04cf02e1a59819"
+  },
+  {
+    "project": "openstreetmap/iD",
+    "revision": "60b1af096c6635c1d23d37a69a6e8d2f43d45e06"
+  },
+  {
+    "project": "Automattic/simplenote-electron",
+    "revision": "b67c0e25de1ae6385bb975180305419bc7b8f03e"
+  },
+  {
+    "project": "jupyterlab/jupyterlab",
+    "revision": "9ae268ffc733aba7470b60bcd877e68e35c68354"
+  }
+]

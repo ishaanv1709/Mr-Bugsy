@@ -1,0 +1,39 @@
+name: Native functional verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/native/**'
+      - 'src/native-review.js'
+      - '.github/workflows/native.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the same image used by the CLI
+        run: |
+          tag=$(node --input-type=module -e "import {engineVersion} from './src/native-review.js';console.log((await engineVersion()).slice(0,16))")
+          docker build --progress plain --tag "mr-bugsy-native:$tag" src/native
+      - name: Require real application execution and reject a mutation
+        run: |
+          dir="$RUNNER_TEMP/bugsy-proof"
+          mkdir "$dir"
+          echo "export function price(n){return 5*n}" > "$dir/cart.mjs"
+          echo "import test from 'node:test'; import assert from 'node:assert/strict'; import {price} from './cart.mjs'; test('two units',()=>assert.equal(price(2),10))" > "$dir/cart.test.mjs"
+          node bin/review.mjs "$dir" --native | tee "$RUNNER_TEMP/before"
+          grep -F '1 upstream test cases passed' "$RUNNER_TEMP/before"
+          echo "export function price(n){return 6*n}" > "$dir/cart.mjs"
+          code=0
+          node bin/review.mjs "$dir" --native > "$RUNNER_TEMP/after" || code=$?
+          test "$code" = 2
+          grep -F 'No project test file completed' "$RUNNER_TEMP/after"

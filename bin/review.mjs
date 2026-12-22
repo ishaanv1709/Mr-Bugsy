@@ -10,7 +10,13 @@ import {realpathSync,readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const [source,...args]=process.argv.slice(2)
 if(!source||source==='--help'){
- console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--observe] [--brief description] [--audiences a,b] [--previous report.json] [--rewind --depth 5 --complaint text] [--check example.json] [--replay-examples | --functions | --compare-parent] [--trusted-examples] [--rehearse]')
+ console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--observe | --native] [--brief description] [--audiences a,b] [--previous report.json] [--rewind --depth 5 --complaint text] [--check example.json] [--replay-examples | --functions | --compare-parent] [--trusted-examples] [--rehearse]')
+}else if(args.includes('--native')){
+ if(args.length!==1||source==='--demo')throw Error('Use mr-bugsy-review <folder or GitHub URL> --native')
+ const {nativeReview}=await import('../src/native-review.js')
+ const result=source.startsWith('https://github.com/')?await (await import('../core.js')).withGithubFolder(source,nativeReview):await nativeReview(source)
+ console.log(result.content[0].text)
+ if(!result.structuredContent.passed)process.exitCode=2
 }else if(args.includes('--observe')){
  if(args.length!==1||source==='--demo')throw Error('Use mr-bugsy-review <folder or GitHub URL> --observe')
  const github=source.startsWith('https://github.com/')

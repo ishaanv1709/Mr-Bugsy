@@ -139,3 +139,14 @@ export async function checkTenantBoundary({base_url,cases,owner_token,other_toke
   const conclusive=new Set(['no cross-tenant read observed','cross-tenant read observed','cross-tenant mutation accepted','cross-tenant mutation denied in this test']);
   return {kind:'tenant_boundary_review',base_url:base.href,results,surfaceCoverage:surfaces.map(surface=>({surface,status:results.some(r=>r.surface===surface&&conclusive.has(r.verdict))?'tested':'not verified'})),scope:'Authorized, bounded staging requests only. Writes run only when each case explicitly allows mutation. No credentials, markers, request bodies, or response bodies are returned. Passing cases do not prove all tenant paths are isolated.'};
 }
+
+export async function withGithubFolder(value,review){
+ const url=githubUrl(value)
+ const {mkdtemp,rm}=await import('node:fs/promises')
+ const base=await mkdtemp(join(tmpdir(),'bugsy-native-'))
+ try{
+  const target=join(base,'repo')
+  await cloneGithub(url.href,target)
+  return await review(target)
+ }finally{await rm(base,{recursive:true,force:true})}
+}
