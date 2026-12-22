@@ -10,7 +10,13 @@ import {realpathSync,readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const [source,...args]=process.argv.slice(2)
 if(!source||source==='--help'){
- console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--brief description] [--audiences a,b] [--previous report.json] [--rewind --depth 5 --complaint text] [--check example.json] [--replay-examples | --functions | --compare-parent] [--trusted-examples] [--rehearse]')
+ console.log('mr-bugsy-review <folder | GitHub URL | --demo> [--observe] [--brief description] [--audiences a,b] [--previous report.json] [--rewind --depth 5 --complaint text] [--check example.json] [--replay-examples | --functions | --compare-parent] [--trusted-examples] [--rehearse]')
+}else if(args.includes('--observe')){
+ if(args.length!==1||source==='--demo')throw Error('Use mr-bugsy-review <folder or GitHub URL> --observe')
+ const github=source.startsWith('https://github.com/')
+ const files=github?await sourceFromGithub(source,undefined,'whole'):await filesFromFolder(resolve(source),'whole')
+ const result=await (await import('../src/project-review.js')).projectReview(files,undefined,true)
+ console.log(result.content[0].text)
 }else{
  const opt=flag=>args.includes(flag)?args[args.indexOf(flag)+1]:null
  const demo=source==='--demo',github=source.startsWith('https://github.com/')

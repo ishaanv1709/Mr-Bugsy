@@ -1,3 +1,4 @@
+import {pluralChecks} from './plural-checks.js'
 import {interfaceExamples} from './interface-examples.js'
 import ts from 'typescript'
 import {buildSync} from 'esbuild'
@@ -137,7 +138,7 @@ export async function behaviorExamples(files,baseline){
  const end=Date.now()+5000
  let limited=false,engine
  const ordered=[...files].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
- outer:for(const discover of [targets,interfaceExamples])for(const file of ordered){
+ outer:for(const discover of [targets,interfaceExamples,pluralChecks])for(const file of ordered){
   if(Date.now()>=end){limited=true;break}
   for(const {name,owner,line,examples,js} of discover(file,excluded)){
    engine??=await getQuickJS()

@@ -44,6 +44,22 @@ try{
    await page.click('#start summary')
   }
   if(path.includes('demo')){
+   for(const f of ['observe63','history62'])assert.deepEqual(await (await fetch(base+'/'+f+'.json')).json(),JSON.parse(readFileSync('public-demo/'+f+'.json')))
+   await page.waitForFunction(()=>document.querySelector('#obs-project').options.length===10&&document.querySelector('#history-case').options.length===10)
+   const ledger=JSON.parse(readFileSync('public-demo/observe63.json'))
+   for(const name of ['prior','fresh','stripped']){
+    await page.selectOption('#obs-group',name)
+    assert.equal(await page.locator('#obs-project option').count(),ledger[name].length)
+    for(const [i,row] of ledger[name].entries()){
+     await page.selectOption('#obs-project',String(i))
+     assert((await page.textContent('#obs-result')).includes(row.project+' · '+row.after.files+' indexed files'))
+    }
+   }
+   for(const [i,row] of JSON.parse(readFileSync('public-demo/history62.json')).cases.entries()){
+    await page.selectOption('#history-case',String(i))
+    assert((await page.textContent('#history-result')).includes(row.project+' · '+row.counts.recovered+' different'))
+    assert.equal(await page.locator('#history-result a').last().getAttribute('href'),'https://github.com/'+row.project+'/commit/'+row.fix)
+   }
    assert.equal(await page.locator('a[href$=\"/FUNCTIONAL-RESULTS.md\"]').count(),1)
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
    const example=JSON.parse(readFileSync('public-demo/interface50.json'))
@@ -51,7 +67,7 @@ try{
    for(const set of ['helpers60','fresh61','context58','fresh59','aliases56','fresh57','helpers54','fresh55','workspace52','fresh53']){
    await page.selectOption('#workspace-group',set)
    const ledger=JSON.parse(readFileSync('public-demo/'+set+'.json'))
-   assert.equal(ledger.version,['helpers60','fresh61'].includes(set)?release.version:['context58','fresh59'].includes(set)?'0.22.7':['aliases56','fresh57'].includes(set)?'0.22.6':['helpers54','fresh55'].includes(set)?'0.22.5':'0.22.4')
+   assert.equal(ledger.version,['helpers60','fresh61'].includes(set)?'0.22.8':['context58','fresh59'].includes(set)?'0.22.7':['aliases56','fresh57'].includes(set)?'0.22.6':['helpers54','fresh55'].includes(set)?'0.22.5':'0.22.4')
    assert.deepEqual(await (await fetch(base+'/'+set+'.json')).json(),ledger)
    const controls=page.locator('#workspace-detail .workspace-jump')
    const gain=ledger.projects.slice().sort((a,b)=>(b.after-b.before)-(a.after-a.before))[0]

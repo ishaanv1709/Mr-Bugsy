@@ -1,0 +1,4500 @@
+{
+  "prior": [
+    {
+      "project": "nextcloud/deck",
+      "revision": "3c7e8bbfe61b425d5831282ffbb33419822af2a4",
+      "before": {
+        "version": "0.22.8",
+        "files": 169,
+        "tests": 9,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "6f4fde31262b8a96794c1e3f4704587c33266d61982f12bdf601b658fb6ba9d6"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 169,
+        "tests": 9,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 6,
+        "helpers": [
+          "src/helpers/applyOrderToArray.js:6 arrayMove"
+        ],
+        "limited": true,
+        "unavailable": 0,
+        "example": {
+          "id": "6414e1545c7f6dfe972330a4",
+          "symbol": "arrayMove",
+          "site": "src/helpers/applyOrderToArray.js:6",
+          "args": [
+            [
+              3,
+              1,
+              2
+            ],
+            0,
+            0
+          ],
+          "fingerprint": "51bda7ab4e44726cde71fcb6",
+          "display": "list (3 items)",
+          "changed": false
+        },
+        "indexHash": "6f4fde31262b8a96794c1e3f4704587c33266d61982f12bdf601b658fb6ba9d6"
+      }
+    },
+    {
+      "project": "nextcloud/calendar",
+      "revision": "3c050b48d70f15053ee7f160a3077a03286917af",
+      "before": {
+        "version": "0.22.8",
+        "files": 390,
+        "tests": 144,
+        "authored": 140,
+        "different": 0,
+        "unknown": 99,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "2980b1fc77c0603a3e50511760cc1bcdb5a2558c62af8749c1b18c8b4bcb7534"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 390,
+        "tests": 144,
+        "authored": 140,
+        "different": 0,
+        "unknown": 99,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 35,
+        "helpers": [
+          "src/utils/attendee.js:12 removeMailtoPrefix",
+          "src/utils/attendee.js:30 addMailtoPrefix",
+          "src/utils/calendar.ts:28 getDecodedPath",
+          "src/utils/importFile.ts:236 unescapeText",
+          "src/utils/url.ts:13 urldecode",
+          "src/fullcalendar/rendering/eventDidMount.js:424 darkenColor",
+          "src/models/calendar.js:189 getCalendarUriFromUrl"
+        ],
+        "limited": true,
+        "unavailable": 100,
+        "example": {
+          "id": "915d966f6449a684684deed2",
+          "symbol": "removeMailtoPrefix",
+          "site": "src/utils/attendee.js:12",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "2980b1fc77c0603a3e50511760cc1bcdb5a2558c62af8749c1b18c8b4bcb7534"
+      }
+    },
+    {
+      "project": "nextcloud/forms",
+      "revision": "d801d07e64015c05299bf8dbec8b95090656c47e",
+      "before": {
+        "version": "0.22.8",
+        "files": 172,
+        "tests": 31,
+        "authored": 2,
+        "different": 0,
+        "unknown": 2,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "9a758b7bcfd596f0a0aef414303b43f778e9ede69931c95288b3ca3f85b5547f"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 172,
+        "tests": 31,
+        "authored": 2,
+        "different": 0,
+        "unknown": 2,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 15,
+        "helpers": [
+          "src/utils/DatePoll.ts:318 formatDatePollError",
+          "src/composables/useRestrictions.ts:60 answerLength",
+          "src/composables/useRestrictions.ts:92 nextPowerOfTen"
+        ],
+        "limited": true,
+        "unavailable": 84,
+        "example": {
+          "id": "1e1045979bba9d5869f3bca4",
+          "symbol": "formatDatePollError",
+          "site": "src/utils/DatePoll.ts:318",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "9a758b7bcfd596f0a0aef414303b43f778e9ede69931c95288b3ca3f85b5547f"
+      }
+    },
+    {
+      "project": "nextcloud/tasks",
+      "revision": "50506eb9bfadca87c998841b2b27f36c2188dfdb",
+      "before": {
+        "version": "0.22.8",
+        "files": 148,
+        "tests": 14,
+        "authored": 4,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "48cbb65ebda4298fae502750a15f6900830f02f621fe50bc7ddde345f6bf0f87"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 148,
+        "tests": 14,
+        "authored": 4,
+        "different": 0,
+        "unknown": 0,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 25,
+        "helpers": [
+          "src/utils/textToTask.js:69 spaceToTab",
+          "src/utils/textToTask.js:71 listLikePrefix",
+          "src/utils/textToTask.js:73 countSpacesDepth",
+          "src/utils/url.js:32 urldecode",
+          "src/store/calendars.js:164 getCalendarUriFromUrl"
+        ],
+        "limited": true,
+        "unavailable": 52,
+        "example": {
+          "id": "79db8db5d1f1098ccb344142",
+          "symbol": "spaceToTab",
+          "site": "src/utils/textToTask.js:69",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "48cbb65ebda4298fae502750a15f6900830f02f621fe50bc7ddde345f6bf0f87"
+      }
+    },
+    {
+      "project": "suitenumerique/docs",
+      "revision": "2f11e887679c330d09a327f9655ec64197459b01",
+      "before": {
+        "version": "0.22.8",
+        "files": 786,
+        "tests": 202,
+        "authored": 52,
+        "different": 0,
+        "unknown": 24,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "0cbe3e1ee705565f",
+          "site": "src/frontend/apps/impress/src/features/docs/doc-presenter/hooks/useFitScale.ts:25",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "9ea8b240f266e96f580616ae7d922e5ffc6b0448d94d07dbf2aef5df2597ff48"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 786,
+        "tests": 202,
+        "authored": 52,
+        "different": 0,
+        "unknown": 24,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 15,
+        "helpers": [
+          "src/frontend/apps/impress/src/features/language/utils/locale.ts:5 convertLocaleToISO639_1",
+          "src/frontend/servers/y-provider/src/handlers/convertHandler.ts:150 normalizeContentType",
+          "src/yhub-server/src/config.ts:142 nodeOptionsArgs"
+        ],
+        "limited": false,
+        "unavailable": 103,
+        "example": {
+          "id": "fec93c558cad582d8b85a887",
+          "symbol": "convertLocaleToISO639_1",
+          "site": "src/frontend/apps/impress/src/features/language/utils/locale.ts:5",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "3aae004f448787fcf06c2d53",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "9ea8b240f266e96f580616ae7d922e5ffc6b0448d94d07dbf2aef5df2597ff48"
+      }
+    },
+    {
+      "project": "suitenumerique/meet",
+      "revision": "de47ed7a8aee6d0312fe6be09d3fbf14f6efc6a3",
+      "before": {
+        "version": "0.22.8",
+        "files": 630,
+        "tests": 15,
+        "authored": 12,
+        "different": 0,
+        "unknown": 0,
+        "generated": 6,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "3580c1ab57a368a0",
+          "site": "src/frontend/src/utils/capitalize.ts:1",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "2b24dbba1384893b51be2f12dbdafd3b23b619ba956640baabfd935bf5bf7c03"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 630,
+        "tests": 15,
+        "authored": 12,
+        "different": 0,
+        "unknown": 0,
+        "generated": 6,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 31,
+        "helpers": [
+          "src/frontend/src/features/rooms/utils/getParticipantBackgroundGradient.ts:6 getParticipantBackgroundGradient",
+          "src/frontend/src/features/rooms/utils/isRoomValid.ts:35 normalizeRoomId",
+          "src/frontend/src/utils/capitalize.ts:1 capitalize",
+          "src/frontend/src/utils/slugify.ts:1 slugify",
+          "src/frontend/src/features/participants/hooks/useWaitingParticipants.ts:15 sortWaitingParticipants",
+          "src/frontend/src/features/rooms/livekit/components/effects/FunnyEffects.tsx:67 getLabelAction",
+          "src/frontend/src/features/rooms/livekit/hooks/usePublishSourcesManager.ts:24 updatePublishSources"
+        ],
+        "limited": true,
+        "unavailable": 143,
+        "example": {
+          "id": "e2167e0a25301efa94a55ee5",
+          "symbol": "getParticipantBackgroundGradient",
+          "site": "src/frontend/src/features/rooms/utils/getParticipantBackgroundGradient.ts:6",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "de7ed7075668533d6904ea63",
+          "display": "text (231 characters)",
+          "changed": false
+        },
+        "indexHash": "2b24dbba1384893b51be2f12dbdafd3b23b619ba956640baabfd935bf5bf7c03"
+      }
+    },
+    {
+      "project": "chaskiq/chaskiq",
+      "revision": "46dfdd11c63c6849ecde16a0dcc54d388e2613a3",
+      "before": {
+        "version": "0.22.8",
+        "files": 354,
+        "tests": 5,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "4a5ea5761491cb27",
+          "site": "app/javascript/src/pages/Dashboard.tsx:195",
+          "symbol": "classNames",
+          "owner": "",
+          "args": [
+            "card",
+            false,
+            "active"
+          ],
+          "rule": "Preserve visible CSS classes and omit inactive ones",
+          "mode": "product",
+          "expected": true,
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "a5523301819f417323f86ac67bacef387042d323be96ea52321077006e8b7148"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 354,
+        "tests": 5,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 7,
+        "helpers": [
+          "app/javascript/packages/components/src/components/Avatar.tsx:25 sizeClassName",
+          "app/javascript/src/pages/articles/collections/dnd.tsx:63 getListClass"
+        ],
+        "limited": false,
+        "unavailable": 57,
+        "example": {
+          "id": "9c7adf4c539628ecc03b8cc5",
+          "symbol": "sizeClassName",
+          "site": "app/javascript/packages/components/src/components/Avatar.tsx:25",
+          "args": [
+            1
+          ],
+          "fingerprint": "2b4d79820f197656d39af16e",
+          "display": "text (7 characters)",
+          "changed": false
+        },
+        "indexHash": "a5523301819f417323f86ac67bacef387042d323be96ea52321077006e8b7148"
+      }
+    },
+    {
+      "project": "onlook-dev/onlook",
+      "revision": "64a14a29b87a1afe29571e5589747c9345be6db9",
+      "before": {
+        "version": "0.22.8",
+        "files": 2919,
+        "tests": 1284,
+        "authored": 1618,
+        "different": 8,
+        "unknown": 325,
+        "generated": 2,
+        "disagreements": 1,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "53f7e8c58672244d",
+          "site": "apps/studio/src/main/drafts/state.ts:105",
+          "symbol": "isEmpty",
+          "owner": "",
+          "rule": "An empty string has no content",
+          "args": [
+            ""
+          ],
+          "expected": true,
+          "mode": "call",
+          "status": "disagrees",
+          "actual": false
+        },
+        "indexHash": "9bc22cb6c9c04ab72fa1bdec3156da051cdee9db1b21bf14706b31e0ccbec5a7"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 2919,
+        "tests": 1284,
+        "authored": 1618,
+        "different": 8,
+        "unknown": 325,
+        "generated": 2,
+        "disagreements": 1,
+        "plural": 0,
+        "observations": 18,
+        "helpers": [
+          "apps/studio/src/renderer/src/nodeLabel.ts:21 firstWrittenLine",
+          "apps/studio/src/instructions/frame-quote.ts:9 quoteLiftWords",
+          "apps/studio/src/main/agent-host/appserver/presentation.ts:132 relative",
+          "apps/studio/src/main/agent-host/canvas-tools.ts:215 overlapWarning"
+        ],
+        "limited": true,
+        "unavailable": 139,
+        "example": {
+          "id": "2dc13d087d7c03b042fe4330",
+          "symbol": "firstWrittenLine",
+          "site": "apps/studio/src/renderer/src/nodeLabel.ts:21",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "9bc22cb6c9c04ab72fa1bdec3156da051cdee9db1b21bf14706b31e0ccbec5a7"
+      }
+    },
+    {
+      "project": "codex-team/editor.js",
+      "revision": "e5df66e10b680cb3b96eda0cf0277b4213e02573",
+      "before": {
+        "version": "0.22.8",
+        "files": 187,
+        "tests": 54,
+        "authored": 7,
+        "different": 0,
+        "unknown": 0,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "86ce33691f09f61b",
+          "site": "src/components/utils.ts:559",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "b5e8b9c0e128cd652f86af38c304ac4910ae62ddc0da429426824a6a34ef733f"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 187,
+        "tests": 54,
+        "authored": 7,
+        "different": 0,
+        "unknown": 0,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 17,
+        "helpers": [
+          "src/components/utils.ts:297 isPrintableKey",
+          "src/components/utils.ts:559 capitalize",
+          "src/components/dom.ts:689 isCollapsedWhitespaces"
+        ],
+        "limited": false,
+        "unavailable": 16,
+        "example": {
+          "id": "5e45e6d6f4929f6170cca624",
+          "symbol": "isPrintableKey",
+          "site": "src/components/utils.ts:297",
+          "args": [
+            1
+          ],
+          "fingerprint": "fcbcf165908dd18a9e49f7ff",
+          "display": "false",
+          "changed": false
+        },
+        "indexHash": "b5e8b9c0e128cd652f86af38c304ac4910ae62ddc0da429426824a6a34ef733f"
+      }
+    },
+    {
+      "project": "recharts/recharts",
+      "revision": "455f9731697af6f5e51b987ca89b4fe975c2b3cb",
+      "before": {
+        "version": "0.22.8",
+        "files": 1703,
+        "tests": 775,
+        "authored": 523,
+        "different": 0,
+        "unknown": 85,
+        "generated": 7,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "925e3a72eca5b6e5",
+          "site": "src/util/DataUtils.ts:31",
+          "symbol": "isNumber",
+          "owner": "",
+          "rule": "Check the runtime value type",
+          "args": [
+            {}
+          ],
+          "expected": false,
+          "mode": "call",
+          "status": "agrees",
+          "actual": false
+        },
+        "indexHash": "f84a9853de8ee983c5b1f935c8c90b4c412ef5562ea3ef5ea49e5e8ff738afec"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1703,
+        "tests": 775,
+        "authored": 523,
+        "different": 0,
+        "unknown": 85,
+        "generated": 7,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 84,
+        "helpers": [
+          "src/animation/util.ts:5 getDashCase",
+          "src/util/CartesianUtils.ts:21 normalizeAngle",
+          "src/util/DataUtils.ts:5 mathSign",
+          "src/util/PolarUtils.ts:5 degreeToRadian",
+          "src/util/PolarUtils.ts:7 radianToDegree",
+          "src/util/PolarUtils.ts:14 getMaxRadius",
+          "src/util/getMaxDotSize.ts:27 diameter",
+          "src/util/isWellBehavedNumber.ts:5 isPositiveNumber",
+          "src/util/zoom/dataIndexViewport.ts:17 clampIndex",
+          "src/util/zoom/projectionMath.ts:56 numbersClose",
+          "src/util/zoom/viewportMath.ts:41 clampRatio",
+          "www/src/components/GuideView/Customize/CustomizeLabels.tsx:13 formatMonth",
+          "www/src/components/GuideView/Customize/CustomizeLabels.tsx:15 formatThousands"
+        ],
+        "limited": true,
+        "unavailable": 80,
+        "example": {
+          "id": "8d339f1d9364a35d780a1b8c",
+          "symbol": "getDashCase",
+          "site": "src/animation/util.ts:5",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "04edc65e30e47e50f84be437",
+          "display": "text (5 characters)",
+          "changed": false
+        },
+        "indexHash": "f84a9853de8ee983c5b1f935c8c90b4c412ef5562ea3ef5ea49e5e8ff738afec"
+      }
+    },
+    {
+      "project": "nextcloud/mail",
+      "revision": "fb693873bf3cf74a3cd5e115c9a7fd7c4f6105c2",
+      "before": {
+        "version": "0.22.8",
+        "files": 339,
+        "tests": 110,
+        "authored": 70,
+        "different": 0,
+        "unknown": 7,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "034c6a247e67a0ac86139a53aba8fef1c15f353f4ef3ff80f8937bbb88af74d8"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 339,
+        "tests": 110,
+        "authored": 70,
+        "different": 0,
+        "unknown": 7,
+        "generated": 98,
+        "disagreements": 0,
+        "plural": 98,
+        "observations": 49,
+        "helpers": [
+          "src/util/calendar.js:62 getCalendarUriFromUrl",
+          "src/util/emailAddress.js:39 splitOnDelimiters",
+          "src/util/eventAttendee.ts:12 removeMailtoPrefix",
+          "src/util/printMessage.ts:308 resolveUrl",
+          "src/util/tag.js:29 tagTextColor",
+          "src/util/tag.js:37 tagBackgroundColor",
+          "src/ckeditor/mail/clipboard.js:204 linePair",
+          "src/ckeditor/mail/clipboard.js:253 toLetters"
+        ],
+        "limited": true,
+        "unavailable": 53,
+        "example": {
+          "id": "da12c48de8c6b2a811b9a17a",
+          "symbol": "getCalendarUriFromUrl",
+          "site": "src/util/calendar.js:62",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "034c6a247e67a0ac86139a53aba8fef1c15f353f4ef3ff80f8937bbb88af74d8"
+      }
+    },
+    {
+      "project": "nextcloud/collectives",
+      "revision": "3b7f1b7d5052caef726b43c6a3094e1bd8191e54",
+      "before": {
+        "version": "0.22.8",
+        "files": 257,
+        "tests": 54,
+        "authored": 7,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "613d0ff468efb6f1a49b92c4c8b74a478a52e3690a9a9c635c80d323acb63b69"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 257,
+        "tests": 54,
+        "authored": 7,
+        "different": 0,
+        "unknown": 0,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 15,
+        "helpers": [
+          "src/util/attachmentDragHtml.ts:11 escapeAttribute",
+          "src/util/attachmentFilename.ts:11 encodeAttachmentFilename",
+          "src/composables/useColor.ts:46 hexToRgb"
+        ],
+        "limited": true,
+        "unavailable": 30,
+        "example": {
+          "id": "14fcd0e0d697d0e188afeffe",
+          "symbol": "escapeAttribute",
+          "site": "src/util/attachmentDragHtml.ts:11",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "613d0ff468efb6f1a49b92c4c8b74a478a52e3690a9a9c635c80d323acb63b69"
+      }
+    },
+    {
+      "project": "nextcloud/notes",
+      "revision": "0d561f476996b7c3c20f2bcca89353c044de6a06",
+      "before": {
+        "version": "0.22.8",
+        "files": 134,
+        "tests": 11,
+        "authored": 13,
+        "different": 0,
+        "unknown": 2,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "bc619c1c717773e5a2089fb00870fdcdd18822eef8aeeb804af5c01ecfe6ad33"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 134,
+        "tests": 11,
+        "authored": 13,
+        "different": 0,
+        "unknown": 2,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 4,
+        "helpers": [
+          "src/Util.js:28 categoryLabel"
+        ],
+        "limited": true,
+        "unavailable": 14,
+        "example": {
+          "id": "3c48b1a5fde5e0ecfddca831",
+          "symbol": "categoryLabel",
+          "site": "src/Util.js:28",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "bc619c1c717773e5a2089fb00870fdcdd18822eef8aeeb804af5c01ecfe6ad33"
+      }
+    },
+    {
+      "project": "nextcloud/tables",
+      "revision": "b8d129511927886dd806e1ef2e75c27e3350fb15",
+      "before": {
+        "version": "0.22.8",
+        "files": 218,
+        "tests": 58,
+        "authored": 9,
+        "different": 0,
+        "unknown": 5,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "d46584416eeb11146d6e1bdbf198f35ff1dd2ad5823bc00c0c00b6725612cc5b"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 218,
+        "tests": 58,
+        "authored": 9,
+        "different": 0,
+        "unknown": 5,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 8,
+        "helpers": [
+          "src/shared/utils/filePreview.js:18 isFileId",
+          "playwright/support/commands.ts:12 escapeRegExp"
+        ],
+        "limited": true,
+        "unavailable": 15,
+        "example": {
+          "id": "6faf4a3bbdae0c95519c0e46",
+          "symbol": "isFileId",
+          "site": "src/shared/utils/filePreview.js:18",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "fcbcf165908dd18a9e49f7ff",
+          "display": "false",
+          "changed": false
+        },
+        "indexHash": "d46584416eeb11146d6e1bdbf198f35ff1dd2ad5823bc00c0c00b6725612cc5b"
+      }
+    },
+    {
+      "project": "nextcloud/bookmarks",
+      "revision": "896f1dfafd6486e8188e2db5b4a0dd0feeee2682",
+      "before": {
+        "version": "0.22.8",
+        "files": 116,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "581c8ccd0264aa70a893b0e6f4274ae3aec9fb73d08c559529bf25ac88ea8c9b"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 116,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 0,
+        "helpers": [],
+        "limited": true,
+        "unavailable": 0,
+        "example": {
+          "id": "d61a8018b3e7bd0a",
+          "site": "l10n/af.js:42",
+          "symbol": "plural",
+          "owner": "gettext",
+          "mode": "plural",
+          "rule": "Select a declared plural form for a displayed count",
+          "args": [
+            0
+          ],
+          "expected": true,
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "581c8ccd0264aa70a893b0e6f4274ae3aec9fb73d08c559529bf25ac88ea8c9b"
+      }
+    },
+    {
+      "project": "suitenumerique/drive",
+      "revision": "a257e95b5172427927fe863d5d4b309e829235ce",
+      "before": {
+        "version": "0.22.8",
+        "files": 347,
+        "tests": 81,
+        "authored": 18,
+        "different": 0,
+        "unknown": 1,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "1609d9c7aec69de96c3224d1238a4ca217227a6777b7ce00b0cad158dbb03d14"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 347,
+        "tests": 81,
+        "authored": 18,
+        "different": 0,
+        "unknown": 1,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 48,
+        "helpers": [
+          "src/frontend/apps/drive/src/features/explorer/utils/dateFilters.ts:15 pad",
+          "src/frontend/apps/drive/src/features/explorer/utils/utils.ts:185 isIdInItemTree",
+          "src/frontend/apps/drive/src/features/layouts/utils/pageTitle.ts:8 formatPageTitle",
+          "src/frontend/apps/drive/src/features/entitlement-disclaimers/EntitlementDisclaimers.tsx:9 storageKey",
+          "src/frontend/apps/drive/src/features/explorer/components/GlobalExplorerContext.tsx:369 generateTreeId",
+          "src/frontend/apps/drive/src/features/explorer/components/GlobalExplorerContext.tsx:388 getOriginalIdFromTreeId",
+          "src/frontend/apps/drive/src/features/explorer/hooks/useUpload.tsx:237 pathNicefy",
+          "src/frontend/apps/drive/src/features/ui/cunningham/useCunninghamTheme.ts:13 removeQuotes"
+        ],
+        "limited": false,
+        "unavailable": 67,
+        "example": {
+          "id": "5fd7765d8d5009009019e3aa",
+          "symbol": "pad",
+          "site": "src/frontend/apps/drive/src/features/explorer/utils/dateFilters.ts:15",
+          "args": [
+            1
+          ],
+          "fingerprint": "699cc6e015a59c04d0a0a7cf",
+          "display": "text (2 characters)",
+          "changed": false
+        },
+        "indexHash": "1609d9c7aec69de96c3224d1238a4ca217227a6777b7ce00b0cad158dbb03d14"
+      }
+    },
+    {
+      "project": "suitenumerique/people",
+      "revision": "bf19e7d7812bad25b25e4f8e2eebf6e9a0e4fce5",
+      "before": {
+        "version": "0.22.8",
+        "files": 221,
+        "tests": 34,
+        "authored": 1,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "67178e883389328080677d3a7d02dc0acfc196419ccf4826d48b6dd029a8ee07"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 221,
+        "tests": 34,
+        "authored": 1,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 5,
+        "helpers": [
+          "src/frontend/apps/desk/src/cunningham/useCunninghamTheme.tsx:17 removeQuotes"
+        ],
+        "limited": false,
+        "unavailable": 5,
+        "example": {
+          "id": "18b613e81fe95a2a835757fe",
+          "symbol": "removeQuotes",
+          "site": "src/frontend/apps/desk/src/cunningham/useCunninghamTheme.tsx:17",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "67178e883389328080677d3a7d02dc0acfc196419ccf4826d48b6dd029a8ee07"
+      }
+    },
+    {
+      "project": "frappe/crm",
+      "revision": "740da683aa6f73d21c4444d544fce776458ad2f7",
+      "before": {
+        "version": "0.22.8",
+        "files": 962,
+        "tests": 381,
+        "authored": 557,
+        "different": 0,
+        "unknown": 207,
+        "generated": 20,
+        "disagreements": 2,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "7d5b6d3b23be6ec3",
+          "site": "frontend/src/components/FlowSetup/pieces/form/formDraft.js:250",
+          "symbol": "slugify",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "c5c749137997eb4d0668bb1ea246a1034868e3f1026fd0e3f4e08012b4ba84be"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 962,
+        "tests": 381,
+        "authored": 557,
+        "different": 0,
+        "unknown": 207,
+        "generated": 20,
+        "disagreements": 2,
+        "plural": 0,
+        "observations": 66,
+        "helpers": [
+          "frontend/src/utils/callLog.js:76 splitSeconds",
+          "frontend/src/utils/commandPalette.js:21 escapeRegExp",
+          "frontend/src/utils/formTabs.js:108 slugifyTabName",
+          "frontend/src/utils/genericList.js:228 getTags",
+          "frontend/src/utils/genericList.js:358 getColumnWidth",
+          "frontend/src/utils/home.js:47 shortDuration",
+          "frontend/src/utils/home.js:109 formatPercentChange",
+          "frontend/src/utils/index.js:13 formatTime",
+          "frontend/src/utils/index.js:314 website",
+          "frontend/src/utils/index.js:499 parseColor",
+          "frontend/src/utils/index.js:519 convertArrayToString",
+          "frontend/src/utils/index.js:538 convertSize",
+          "frontend/src/utils/pageExtensions.js:439 lower",
+          "frontend/src/utils/recordPage.js:592 getUpdateValues"
+        ],
+        "limited": true,
+        "unavailable": 102,
+        "example": {
+          "id": "cae5a048d007870434b5c69b",
+          "symbol": "splitSeconds",
+          "site": "frontend/src/utils/callLog.js:76",
+          "args": [
+            1
+          ],
+          "fingerprint": "7ead7f2ac1f175e1650b7a7b",
+          "display": "list (3 items)",
+          "changed": false
+        },
+        "indexHash": "c5c749137997eb4d0668bb1ea246a1034868e3f1026fd0e3f4e08012b4ba84be"
+      }
+    },
+    {
+      "project": "frappe/lms",
+      "revision": "6de52bf6610c42f8bdfb051876f2e2ebb4197c6a",
+      "before": {
+        "version": "0.22.8",
+        "files": 666,
+        "tests": 282,
+        "authored": 204,
+        "different": 0,
+        "unknown": 57,
+        "generated": 2,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "09b8f92f8c4f4651",
+          "site": "frontend/src/components/Settings/EmailTemplate/emailTemplate.ts:53",
+          "symbol": "isBlank",
+          "owner": "",
+          "rule": "An empty string has no content",
+          "args": [
+            ""
+          ],
+          "expected": true,
+          "mode": "call",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "71c5406a4246922dc0d1ed6b53da4bb3b6574344ef4faa6886eafc66e0779a6c"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 666,
+        "tests": 282,
+        "authored": 204,
+        "different": 0,
+        "unknown": 57,
+        "generated": 2,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 67,
+        "helpers": [
+          "frontend/src/utils/audio.ts:20 fileExtension",
+          "frontend/src/utils/audio.ts:38 encodeLink",
+          "frontend/src/utils/certificate.ts:2 certificateUrl",
+          "frontend/src/utils/code.ts:190 escapeForStorage",
+          "frontend/src/utils/courseForm.ts:63 joinLabels",
+          "frontend/src/utils/courseIcons.ts:71 courseColor",
+          "frontend/src/utils/dashboard/batchStudent.ts:36 isLowAttendance",
+          "frontend/src/utils/dashboard/studentSheet.ts:34 chevronClass",
+          "frontend/src/utils/dashboard/studentSheet.ts:64 assessmentTitle",
+          "frontend/src/utils/embeds/providers.ts:33 PLYR_FRAME",
+          "frontend/src/utils/embeds/trusted.ts:51 hostMatches",
+          "frontend/src/utils/embeds/trusted.ts:58 pathMatches"
+        ],
+        "limited": true,
+        "unavailable": 98,
+        "example": {
+          "id": "40740c4ea47950e4453fc7a7",
+          "symbol": "fileExtension",
+          "site": "frontend/src/utils/audio.ts:20",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "3aae004f448787fcf06c2d53",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "71c5406a4246922dc0d1ed6b53da4bb3b6574344ef4faa6886eafc66e0779a6c"
+      }
+    },
+    {
+      "project": "frappe/drive",
+      "revision": "5123b66a91edcb96e07927e7ff5e2f70a3e4b7db",
+      "before": {
+        "version": "0.22.8",
+        "files": 52,
+        "tests": 2,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "33391e203d4d07dfce385eefa61e7c9d930208b22f6c2ba9d82124cfb159a7c0"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 52,
+        "tests": 2,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 55,
+        "helpers": [
+          "frontend/src/ui/drive/js/utils.js:46 slugger",
+          "frontend/src/ui/drive/js/utils.js:71 formatSize",
+          "frontend/src/utils/files.js:172 extractNum",
+          "frontend/src/utils/files.js:466 getCacheKey",
+          "frontend/src/utils/files.js:502 slugger",
+          "frontend/src/utils/format.js:1 formatSize",
+          "frontend/src/utils/format.js:12 base2BlockSize",
+          "frontend/src/utils/helpers.ts:13 addPxToNumber",
+          "frontend/src/utils/helpers.ts:136 stripExtension",
+          "frontend/src/utils/helpers.ts:172 kebabToCamelCase",
+          "frontend/src/utils/setupTheme.js:10 resolveTheme"
+        ],
+        "limited": false,
+        "unavailable": 19,
+        "example": {
+          "id": "379a838ad7b7331b297cf830",
+          "symbol": "slugger",
+          "site": "frontend/src/ui/drive/js/utils.js:46",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "3aae004f448787fcf06c2d53",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "33391e203d4d07dfce385eefa61e7c9d930208b22f6c2ba9d82124cfb159a7c0"
+      }
+    },
+    {
+      "project": "nextcloud/contacts",
+      "revision": "2721deeb0226a1e263424e5d029b239691f7046f",
+      "before": {
+        "version": "0.22.8",
+        "files": 200,
+        "tests": 30,
+        "authored": 3,
+        "different": 0,
+        "unknown": 2,
+        "generated": 10,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "9e40f9e2370e3a7d",
+          "site": "src/models/contact.js:23",
+          "symbol": "isEmpty",
+          "owner": "",
+          "rule": "An empty list has no items",
+          "args": [
+            []
+          ],
+          "expected": true,
+          "mode": "call",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "df4bebce337b9581c8121afb6bb5fc79264948f8338bc28bab6c0f03981cc3a9"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 200,
+        "tests": 30,
+        "authored": 3,
+        "different": 0,
+        "unknown": 2,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 90,
+        "observations": 10,
+        "helpers": [
+          "src/utils/numberUtils.js:6 isNumber",
+          "src/utils/url.js:13 urldecode"
+        ],
+        "limited": true,
+        "unavailable": 9,
+        "example": {
+          "id": "0a6e5634b6b99f0e98c250f2",
+          "symbol": "isNumber",
+          "site": "src/utils/numberUtils.js:6",
+          "args": [
+            1
+          ],
+          "fingerprint": "b5bea41b6c623f7c09f1bf24",
+          "display": "true",
+          "changed": false
+        },
+        "indexHash": "df4bebce337b9581c8121afb6bb5fc79264948f8338bc28bab6c0f03981cc3a9"
+      }
+    },
+    {
+      "project": "nextcloud/polls",
+      "revision": "470c09e1a196b972065e87dd7fb68ede42e814e3",
+      "before": {
+        "version": "0.22.8",
+        "files": 162,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "ad6fc75fccf3cc3c72456b16df8f0178bf51bfa7f5cb3fff58b9866915ecad7a"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 162,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 8,
+        "helpers": [
+          "src/helpers/modules/arrayHelper.ts:10 uniqueArrayOfObjects",
+          "src/helpers/modules/arrayHelper.ts:14 uniqueOptions"
+        ],
+        "limited": true,
+        "unavailable": 9,
+        "example": {
+          "id": "18b9183c029a2e4a538d99cb",
+          "symbol": "uniqueArrayOfObjects",
+          "site": "src/helpers/modules/arrayHelper.ts:10",
+          "args": [
+            [
+              {
+                "id": 1,
+                "text": "Blue",
+                "name": "A"
+              },
+              {
+                "id": 2,
+                "text": "Red",
+                "name": "B"
+              }
+            ]
+          ],
+          "fingerprint": "322e5a84c5dc6a4f3283999c",
+          "display": "list (2 items)",
+          "changed": false
+        },
+        "indexHash": "ad6fc75fccf3cc3c72456b16df8f0178bf51bfa7f5cb3fff58b9866915ecad7a"
+      }
+    },
+    {
+      "project": "nextcloud/maps",
+      "revision": "052a4c8403e9726e53d598daac125699bdbf18a0",
+      "before": {
+        "version": "0.22.8",
+        "files": 134,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "73f9352bffa4ef7e",
+          "site": "src/utils/routingInstructions.ts:84",
+          "symbol": "camelCase",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "001f611907757fcfec7a253812c9a89fddf7216484e8e4ccb754c2fbd40021a7"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 134,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 97,
+        "observations": 58,
+        "helpers": [
+          "src/utils.js:3 basename",
+          "src/utils.js:8 dirname",
+          "src/utils.js:12 splitByNonEscapedComma",
+          "src/utils.js:56 hslToRgb",
+          "src/utils.js:108 pad",
+          "src/utils/favoriteMarkerIcon.ts:14 favoriteMarkerIconId",
+          "src/utils/favoritesUtils.js:30 getCategoryKey",
+          "src/utils/mapUtils.js:61 geoToLatLng",
+          "src/utils/routingInstructions.ts:84 camelCase"
+        ],
+        "limited": true,
+        "unavailable": 48,
+        "example": {
+          "id": "fc46e512817c5b666d2bcb80",
+          "symbol": "basename",
+          "site": "src/utils.js:3",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "001f611907757fcfec7a253812c9a89fddf7216484e8e4ccb754c2fbd40021a7"
+      }
+    },
+    {
+      "project": "nextcloud/text",
+      "revision": "edede68b1021a5007f3b3f5f18f1bbc0cafdedf5",
+      "before": {
+        "version": "0.22.8",
+        "files": 1377,
+        "tests": 167,
+        "authored": 5,
+        "different": 0,
+        "unknown": 5,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "c6121fa98a6ac83d0235b5edb9db9bef47ee671be84b5a3dba30d89dffea2834"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1377,
+        "tests": 167,
+        "authored": 5,
+        "different": 0,
+        "unknown": 5,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 18,
+        "helpers": [
+          "src/components/Menu/utils.js:27 keysString",
+          "src/helpers/attachmentDisplay.ts:33 canPreviewAttachment",
+          "src/helpers/attachmentFilename.ts:11 encodeAttachmentFilename",
+          "js/chunk-3GCGMST5-BmNyr9ga.chunk.mjs:1 M"
+        ],
+        "limited": true,
+        "unavailable": 136,
+        "example": {
+          "id": "10cb2b189f31570a4df1e3ff",
+          "symbol": "keysString",
+          "site": "src/components/Menu/utils.js:27",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "5f4f345a7ad94d11c00f2d78",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "c6121fa98a6ac83d0235b5edb9db9bef47ee671be84b5a3dba30d89dffea2834"
+      }
+    },
+    {
+      "project": "nextcloud/photos",
+      "revision": "f5dbf70ef95d7937a0c1575d5d7e15248db39906",
+      "before": {
+        "version": "0.22.8",
+        "files": 550,
+        "tests": 105,
+        "authored": 59,
+        "different": 0,
+        "unknown": 12,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "f1aa30e5ab3399c8",
+          "site": "src/utils/compareView.ts:43",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "780039ba00c3a9179f0229ac6c5f5d39bb72bff94f55330260d38bc5529e8766"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 550,
+        "tests": 105,
+        "authored": 59,
+        "different": 0,
+        "unknown": 12,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 95,
+        "observations": 78,
+        "helpers": [
+          "src/utils/compareView.ts:43 clamp",
+          "src/utils/compareView.ts:55 toFraction",
+          "src/utils/dateUtils.ts:38 pad",
+          "src/utils/yearLabels.ts:19 trackPercent",
+          "js/FolderContent-BH6c-fbv.chunk.mjs:1 K",
+          "js/NcAvatar-uNQ1HgiR.chunk.mjs:48 ft",
+          "js/TimelineView-DyeeO3AK.chunk.mjs:1 He",
+          "js/TimelineView-DyeeO3AK.chunk.mjs:1 ae"
+        ],
+        "limited": true,
+        "unavailable": 87,
+        "example": {
+          "id": "a8087ad51e55d4852a556622",
+          "symbol": "clamp",
+          "site": "src/utils/compareView.ts:43",
+          "args": [
+            1,
+            1,
+            1
+          ],
+          "fingerprint": "6b86b273ff34fce19d6b804e",
+          "display": "1",
+          "changed": false
+        },
+        "indexHash": "780039ba00c3a9179f0229ac6c5f5d39bb72bff94f55330260d38bc5529e8766"
+      }
+    },
+    {
+      "project": "frappe/builder",
+      "revision": "052346521a513ace147a6f71511408c403611702",
+      "before": {
+        "version": "0.22.8",
+        "files": 226,
+        "tests": 10,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "f34a5255be7459de",
+          "site": "frontend/plugin-sdk/create.js:20",
+          "symbol": "slugify",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "cfec90b7b140a66af2c9662c61ea9a4a7463be722915dcb0b1fc5ae28c38b9a5"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 226,
+        "tests": 10,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 45,
+        "helpers": [
+          "frontend/src/utils/cssMetadata.ts:108 normalizeSearchText",
+          "frontend/src/utils/cssUtils.ts:22 addPxToNumber",
+          "frontend/src/utils/cssUtils.ts:223 shortenNumber",
+          "frontend/src/utils/cssUtils.ts:319 splitCssValueList",
+          "frontend/src/utils/cssUtils.ts:363 fillUnsetSlots",
+          "frontend/src/utils/cursor.ts:2 getRotatedCursor",
+          "frontend/src/utils/fontManager.ts:85 variantName"
+        ],
+        "limited": true,
+        "unavailable": 120,
+        "example": {
+          "id": "f775d7e6ba29645db332db9d",
+          "symbol": "normalizeSearchText",
+          "site": "frontend/src/utils/cssMetadata.ts:108",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "3aae004f448787fcf06c2d53",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "cfec90b7b140a66af2c9662c61ea9a4a7463be722915dcb0b1fc5ae28c38b9a5"
+      }
+    },
+    {
+      "project": "frappe/insights",
+      "revision": "a5580d641be6c691548f8bc14e8e6cc04bcc244a",
+      "before": {
+        "version": "0.22.8",
+        "files": 251,
+        "tests": 91,
+        "authored": 149,
+        "different": 0,
+        "unknown": 41,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "c14e363f97fcf1be3d985cb38a610d1b7ae3da1ea8a5cf3541ad5c17e6ebaf29"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 251,
+        "tests": 91,
+        "authored": 149,
+        "different": 0,
+        "unknown": 41,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 69,
+        "helpers": [
+          "frontend/src2/helpers/index.ts:162 asText",
+          "frontend/src2/helpers/index.ts:392 ellipsis",
+          "frontend/src2/helpers/index.ts:424 scrub",
+          "frontend/src2/helpers/index.ts:634 toTitleCase",
+          "frontend/src2/query/components/filter_utils.ts:128 normalizeDateRange",
+          "frontend/src2/query/components/formatting_utils.ts:154 measureOf",
+          "frontend/src2/query/components/formatting_utils.ts:268 useNumber",
+          "frontend/src2/query/helpers.ts:109 currencyColumnName",
+          "frontend/src2/charts/adapter/axis.ts:713 valueRange",
+          "frontend/src2/charts/adapter/axis.ts:871 seriesLabel",
+          "frontend/src2/charts/adapter/fixtures.ts:152 valueColumns",
+          "frontend/src2/charts/drill/drill_stack.ts:411 columnLabel",
+          "frontend/src2/charts/drill/drill_stack.ts:427 breakdownCandidates"
+        ],
+        "limited": true,
+        "unavailable": 103,
+        "example": {
+          "id": "6285a22c3cf3ad12c31a4271",
+          "symbol": "asText",
+          "site": "frontend/src2/helpers/index.ts:162",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "c14e363f97fcf1be3d985cb38a610d1b7ae3da1ea8a5cf3541ad5c17e6ebaf29"
+      }
+    },
+    {
+      "project": "frappe/hrms",
+      "revision": "d6a884eb24ab4e61c32ee6b7d97249943cf9c314",
+      "before": {
+        "version": "0.22.8",
+        "files": 265,
+        "tests": 1,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "54e5e118f126da69",
+          "site": "studio/preboarding/studio_page/preboarding/preboarding.ts:397",
+          "symbol": "isEmpty",
+          "owner": "",
+          "rule": "An empty string has no content",
+          "args": [
+            ""
+          ],
+          "expected": true,
+          "mode": "call",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "4b21653629c573d1983fd847f53255ccfe579fe8e55ffceb17ba6e9135e49616"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 265,
+        "tests": 1,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 4,
+        "helpers": [
+          "frontend/src/plugins/translationsPlugin.js:49 format"
+        ],
+        "limited": false,
+        "unavailable": 20,
+        "example": {
+          "id": "9b5af965dcf7d40d868af3a2",
+          "symbol": "format",
+          "site": "frontend/src/plugins/translationsPlugin.js:49",
+          "args": [
+            "Hello {0}",
+            [
+              "Blue"
+            ]
+          ],
+          "fingerprint": "323ed3597d06eac73db7b2c3",
+          "display": "text (10 characters)",
+          "changed": false
+        },
+        "indexHash": "4b21653629c573d1983fd847f53255ccfe579fe8e55ffceb17ba6e9135e49616"
+      }
+    },
+    {
+      "project": "frappe/gameplan",
+      "revision": "c973637657dae4c7c0aeee19ba33b0e02f8254bf",
+      "before": {
+        "version": "0.22.8",
+        "files": 224,
+        "tests": 54,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "95723880de8ef64af7fe99af26337d8fe1f11911dc317e7c954caa469cb3f607"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 224,
+        "tests": 54,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 106,
+        "helpers": [
+          "frontend/src/utils/formatters.ts:29 formatUnreadCount",
+          "frontend/src/utils/formatters.ts:39 unreadAriaLabel",
+          "frontend/src/utils/index.ts:185 serverLines",
+          "frontend/src/utils/index.ts:198 withoutExceptionName",
+          "frontend/src/utils/index.ts:202 isReadable",
+          "frontend/src/utils/index.ts:207 asSentence",
+          "frontend/src/utils/index.ts:212 stripHtml",
+          "frontend/src/components/CommandPalette/useCommandPaletteSearch.ts:212 clusterRelatedItems",
+          "frontend/src/components/CommandPalette/useCommandPaletteSearch.ts:242 getMatchingCommands",
+          "frontend/src/components/CommandPalette/useCommandPaletteSearch.ts:315 slugifyId",
+          "frontend/src/components/ProfileBento/profileBentoLayout.ts:78 profileBentoRowsForHeight",
+          "frontend/src/components/ProfileBento/profileBentoLayout.ts:83 profileBentoHeightForRows",
+          "frontend/src/components/ProfileBento/profileBentoLayout.ts:91 normalizeColumns",
+          "frontend/src/components/RichQuoteExtension/quoteTextSearch.ts:16 normalizeText",
+          "frontend/src/components/RichQuoteExtension/quoteTextSearch.ts:27 nthIndexOf"
+        ],
+        "limited": true,
+        "unavailable": 67,
+        "example": {
+          "id": "22bb9585fa5122d3294149cd",
+          "symbol": "formatUnreadCount",
+          "site": "frontend/src/utils/formatters.ts:29",
+          "args": [
+            1
+          ],
+          "fingerprint": "391552c099c101b131feaf24",
+          "display": "text (1 characters)",
+          "changed": false
+        },
+        "indexHash": "95723880de8ef64af7fe99af26337d8fe1f11911dc317e7c954caa469cb3f607"
+      }
+    },
+    {
+      "project": "frappe/wiki",
+      "revision": "1c78bfb888ee846e832823f5d97b3e65c212bd7d",
+      "before": {
+        "version": "0.22.8",
+        "files": 282,
+        "tests": 128,
+        "authored": 76,
+        "different": 0,
+        "unknown": 6,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "64585bba15ca1f4d",
+          "site": "frontend/src/stores/draftWorkspace/utils.js:4",
+          "symbol": "slugify",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "22a9e2de8145acb0e165fd6ee16088bdf4c5afba5e4ef361218721cbbad0f079"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 282,
+        "tests": 128,
+        "authored": 76,
+        "different": 0,
+        "unknown": 6,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 10,
+        "helpers": [
+          "frontend/src/stores/draftWorkspace/utils.js:4 slugify",
+          "frontend/src/components/tiptap-extensions/markdown-normalize.js:22 stripTrailingNewlines"
+        ],
+        "limited": false,
+        "unavailable": 56,
+        "example": {
+          "id": "f3952f8ad838f9e619e05da6",
+          "symbol": "slugify",
+          "site": "frontend/src/stores/draftWorkspace/utils.js:4",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "3aae004f448787fcf06c2d53",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "22a9e2de8145acb0e165fd6ee16088bdf4c5afba5e4ef361218721cbbad0f079"
+      }
+    },
+    {
+      "project": "nextcloud/news",
+      "revision": "fb7d836326d5fcad23254b8738f46c4572e638f8",
+      "before": {
+        "version": "0.22.8",
+        "files": 153,
+        "tests": 31,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "5c2bd7d9d0cd716cbac08d107b230ea18839a1ed6716197d741a31ad13907c3c"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 153,
+        "tests": 31,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 0,
+        "helpers": [],
+        "limited": true,
+        "unavailable": 14,
+        "example": {
+          "id": "d61a8018b3e7bd0a",
+          "site": "l10n/af.js:43",
+          "symbol": "plural",
+          "owner": "gettext",
+          "mode": "plural",
+          "rule": "Select a declared plural form for a displayed count",
+          "args": [
+            0
+          ],
+          "expected": true,
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "5c2bd7d9d0cd716cbac08d107b230ea18839a1ed6716197d741a31ad13907c3c"
+      }
+    },
+    {
+      "project": "suitenumerique/messages",
+      "revision": "1635d7b1547058667c9fe9852f0fd7ff7fd0a8ff",
+      "before": {
+        "version": "0.22.8",
+        "files": 894,
+        "tests": 122,
+        "authored": 110,
+        "different": 0,
+        "unknown": 19,
+        "generated": 6,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "4c938ef615e4aac9",
+          "site": "src/frontend/src/features/forms/components/combobox/values.ts:2",
+          "symbol": "unique",
+          "owner": "",
+          "rule": "Keep the first occurrence of each item",
+          "args": [
+            []
+          ],
+          "expected": [],
+          "mode": "call",
+          "status": "agrees",
+          "actual": []
+        },
+        "indexHash": "9e130a0e31c3f131750698791f7e7d8d2b6edc9c77f862853bc648e07e74c94a"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 894,
+        "tests": 122,
+        "authored": 110,
+        "different": 0,
+        "unknown": 19,
+        "generated": 6,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 125,
+        "helpers": [
+          "src/frontend/src/features/api/gen/labels/labels.ts:364 getLabelsUpdateUrl",
+          "src/frontend/src/features/api/gen/labels/labels.ts:463 getLabelsPartialUpdateUrl",
+          "src/frontend/src/features/api/gen/labels/labels.ts:580 getLabelsDestroyUrl",
+          "src/frontend/src/features/api/gen/labels/labels.ts:695 getLabelsAddThreadsCreateUrl",
+          "src/frontend/src/features/api/gen/labels/labels.ts:816 getLabelsRemoveThreadsCreateUrl",
+          "src/frontend/src/features/layouts/components/thread-view/components/thread-message/renderers/utils.ts:24 getFirstSrcsetUrl",
+          "src/frontend/src/features/utils/mail-helper.tsx:15 decodeHtmlEntities",
+          "src/frontend/src/features/utils/mail-helper.tsx:82 escapeRegex",
+          "src/frontend/src/features/api/gen/blob/blob.ts:48 getBlobDownloadRetrieveUrl",
+          "src/frontend/src/features/api/gen/blob/blob.ts:280 getBlobPreviewRetrieveUrl",
+          "src/frontend/src/features/api/gen/blob/blob.ts:497 getBlobUploadCreateUrl",
+          "src/frontend/src/features/api/gen/calendar/calendar.ts:80 getMailboxesCalendarAddCreateUrl",
+          "src/frontend/src/features/api/gen/calendar/calendar.ts:208 getMailboxesCalendarCalendarsRetrieveUrl",
+          "src/frontend/src/features/api/gen/calendar/calendar.ts:436 getMailboxesCalendarConflictsCreateUrl",
+          "src/frontend/src/features/api/gen/calendar/calendar.ts:565 getMailboxesCalendarRsvpCreateUrl",
+          "src/frontend/src/features/api/gen/channels/channels.ts:53 getMailboxesChannelsListUrl",
+          "src/frontend/src/features/api/gen/channels/channels.ts:255 getMailboxesChannelsCreateUrl",
+          "src/frontend/src/features/api/gen/channels/channels.ts:358 getMailboxesChannelsRetrieveUrl",
+          "src/frontend/src/features/api/gen/channels/channels.ts:583 getMailboxesChannelsUpdateUrl",
+          "src/frontend/src/features/api/gen/channels/channels.ts:690 getMailboxesChannelsPartialUpdateUrl",
+          "src/frontend/src/features/api/gen/channels/channels.ts:816 getMailboxesChannelsDestroyUrl",
+          "src/frontend/src/features/api/gen/channels/channels.ts:1328 getUsersMeChannelsRetrieveUrl"
+        ],
+        "limited": true,
+        "unavailable": 45,
+        "example": {
+          "id": "e405310efc14696cf6bbaab6",
+          "symbol": "getLabelsUpdateUrl",
+          "site": "src/frontend/src/features/api/gen/labels/labels.ts:364",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8488ba1ded6f8ab616844b9d",
+          "display": "text (22 characters)",
+          "changed": false
+        },
+        "indexHash": "9e130a0e31c3f131750698791f7e7d8d2b6edc9c77f862853bc648e07e74c94a"
+      }
+    },
+    {
+      "project": "usememos/memos",
+      "revision": "54cd4cbc8d91bee99e6b380dc3268e72c32f18ed",
+      "before": {
+        "version": "0.22.8",
+        "files": 751,
+        "tests": 265,
+        "authored": 251,
+        "different": 1,
+        "unknown": 31,
+        "generated": 10,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "e53f7511a4484b06",
+          "site": "web/src/components/MemoActionMenu/memoShareImage.ts:18",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "01e57c32f1b42f6db54ab61aead69c384fe5a9fdffc27a78bc5f94390e3a27bd"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 751,
+        "tests": 265,
+        "authored": 251,
+        "different": 1,
+        "unknown": 31,
+        "generated": 10,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 56,
+        "helpers": [
+          "web/src/components/ActivityCalendar/utils.ts:14 getActivityLevel",
+          "web/src/components/MemoMetadata/Attachment/attachmentHelpers.ts:66 formatAudioTime",
+          "web/src/lib/space-display.ts:4 extractSpaceUidFromName",
+          "web/src/utils/format.ts:1 formatFileSize",
+          "web/src/utils/format.ts:20 getSubtypeLabel",
+          "web/src/utils/i18n.ts:161 normalizeLocaleSearchText",
+          "web/src/utils/managed-attachment.ts:170 escapeMarkdownAlt",
+          "web/src/utils/managed-attachment.ts:172 filenameStem",
+          "web/src/utils/markdown-manipulation.ts:53 slugify",
+          "web/src/utils/markdown-manipulation.ts:69 legacySlugify"
+        ],
+        "limited": true,
+        "unavailable": 103,
+        "example": {
+          "id": "4a629546bbd292e68fc5bf9f",
+          "symbol": "getActivityLevel",
+          "site": "web/src/components/ActivityCalendar/utils.ts:14",
+          "args": [
+            1,
+            1
+          ],
+          "fingerprint": "4b227777d4dd1fc61c6f884f",
+          "display": "4",
+          "changed": false
+        },
+        "indexHash": "01e57c32f1b42f6db54ab61aead69c384fe5a9fdffc27a78bc5f94390e3a27bd"
+      }
+    },
+    {
+      "project": "khoj-ai/khoj",
+      "revision": "df727c9994dabfe12139b5bbcb55bf05280306e9",
+      "before": {
+        "version": "0.22.8",
+        "files": 127,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "ae56d08553dd1ac0",
+          "site": "src/interface/web/lib/utils.ts:4",
+          "symbol": "cn",
+          "owner": "",
+          "args": [
+            "card",
+            false,
+            "active"
+          ],
+          "rule": "Preserve visible CSS classes and omit inactive ones",
+          "mode": "product",
+          "expected": true,
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "9964f8fb15093a3acdcde4b5fec350623c4db283cbeccd12b3f4b502a36e1e22"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 127,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 47,
+        "helpers": [
+          "src/interface/web/app/common/utils.ts:26 toTitleCase",
+          "src/interface/web/app/common/utils.ts:133 convertBytesToText",
+          "src/interface/obsidian/src/interact_with_files.ts:601 formatLines",
+          "src/interface/web/app/automations/page.tsx:116 getTimeRecurrenceFromCron",
+          "src/interface/web/app/automations/page.tsx:134 getDayOfMonthFromCron",
+          "src/interface/web/app/components/chatMessage/chatMessage.tsx:403 cleanMermaidChart",
+          "src/interface/web/app/components/referencePanel/referencePanel.tsx:498 formatReferencesAsMarkdown"
+        ],
+        "limited": false,
+        "unavailable": 99,
+        "example": {
+          "id": "cd5a479f723b3df74e88408e",
+          "symbol": "toTitleCase",
+          "site": "src/interface/web/app/common/utils.ts:26",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "9964f8fb15093a3acdcde4b5fec350623c4db283cbeccd12b3f4b502a36e1e22"
+      }
+    },
+    {
+      "project": "openfoodfacts/openfoodfacts-explorer",
+      "revision": "c4a38442ebc750ffbdbffeda4e80f035c8f4e711",
+      "before": {
+        "version": "0.22.8",
+        "files": 202,
+        "tests": 60,
+        "authored": 123,
+        "different": 0,
+        "unknown": 19,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "19433677d53bb24e",
+          "site": "src/lib/map/proj/equal-earth.ts:27",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "23271eb01700c02dd067d3f1f3bcf26bda21fc42546cdf2edf0a9e665f6dfcd5"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 202,
+        "tests": 60,
+        "authored": 123,
+        "different": 0,
+        "unknown": 19,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 42,
+        "helpers": [
+          "src/lib/utils.ts:13 getImageFieldName",
+          "src/lib/utils/imageSearch.ts:1 getGoogleReverseSearchUrl",
+          "src/lib/utils/imageSearch.ts:5 getYandexReverseSearchUrl",
+          "src/lib/api/facets.ts:87 facetTagType",
+          "src/lib/api/taxonomy/hierarchy.ts:10 baseLanguage",
+          "src/lib/barcodes/gs1-prefixes.ts:140 getFlagEmoji",
+          "src/lib/greetings.ts:6 getGreetingPeriod"
+        ],
+        "limited": true,
+        "unavailable": 136,
+        "example": {
+          "id": "b2e15618dfbc814b6a79a965",
+          "symbol": "getImageFieldName",
+          "site": "src/lib/utils.ts:13",
+          "args": [
+            "Blue",
+            "Blue"
+          ],
+          "fingerprint": "7451260892058f98defb2dc2",
+          "display": "text (9 characters)",
+          "changed": false
+        },
+        "indexHash": "23271eb01700c02dd067d3f1f3bcf26bda21fc42546cdf2edf0a9e665f6dfcd5"
+      }
+    },
+    {
+      "project": "johannesjo/super-productivity",
+      "revision": "35b62e34dd45a8dfd5f5ef1e33c95d423989934c",
+      "before": {
+        "version": "0.22.8",
+        "files": 4492,
+        "tests": 2114,
+        "authored": 1915,
+        "different": 7,
+        "unknown": 150,
+        "generated": 17,
+        "disagreements": 2,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "629056833620b890",
+          "site": "e2e/measure/ios-keyboard-relayout.measure.ts:255",
+          "symbol": "median",
+          "owner": "",
+          "rule": "Numeric median",
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": 1,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 1
+        },
+        "indexHash": "2ec821557caca90b4aaeac5f1489100957311073b176d7a6ab23528e54cbe198"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 4492,
+        "tests": 2114,
+        "authored": 1915,
+        "different": 7,
+        "unknown": 150,
+        "generated": 17,
+        "disagreements": 2,
+        "plural": 0,
+        "observations": 55,
+        "helpers": [
+          "packages/plugin-dev/ai-productivity-prompts/src/utils.ts:4 renderPrompt",
+          "packages/plugin-dev/ai-productivity-prompts/src/utils.ts:45 truncateText",
+          "packages/plugin-dev/ai-productivity-prompts/src/utils.ts:69 createChatGPTUrl",
+          "packages/sync-core/src/entity-key.util.ts:9 toEntityKey",
+          "src/app/core/share/share-text.util.ts:6 cleanupText",
+          "src/app/core/share/share-text.util.ts:65 stripEmojis",
+          "src/app/core/theme/validate-theme-css.util.ts:226 blankStringAndUrlContents",
+          "src/app/core/theme/validate-theme-css.util.ts:418 decodeCssEscapes",
+          "src/app/features/boards/boards.util.ts:324 isBoardColCount",
+          "src/app/features/issue/mapping-helper/get-calendar-provider-color.ts:12 _hueFromId"
+        ],
+        "limited": true,
+        "unavailable": 84,
+        "example": {
+          "id": "e441479f5f90832d8c87eadf",
+          "symbol": "renderPrompt",
+          "site": "packages/plugin-dev/ai-productivity-prompts/src/utils.ts:4",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "2ec821557caca90b4aaeac5f1489100957311073b176d7a6ab23528e54cbe198"
+      }
+    },
+    {
+      "project": "getredash/redash",
+      "revision": "4b6a2fad4c304960cc3a3c97d38184a86f6335fc",
+      "before": {
+        "version": "0.22.8",
+        "files": 663,
+        "tests": 142,
+        "authored": 1,
+        "different": 0,
+        "unknown": 10,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "4d84318187e8ce168955d430ab037cc2fe55a82d151c963b5d251749374e9e11"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 663,
+        "tests": 142,
+        "authored": 1,
+        "different": 0,
+        "unknown": 10,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 38,
+        "helpers": [
+          "client/app/lib/utils.js:78 pluralize",
+          "client/app/lib/utils.js:97 toHuman",
+          "client/app/lib/utils.js:131 formatNumber",
+          "viz-lib/src/visualizations/shared/columnUtils.ts:6 getColumnNameWithoutType",
+          "client/app/services/query-result.js:20 getColumnNameWithoutType",
+          "client/visual-tests/examples.ts:80 region",
+          "viz-lib/src/components/sortable/index.tsx:33 itemId"
+        ],
+        "limited": true,
+        "unavailable": 133,
+        "example": {
+          "id": "199d2f497ae582a256de40f6",
+          "symbol": "pluralize",
+          "site": "client/app/lib/utils.js:78",
+          "args": [
+            "Blue",
+            1
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "4d84318187e8ce168955d430ab037cc2fe55a82d151c963b5d251749374e9e11"
+      }
+    },
+    {
+      "project": "frappe/raven",
+      "revision": "169ea2223c3cf595b5c4a2663121af996a6b1fdf",
+      "before": {
+        "version": "0.22.8",
+        "files": 1087,
+        "tests": 125,
+        "authored": 254,
+        "different": 1,
+        "unknown": 47,
+        "generated": 2,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "fdc4b956950c69d0",
+          "site": "packages/lib/utils/checks.ts:18",
+          "symbol": "isEmpty",
+          "owner": "",
+          "rule": "An empty string has no content",
+          "args": [
+            ""
+          ],
+          "expected": true,
+          "mode": "call",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "b3ae3c58ab63f90a312272ebf28e2132caa3605c9682d68cc0e2fa536e451344"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1087,
+        "tests": 125,
+        "authored": 254,
+        "different": 1,
+        "unknown": 47,
+        "generated": 2,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 70,
+        "helpers": [
+          "apps/web/src/components/common/filters/filterScore.ts:11 escapeForRegExp",
+          "apps/web/src/components/common/filters/filterScore.ts:14 isSubsequence",
+          "apps/web/src/components/common/filters/filterScore.ts:43 scoreFilterRow",
+          "apps/web/src/components/features/ChatInput/recordingFormat.ts:27 pad",
+          "apps/web/src/components/features/message/renderers/polls/pollUtils.ts:7 calculatePercentage",
+          "apps/web/src/components/features/message/renderers/polls/pollUtils.ts:15 formatVoteCount",
+          "apps/web/src/components/features/recap/format.ts:2 formatNumber",
+          "apps/web/src/utils/fileUtils.ts:1 formatFileSize",
+          "apps/web/src/utils/messageUtils.ts:74 toPlainText",
+          "apps/web/src/utils/messageUtils.ts:101 withoutCodeMarkers"
+        ],
+        "limited": true,
+        "unavailable": 93,
+        "example": {
+          "id": "5f3c9256f73dad45c7ccbd8a",
+          "symbol": "escapeForRegExp",
+          "site": "apps/web/src/components/common/filters/filterScore.ts:11",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "b3ae3c58ab63f90a312272ebf28e2132caa3605c9682d68cc0e2fa536e451344"
+      }
+    },
+    {
+      "project": "nextcloud/spreed",
+      "revision": "1371bb611575508ea199595ddb89bc17bf68141a",
+      "before": {
+        "version": "0.22.8",
+        "files": 437,
+        "tests": 104,
+        "authored": 61,
+        "different": 0,
+        "unknown": 4,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "c79462d727afd7e1254c751e36c06b8f77cb562221fd6246f9f701e8eac1dac9"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 437,
+        "tests": 104,
+        "authored": 61,
+        "different": 0,
+        "unknown": 4,
+        "generated": 100,
+        "disagreements": 0,
+        "plural": 100,
+        "observations": 42,
+        "helpers": [
+          "src/utils/calculateVotePercentage.ts:11 getLargestIndexes",
+          "src/utils/calculateVotePercentage.ts:34 calculateVotePercentage",
+          "src/utils/conversation.ts:64 getRemoteServerLabel",
+          "src/utils/getDisplayName.ts:30 normalizeWord",
+          "src/utils/getDisplayName.ts:72 getFirstName",
+          "src/utils/getDisplayName.ts:111 getDisplayNameWithFallback",
+          "src/utils/message.ts:183 toCloudIdServer",
+          "src/utils/readableNumber.ts:16 stringChop"
+        ],
+        "limited": true,
+        "unavailable": 134,
+        "example": {
+          "id": "43b8997b7fbe5b650d5663ff",
+          "symbol": "getLargestIndexes",
+          "site": "src/utils/calculateVotePercentage.ts:11",
+          "args": [
+            []
+          ],
+          "fingerprint": "4f53cda18c2baa0c0354bb5f",
+          "display": "list (0 items)",
+          "changed": false
+        },
+        "indexHash": "c79462d727afd7e1254c751e36c06b8f77cb562221fd6246f9f701e8eac1dac9"
+      }
+    },
+    {
+      "project": "cypress-io/cypress-realworld-app",
+      "revision": "0729f68ac220f7cda4ad09c5693dba11d7c532c6",
+      "before": {
+        "version": "0.22.8",
+        "files": 169,
+        "tests": 35,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "5a467621829783f3934c6bb684a970690da301bd6cdb98500e7e519bce84d14f"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 169,
+        "tests": 35,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 10,
+        "helpers": [
+          "src/utils/transactionUtils.ts:178 padAmountWithZeros",
+          "backend/database.ts:142 cleanSearchQuery"
+        ],
+        "limited": true,
+        "unavailable": 170,
+        "example": {
+          "id": "6761d9f9603ee2d0816232a4",
+          "symbol": "padAmountWithZeros",
+          "site": "src/utils/transactionUtils.ts:178",
+          "args": [
+            1
+          ],
+          "fingerprint": "40510175845988f13f6162ed",
+          "display": "1000",
+          "changed": false
+        },
+        "indexHash": "5a467621829783f3934c6bb684a970690da301bd6cdb98500e7e519bce84d14f"
+      }
+    },
+    {
+      "project": "automatisch/automatisch",
+      "revision": "41f3c56a163103cae761bb44f03638cb84e859ee",
+      "before": {
+        "version": "0.22.8",
+        "files": 2739,
+        "tests": 419,
+        "authored": 0,
+        "different": 0,
+        "unknown": 2,
+        "generated": 15,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "953f187a7c3c20be",
+          "site": "packages/backend/src/helpers/renderer.js:8",
+          "symbol": "isArray",
+          "owner": "",
+          "rule": "Check the runtime value type",
+          "args": [
+            {}
+          ],
+          "expected": false,
+          "mode": "call",
+          "status": "agrees",
+          "actual": false
+        },
+        "indexHash": "97a37a994c89e58a1cedce9552e4781b93d2c3c79c15228e71a908ada32d5dd6"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 2739,
+        "tests": 419,
+        "authored": 0,
+        "different": 0,
+        "unknown": 2,
+        "generated": 15,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 27,
+        "helpers": [
+          "packages/web/src/components/Slate/utils.js:19 getVariableName",
+          "packages/web/src/components/UsageDataInformation/index.ee.jsx:26 capitalize",
+          "packages/web/src/components/PowerInput/Suggestions.jsx:27 getPartialArray",
+          "packages/web/src/hooks/useDocsUrl.js:3 appendTrailingSlash",
+          "packages/web/src/pages/UserInterface/index.ee.jsx:25 getPrimaryMainColor",
+          "packages/web/src/pages/UserInterface/index.ee.jsx:26 getPrimaryDarkColor",
+          "packages/web/src/pages/UserInterface/index.ee.jsx:27 getPrimaryLightColor"
+        ],
+        "limited": false,
+        "unavailable": 40,
+        "example": {
+          "id": "b03ef3e9bf5fe1f940cd69c5",
+          "symbol": "getVariableName",
+          "site": "packages/web/src/components/Slate/utils.js:19",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "97a37a994c89e58a1cedce9552e4781b93d2c3c79c15228e71a908ada32d5dd6"
+      }
+    },
+    {
+      "project": "getsentry/spotlight",
+      "revision": "5942c688ce681fb966090020d35228ab5f72c324",
+      "before": {
+        "version": "0.22.8",
+        "files": 294,
+        "tests": 34,
+        "authored": 24,
+        "different": 0,
+        "unknown": 3,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "179a599543ab8bfa",
+          "site": "packages/spotlight/src/ui/lib/cn.ts:4",
+          "symbol": "cn",
+          "owner": "",
+          "args": [
+            "card",
+            false,
+            "active"
+          ],
+          "rule": "Preserve visible CSS classes and omit inactive ones",
+          "mode": "product",
+          "expected": true,
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "a5e3ad7222dfc28c0292e8c2c6e13f29e74577bdf1e33098b330332c8480c77e"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 294,
+        "tests": 34,
+        "authored": 24,
+        "different": 0,
+        "unknown": 3,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 57,
+        "helpers": [
+          "packages/spotlight/src/server/formatters/human/utils.ts:218 padLabel",
+          "packages/spotlight/src/server/routes/contextlines/utils.ts:86 snipLine",
+          "packages/spotlight/src/server/utils/extras.ts:12 getSpotlightURL",
+          "packages/spotlight/src/server/utils/extras.ts:14 getSpotlightWebUrl",
+          "packages/spotlight/src/ui/telemetry/utils/bytes.ts:1 formatBytes",
+          "packages/spotlight/src/ui/telemetry/utils/duration.ts:17 getSpanDurationClassName",
+          "packages/spotlight/src/ui/telemetry/utils/duration.ts:23 getFormattedNumber",
+          "packages/spotlight/src/ui/telemetry/utils/webVitals.ts:7 erf",
+          "packages/spotlight/src/server/routes/stream/userAgent.ts:5 parseBrowserFromUserAgent",
+          "packages/spotlight/src/server/routes/stream/userAgent.ts:42 buildClientIdentifier"
+        ],
+        "limited": true,
+        "unavailable": 117,
+        "example": {
+          "id": "f7dc1dc0025d0fa20e6ca878",
+          "symbol": "padLabel",
+          "site": "packages/spotlight/src/server/formatters/human/utils.ts:218",
+          "args": [
+            "Blue",
+            1
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "a5e3ad7222dfc28c0292e8c2c6e13f29e74577bdf1e33098b330332c8480c77e"
+      }
+    },
+    {
+      "project": "taigaio/taiga-front",
+      "revision": "da8afa50b2a59c3aaec78854c0ae8145a16e6cd8",
+      "before": {
+        "version": "0.22.8",
+        "files": 101,
+        "tests": 1,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "2e7a88be8f2675462ae74aacaa255783bc07f8b851c0672efd6979f8402d65b5"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 101,
+        "tests": 1,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 3,
+        "helpers": [
+          "app/js/tg-repeat.js:101 isString"
+        ],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "a953b151594fb9e62b1fd46a",
+          "symbol": "isString",
+          "site": "app/js/tg-repeat.js:101",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "b5bea41b6c623f7c09f1bf24",
+          "display": "true",
+          "changed": false
+        },
+        "indexHash": "2e7a88be8f2675462ae74aacaa255783bc07f8b851c0672efd6979f8402d65b5"
+      }
+    },
+    {
+      "project": "photoprism/photoprism",
+      "revision": "206bbce1ba595416ef00dd6f77d4db3d5b1c9612",
+      "before": {
+        "version": "0.22.8",
+        "files": 300,
+        "tests": 199,
+        "authored": 25,
+        "different": 0,
+        "unknown": 14,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "f0d28083feb072795b1c4e108c47d952e14fe3efd993e4d4453d0aa01b31a308"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 300,
+        "tests": 199,
+        "authored": 25,
+        "different": 0,
+        "unknown": 14,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 43,
+        "helpers": [
+          "frontend/src/common/config.js:39 normalizeFrontendUri",
+          "frontend/src/common/config.js:48 frontendLoginUri",
+          "frontend/src/common/export-download.js:13 splitExtension",
+          "frontend/src/common/export.js:55 knownDimension",
+          "frontend/src/common/export.js:79 nameStem",
+          "frontend/src/common/pwa.js:27 serviceWorkerScopeBase",
+          "frontend/src/common/sky.js:61 normalizeDeg",
+          "frontend/src/common/storage.js:85 normalizeNamespaceKey",
+          "frontend/src/model/photo.js:36 isInReview"
+        ],
+        "limited": false,
+        "unavailable": 60,
+        "example": {
+          "id": "836894dc7efb0c908c27a9b1",
+          "symbol": "normalizeFrontendUri",
+          "site": "frontend/src/common/config.js:39",
+          "args": [
+            "Blue",
+            "Blue"
+          ],
+          "fingerprint": "4c9fb4ab2291fca09d9c4337",
+          "display": "text (5 characters)",
+          "changed": false
+        },
+        "indexHash": "f0d28083feb072795b1c4e108c47d952e14fe3efd993e4d4453d0aa01b31a308"
+      }
+    },
+    {
+      "project": "siyuan-note/siyuan",
+      "revision": "b490d02338e40b2e3b48f92120b0db8f63d99c82",
+      "before": {
+        "version": "0.22.8",
+        "files": 3313,
+        "tests": 1607,
+        "authored": 1279,
+        "different": 4,
+        "unknown": 32,
+        "generated": 13,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "5b7d0dfea1d059a3",
+          "site": "app/src/asset/rectAnnotationResize.ts:10",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "592cb7b2f01f0a1d61b24911ab67df2cbc94cc7008d75db425e54de8f7b43354"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 3313,
+        "tests": 1607,
+        "authored": 1279,
+        "different": 4,
+        "unknown": 32,
+        "generated": 13,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 95,
+        "helpers": [
+          "app/electron/ipc/clipboardFormat.ts:10 rawFormatType",
+          "app/electron/ipc/clipboardFormat.ts:48 normalizeClipboardText",
+          "app/src/asset/pdf/ui_utils.js:231 approximateFraction",
+          "app/src/asset/pdf/ui_utils.js:609 isValidRotation",
+          "app/src/mobile/util/keyboardPanelHeight.ts:2 getKeyboardPanelHeight",
+          "app/src/mobile/util/mobileBarsState.ts:52 normalizeScrollTop",
+          "app/src/mobile/util/mobileSheetGesture.ts:1 getMobileSheetHeight",
+          "app/src/mobile/util/toolbarActions.ts:39 getMobileToolbarActionKey",
+          "app/src/mobile/util/touchGesture.ts:3 getTouchAxis",
+          "app/src/mobile/util/touchSelection.ts:10 normalizeVisibleSelectionText",
+          "app/src/mobile/util/touchSelection.ts:19 shouldPreserveTableCellSelectAll",
+          "app/src/mobile/util/touchSelection.ts:21 shouldHideKeyboardAfterResize",
+          "app/src/protyle/render/av/dateFormat.ts:3 pad",
+          "app/src/protyle/render/av/dateFormat.ts:50 escapeRegExp",
+          "app/src/protyle/toolbar/util.ts:404 genLinkText"
+        ],
+        "limited": true,
+        "unavailable": 71,
+        "example": {
+          "id": "404a45dd273ee0b3026fd5bb",
+          "symbol": "rawFormatType",
+          "site": "app/electron/ipc/clipboardFormat.ts:10",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "d77d1d3430fd78003f8049a8",
+          "display": "text (46 characters)",
+          "changed": false
+        },
+        "indexHash": "592cb7b2f01f0a1d61b24911ab67df2cbc94cc7008d75db425e54de8f7b43354"
+      }
+    },
+    {
+      "project": "bluesky-social/social-app",
+      "revision": "e7fde459877f5c3c8406e9872682076a9f609279",
+      "before": {
+        "version": "0.22.8",
+        "files": 2582,
+        "tests": 287,
+        "authored": 320,
+        "different": 1,
+        "unknown": 48,
+        "generated": 23,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "7c4a8d4524fa2a19",
+          "site": "bskyembed/src/components/embed.tsx:557",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "8c701748d47a03c47c45d7a607148a3c6b863acc0d3e172e7b19b015c9958e25"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 2582,
+        "tests": 287,
+        "authored": 320,
+        "different": 1,
+        "unknown": 48,
+        "generated": 23,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 51,
+        "helpers": [
+          "bskyogcard/src/routes/util.ts:85 ensureJpeg",
+          "bskyogcard/src/util.ts:31 getEmojiUrl",
+          "src/alf/util/colorGeneration.ts:26 adjustLightness",
+          "src/alf/util/colorGeneration.ts:178 clamp",
+          "src/components/forms/DateField/utils.ts:22 toAppleLocale",
+          "src/features/editPost/util.ts:36 formatTimeRemaining",
+          "src/features/polls/util.ts:6 getVotePercents",
+          "src/lib/custom-animations/util.ts:6 decideShouldRoll"
+        ],
+        "limited": true,
+        "unavailable": 113,
+        "example": {
+          "id": "963ddbde6eb29794905e8540",
+          "symbol": "ensureJpeg",
+          "site": "bskyogcard/src/routes/util.ts:85",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "9ada7edb015610407a8e8eb1",
+          "display": "text (9 characters)",
+          "changed": false
+        },
+        "indexHash": "8c701748d47a03c47c45d7a607148a3c6b863acc0d3e172e7b19b015c9958e25"
+      }
+    },
+    {
+      "project": "zammad/zammad",
+      "revision": "8ae20139786827880e03828351e6b1f1a40f83e8",
+      "before": {
+        "version": "0.22.8",
+        "files": 3208,
+        "tests": 1140,
+        "authored": 111,
+        "different": 0,
+        "unknown": 47,
+        "generated": 12,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "6fc473d94ce15c5a",
+          "site": "app/frontend/shared/components/EntityAttributes/utils.ts:49",
+          "symbol": "isEmpty",
+          "owner": "",
+          "rule": "An empty string has no content",
+          "args": [
+            ""
+          ],
+          "expected": true,
+          "mode": "call",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "48bb4bfc3dc84d9a114fb2f2199f08730f375a94a5145d2dd10ab8d6acf19643"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 3208,
+        "tests": 1140,
+        "authored": 111,
+        "different": 0,
+        "unknown": 47,
+        "generated": 12,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 73,
+        "helpers": [
+          "app/frontend/apps/desktop/components/CommonTabs/tabsClasses.ts:97 tabItemColorClasses",
+          "app/frontend/apps/desktop/entities/knowledge-base/utils/routeLocation.ts:44 knowledgeBaseAnswerRouteFromUrl",
+          "app/frontend/shared/components/EntityAttributes/utils.ts:79 stripDataId",
+          "app/frontend/shared/components/Form/fields/FieldEditor/utils.ts:278 clamp",
+          "app/frontend/shared/components/Form/utils.ts:9 getNodeId",
+          "app/frontend/shared/form/plugins/utils.ts:5 clean",
+          "app/frontend/shared/utils/files.ts:43 getQuality",
+          "app/frontend/shared/utils/files.ts:248 humanizeImageTypes",
+          "app/frontend/shared/utils/files.ts:339 humanizeFileSize",
+          "app/frontend/shared/utils/formatter.ts:9 commaSeparatedList",
+          "app/frontend/shared/utils/formatter.ts:35 camelize"
+        ],
+        "limited": true,
+        "unavailable": 83,
+        "example": {
+          "id": "75f9cb282c46c6908c21e5ce",
+          "symbol": "tabItemColorClasses",
+          "site": "app/frontend/apps/desktop/components/CommonTabs/tabsClasses.ts:97",
+          "args": [
+            false
+          ],
+          "fingerprint": "23d0a3b82cffbb7881b64654",
+          "display": "text (32 characters)",
+          "changed": false
+        },
+        "indexHash": "48bb4bfc3dc84d9a114fb2f2199f08730f375a94a5145d2dd10ab8d6acf19643"
+      }
+    },
+    {
+      "project": "pixelfed/pixelfed",
+      "revision": "8cd05c5a756b85c8c60737194f41d7e26e015a7a",
+      "before": {
+        "version": "0.22.8",
+        "files": 291,
+        "tests": 19,
+        "authored": 147,
+        "different": 0,
+        "unknown": 26,
+        "generated": 10,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "82e368593a6ab3e2",
+          "site": "resources/js/utils/media.ts:31",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "739cb944c94b40a0a66103e1a5fdcbb1ed84f5db79d377c39a3317d0d2ed7a3e"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 291,
+        "tests": 19,
+        "authored": 147,
+        "different": 0,
+        "unknown": 26,
+        "generated": 10,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 71,
+        "helpers": [
+          "resources/js/utils/admin.ts:767 formatSpan",
+          "resources/js/utils/camera.ts:40 trim",
+          "resources/js/utils/embed.ts:25 attr",
+          "resources/js/utils/format.ts:60 formatBadge",
+          "resources/js/utils/groupDraft.ts:5 toUtf16",
+          "resources/js/utils/groupHandle.ts:3 handleFromName",
+          "resources/js/utils/groupNotifications.ts:149 plural",
+          "resources/js/utils/groupSearch.ts:54 stem",
+          "resources/js/utils/groupSearch.ts:86 escape",
+          "resources/js/utils/groupSearch.ts:135 similarSource"
+        ],
+        "limited": true,
+        "unavailable": 105,
+        "example": {
+          "id": "3104bf1aa7580cf9c2380d0a",
+          "symbol": "formatSpan",
+          "site": "resources/js/utils/admin.ts:767",
+          "args": [
+            1
+          ],
+          "fingerprint": "25e1a861333db7c7b04a4366",
+          "display": "text (7 characters)",
+          "changed": false
+        },
+        "indexHash": "739cb944c94b40a0a66103e1a5fdcbb1ed84f5db79d377c39a3317d0d2ed7a3e"
+      }
+    },
+    {
+      "project": "kanboard/kanboard",
+      "revision": "1c102fffdf78de1bba8d5947c0d65d35baa0acf3",
+      "before": {
+        "version": "0.22.8",
+        "files": 2,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "069652fdfae601cac42b354c3eeea0e4d1c7ad710f2252d5363fa3e22c063406"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 2,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 8,
+        "helpers": [
+          "assets/js/app.min.js:70 formatDuration"
+        ],
+        "limited": false,
+        "unavailable": 5,
+        "example": {
+          "id": "e61c05afbc3d0e093ad69f2d",
+          "symbol": "formatDuration",
+          "site": "assets/js/app.min.js:70",
+          "args": [
+            1
+          ],
+          "fingerprint": "a216bc897211954b065f2dc1",
+          "display": "text (2 characters)",
+          "changed": false
+        },
+        "indexHash": "069652fdfae601cac42b354c3eeea0e4d1c7ad710f2252d5363fa3e22c063406"
+      }
+    },
+    {
+      "project": "penpot/penpot",
+      "revision": "b20d4130b1bfa93525568c3063ea284b36bceb7f",
+      "before": {
+        "version": "0.22.8",
+        "files": 696,
+        "tests": 197,
+        "authored": 18,
+        "different": 0,
+        "unknown": 9,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "2af5c3dc9fc4be4bed2d7cca2072923fcfe4e1a66c1d4db87ec5b0a09f436439"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 696,
+        "tests": 197,
+        "authored": 18,
+        "different": 0,
+        "unknown": 9,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 55,
+        "helpers": [
+          "frontend/packages/mousetrap/index.js:234 _keysFromString",
+          "frontend/playwright/ui/pages/ShortcutsPage.js:5 decodeKeyword",
+          "frontend/playwright/ui/pages/ShortcutsPage.js:44 encodeTransit",
+          "frontend/playwright/ui/pages/WorkspacePage.js:7 escapeRegExp",
+          "mcp/packages/plugin/src/VersionCompatibility.ts:11 extractMinorVersion",
+          "mcp/packages/plugin/src/VersionCompatibility.ts:25 isCompatibleVersion",
+          "mcp/packages/server/src/PenpotMcpServer.ts:58 shouldRegisterDeveloperTools",
+          "mcp/packages/server/src/PenpotMcpServer.ts:68 shouldStartReplServer",
+          "mcp/packages/server/src/tools/dev/runScript.ts:124 truncateMiddle",
+          "plugins/apps/plugin-api-test-suite/ci/run-ci.ts:67 cleanId",
+          "plugins/apps/plugin-api-test-suite/src/framework/registry.ts:15 slugify"
+        ],
+        "limited": true,
+        "unavailable": 110,
+        "example": {
+          "id": "046a3c5e70a8bb27d647ac7a",
+          "symbol": "_keysFromString",
+          "site": "frontend/packages/mousetrap/index.js:234",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "e305eb914c468ace9c121170",
+          "display": "list (1 items)",
+          "changed": false
+        },
+        "indexHash": "2af5c3dc9fc4be4bed2d7cca2072923fcfe4e1a66c1d4db87ec5b0a09f436439"
+      }
+    }
+  ],
+  "fresh": [
+    {
+      "project": "papra-hq/papra",
+      "revision": "8475d32791d0bc3bb5f45c8da9daf164d6ff3c0c",
+      "before": {
+        "version": "0.22.8",
+        "files": 1447,
+        "tests": 264,
+        "authored": 325,
+        "different": 0,
+        "unknown": 202,
+        "generated": 16,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "deff86a8c5c113d6",
+          "site": "apps/papra-server/src/modules/shared/utils.ts:13",
+          "symbol": "isString",
+          "owner": "",
+          "rule": "Check the runtime value type",
+          "args": [
+            {}
+          ],
+          "expected": false,
+          "mode": "call",
+          "status": "agrees",
+          "actual": false
+        },
+        "indexHash": "ea9a740ecdfd7fbd0d858259a9b0e086c93b03579e08ef7361f82a4b80df94ef"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1447,
+        "tests": 264,
+        "authored": 325,
+        "different": 0,
+        "unknown": 202,
+        "generated": 16,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 20,
+        "helpers": [
+          "apps/papra-server/src/modules/app/database/database.test-utils.ts:132 minifyQuery",
+          "apps/papra-server/src/modules/shared/db/sql.helpers.ts:1 escapeLikeWildcards",
+          "apps/papra-server/src/modules/shared/utils.ts:21 nullifyPositiveInfinity",
+          "packages/search-parser/src/string.ts:1 isWhitespace"
+        ],
+        "limited": false,
+        "unavailable": 79,
+        "example": {
+          "id": "55970cadc291f5447c5b1c6e",
+          "symbol": "minifyQuery",
+          "site": "apps/papra-server/src/modules/app/database/database.test-utils.ts:132",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "1f711dcfa269fecdc37255c7",
+          "display": "text (5 characters)",
+          "changed": false
+        },
+        "indexHash": "ea9a740ecdfd7fbd0d858259a9b0e086c93b03579e08ef7361f82a4b80df94ef"
+      }
+    },
+    {
+      "project": "seerr-team/seerr",
+      "revision": "324893f75b22a1d5821d4dc8e39b2de3d8bd5771",
+      "before": {
+        "version": "0.22.8",
+        "files": 660,
+        "tests": 50,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "41abfc4b16f06bf3",
+          "site": "src/components/IssueModal/CreateIssueModal/index.tsx:46",
+          "symbol": "classNames",
+          "owner": "",
+          "args": [
+            "card",
+            false,
+            "active"
+          ],
+          "rule": "Preserve visible CSS classes and omit inactive ones",
+          "mode": "product",
+          "expected": true,
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "f98ddff4963cda33493430168e1ea3218399f0e1c2bb5a472494b5f7d0ff83c0"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 660,
+        "tests": 50,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 42,
+        "helpers": [
+          "server/utils/requestLock.ts:11 userKey",
+          "server/utils/requestLock.ts:12 requestKey",
+          "src/utils/numberHelpers.ts:1 formatBytes",
+          "bin/check-pr-template.mjs:34 stripFixesPlaceholder",
+          "server/api/rating/rottentomatoes.ts:59 norm",
+          "server/lib/cache.ts:68 keyLength",
+          "server/routes/imageproxy.ts:10 isAllowedSegment",
+          "server/routes/settings/metadata.ts:11 getTestResultString"
+        ],
+        "limited": false,
+        "unavailable": 67,
+        "example": {
+          "id": "642fa6956a15ca003ce521b4",
+          "symbol": "userKey",
+          "site": "server/utils/requestLock.ts:11",
+          "args": [
+            1
+          ],
+          "fingerprint": "3cc47728088f14b5c0bd022a",
+          "display": "text (6 characters)",
+          "changed": false
+        },
+        "indexHash": "f98ddff4963cda33493430168e1ea3218399f0e1c2bb5a472494b5f7d0ff83c0"
+      }
+    },
+    {
+      "project": "ghostfolio/ghostfolio",
+      "revision": "f954fabc8d85db40106a23ed470c1c36c105ca11",
+      "before": {
+        "version": "0.22.8",
+        "files": 1123,
+        "tests": 140,
+        "authored": 26,
+        "different": 0,
+        "unknown": 44,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "883472082a5cdc0f",
+          "site": "libs/common/src/lib/helper.ts:269",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "4ff46a83ed00f7a896bf8ba87ae0cf3ca1cd9cac8479d27387bc9b75fdce78f7"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1123,
+        "tests": 140,
+        "authored": 26,
+        "different": 0,
+        "unknown": 44,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 23,
+        "helpers": [
+          "libs/common/src/lib/helper.ts:269 capitalize",
+          "apps/api/src/services/portfolio-table/portfolio-table.service.ts:65 getAmount",
+          "apps/api/src/services/portfolio-table/portfolio-table.service.ts:71 getPercentage",
+          "replace.build.mjs:35 formatWithTwoDigits"
+        ],
+        "limited": false,
+        "unavailable": 66,
+        "example": {
+          "id": "e399b46cc41cc115ee090948",
+          "symbol": "capitalize",
+          "site": "libs/common/src/lib/helper.ts:269",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "4ff46a83ed00f7a896bf8ba87ae0cf3ca1cd9cac8479d27387bc9b75fdce78f7"
+      }
+    },
+    {
+      "project": "getumbrel/umbrel",
+      "revision": "d6fc036223c499763b2e0b3963be49bedf3e7466",
+      "before": {
+        "version": "0.22.8",
+        "files": 2131,
+        "tests": 679,
+        "authored": 702,
+        "different": 1,
+        "unknown": 105,
+        "generated": 32,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "99013a751938d990",
+          "site": "packages/ui/src/components/orb/orb-palette.ts:70",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "a087149f7b1a9d53786fec9c7941e7238be81146b437f49ba80142878e65299c"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 2131,
+        "tests": 679,
+        "authored": 702,
+        "different": 1,
+        "unknown": 105,
+        "generated": 32,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 45,
+        "helpers": [
+          "packages/ui/src/features/backups/utils/backup-location-helpers.ts:18 isWithin",
+          "packages/ui/src/features/backups/utils/backup-location-helpers.ts:21 getNetworkHostPath",
+          "packages/ui/src/features/files/components/file-viewer/sheet-viewer/engine/xlsx/number-format.ts:224 splitSections",
+          "packages/ui/src/features/files/components/file-viewer/sheet-viewer/engine/xlsx/number-format.ts:785 pad",
+          "packages/ui/src/features/files/components/file-viewer/sheet-viewer/engine/xlsx/number-format.ts:789 approximate",
+          "packages/ui/src/features/files/utils/cloud.ts:62 buildWebDavFlavorUrl"
+        ],
+        "limited": true,
+        "unavailable": 127,
+        "example": {
+          "id": "83ae141ce982c707505512c5",
+          "symbol": "isWithin",
+          "site": "packages/ui/src/features/backups/utils/backup-location-helpers.ts:18",
+          "args": [
+            "Blue",
+            "Blue"
+          ],
+          "fingerprint": "b5bea41b6c623f7c09f1bf24",
+          "display": "true",
+          "changed": false
+        },
+        "indexHash": "a087149f7b1a9d53786fec9c7941e7238be81146b437f49ba80142878e65299c"
+      }
+    },
+    {
+      "project": "knadh/listmonk",
+      "revision": "1c53af73702547ed11ece6f0fa71cc7aab85772d",
+      "before": {
+        "version": "0.22.8",
+        "files": 130,
+        "tests": 16,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "19da35a8ff4975ff5c989a4fbd9e3bba883c4efbe655f86cd8bc827f9d37670d"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 130,
+        "tests": 16,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 41,
+        "helpers": [
+          "static/admin/assets/js/email-builder/src/utils.tsx:76 escapeRegExp",
+          "static/admin/assets/js/utils.js:100 niceNumber",
+          "static/admin/assets/js/utils.js:150 parseQueryIDs",
+          "static/admin/assets/js/utils.js:164 titleCase",
+          "static/admin/assets/js/email-builder/src/outlook.ts:137 escapeTemplateString",
+          "static/admin/assets/js/views/analytics.js:101 pad",
+          "static/admin/assets/js/views/analytics.js:212 formatCount",
+          "static/admin/assets/js/views/settings.js:30 isDummy"
+        ],
+        "limited": false,
+        "unavailable": 34,
+        "example": {
+          "id": "6f44b52e9e054fab02da3b0f",
+          "symbol": "escapeRegExp",
+          "site": "static/admin/assets/js/email-builder/src/utils.tsx:76",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "19da35a8ff4975ff5c989a4fbd9e3bba883c4efbe655f86cd8bc827f9d37670d"
+      }
+    },
+    {
+      "project": "wger-project/wger",
+      "revision": "d4ce46b9e8ea22bddc4173e06c246b31abed52c3",
+      "before": {
+        "version": "0.22.8",
+        "files": 4,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "feaade9dbe4a2ebf12bcd27aad03abe57350d7ed54270d870450f535de51fb8d"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 4,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "feaade9dbe4a2ebf12bcd27aad03abe57350d7ed54270d870450f535de51fb8d"
+      }
+    },
+    {
+      "project": "glanceapp/glance",
+      "revision": "1cfc5e0e5d355ecf281eacc6bbdf556077383575",
+      "before": {
+        "version": "0.22.8",
+        "files": 9,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "979c8fd9d8aeaa9f",
+          "site": "internal/glance/static/js/utils.js:27",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "16e357deab2dda40635656f38a76d83e031a2f1190d2fd7653704888a6d631e6"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 9,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 10,
+        "example": {
+          "id": "979c8fd9d8aeaa9f",
+          "site": "internal/glance/static/js/utils.js:27",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "16e357deab2dda40635656f38a76d83e031a2f1190d2fd7653704888a6d631e6"
+      }
+    },
+    {
+      "project": "tutao/tutanota",
+      "revision": "c1d24b0847976561c74850327ae8de137b091e4d",
+      "before": {
+        "version": "0.22.8",
+        "files": 2080,
+        "tests": 374,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 21,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "60035758b555c399",
+          "site": "buildSrc/android.js:201",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "0f353cb6ebdc8eb5133c5e2ee72a2c727a6cb027ee6253cb6a771c62721f2b24"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 2080,
+        "tests": 374,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 21,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 55,
+        "helpers": [
+          "buildSrc/buildUtils.js:173 changeHypenToUnderscore",
+          "buildSrc/buildUtils.js:182 removeNpmNamespacePrefix",
+          "buildSrc/licc/common.ts:113 capitalize",
+          "buildSrc/licc/common.ts:117 minusculize",
+          "buildSrc/licc/common.ts:121 camelCaseToSnakeCase",
+          "src/applications/calendar-app/calendar/gui/CalendarGuiUtils.ts:965 getDisplayEventTitle",
+          "src/applications/calendar-app/calendar/gui/CalendarGuiUtils.ts:1069 getElementWidth",
+          "src/applications/calendar-app/calendar/gui/DateTimeTextFormatterUtils.ts:25 getTimeZoneName",
+          "src/applications/common/api/common/utils/CommonFormatter.ts:3 formatNameAndAddress",
+          "src/applications/common/api/common/utils/migrationImportUtils/PlainTextToHtmlConverter.ts:46 escapePlainTextLine",
+          "src/applications/common/api/worker/facades/lazy/CustomerFacade.ts:534 simplifyMailAddress"
+        ],
+        "limited": true,
+        "unavailable": 109,
+        "example": {
+          "id": "3e8ffee206994ae8eda92b31",
+          "symbol": "changeHypenToUnderscore",
+          "site": "buildSrc/buildUtils.js:173",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "0f353cb6ebdc8eb5133c5e2ee72a2c727a6cb027ee6253cb6a771c62721f2b24"
+      }
+    },
+    {
+      "project": "diegomura/react-pdf",
+      "revision": "c3e14050bef70893a349504a3f721f0b9f3201d5",
+      "before": {
+        "version": "0.22.8",
+        "files": 1059,
+        "tests": 276,
+        "authored": 705,
+        "different": 0,
+        "unknown": 64,
+        "generated": 54,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "eec978ce63a40b9b",
+          "site": "packages/fns/src/capitalize.ts:7",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "41880aab6be4341e98d7b258132374621a4c9be040cad246fad71ae776061be2"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1059,
+        "tests": 276,
+        "authored": 705,
+        "different": 0,
+        "unknown": 64,
+        "generated": 54,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 69,
+        "helpers": [
+          "packages/render/src/utils/encodeUri.ts:2 encodeUri",
+          "packages/render/src/utils/parseColor.ts:5 hslToRgb",
+          "packages/render/src/utils/parseColor.ts:33 hwbToRgb",
+          "packages/tailwind/src/utils.ts:12 round",
+          "packages/tailwind/src/utils.ts:47 capitalize",
+          "packages/textkit/src/utils/normalize.ts:7 normalize",
+          "apps/site/components/playground/playground.tsx:27 friendlyError",
+          "apps/site/components/style-props/style-props.tsx:3 slug",
+          "apps/site/components/text-lab/breaks.ts:41 raggedness",
+          "apps/site/components/text-lab/glyph-lab.tsx:61 plural",
+          "apps/site/lib/compress/compress.ts:3 decimalToHex"
+        ],
+        "limited": true,
+        "unavailable": 67,
+        "example": {
+          "id": "f89ba0283db6a52d8fbef621",
+          "symbol": "encodeUri",
+          "site": "packages/render/src/utils/encodeUri.ts:2",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "41880aab6be4341e98d7b258132374621a4c9be040cad246fad71ae776061be2"
+      }
+    },
+    {
+      "project": "lobehub/lobehub",
+      "revision": "22a38ff3dfc2b9b0e3d668e7eb893535cf451ac9",
+      "before": {
+        "version": "0.22.8",
+        "files": 26622,
+        "tests": 8637,
+        "authored": 10460,
+        "different": 25,
+        "unknown": 1694,
+        "generated": 59,
+        "disagreements": 1,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": true,
+        "unavailable": 0,
+        "example": {
+          "id": "e75160ac3b9935dd",
+          "site": "apps/cli/scripts/bench/ccGatewayLatency/ccTrace.ts:84",
+          "symbol": "isNonEmpty",
+          "owner": "",
+          "rule": "An empty string has no content",
+          "args": [
+            ""
+          ],
+          "expected": false,
+          "mode": "call",
+          "status": "agrees",
+          "actual": false
+        },
+        "indexHash": "5793bcabbbb8c4a78ec2771b59046fa6ff036f63bc14ab52a7adc7a4d82eb6ea"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 26622,
+        "tests": 8637,
+        "authored": 10460,
+        "different": 25,
+        "unknown": 1694,
+        "generated": 75,
+        "disagreements": 1,
+        "plural": 0,
+        "observations": 65,
+        "helpers": [
+          "apps/cli/src/commands/task/helpers.ts:3 statusBadge",
+          "apps/cli/src/commands/task/label.ts:22 collectLabels",
+          "apps/cli/src/commands/task/label.ts:28 expandLabelRefs",
+          "apps/cli/src/utils/CoalescingBatchIngester.ts:75 legacySnapshotGapMs",
+          "apps/cli/src/utils/HeteroTraceRecorder.ts:32 truncate",
+          "apps/cli/src/utils/TrpcIngestSink.ts:21 withoutBackgroundTasks",
+          "apps/cli/src/utils/acceptanceDir.ts:67 acceptanceSubjectKey",
+          "apps/cli/src/utils/acceptanceDir.ts:73 pad",
+          "apps/cli/src/utils/agentStreamTransport.ts:112 retryDelay",
+          "apps/cli/src/utils/completion.ts:53 filterCandidates",
+          "apps/cli/src/utils/format.ts:48 truncate"
+        ],
+        "limited": true,
+        "unavailable": 99,
+        "example": {
+          "id": "a33c923ea78c5a0a5b123428",
+          "symbol": "statusBadge",
+          "site": "apps/cli/src/commands/task/helpers.ts:3",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "5793bcabbbb8c4a78ec2771b59046fa6ff036f63bc14ab52a7adc7a4d82eb6ea"
+      }
+    }
+  ],
+  "stripped": [
+    {
+      "project": "papra-hq/papra",
+      "revision": "8475d32791d0bc3bb5f45c8da9daf164d6ff3c0c",
+      "before": {
+        "version": "0.22.8",
+        "files": 1147,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 16,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "deff86a8c5c113d6",
+          "site": "apps/papra-server/src/modules/shared/utils.ts:13",
+          "symbol": "isString",
+          "owner": "",
+          "rule": "Check the runtime value type",
+          "args": [
+            {}
+          ],
+          "expected": false,
+          "mode": "call",
+          "status": "agrees",
+          "actual": false
+        },
+        "indexHash": "895f7a2d0287b224bbf9aa07cb092a8be5b52d2c828ab4d44bb547f03c04bea8"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1147,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 16,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 15,
+        "helpers": [
+          "apps/papra-server/src/modules/shared/db/sql.helpers.ts:1 escapeLikeWildcards",
+          "apps/papra-server/src/modules/shared/utils.ts:21 nullifyPositiveInfinity",
+          "packages/search-parser/src/string.ts:1 isWhitespace"
+        ],
+        "limited": false,
+        "unavailable": 79,
+        "example": {
+          "id": "2cde41f55bab468dbfc4ac15",
+          "symbol": "escapeLikeWildcards",
+          "site": "apps/papra-server/src/modules/shared/db/sql.helpers.ts:1",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "895f7a2d0287b224bbf9aa07cb092a8be5b52d2c828ab4d44bb547f03c04bea8"
+      }
+    },
+    {
+      "project": "seerr-team/seerr",
+      "revision": "324893f75b22a1d5821d4dc8e39b2de3d8bd5771",
+      "before": {
+        "version": "0.22.8",
+        "files": 605,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "41abfc4b16f06bf3",
+          "site": "src/components/IssueModal/CreateIssueModal/index.tsx:46",
+          "symbol": "classNames",
+          "owner": "",
+          "args": [
+            "card",
+            false,
+            "active"
+          ],
+          "rule": "Preserve visible CSS classes and omit inactive ones",
+          "mode": "product",
+          "expected": true,
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "18c04417b296f23753fc8ca7173ec0d48e690d20a74a0333dc339dea0788812c"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 605,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 4,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 42,
+        "helpers": [
+          "server/utils/requestLock.ts:11 userKey",
+          "server/utils/requestLock.ts:12 requestKey",
+          "src/utils/numberHelpers.ts:1 formatBytes",
+          "bin/check-pr-template.mjs:34 stripFixesPlaceholder",
+          "server/api/rating/rottentomatoes.ts:59 norm",
+          "server/lib/cache.ts:68 keyLength",
+          "server/routes/imageproxy.ts:10 isAllowedSegment",
+          "server/routes/settings/metadata.ts:11 getTestResultString"
+        ],
+        "limited": false,
+        "unavailable": 67,
+        "example": {
+          "id": "642fa6956a15ca003ce521b4",
+          "symbol": "userKey",
+          "site": "server/utils/requestLock.ts:11",
+          "args": [
+            1
+          ],
+          "fingerprint": "3cc47728088f14b5c0bd022a",
+          "display": "text (6 characters)",
+          "changed": false
+        },
+        "indexHash": "18c04417b296f23753fc8ca7173ec0d48e690d20a74a0333dc339dea0788812c"
+      }
+    },
+    {
+      "project": "ghostfolio/ghostfolio",
+      "revision": "f954fabc8d85db40106a23ed470c1c36c105ca11",
+      "before": {
+        "version": "0.22.8",
+        "files": 934,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "883472082a5cdc0f",
+          "site": "libs/common/src/lib/helper.ts:269",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "45ba0a383e88abe48885c021f75ec90ea0b8596588bab5355191321678af15f2"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 934,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 3,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 23,
+        "helpers": [
+          "libs/common/src/lib/helper.ts:269 capitalize",
+          "apps/api/src/services/portfolio-table/portfolio-table.service.ts:65 getAmount",
+          "apps/api/src/services/portfolio-table/portfolio-table.service.ts:71 getPercentage",
+          "replace.build.mjs:35 formatWithTwoDigits"
+        ],
+        "limited": false,
+        "unavailable": 61,
+        "example": {
+          "id": "e399b46cc41cc115ee090948",
+          "symbol": "capitalize",
+          "site": "libs/common/src/lib/helper.ts:269",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "45ba0a383e88abe48885c021f75ec90ea0b8596588bab5355191321678af15f2"
+      }
+    },
+    {
+      "project": "getumbrel/umbrel",
+      "revision": "d6fc036223c499763b2e0b3963be49bedf3e7466",
+      "before": {
+        "version": "0.22.8",
+        "files": 1440,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 32,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "99013a751938d990",
+          "site": "packages/ui/src/components/orb/orb-palette.ts:70",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "0139e4b685bc39036a79cc9f6ab20cf9ab0b708b7d315ac5e4e5d252717e409a"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1440,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 32,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 54,
+        "helpers": [
+          "packages/ui/src/features/backups/utils/backup-location-helpers.ts:18 isWithin",
+          "packages/ui/src/features/backups/utils/backup-location-helpers.ts:21 getNetworkHostPath",
+          "packages/ui/src/features/files/components/file-viewer/sheet-viewer/engine/xlsx/number-format.ts:224 splitSections",
+          "packages/ui/src/features/files/components/file-viewer/sheet-viewer/engine/xlsx/number-format.ts:785 pad",
+          "packages/ui/src/features/files/components/file-viewer/sheet-viewer/engine/xlsx/number-format.ts:789 approximate",
+          "packages/ui/src/features/files/utils/cloud.ts:62 buildWebDavFlavorUrl",
+          "packages/ui/src/features/files/utils/error-messages.ts:86 getFilesApiErrorMessage"
+        ],
+        "limited": true,
+        "unavailable": 115,
+        "example": {
+          "id": "83ae141ce982c707505512c5",
+          "symbol": "isWithin",
+          "site": "packages/ui/src/features/backups/utils/backup-location-helpers.ts:18",
+          "args": [
+            "Blue",
+            "Blue"
+          ],
+          "fingerprint": "b5bea41b6c623f7c09f1bf24",
+          "display": "true",
+          "changed": false
+        },
+        "indexHash": "0139e4b685bc39036a79cc9f6ab20cf9ab0b708b7d315ac5e4e5d252717e409a"
+      }
+    },
+    {
+      "project": "knadh/listmonk",
+      "revision": "1c53af73702547ed11ece6f0fa71cc7aab85772d",
+      "before": {
+        "version": "0.22.8",
+        "files": 113,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "4201abb9ca397d853ac02264ac2dd929196e3865efd0b0497400b09b9034d6da"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 113,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 41,
+        "helpers": [
+          "static/admin/assets/js/email-builder/src/utils.tsx:76 escapeRegExp",
+          "static/admin/assets/js/utils.js:100 niceNumber",
+          "static/admin/assets/js/utils.js:150 parseQueryIDs",
+          "static/admin/assets/js/utils.js:164 titleCase",
+          "static/admin/assets/js/email-builder/src/outlook.ts:137 escapeTemplateString",
+          "static/admin/assets/js/views/analytics.js:101 pad",
+          "static/admin/assets/js/views/analytics.js:212 formatCount",
+          "static/admin/assets/js/views/settings.js:30 isDummy"
+        ],
+        "limited": false,
+        "unavailable": 34,
+        "example": {
+          "id": "6f44b52e9e054fab02da3b0f",
+          "symbol": "escapeRegExp",
+          "site": "static/admin/assets/js/email-builder/src/utils.tsx:76",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "4201abb9ca397d853ac02264ac2dd929196e3865efd0b0497400b09b9034d6da"
+      }
+    },
+    {
+      "project": "wger-project/wger",
+      "revision": "d4ce46b9e8ea22bddc4173e06c246b31abed52c3",
+      "before": {
+        "version": "0.22.8",
+        "files": 4,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "feaade9dbe4a2ebf12bcd27aad03abe57350d7ed54270d870450f535de51fb8d"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 4,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 0,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": null,
+        "indexHash": "feaade9dbe4a2ebf12bcd27aad03abe57350d7ed54270d870450f535de51fb8d"
+      }
+    },
+    {
+      "project": "glanceapp/glance",
+      "revision": "1cfc5e0e5d355ecf281eacc6bbdf556077383575",
+      "before": {
+        "version": "0.22.8",
+        "files": 9,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "979c8fd9d8aeaa9f",
+          "site": "internal/glance/static/js/utils.js:27",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "16e357deab2dda40635656f38a76d83e031a2f1190d2fd7653704888a6d631e6"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 9,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 5,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 10,
+        "example": {
+          "id": "979c8fd9d8aeaa9f",
+          "site": "internal/glance/static/js/utils.js:27",
+          "symbol": "clamp",
+          "owner": "",
+          "rule": "Limit a number to the inclusive range",
+          "args": [
+            -1,
+            0,
+            5
+          ],
+          "expected": 0,
+          "mode": "call",
+          "status": "agrees",
+          "actual": 0
+        },
+        "indexHash": "16e357deab2dda40635656f38a76d83e031a2f1190d2fd7653704888a6d631e6"
+      }
+    },
+    {
+      "project": "tutao/tutanota",
+      "revision": "c1d24b0847976561c74850327ae8de137b091e4d",
+      "before": {
+        "version": "0.22.8",
+        "files": 1704,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 21,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "60035758b555c399",
+          "site": "buildSrc/android.js:201",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "d9bb4fd5499aa5fea7fc4d4eee61c8c85db698f6c641c9b551fc7f80503899e7"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 1704,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 21,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 55,
+        "helpers": [
+          "buildSrc/buildUtils.js:173 changeHypenToUnderscore",
+          "buildSrc/buildUtils.js:182 removeNpmNamespacePrefix",
+          "buildSrc/licc/common.ts:113 capitalize",
+          "buildSrc/licc/common.ts:117 minusculize",
+          "buildSrc/licc/common.ts:121 camelCaseToSnakeCase",
+          "src/applications/calendar-app/calendar/gui/CalendarGuiUtils.ts:965 getDisplayEventTitle",
+          "src/applications/calendar-app/calendar/gui/CalendarGuiUtils.ts:1069 getElementWidth",
+          "src/applications/calendar-app/calendar/gui/DateTimeTextFormatterUtils.ts:25 getTimeZoneName",
+          "src/applications/common/api/common/utils/CommonFormatter.ts:3 formatNameAndAddress",
+          "src/applications/common/api/common/utils/migrationImportUtils/PlainTextToHtmlConverter.ts:46 escapePlainTextLine",
+          "src/applications/common/api/worker/facades/lazy/CustomerFacade.ts:534 simplifyMailAddress"
+        ],
+        "limited": true,
+        "unavailable": 109,
+        "example": {
+          "id": "3e8ffee206994ae8eda92b31",
+          "symbol": "changeHypenToUnderscore",
+          "site": "buildSrc/buildUtils.js:173",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "d9bb4fd5499aa5fea7fc4d4eee61c8c85db698f6c641c9b551fc7f80503899e7"
+      }
+    },
+    {
+      "project": "diegomura/react-pdf",
+      "revision": "c3e14050bef70893a349504a3f721f0b9f3201d5",
+      "before": {
+        "version": "0.22.8",
+        "files": 756,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 54,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": false,
+        "unavailable": 0,
+        "example": {
+          "id": "eec978ce63a40b9b",
+          "site": "packages/fns/src/capitalize.ts:7",
+          "symbol": "capitalize",
+          "owner": "",
+          "rule": "A second formatting pass should leave the first result unchanged",
+          "args": [
+            "two words"
+          ],
+          "expected": true,
+          "mode": "stable",
+          "status": "agrees",
+          "actual": true
+        },
+        "indexHash": "8e4689e54d9e90178ef72dea67533833559738169c469b70f377c3cac0e63187"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 756,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 54,
+        "disagreements": 0,
+        "plural": 0,
+        "observations": 69,
+        "helpers": [
+          "packages/render/src/utils/encodeUri.ts:2 encodeUri",
+          "packages/render/src/utils/parseColor.ts:5 hslToRgb",
+          "packages/render/src/utils/parseColor.ts:33 hwbToRgb",
+          "packages/tailwind/src/utils.ts:12 round",
+          "packages/tailwind/src/utils.ts:47 capitalize",
+          "packages/textkit/src/utils/normalize.ts:7 normalize",
+          "apps/site/components/playground/playground.tsx:27 friendlyError",
+          "apps/site/components/style-props/style-props.tsx:3 slug",
+          "apps/site/components/text-lab/breaks.ts:41 raggedness",
+          "apps/site/components/text-lab/glyph-lab.tsx:61 plural",
+          "apps/site/lib/compress/compress.ts:3 decimalToHex"
+        ],
+        "limited": true,
+        "unavailable": 67,
+        "example": {
+          "id": "f89ba0283db6a52d8fbef621",
+          "symbol": "encodeUri",
+          "site": "packages/render/src/utils/encodeUri.ts:2",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "8e4689e54d9e90178ef72dea67533833559738169c469b70f377c3cac0e63187"
+      }
+    },
+    {
+      "project": "lobehub/lobehub",
+      "revision": "22a38ff3dfc2b9b0e3d668e7eb893535cf451ac9",
+      "before": {
+        "version": "0.22.8",
+        "files": 17359,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 91,
+        "disagreements": 2,
+        "plural": 0,
+        "observations": 0,
+        "helpers": [],
+        "limited": true,
+        "unavailable": 0,
+        "example": {
+          "id": "e75160ac3b9935dd",
+          "site": "apps/cli/scripts/bench/ccGatewayLatency/ccTrace.ts:84",
+          "symbol": "isNonEmpty",
+          "owner": "",
+          "rule": "An empty string has no content",
+          "args": [
+            ""
+          ],
+          "expected": false,
+          "mode": "call",
+          "status": "agrees",
+          "actual": false
+        },
+        "indexHash": "9e705877d158a30f502555ffaf87a9619e2e686aba6e3e92616a2ff93a366bbf"
+      },
+      "after": {
+        "version": "0.23.0",
+        "files": 17359,
+        "tests": 0,
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "generated": 78,
+        "disagreements": 2,
+        "plural": 0,
+        "observations": 65,
+        "helpers": [
+          "apps/cli/src/commands/task/helpers.ts:3 statusBadge",
+          "apps/cli/src/commands/task/label.ts:22 collectLabels",
+          "apps/cli/src/commands/task/label.ts:28 expandLabelRefs",
+          "apps/cli/src/utils/CoalescingBatchIngester.ts:75 legacySnapshotGapMs",
+          "apps/cli/src/utils/HeteroTraceRecorder.ts:32 truncate",
+          "apps/cli/src/utils/TrpcIngestSink.ts:21 withoutBackgroundTasks",
+          "apps/cli/src/utils/acceptanceDir.ts:67 acceptanceSubjectKey",
+          "apps/cli/src/utils/acceptanceDir.ts:73 pad",
+          "apps/cli/src/utils/agentStreamTransport.ts:112 retryDelay",
+          "apps/cli/src/utils/completion.ts:53 filterCandidates",
+          "apps/cli/src/utils/format.ts:48 truncate"
+        ],
+        "limited": true,
+        "unavailable": 99,
+        "example": {
+          "id": "a33c923ea78c5a0a5b123428",
+          "symbol": "statusBadge",
+          "site": "apps/cli/src/commands/task/helpers.ts:3",
+          "args": [
+            "Blue"
+          ],
+          "fingerprint": "8556e70474c7700ba044362a",
+          "display": "text (4 characters)",
+          "changed": false
+        },
+        "indexHash": "9e705877d158a30f502555ffaf87a9619e2e686aba6e3e92616a2ff93a366bbf"
+      }
+    }
+  ]
+}

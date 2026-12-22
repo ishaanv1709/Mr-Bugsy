@@ -1,3 +1,4 @@
+import {behaviorSamples} from './behavior-samples.js'
 import {behaviorExamples} from './behavior-examples.js'
 import {createHash} from 'node:crypto'
 import {projectExamples} from './project-examples.js'
@@ -46,7 +47,7 @@ function nextStep(priority,rows,delta,reasons){
   return {kind:'unresolved',id:row.id,site:row.site,count,message:count+(count===1?' example has this blocker. ':' examples share this blocker. ')+reason+'. Start with '+row.site+'. '+action}
  }
 }
-export async function projectReview(files,baseline,whole=false,behaviorBaseline){
+export async function projectReview(files,baseline,whole=false,behaviorBaseline,sampleBaseline){
  const source=files.replayFiles??files
  const {candidates,skipped,disabled,discovery}=projectExamples(source,true,whole)
  const eligible=candidates.filter(c=>!c.origin&&!c.catalogId&&!c.generated&&!c.unit&&!excluded.test(c.path+' '+c.symbol+' '+c.site))
@@ -106,6 +107,40 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
   firstAction={kind:'hypothesis',id:r.id,site:r.site,message:r.site+' · '+r.symbol+'. '+evidence+' '+(order?'Check whether the UI depends on the original order. If it does, retain an explicit ordered ID list and rerun this round trip.':'Confirm the intended behavior with the owner and save the chosen result as a project test.')+' This generated example needs confirmation.'}
   text.splice(3,0,'## Question to resolve',firstAction.message)
  }
+ const samples=whole?await behaviorSamples(source,sampleBaseline):null
+ if(samples){
+  if(!summary.compared&&(samples.rows.length||hypotheses.completed)){
+   if(verdict==='No examples completed')verdict='Behavior observed · No project assertions completed'
+   text[0]='# '+verdict
+   text[1]=samples.rows.length+' repeated observations · '+hypotheses.completed+' generated checks · '+summary.unknown+' unresolved project examples · '+summary.files+' files'
+  }
+  const changed=samples.rows.filter(x=>x.changed)
+  const first=changed[0]??samples.rows[0]
+  const details=samples.rows.length+' repeatable observations from generated inputs · '+samples.unknown+' unavailable · '+samples.flat+' without an input contrast'+(samples.limited?' · budget reached':'')
+  text.push('## Behavior without tests',details,samples.scope)
+  if(sampleBaseline)text.push(changed.length+' changed · '+samples.lost.length+' missing since the previous review')
+  if(first){
+   const same=[first,...samples.rows.filter(x=>x.id!==first.id&&x.symbol===first.symbol&&x.site===first.site)]
+   const message=first.site+' · '+first.symbol+' '+(changed.length?'changed to '+first.display+' for ':'returned '+first.display+' for ')+JSON.stringify(first.args)+'. '+(changed.length?'Confirm whether this change was intended before shipping.':'Confirm the intended result and keep it as a regression example.')+' Ask your agent to keep these inputs for the next review.'
+   if(!firstAction||firstAction.kind==='unresolved'&&changed.length){
+    firstAction={kind:'sample',message,site:first.site,id:first.id}
+    text.splice(3,0,'## '+(changed.length?'Behavior changed':'First example to confirm'),message)
+   }
+   text.push(...same.slice(0,6).map(x=>x.symbol+' '+JSON.stringify(x.args)+' → '+x.display+(x.changed?' (changed)':'')))
+  }
+  if(changed.length||samples.lost.length){
+   verdict+=' · Review behavior changes'
+   text[0]='# '+verdict
+   text.push(...changed.slice(0,8).map(x=>x.site+' · '+x.symbol+' changed for '+JSON.stringify(x.args)))
+  }
+ }
+ if(!firstAction&&hypotheses?.completed){
+  const h=hypotheses.rows.find(x=>x.status==='agrees')
+  if(h){
+   firstAction={kind:'generated-example',id:h.id,site:h.site,message:h.site+' · '+h.rule+' for '+JSON.stringify(h.args)+'. This generated example matched. Confirm the rule with the owner before treating it as a requirement.'}
+   text.splice(3,0,'## First example to confirm',firstAction.message)
+  }
+ }
  if(!rows.length){
   const {testFiles,parseErrors,excluded,disabledBlocks}=summary
   const facts='No supported literal assertions were linked. '+testFiles+(testFiles===1?' candidate test file, ':' candidate test files, ')+parseErrors+' with parse errors, '+disabledBlocks+' disabled blocks and '+excluded+' excluded examples.'
@@ -144,5 +179,5 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
   if(hypotheses.disagrees)text.push('Ask the owner which result is intended, add the agreed example to the project tests and rerun the same input.')
  }
  text.push('No edits made. To compare a later run of this same project, reuse the returned outcomes as functional_baseline.')
- return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,disabled,firstAction,outcomes,delta,rows,...(whole?{hypotheses}:{})}}
+ return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,disabled,firstAction,outcomes,delta,rows,...(whole?{hypotheses,samples}:{})}}
 }

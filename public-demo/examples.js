@@ -325,3 +325,60 @@ async function workspaceResults(){
  }catch{detail.textContent='Open the full comparisons below for the complete results.'}
 }
 workspaceResults()
+
+async function evidencePanel(name,url,draw){
+ const area=document.getElementById(name+'-result')
+ if(!area)return
+ try{
+  const response=await fetch(url)
+  if(!response.ok)throw Error()
+  const put=(text,link)=>{
+   const p=document.createElement('p')
+   const item=link?document.createElement('a'):p
+   if(link){item.href=link;p.append(item)}
+   item.textContent=text
+   area.append(p)
+  }
+  const picker=(id,options,display)=>{
+   const el=document.getElementById(id)
+   el.replaceChildren(...options.map((x,i)=>new Option(x,String(i))))
+   el.onchange=()=>{area.replaceChildren();display(Number(el.value))}
+   el.onchange()
+  }
+  draw(await response.json(),put,picker)
+ }catch{area.textContent='Results could not load. Use the download or reproduction link below.'}
+}
+evidencePanel('obs','/observe63.json',(data,put,picker)=>{
+ const group=document.getElementById('obs-group')
+ group.onchange=()=>{
+  const set=data[group.value]
+  picker('obs-project',set.map(x=>x.project),i=>{
+   const {project,revision,before:b,after:a}=set[i]
+   put(project+' · '+a.files+' indexed files · '+a.tests+' candidate test files')
+   put('0.22.8 → 0.23.0 · Project comparisons '+b.authored+' → '+a.authored+' · Generated rule checks '+b.generated+' → '+a.generated+' · New repeated observations '+a.observations)
+   put(a.different+' project disagreements · '+a.unknown+' unresolved examples · '+a.disagreements+' generated rules to confirm.'+(a.limited?' Sampling budget reached.':''))
+   const r=a.example
+   if(!r){put('No completed generated example. A native test or fixture is needed to establish more behavior here.');return}
+   put(r.symbol+'('+r.args.map(x=>JSON.stringify(x)).join(', ')+') → '+(r.display??JSON.stringify(r.actual)))
+   if(r.rule)put('Proposed rule · '+r.rule)
+   put('Confirm the intended outcome with the owner before treating a change as a defect.')
+   const [path,line]=r.site.split(':')
+   put(r.site,'https://github.com/'+project+'/blob/'+revision+'/'+path+'#L'+line)
+  })
+ }
+ group.onchange()
+})
+evidencePanel('history','/history62.json',({cases},put,picker)=>{
+ picker('history-case',cases.map(c=>c.title),i=>{
+  const c=cases[i],k=c.counts,base='https://github.com/'+c.project
+  put(c.project+' · '+k.recovered+' different → consistent · '+k.regressed+' consistent → different')
+  put(k.consistent+' matched both times · '+k.different+' differed both times · '+k.unverified+' unverified')
+  put(c.note)
+  const r=c.rows.find(x=>x.state==='recovered')
+  if(r){
+   const [path,line]=r.site.split(':')
+   put(r.symbol+' · '+r.site,base+'/blob/'+c.fix+'/'+path+'#L'+line)
+  }
+  put('Review the change on GitHub',base+'/commit/'+c.fix)
+ })
+})

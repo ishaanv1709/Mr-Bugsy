@@ -1,0 +1,42 @@
+[
+  {
+    "project": "papra-hq/papra",
+    "revision": "8475d32791d0bc3bb5f45c8da9daf164d6ff3c0c"
+  },
+  {
+    "project": "seerr-team/seerr",
+    "revision": "324893f75b22a1d5821d4dc8e39b2de3d8bd5771"
+  },
+  {
+    "project": "ghostfolio/ghostfolio",
+    "revision": "f954fabc8d85db40106a23ed470c1c36c105ca11"
+  },
+  {
+    "project": "getumbrel/umbrel",
+    "revision": "d6fc036223c499763b2e0b3963be49bedf3e7466"
+  },
+  {
+    "project": "knadh/listmonk",
+    "revision": "1c53af73702547ed11ece6f0fa71cc7aab85772d"
+  },
+  {
+    "project": "wger-project/wger",
+    "revision": "d4ce46b9e8ea22bddc4173e06c246b31abed52c3"
+  },
+  {
+    "project": "glanceapp/glance",
+    "revision": "1cfc5e0e5d355ecf281eacc6bbdf556077383575"
+  },
+  {
+    "project": "tutao/tutanota",
+    "revision": "c1d24b0847976561c74850327ae8de137b091e4d"
+  },
+  {
+    "project": "diegomura/react-pdf",
+    "revision": "c3e14050bef70893a349504a3f721f0b9f3201d5"
+  },
+  {
+    "project": "lobehub/lobehub",
+    "revision": "22a38ff3dfc2b9b0e3d668e7eb893535cf451ac9"
+  }
+]

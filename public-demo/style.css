@@ -120,3 +120,7 @@ footer{background:var(--ink);color:#eeeae1}.footer-inner{min-height:160px;displa
 .case-list ol{padding-left:1.5rem}
 .case-list li{padding:.5rem 0;overflow-wrap:anywhere}
 .case-list .workspace-jump[hidden]{display:none}
+
+#obs-result,#history-result{overflow-wrap:anywhere;padding:1rem 1.25rem;border:1px solid currentColor;border-radius:16px;margin-block:1rem}#obs-result p:first-child,#history-result p:first-child{font-weight:700}#observe select,#history select{max-width:100%;min-width:0}#observe label,#history label{min-width:0}
+
+.observe-command{min-width:0;max-width:100%}.observe-command pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#171620;color:#fff5e6;border-radius:12px;padding:16px;font-size:13px;line-height:1.55}.observe-command code{white-space:inherit;overflow-wrap:anywhere}

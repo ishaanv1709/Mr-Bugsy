@@ -1,0 +1,297 @@
+[
+  {
+    "project": "johannesjo/super-productivity",
+    "sha": "dd8eaf71",
+    "test": "src/app/util/extract-first-emoji.spec.ts",
+    "fix": "dd8eaf712ef9a0baee32e62a34b748359af6f75f",
+    "base": "b38d1055498405b48c83852d56a8966eb0e95c5a",
+    "files": [
+      "src/app/util/extract-first-emoji.spec.ts",
+      "src/app/util/extract-first-emoji.ts"
+    ],
+    "title": "Technical symbol emoji",
+    "note": "An icon picker missed technical symbols such as fast-forward.",
+    "hashes": {
+      "src/app/util/extract-first-emoji.spec.ts": [
+        "58e3a953543c1e7161dcbda36ecfdce0a26e9102279de42aa2fa3f0ba6ab3250",
+        "4e23f6a7ac86b99c118f079f966a2da5bf3cf70e958da704a4c222e12c72e788"
+      ],
+      "src/app/util/extract-first-emoji.ts": [
+        "e6c02adc84ad6b5af61f1f9f1cdaae096fa976f065b9cdb85406214b323af603",
+        "712e8a63e73b5f393228642eea9bae5af1dc5b3cfcb8b7d534d3cd3b394a74a3"
+      ]
+    }
+  },
+  {
+    "project": "johannesjo/super-productivity",
+    "sha": "3154dbbb",
+    "test": "src/app/util/extract-first-emoji.spec.ts",
+    "fix": "3154dbbb8c55615652c6918abfa3b56bd18543b2",
+    "base": "875341f04a4d3bd7cfa94822c263cc2dba461bbd",
+    "files": [
+      "src/app/util/extract-first-emoji.spec.ts",
+      "src/app/util/extract-first-emoji.ts"
+    ],
+    "title": "Compound emoji",
+    "note": "A compound emoji should stay together when used as a task icon.",
+    "hashes": {
+      "src/app/util/extract-first-emoji.spec.ts": [
+        "13cdac5f4e1a3a1022bd2c0fbca949b9fdf4728de49c86035f725f1dbdbb6fd1",
+        "88a6c0ff32b75cf9648b3a4dc408e7eec6391e14f1f250922c5d8479254db3fe"
+      ],
+      "src/app/util/extract-first-emoji.ts": [
+        "97c99a1b448b1e3563535c744a807b51ab4cc3e0dff8ce0c4ccb98f682080501",
+        "e6c02adc84ad6b5af61f1f9f1cdaae096fa976f065b9cdb85406214b323af603"
+      ]
+    }
+  },
+  {
+    "project": "johannesjo/super-productivity",
+    "sha": "9ad1fd15",
+    "test": "src/app/ui/duration/duration-input.util.spec.ts",
+    "fix": "9ad1fd15c361f6eb53b00a46b03c00f1fd6771a6",
+    "base": "437880305151b451b945776b26fc8b441db7d2a7",
+    "files": [
+      "src/app/ui/duration/duration-input.util.spec.ts",
+      "src/app/ui/duration/duration-input.util.ts",
+      "src/app/ui/duration/string-to-ms.pipe.ts",
+      "src/app/ui/duration/string-to-ms.pipe.spec.ts"
+    ],
+    "title": "Mixed duration notation",
+    "note": "A duration field accepted a comma between units.",
+    "hashes": {
+      "src/app/ui/duration/duration-input.util.spec.ts": [
+        "0707a4e382cc02b13f2a787776059949034621c247832b6e6ce0823b7981f882",
+        "7e0105ce4a628e0c32537a2d3e8209c63e69bf6620c9a7cef61a489f7af7ceea"
+      ],
+      "src/app/ui/duration/duration-input.util.ts": [
+        "2face64c502ff947b1fa7a88517dd6f6c16e9885e7ca259f2848f0d07f7832f4",
+        "fd4eeea16c89e53a1fcdeb130b3b14fa609a34cca8725e307a284f50f35b0578"
+      ],
+      "src/app/ui/duration/string-to-ms.pipe.ts": [
+        "eef72c88d5b4583ffb5eabba1cc9da43b406c9bcfdeaba54104349e8075f0b9e",
+        "082f8e63220f8cc1d819a3b71ba76ef61435874111fdfd32d587fee19e67d558"
+      ],
+      "src/app/ui/duration/string-to-ms.pipe.spec.ts": [
+        "99fac317320dc27f12218feb26b771c6435a890cc7ec277d7bbfad8f242d5832",
+        "e2ee11dd2145cf254572a7fd27bbeda7d5facda0918c68fa8d8e603e432b6d26"
+      ]
+    }
+  },
+  {
+    "project": "johannesjo/super-productivity",
+    "sha": "f418c4be",
+    "test": "src/app/ui/duration/duration-input.util.spec.ts",
+    "fix": "f418c4be30aa38da50c43e3e0464a22e103458a8",
+    "base": "5e4affeee0a3bddc558b24d850b3516c56a395b9",
+    "files": [
+      "src/app/ui/duration/duration-input.util.spec.ts",
+      "src/app/ui/duration/duration-input.util.ts",
+      "src/app/ui/duration/string-to-ms.pipe.ts",
+      "src/app/ui/duration/string-to-ms.pipe.spec.ts"
+    ],
+    "title": "Spelled-out durations",
+    "note": "The duration field should recognize seconds written as words.",
+    "hashes": {
+      "src/app/ui/duration/duration-input.util.spec.ts": [
+        "6a9e2e6fa66424cd38f42d7e9b5df2a4b04baa1f39da587f6866fd706f81c543",
+        "0707a4e382cc02b13f2a787776059949034621c247832b6e6ce0823b7981f882"
+      ],
+      "src/app/ui/duration/duration-input.util.ts": [
+        "385acdaf6ca24dc1e195dc0caacca72cf2adb77b404e34177c1d006ba49ff262",
+        "2face64c502ff947b1fa7a88517dd6f6c16e9885e7ca259f2848f0d07f7832f4"
+      ],
+      "src/app/ui/duration/string-to-ms.pipe.ts": [
+        "51fe00e59d2e736f1b94b58b55e9a757d9239e378364ce9bfaca7ecf024d8e1f",
+        "eef72c88d5b4583ffb5eabba1cc9da43b406c9bcfdeaba54104349e8075f0b9e"
+      ],
+      "src/app/ui/duration/string-to-ms.pipe.spec.ts": [
+        "6eb450f705181d4868a8fbfc9aed28dafaba1a46cee69635ea6a6810aedf7065",
+        "99fac317320dc27f12218feb26b771c6435a890cc7ec277d7bbfad8f242d5832"
+      ]
+    }
+  },
+  {
+    "project": "recharts/recharts",
+    "sha": "bcf1eb01",
+    "test": "test/util/DataUtils.spec.ts",
+    "fix": "bcf1eb0110336a379f04d3c6bdb4c4f448287fca",
+    "base": "03bfc4df1635e108ec6bd58bd832ee4c7628ff17",
+    "files": [
+      "src/util/DataUtils.ts",
+      "test/util/DataUtils.spec.ts",
+      "src/util/round.ts"
+    ],
+    "title": "Duplicate values in charts",
+    "note": "Distinct chart labels could be classified as duplicates.",
+    "hashes": {
+      "src/util/DataUtils.ts": [
+        "6fe262fae7d57d323fbcee53f1ded87b38adf23c0e08d320e4f2c33ee7cfacd3",
+        "7107f4cb687932ca0051ff18ab674b41eceb37e9788d6a5b64026f2adcee4c84"
+      ],
+      "test/util/DataUtils.spec.ts": [
+        "5b3f53e94948ed8f40b08980e6be19d169fa0bacc70702ed00c575876ab77627",
+        "481b8620c5522c4f977013de29f1b9edd523b0b485382c5651c92b77c70e4fdc"
+      ],
+      "src/util/round.ts": [
+        "3f596ed648d9f226305349d3142c9cc57e1b65575f6801a52c79bb41be6553e4",
+        "3f596ed648d9f226305349d3142c9cc57e1b65575f6801a52c79bb41be6553e4"
+      ]
+    }
+  },
+  {
+    "project": "recharts/recharts",
+    "sha": "fc962394",
+    "test": "test/util/DataUtils.spec.ts",
+    "fix": "fc962394d89c23d3b54a537ff457a136231699a8",
+    "base": "2879b07431ca1455f98a988bfa2b7bbfe7faad34",
+    "files": [
+      "src/util/DataUtils.ts",
+      "test/util/DataUtils.spec.ts",
+      "src/util/round.ts"
+    ],
+    "title": "Percentage formatting",
+    "note": "The percentage cases use a table-driven test. A replay of other examples in the file cannot establish this fix.",
+    "hashes": {
+      "src/util/DataUtils.ts": [
+        "001faaaf035bfcf8f487ed22bbe208bc7a86f014d9c630538a66a2425995de3c",
+        "2b9d06a5e128a0521a8aa27c962c034bdb6fc872bc242791accae18c1c5bade8"
+      ],
+      "test/util/DataUtils.spec.ts": [
+        "95b94dfd11d628cb9ab67d70314500e8b059a187138bea750bc983591cbf2f1f",
+        "835fbaddd32734ab59caee7533951ce4700dff1ae6fcc33d67c8eda9ca57ced0"
+      ],
+      "src/util/round.ts": [
+        "3f596ed648d9f226305349d3142c9cc57e1b65575f6801a52c79bb41be6553e4",
+        "3f596ed648d9f226305349d3142c9cc57e1b65575f6801a52c79bb41be6553e4"
+      ]
+    }
+  },
+  {
+    "project": "usememos/memos",
+    "sha": "0ec3bec6",
+    "test": "web/tests/calendar-grid-rows.test.ts",
+    "fix": "0ec3bec6e1349373149ac02be3560b96412d1e7e",
+    "base": "449ed9db174b83e020d58a7d4bcb85a3dc5e3592",
+    "files": [
+      "web/src/components/CalendarView/CalendarDayCell.tsx",
+      "web/src/components/CalendarView/dayModel.ts",
+      "web/tests/calendar-day-model.test.ts",
+      "web/tests/calendar-grid-rows.test.ts",
+      "web/tsconfig.json"
+    ],
+    "title": "Month grid memo count",
+    "note": "The evidence concerns grid layout calculations. It does not verify the rendered calendar.",
+    "hashes": {
+      "web/src/components/CalendarView/CalendarDayCell.tsx": [
+        "3d9cb7c8e60cce1ce01a92f32479d241df3077dc921695dfd119a7477b86ca0e",
+        "722e33b3a8d40dc82d6ff38900429cb004b3910c7eeaa92f7a68ccf858015cb3"
+      ],
+      "web/src/components/CalendarView/dayModel.ts": [
+        "662e19bbc86d0e857153810fe6c3c02708810fc0d3f433daba2c46fe6f1c85f9",
+        "eb3db8582c13bbe499b9538edd59159a59fe5e5457255999a7d50fb07d0930f7"
+      ],
+      "web/tests/calendar-day-model.test.ts": [
+        "5349ce727276527fb48c5f666a0d9cdabf0aa41b9f9d9921b3311761e8b34472",
+        "636e27fcae5a115de3a3a8fbb5e8365dcff88870fad94f3b84bd871bbef714a0"
+      ],
+      "web/tests/calendar-grid-rows.test.ts": [
+        "9c6ab3d6ff399c14f89c5afe03f0ca334a49c2c707a1ad12b9a5b72836a39d4c",
+        "5c893a920af8890aac1f95e6731dea4644c3cb743ba00707dbaecf0823607273"
+      ],
+      "web/tsconfig.json": [
+        "23ac60ea9b800d38610dc119aab3bca00e4e85b1bb18bef199d0889cf1bca551",
+        "23ac60ea9b800d38610dc119aab3bca00e4e85b1bb18bef199d0889cf1bca551"
+      ]
+    }
+  },
+  {
+    "project": "siyuan-note/siyuan",
+    "sha": "c42c0133",
+    "test": "app/src/mobile/util/touchSelection.test.ts",
+    "fix": "c42c0133d411a4d387c16dff459792e8eff57b69",
+    "base": "af0286e84907e7dc96f3c0725d28a8f9fd93bd66",
+    "files": [
+      "app/src/mobile/util/touchSelection.test.ts",
+      "app/src/mobile/util/touchSelection.ts"
+    ],
+    "title": "Mobile text selection",
+    "note": "The keyboard helper was introduced in the fix. The parent lacks that callable interface.",
+    "hashes": {
+      "app/src/mobile/util/touchSelection.test.ts": [
+        "fc0060442324113a4f5b1e261d558a1e807c7efedf99311990abefecbaf509dc",
+        "40297c711fb2358f9383196bb16dcbba50cf6b4a9c319c083796a2ab44d4ca09"
+      ],
+      "app/src/mobile/util/touchSelection.ts": [
+        "fc1edf738b6f2702407c74cf04ee546745799d1dee5ce6c3f34158eb43193886",
+        "794d547908aea208c94753fcd7578f02d2b9cb24e4c85dd7503b1cd9fa1e3f25"
+      ]
+    }
+  },
+  {
+    "project": "frappe/crm",
+    "sha": "a1984afd",
+    "test": "frontend/tests/unit/genericListView.test.js",
+    "fix": "a1984afdcdd3d55aee9702fa6c8322a0b84497b2",
+    "base": "da9698b018434c02e13895a109210585cc84638e",
+    "files": [
+      "frontend/src/utils/genericListView.js",
+      "frontend/tests/unit/genericListView.test.js",
+      "frontend/vitest.config.js"
+    ],
+    "title": "Grouped owner columns",
+    "note": "Owner grouping should preserve the intended columns.",
+    "hashes": {
+      "frontend/src/utils/genericListView.js": [
+        "b76bd455cc30cba086d86500acd77e71c5061097f4f0922203cf7559c18ccfef",
+        "f850813e81a74bfdc74f82e302bd65b05d26ec9bbbd16afb6c462909c26bb03d"
+      ],
+      "frontend/tests/unit/genericListView.test.js": [
+        "6f7434005170314b41bfbde378e26a70790997fd1bd33c9e6c965c42cc2ff193",
+        "63d55ecea1c9e11444867b0efcb3a69ad2a198754f6c96072af39bbe22044d2f"
+      ],
+      "frontend/vitest.config.js": [
+        "a8346adcc3594c2cf1a2ce1692e640f6774cc6a16156dcd933dde5590daeae97",
+        "a8346adcc3594c2cf1a2ce1692e640f6774cc6a16156dcd933dde5590daeae97"
+      ]
+    }
+  },
+  {
+    "project": "frappe/crm",
+    "sha": "2fc2f617",
+    "test": "frontend/tests/unit/activityHash.test.js",
+    "fix": "2fc2f617632d46bc78e87e7c9be41a979edeab08",
+    "base": "c549477c7828d772c49e3d59262f9638be207743",
+    "files": [
+      "frontend/src/utils/activityHash.js",
+      "frontend/tests/unit/activityHash.test.js",
+      "frontend/vitest.config.js",
+      "frontend/src/utils/layerHash.js",
+      "frontend/src/utils/settingsHash.js"
+    ],
+    "title": "Email composer tab",
+    "note": "The new composer test requires a router fixture. Isolated helper checks cannot establish the tab behavior.",
+    "hashes": {
+      "frontend/src/utils/activityHash.js": [
+        "f0a102f0f41fbd6dc99c58522a6520038f664affa35c1d15203a4ec325fa11af",
+        "c85596c1a884eeae67fcb0fc46fc0c031f60d41d36734caaca55c603dbe3a90c"
+      ],
+      "frontend/tests/unit/activityHash.test.js": [
+        "7b70a3d4184a836d6e1db3bcdbc3f5eb99060cbc0e836cd07ba120ae40a132b6",
+        "838b857bfec39441748c1274ee90b31493b8998518a692ad334d1771fe322a52"
+      ],
+      "frontend/vitest.config.js": [
+        "04a85a1fbe4b7c10a8db0db534c90b18a3468b2e4532aabee944f5998be2f1ac",
+        "04a85a1fbe4b7c10a8db0db534c90b18a3468b2e4532aabee944f5998be2f1ac"
+      ],
+      "frontend/src/utils/layerHash.js": [
+        "b7db23cd6353fc962be087663b733eb690fec376b19987066e0d86fce3d5cff0",
+        "b7db23cd6353fc962be087663b733eb690fec376b19987066e0d86fce3d5cff0"
+      ],
+      "frontend/src/utils/settingsHash.js": [
+        "46f72197daa8706b530c5149733043dce0f2fb12a792997c4ef5d0a52125cd18",
+        "46f72197daa8706b530c5149733043dce0f2fb12a792997c4ef5d0a52125cd18"
+      ]
+    }
+  }
+]
