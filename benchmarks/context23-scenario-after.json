@@ -1,0 +1,2227 @@
+{
+  "scope": "Unseen test-enriched sample.  MCP over stdio. Source functions in QuickJS with synthetic inputs. Only calls returning comparable results counted. Static links, browser fields and models excluded.",
+  "totals": {
+    "fixed": 1,
+    "recovered": 0,
+    "projects": 2,
+    "executed": 2,
+    "previous": 0,
+    "compared": 63,
+    "consistent": 63,
+    "different": 0,
+    "unknown": 23
+  },
+  "rows": [
+    {
+      "resolved": [],
+      "unrecovered": [],
+      "unknown": [
+        {
+          "id": "a0f5b53408145235",
+          "reason": "requires per-test environment setup",
+          "path": "packages/app/agent-runner/src/lib/install.ts",
+          "symbol": "detectInstallation",
+          "site": "packages/app/agent-runner/tests/update.test.ts:119"
+        },
+        {
+          "id": "7f186839c171e9d9",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:132"
+        },
+        {
+          "id": "945434c2572ec2c2",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:133"
+        },
+        {
+          "id": "cf81df02f1221ac9",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:134"
+        },
+        {
+          "id": "0b9fd238834be75d",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "site": "packages/app/agent-runner/tests/update.test.ts:135"
+        },
+        {
+          "id": "a5a3f29df8c236b4",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "updateDecision",
+          "site": "packages/app/agent-runner/tests/update.test.ts:140"
+        },
+        {
+          "id": "bb2357c3f3a1aa9e",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "updateDecision",
+          "site": "packages/app/agent-runner/tests/update.test.ts:143"
+        },
+        {
+          "id": "648d8ee40bdf1ea2",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "updateDecision",
+          "site": "packages/app/agent-runner/tests/update.test.ts:146"
+        },
+        {
+          "id": "ecf1632c3981f129",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "updateDecision",
+          "site": "packages/app/agent-runner/tests/update.test.ts:154"
+        },
+        {
+          "id": "28d7cd56e3d5e71a",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "updateDecision",
+          "site": "packages/app/agent-runner/tests/update.test.ts:157"
+        },
+        {
+          "id": "1cc5274646d8a20b",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "updateDecision",
+          "site": "packages/app/agent-runner/tests/update.test.ts:158"
+        },
+        {
+          "id": "847857ea58442c52",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:115"
+        },
+        {
+          "id": "935854f90d6e903a",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:116"
+        },
+        {
+          "id": "7584f36d0d783bcb",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:119"
+        },
+        {
+          "id": "4ece8de7f5f81476",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:120"
+        },
+        {
+          "id": "76e860517fb0ff97",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "site": "packages/app/app-cli-client/tests/parse.test.ts:121"
+        },
+        {
+          "id": "4aecebe18ef1629e",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/app/app-server/src/runtime/index.ts",
+          "symbol": "resolveAppRouting",
+          "site": "packages/app/app-server/tests/runtime-scope.test.ts:145"
+        },
+        {
+          "id": "5670ea328bdfb034",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/libs/drive/src/index.ts",
+          "symbol": "readMaxFileSizeMb",
+          "site": "packages/libs/drive/tests/upload-limits.test.ts:44"
+        },
+        {
+          "id": "003646dcfecf87d1",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/libs/drive/src/index.ts",
+          "symbol": "readMaxFileSizeMb",
+          "site": "packages/libs/drive/tests/upload-limits.test.ts:45"
+        }
+      ],
+      "fixed": {
+        "executed": 1,
+        "comparisons": 3,
+        "items": [
+          {
+            "id": "password-storage",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "login-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "signing-key",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "token-lifetime",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "record-ownership",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "input-schema",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "query-binding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "body-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "origin-policy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "response-fields",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-secret",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-role",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "data-protection",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "session-renewal",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "refresh-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "production-debug",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "error-boundary",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "browser-headers",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "dependency-health",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "audit-trail",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "client-secrets",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retired-builds",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "untrusted-templates",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "age-and-consent",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "font-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "replay-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "marketing-opt-out",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "admin-access",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "price-integrity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "order-idempotency",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "payment-confirmation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 5,
+            "observations": []
+          },
+          {
+            "id": "coupon-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "traffic-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "model-authority",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "display-encoding",
+            "status": "consistent",
+            "compared": 3,
+            "different": 0,
+            "required": 3,
+            "observations": [
+              {
+                "path": "ui-library/website/demo/components/page-header.tsx",
+                "site": "ui-library/website/demo/components/page-header.tsx:43",
+                "id": "5f0a73dddc538722",
+                "symbol": "Variant",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 0,
+                "args": [
+                  "A & B"
+                ],
+                "expected": {
+                  "textContent": "A & B"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "A & B"
+                }
+              },
+              {
+                "path": "ui-library/website/demo/components/page-header.tsx",
+                "site": "ui-library/website/demo/components/page-header.tsx:43",
+                "id": "353736a6f67ff56e",
+                "symbol": "Variant",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 1,
+                "args": [
+                  "<strong>demo</strong>"
+                ],
+                "expected": {
+                  "textContent": "<strong>demo</strong>"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "<strong>demo</strong>"
+                }
+              },
+              {
+                "path": "ui-library/website/demo/components/page-header.tsx",
+                "site": "ui-library/website/demo/components/page-header.tsx:43",
+                "id": "6dfcc4f71b969323",
+                "symbol": "Variant",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 2,
+                "args": [
+                  "中文"
+                ],
+                "expected": {
+                  "textContent": "中文"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "中文"
+                }
+              }
+            ]
+          },
+          {
+            "id": "file-safety",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "repository-hygiene",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "row-policies",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "reset-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "cache-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "integration-timeouts",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-capacity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "deploy-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "one-time-codes",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "order-quantity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 6,
+            "observations": []
+          },
+          {
+            "id": "capacity-model",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "hosting-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "state-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "worker-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "live-channels",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "service-boundaries",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "build-pipeline",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "monitoring",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retrieval-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "training-data",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "mcp-permissions",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "idle-polling",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "spend-guard",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "change-approval",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "account-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          }
+        ],
+        "scope": "All original vectors must return comparable outputs from one source declaration. Isolated examples do not establish deployed behavior."
+      },
+      "project": "nocobase/nocobase",
+      "revision": "5f049cc0d804054988cd7aaeaee95379a56b3eba",
+      "digest": "25d2daf9422fa1da177c39825969a2db1167dcc0454abaf8d5347802e20b3c76",
+      "excluded": [],
+      "files": 600,
+      "eligible": 9757,
+      "previous": null,
+      "fixedCandidates": 0,
+      "summary": {
+        "executedContracts": 12,
+        "linked": 49,
+        "attempted": 48,
+        "compared": 30,
+        "consistent": 30,
+        "different": 0,
+        "unknown": 19,
+        "skipped": 60
+      },
+      "contracts": [
+        {
+          "family": "assertion",
+          "path": "packages/app/agent-runner/src/lib/install.ts",
+          "symbol": "detectInstallation",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "isNewer",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 4,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/app/agent-runner/src/core/update.ts",
+          "symbol": "updateDecision",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 6,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/app/app-cli-client/src/parse/index.ts",
+          "symbol": "apiExitCode",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 5,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/app/app-server/src/runtime/index.ts",
+          "symbol": "resolveAppRouting",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envString",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envStrings",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envBoolean",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/libs/drive/src/index.ts",
+          "symbol": "readMaxFileSizeMb",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 2,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "consistent": 5,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "widgetsFor",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoConfig",
+          "consistent": 6,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoCallbackUrl",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "providerEntries",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "consistent": 4,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "React static render",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        }
+      ],
+      "differences": [],
+      "observations": [
+        {
+          "id": "d42f3ba34043a039",
+          "site": "packages/libs/config/tests/providers-and-parsers.test.ts:82",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envString",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b5741843f0fccbf0",
+          "site": "packages/libs/config/tests/providers-and-parsers.test.ts:87",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envStrings",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "secret"
+            ]
+          }
+        },
+        {
+          "id": "5d0467a1cb08dbac",
+          "site": "packages/libs/config/tests/providers-and-parsers.test.ts:88",
+          "path": "packages/libs/config/src/providers/env.ts",
+          "symbol": "envBoolean",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "description"
+            ]
+          }
+        },
+        {
+          "id": "bfef49fe9d51a4fa",
+          "site": "packages/plugins/app-plugin-agents/tests/format-run-wait.test.ts:156",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "d6de62fa4cc3f7c0",
+          "site": "packages/plugins/app-plugin-agents/tests/format-run-wait.test.ts:157",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bb8caa7083dd6c6e",
+          "site": "packages/plugins/app-plugin-agents/tests/format-run-wait.test.ts:158",
+          "path": "packages/plugins/app-plugin-agents/client/runs/format-wait.ts",
+          "symbol": "runWaitBlocks",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "be8b544a4994fe91",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:15",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8e8b13dc29a3d7bf",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:19",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "widget"
+            ]
+          }
+        },
+        {
+          "id": "168a2c8c43fbd1e2",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:22",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "widget"
+            ]
+          }
+        },
+        {
+          "id": "9c7c76d58d9abcbe",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:25",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "0f56ac4dada4c977",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:28",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "inferWidget",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "widget"
+            ]
+          }
+        },
+        {
+          "id": "51ad4eab0fa0f568",
+          "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:31",
+          "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+          "symbol": "widgetsFor",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "128ac7cf19b8de5c",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:33",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoConfig",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toContain",
+            "clock": false,
+            "fields": []
+          }
+        },
+        {
+          "id": "8b0aafc74b6fdf3d",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:35",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoConfig",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toContain",
+            "clock": false,
+            "fields": []
+          }
+        },
+        {
+          "id": "2dd380f550161185",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:36",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoConfig",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toContain",
+            "clock": false,
+            "fields": []
+          }
+        },
+        {
+          "id": "f086de9de8536881",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:39",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoConfig",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toContain",
+            "clock": false,
+            "fields": []
+          }
+        },
+        {
+          "id": "af3efaec3b5439b0",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:69",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoCallbackUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "dbb29cf8808df1d0",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:76",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoConfig",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toContain",
+            "clock": false,
+            "fields": []
+          }
+        },
+        {
+          "id": "8f8fba91a6809697",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:77",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+          "symbol": "ssoConfig",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toContain",
+            "clock": false,
+            "fields": []
+          }
+        },
+        {
+          "id": "9811ec6266c4f626",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:145",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "providerEntries",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toEqual",
+            "clock": false,
+            "fields": [
+              "shown"
+            ]
+          }
+        },
+        {
+          "id": "bc510215f2596996",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:248",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ca8e81d1b8eefd4d",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:254",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "37df7a7db4c97046",
+          "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:255",
+          "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+          "symbol": "signInEntryName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "baf32c2f4abac345",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:38",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b07cc2c9256f8dae",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:41",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "f46c36418e3ed111",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:44",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "df2895d6273d5987",
+          "site": "packages/plugins/app-plugin-knowledge/tests/view-helpers.test.ts:45",
+          "path": "packages/plugins/app-plugin-knowledge/client/lib/toc.ts",
+          "symbol": "leadingTitleLine",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "5f0a73dddc538722",
+          "site": "ui-library/website/demo/components/page-header.tsx:43",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "353736a6f67ff56e",
+          "site": "ui-library/website/demo/components/page-header.tsx:43",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "6dfcc4f71b969323",
+          "site": "ui-library/website/demo/components/page-header.tsx:43",
+          "path": "ui-library/website/demo/components/page-header.tsx",
+          "symbol": "Variant",
+          "origin": "React static render",
+          "status": "consistent"
+        }
+      ]
+    },
+    {
+      "resolved": [],
+      "unrecovered": [],
+      "unknown": [
+        {
+          "id": "a15607947d43d6ba",
+          "reason": "unsupported runtime or exception",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:6"
+        },
+        {
+          "id": "5c3c668ce9b29334",
+          "reason": "unsupported runtime or exception",
+          "path": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/store.ts",
+          "symbol": "buildPayload",
+          "site": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/store.test.ts:40"
+        },
+        {
+          "id": "aa1df5fd94eec93c",
+          "reason": "unsupported runtime or exception",
+          "path": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/store.ts",
+          "symbol": "buildPayload",
+          "site": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/store.test.ts:41"
+        },
+        {
+          "id": "05820ebe8df75e76",
+          "reason": "unsupported runtime or exception",
+          "path": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/store.ts",
+          "symbol": "buildPayload",
+          "site": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/store.test.ts:47"
+        }
+      ],
+      "fixed": {
+        "executed": 0,
+        "comparisons": 0,
+        "items": [
+          {
+            "id": "password-storage",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "login-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "signing-key",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "token-lifetime",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "record-ownership",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "input-schema",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "query-binding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "body-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "origin-policy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "response-fields",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-secret",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-role",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "data-protection",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "session-renewal",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "refresh-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "production-debug",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "error-boundary",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "browser-headers",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "dependency-health",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "audit-trail",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "client-secrets",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retired-builds",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "untrusted-templates",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "age-and-consent",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "font-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "replay-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "marketing-opt-out",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "admin-access",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "price-integrity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "order-idempotency",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "payment-confirmation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 5,
+            "observations": []
+          },
+          {
+            "id": "coupon-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "traffic-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "model-authority",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "display-encoding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "file-safety",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "repository-hygiene",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "row-policies",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "reset-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "cache-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "integration-timeouts",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-capacity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "deploy-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "one-time-codes",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "order-quantity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 6,
+            "observations": []
+          },
+          {
+            "id": "capacity-model",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "hosting-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "state-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "worker-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "live-channels",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "service-boundaries",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "build-pipeline",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "monitoring",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retrieval-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "training-data",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "mcp-permissions",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "idle-polling",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "spend-guard",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "change-approval",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "account-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          }
+        ],
+        "scope": "All original vectors must return comparable outputs from one source declaration. Isolated examples do not establish deployed behavior."
+      },
+      "project": "appwrite/console",
+      "revision": "843f17e6e0ebe1f6c6ef01efa1ec96ae9bb2f85c",
+      "digest": "3e605403420bc0518dc5e4194dc4dcc5d464e0c9455b3d342cf85e2bc269ccd2",
+      "excluded": [],
+      "files": 260,
+      "eligible": 425,
+      "previous": null,
+      "fixedCandidates": 0,
+      "summary": {
+        "executedContracts": 3,
+        "linked": 37,
+        "attempted": 37,
+        "compared": 33,
+        "consistent": 33,
+        "different": 0,
+        "unknown": 4,
+        "skipped": 0
+      },
+      "contracts": [
+        {
+          "family": "assertion",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 1,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "consistent": 15,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/table-[table]/rows/store.ts",
+          "symbol": "buildPayload",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 3,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "consistent": 15,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        }
+      ],
+      "differences": [],
+      "observations": [
+        {
+          "id": "dc233beebc45744f",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:15",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "a6362443e7e77db0",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:24",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "1f6471e35a745e3a",
+          "site": "src/lib/helpers/oauth2-app-logo.test.ts:25",
+          "path": "src/lib/helpers/oauth2-app-logo.ts",
+          "symbol": "resolveOAuth2AppLogoUrl",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "adeef84cb3276886",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:8",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBeNull",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "81f296d88197a125",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:15",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toContain",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "77486077d406e57a",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:16",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "id": "41dcb3554a931a07",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:20",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "id": "2bd940a271a6dd43",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:24",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBeNull",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "1c3312677eff7110",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:25",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBeNull",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "82d0e086fec938e7",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:29",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBeNull",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "8fe402869a5fcc53",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:31",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBeNull",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "3b12a33050d1b374",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:35",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "id": "4c0fcb4ee9b0a045",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:36",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "id": "21b47bbcfa01b211",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:40",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "id": "bc0f3d834ac159ee",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:46",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBeNull",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "e033879e8b54376e",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:47",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBeNull",
+            "clock": false,
+            "fields": [
+              "error"
+            ]
+          }
+        },
+        {
+          "id": "4368d9c1802b9776",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:51",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "id": "c45b182e7346f84a",
+          "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:55",
+          "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+          "symbol": "usersLimitState",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": false,
+            "fields": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "id": "da1fa10a2460baef",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:27",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "8e0d63a700bf452e",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:32",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "3cae86acad9ca847",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:37",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "0af5be56153c8a02",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:42",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "014a9980eb6d1f72",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:47",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "e791cb1fcab53432",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:54",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "384ca4942bc99c0a",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:59",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "3622daaad2923394",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:64",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "8953cfcaf0db43ad",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:69",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "7cad6e62cd604a66",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:76",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "dcda860e0272e163",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:81",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "1da74a9606254a96",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:86",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "b642927312c6c164",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:91",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "834896663df20d53",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:108",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        },
+        {
+          "id": "4d9d87eff3a16085",
+          "site": "src/routes/(console)/wizard/support/store.test.ts:113",
+          "path": "src/routes/(console)/wizard/support/store.ts",
+          "symbol": "isSupportOnline",
+          "origin": "assertion",
+          "status": "consistent",
+          "scenario": {
+            "matcher": "toBe",
+            "clock": true,
+            "fields": []
+          }
+        }
+      ]
+    }
+  ]
+}

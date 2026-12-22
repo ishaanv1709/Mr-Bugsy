@@ -9,7 +9,7 @@ export function renderContext(replay){
  if(configured.length)messages.push(configured.length+' comparisons ran after applying the settings from their own tests. Each ran in a fresh copy of the module.')
  if(different.length){
   messages.push(different.length+' isolated results disagreed with the project’s tests. Reproduce the examples with the project’s normal fixtures before editing the app.')
-  for(const x of different.slice(0,4))messages.push('- '+x.site+' · '+x.symbol+' returned a different result'+(x.setup?.length?' after '+x.setup.join(', '):'')+'. Compare the expected output with the original test run, including its locale, clock and data.')
+  for(const x of different.slice(0,4))messages.push('- '+x.site+' · '+x.symbol+(x.clockUTC?' at '+x.clockUTC:'')+(typeof x.observed==='boolean'?' returned '+x.observed+' and disagreed with the assertion':' returned a different result')+(x.setup?.length?' after '+x.setup.join(', '):'')+'. Compare the expected output with the original test run, including its locale, clock and data.')
  }
  if(uncertain.length){
   messages.push(uncertain.length+' results need their original setup. They are excluded from comparisons and defect counts.')

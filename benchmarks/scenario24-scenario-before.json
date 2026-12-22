@@ -1,0 +1,3206 @@
+{
+  "scope": "Unseen test-enriched sample.  MCP over stdio. Source functions in QuickJS with synthetic inputs. Only calls returning comparable results counted. Static links, browser fields and models excluded.",
+  "totals": {
+    "fixed": 2,
+    "recovered": 0,
+    "projects": 2,
+    "executed": 2,
+    "previous": 0,
+    "compared": 170,
+    "consistent": 170,
+    "different": 0,
+    "unknown": 34
+  },
+  "rows": [
+    {
+      "resolved": [],
+      "unrecovered": [],
+      "unknown": [
+        {
+          "id": "60a27af90c9f5a11",
+          "reason": "unsupported runtime or exception",
+          "path": "products/desktop/packages/ui/src/features/canvas/freeform/sandboxRuntime.ts",
+          "symbol": "resolveExternalAnchorUrl",
+          "site": "products/desktop/packages/ui/src/features/canvas/freeform/sandboxRuntime.test.ts:373"
+        },
+        {
+          "id": "6b74971cebcdbc6f",
+          "reason": "unsupported runtime or exception",
+          "path": "products/desktop/packages/ui/src/utils/syntax-highlight.ts",
+          "symbol": "highlightSyntax",
+          "site": "products/desktop/packages/ui/src/utils/syntax-highlight.test.ts:28"
+        },
+        {
+          "id": "df2c2a20d541d053",
+          "reason": "unsupported runtime or exception",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "feedbackContextUrl",
+          "site": "products/posthog_ai/frontend/utils/ticketMetadata.test.ts:22"
+        },
+        {
+          "id": "50e0016a30bed3a2",
+          "reason": "unsupported runtime or exception",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "feedbackContextUrl",
+          "site": "products/posthog_ai/frontend/utils/ticketMetadata.test.ts:39"
+        },
+        {
+          "id": "75d33370c15d7dfc",
+          "reason": "unsupported runtime or exception",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "feedbackContextUrl",
+          "site": "products/posthog_ai/frontend/utils/ticketMetadata.test.ts:47"
+        },
+        {
+          "id": "f636da4c3253170c",
+          "reason": "unsupported runtime or exception",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "feedbackContextUrl",
+          "site": "products/posthog_ai/frontend/utils/ticketMetadata.test.ts:59"
+        },
+        {
+          "id": "2bfdfc108d769c46",
+          "reason": "unsupported runtime or exception",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "feedbackContextUrl",
+          "site": "products/posthog_ai/frontend/utils/ticketMetadata.test.ts:70"
+        },
+        {
+          "id": "00429f47abfc2fad",
+          "reason": "unsupported runtime or exception",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "appendTicketMetadata",
+          "site": "products/posthog_ai/frontend/utils/ticketMetadata.test.ts:76"
+        }
+      ],
+      "fixed": {
+        "executed": 1,
+        "comparisons": 3,
+        "items": [
+          {
+            "id": "password-storage",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "login-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "signing-key",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "token-lifetime",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "record-ownership",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "input-schema",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "query-binding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "body-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "origin-policy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "response-fields",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-secret",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-role",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "data-protection",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "session-renewal",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "refresh-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "production-debug",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "error-boundary",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "browser-headers",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "dependency-health",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "audit-trail",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "client-secrets",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retired-builds",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "untrusted-templates",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "age-and-consent",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "font-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "replay-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "marketing-opt-out",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "admin-access",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "price-integrity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "order-idempotency",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "payment-confirmation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 5,
+            "observations": []
+          },
+          {
+            "id": "coupon-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "traffic-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "model-authority",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "display-encoding",
+            "status": "consistent",
+            "compared": 3,
+            "different": 0,
+            "required": 3,
+            "observations": [
+              {
+                "path": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx",
+                "site": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx:3",
+                "id": "a6c60e3fad2150e2",
+                "symbol": "FiltersRoot",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 0,
+                "args": [
+                  "A & B"
+                ],
+                "expected": {
+                  "textContent": "A & B"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "A & B"
+                }
+              },
+              {
+                "path": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx",
+                "site": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx:3",
+                "id": "9d91190c4af858fb",
+                "symbol": "FiltersRoot",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 1,
+                "args": [
+                  "<strong>demo</strong>"
+                ],
+                "expected": {
+                  "textContent": "<strong>demo</strong>"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "<strong>demo</strong>"
+                }
+              },
+              {
+                "path": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx",
+                "site": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx:3",
+                "id": "a09b778294d0be50",
+                "symbol": "FiltersRoot",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 2,
+                "args": [
+                  "中文"
+                ],
+                "expected": {
+                  "textContent": "中文"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "中文"
+                }
+              }
+            ]
+          },
+          {
+            "id": "file-safety",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "repository-hygiene",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "row-policies",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "reset-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "cache-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "integration-timeouts",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-capacity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "deploy-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "one-time-codes",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "order-quantity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 6,
+            "observations": []
+          },
+          {
+            "id": "capacity-model",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "hosting-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "state-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "worker-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "live-channels",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "service-boundaries",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "build-pipeline",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "monitoring",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retrieval-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "training-data",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "mcp-permissions",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "idle-polling",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "spend-guard",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "change-approval",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "account-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          }
+        ],
+        "scope": "All original vectors must return comparable outputs from one source declaration. Isolated examples do not establish deployed behavior."
+      },
+      "project": "posthog/posthog",
+      "revision": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+      "digest": "65abbfa37c05c52b66a7db94292178f1e4779e37c26d232e240154458091df47",
+      "excluded": [],
+      "files": 600,
+      "eligible": 31218,
+      "previous": null,
+      "fixedCandidates": 0,
+      "summary": {
+        "executedContracts": 22,
+        "linked": 76,
+        "attempted": 76,
+        "compared": 68,
+        "consistent": 68,
+        "different": 0,
+        "unknown": 8,
+        "skipped": 211
+      },
+      "contracts": [
+        {
+          "family": "assertion",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "consistent": 7,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/quill/packages/charts/src/charts/BarChart/utils/bar-config.ts",
+          "symbol": "resolveBarShadow",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/ai_observability/frontend/components/TraceTimeline/buildTraceTimeline.ts",
+          "symbol": "buildTraceTimeline",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/data_warehouse/frontend/scenes/WarehouseConsole/warehouseConsoleFormat.ts",
+          "symbol": "formatCount",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "consistent": 9,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckFromStatus",
+          "consistent": 5,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckResult",
+          "consistent": 4,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/desktop/packages/ui/src/features/canvas/freeform/sandboxRuntime.ts",
+          "symbol": "resolveExternalAnchorUrl",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "products/desktop/packages/ui/src/utils/syntax-highlight.ts",
+          "symbol": "highlightSyntax",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "inferContentType",
+          "consistent": 2,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "isImageAttachment",
+          "consistent": 5,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "feedbackContextUrl",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 5,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "products/posthog_ai/frontend/utils/ticketMetadata.ts",
+          "symbol": "appendTicketMetadata",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getBreakdownStepValues",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getVisibilityKey",
+          "consistent": 6,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "aggregateBreakdownResult",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "isFunnelStepsBreakdownCompareResult",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "aggregateBreakdownCompareResult",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelTooltipHeaderLabel",
+          "consistent": 6,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelComparePeriodDateRange",
+          "consistent": 2,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "dimPreviousPeriodColor",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/signals/frontend/inbox/utils/scoutRunsWindow.ts",
+          "symbol": "oldestRun",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/signals/frontend/inbox/utils/scoutRunsWindow.ts",
+          "symbol": "dayTimeToWeeklyCron",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/signals/frontend/inbox/utils/scoutRunsWindow.ts",
+          "symbol": "weeklyCronToDayTime",
+          "consistent": 2,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+          "symbol": "parseNaturalLanguage",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "React static render",
+          "path": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx",
+          "symbol": "FiltersRoot",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        }
+      ],
+      "differences": [],
+      "observations": [
+        {
+          "id": "b46aa7eefabc47ef",
+          "site": "nodejs/src/common/utils/db/redis.test.ts:5",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b2e4c63b6302a0f9",
+          "site": "nodejs/src/common/utils/db/redis.test.ts:9",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "151ebcc511491a57",
+          "site": "nodejs/src/common/utils/db/redis.test.ts:13",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "14d0e1e0027f210c",
+          "site": "nodejs/src/common/utils/db/redis.test.ts:17",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "616748f5355e1c78",
+          "site": "nodejs/src/common/utils/db/redis.test.ts:21",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "5052090199ec9ddf",
+          "site": "nodejs/src/common/utils/db/redis.test.ts:25",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "0faa3035ed7af173",
+          "site": "nodejs/src/common/utils/db/redis.test.ts:32",
+          "path": "nodejs/src/common/utils/db/redis.ts",
+          "symbol": "getRedisHost",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8a932cfd3f1ce763",
+          "site": "packages/quill/packages/charts/src/charts/BarChart/utils/bar-config.test.ts:9",
+          "path": "packages/quill/packages/charts/src/charts/BarChart/utils/bar-config.ts",
+          "symbol": "resolveBarShadow",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "6cd1c0eaf29b9b20",
+          "site": "products/ai_observability/frontend/components/TraceTimeline/buildTraceTimeline.test.ts:165",
+          "path": "products/ai_observability/frontend/components/TraceTimeline/buildTraceTimeline.ts",
+          "symbol": "buildTraceTimeline",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "e0153b5634ac3c41",
+          "site": "products/data_warehouse/frontend/scenes/WarehouseConsole/warehouseConsoleFormat.test.ts:33",
+          "path": "products/data_warehouse/frontend/scenes/WarehouseConsole/warehouseConsoleFormat.ts",
+          "symbol": "formatCount",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9efaf88749b4a106",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:10",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8efd1aeadc360972",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:19",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "6840ce2560283c8b",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:28",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bcb660a577bffd1f",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:43",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bc30d320747ef1f9",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:75",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "3d0de0b6fdb6d516",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:88",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "3aa6af7dd14c3640",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:94",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ce094e7927651ad5",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:100",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "2221c49b806dce19",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:106",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "deriveUpdateUiStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8f921f419acde7c5",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:114",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckFromStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "4d19f19de41decbc",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:120",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckFromStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "3510ffbf097d6af4",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:129",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckFromStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9c58c97aaf32699a",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:142",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckFromStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "95b5af30988c4fa0",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:148",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckFromStatus",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "520ed127719d851e",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:165",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckResult",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "0931a4c89987024d",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:169",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckResult",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b7ce9511417e1357",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:185",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckResult",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "3e8d31b0f41173cc",
+          "site": "products/desktop/packages/core/src/updates/updateStore.test.ts:191",
+          "path": "products/desktop/packages/core/src/updates/updateStore.ts",
+          "symbol": "resolveMenuCheckResult",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "986bdb61764bb30c",
+          "site": "products/posthog_ai/frontend/utils/attachments.test.ts:29",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "inferContentType",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "e5bda48bf7c2c173",
+          "site": "products/posthog_ai/frontend/utils/attachments.test.ts:30",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "inferContentType",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "c7459fda3cccb1e5",
+          "site": "products/posthog_ai/frontend/utils/attachments.test.ts:41",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "isImageAttachment",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "110293667d08a8c0",
+          "site": "products/posthog_ai/frontend/utils/attachments.test.ts:42",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "isImageAttachment",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8f2debf7f794f2c4",
+          "site": "products/posthog_ai/frontend/utils/attachments.test.ts:43",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "isImageAttachment",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "2936ae9d64ce22e7",
+          "site": "products/posthog_ai/frontend/utils/attachments.test.ts:47",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "isImageAttachment",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "25cfbddfcb7069a9",
+          "site": "products/posthog_ai/frontend/utils/attachments.test.ts:48",
+          "path": "products/posthog_ai/frontend/utils/attachments.ts",
+          "symbol": "isImageAttachment",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "c10f2d7884cacfc0",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:64",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getBreakdownStepValues",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "882c17ea189370fa",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:71",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getBreakdownStepValues",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "1ab56696619de3c1",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:110",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getBreakdownStepValues",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "75bc29fed311cec8",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:133",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getVisibilityKey",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "969f9734e9ec1438",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:134",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getVisibilityKey",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8f8461585613ad2c",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:135",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getVisibilityKey",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "d4e53d597d7ad92c",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:136",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getVisibilityKey",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8f63914540d30f9b",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:137",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getVisibilityKey",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "01be7cdd26d111e2",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:138",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "getVisibilityKey",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "1df252a248447b41",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:238",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "aggregateBreakdownResult",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "c2e0b6d49d10103a",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:405",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "isFunnelStepsBreakdownCompareResult",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "202a7d035a076bf0",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:432",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "aggregateBreakdownCompareResult",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "311cbf881be5d2e1",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:578",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelTooltipHeaderLabel",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "19fbb99b9ab7004a",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:582",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelTooltipHeaderLabel",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "91857d82c702674f",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:583",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelTooltipHeaderLabel",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "fdf29851fc65d139",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:587",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelTooltipHeaderLabel",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "2910bc4f46b2c7d8",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:593",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelTooltipHeaderLabel",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "738b56486019c746",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:603",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelTooltipHeaderLabel",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8d9a919cadb46a66",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:1051",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelComparePeriodDateRange",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b9d79b4cbb16d941",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:1052",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "funnelComparePeriodDateRange",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9b470ff3307b5ba2",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:1058",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "dimPreviousPeriodColor",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8eb35da864deb43f",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:1062",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "dimPreviousPeriodColor",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "176f09e37765b21d",
+          "site": "products/product_analytics/frontend/insights/funnels/funnelUtils.test.ts:1063",
+          "path": "products/product_analytics/frontend/insights/funnels/funnelUtils.tsx",
+          "symbol": "dimPreviousPeriodColor",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "03ea2b623275a5a0",
+          "site": "products/signals/frontend/inbox/utils/scoutRunsWindow.test.ts:146",
+          "path": "products/signals/frontend/inbox/utils/scoutRunsWindow.ts",
+          "symbol": "oldestRun",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "894cf33d0ee8585e",
+          "site": "products/signals/frontend/inbox/utils/scoutRunsWindow.test.ts:388",
+          "path": "products/signals/frontend/inbox/utils/scoutRunsWindow.ts",
+          "symbol": "dayTimeToWeeklyCron",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "4500d25b972eca8c",
+          "site": "products/signals/frontend/inbox/utils/scoutRunsWindow.test.ts:389",
+          "path": "products/signals/frontend/inbox/utils/scoutRunsWindow.ts",
+          "symbol": "weeklyCronToDayTime",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "3ad79ada8d8cbf93",
+          "site": "products/signals/frontend/inbox/utils/scoutRunsWindow.test.ts:393",
+          "path": "products/signals/frontend/inbox/utils/scoutRunsWindow.ts",
+          "symbol": "weeklyCronToDayTime",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b2e898cc635828b7",
+          "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:413",
+          "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+          "symbol": "parseNaturalLanguage",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "cb55044f8f264dbe",
+          "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:414",
+          "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+          "symbol": "parseNaturalLanguage",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9060ce5b4c88cdc2",
+          "site": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.test.ts:415",
+          "path": "products/workflows/frontend/Workflows/hogflows/steps/components/rrule-helpers.ts",
+          "symbol": "parseNaturalLanguage",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "a6c60e3fad2150e2",
+          "site": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx:3",
+          "path": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx",
+          "symbol": "FiltersRoot",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "9d91190c4af858fb",
+          "site": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx:3",
+          "path": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx",
+          "symbol": "FiltersRoot",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "a09b778294d0be50",
+          "site": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx:3",
+          "path": "products/customer_analytics/frontend/components/ZendeskTicketsFilters/Root.tsx",
+          "symbol": "FiltersRoot",
+          "origin": "React static render",
+          "status": "consistent"
+        }
+      ]
+    },
+    {
+      "resolved": [],
+      "unrecovered": [],
+      "unknown": [
+        {
+          "id": "2aa5b10fae71d0d7",
+          "reason": "browser fixture required",
+          "path": "apps/meteor/client/lib/getMarkdownParserLimit.ts",
+          "symbol": "getMarkdownParserLimit",
+          "site": "apps/meteor/client/lib/getMarkdownParserLimit.spec.ts:37"
+        },
+        {
+          "id": "9b84cf46b8883139",
+          "reason": "browser fixture required",
+          "path": "apps/meteor/client/lib/getMarkdownParserLimit.ts",
+          "symbol": "getMarkdownParserLimit",
+          "site": "apps/meteor/client/lib/getMarkdownParserLimit.spec.ts:44"
+        },
+        {
+          "id": "534fb5ea92ac8a9c",
+          "reason": "browser fixture required",
+          "path": "apps/meteor/client/lib/utils/detectEmoji.ts",
+          "symbol": "detectEmoji",
+          "site": "apps/meteor/client/lib/utils/detectEmoji.spec.ts:35"
+        },
+        {
+          "id": "7939dba17f7a0b09",
+          "reason": "browser fixture required",
+          "path": "apps/meteor/client/lib/utils/detectEmoji.ts",
+          "symbol": "detectEmoji",
+          "site": "apps/meteor/client/lib/utils/detectEmoji.spec.ts:44"
+        },
+        {
+          "id": "f427e2938d502b23",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/abac/src/helper.ts",
+          "symbol": "validateAndNormalizeAttributes",
+          "site": "ee/packages/abac/src/helper.spec.ts:24"
+        },
+        {
+          "id": "2752f7ca3601ad08",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "site": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.spec.ts:24"
+        },
+        {
+          "id": "5d5e887e5e121fdf",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "site": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.spec.ts:25"
+        },
+        {
+          "id": "31be27317e9facac",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "site": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.spec.ts:33"
+        },
+        {
+          "id": "3e69c99ba108c64b",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "site": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.spec.ts:49"
+        },
+        {
+          "id": "73c94a84451462c9",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "site": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.spec.ts:57"
+        },
+        {
+          "id": "8728bf8acbbb2b78",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "site": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.spec.ts:76"
+        },
+        {
+          "id": "92da2225a4169298",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "site": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.spec.ts:100"
+        },
+        {
+          "id": "af8cc2749cfa7ae4",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "perRoomOccupantJid",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:28"
+        },
+        {
+          "id": "53c1be91949450ad",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "perRoomOccupantJid",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:32"
+        },
+        {
+          "id": "40185ab9f413dac5",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "perRoomOccupantJid",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:33"
+        },
+        {
+          "id": "fc7eba0b8311def4",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "perRoomOccupantJid",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:37"
+        },
+        {
+          "id": "c7e992c0985d2884",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "perRoomOccupantJid",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:48"
+        },
+        {
+          "id": "9add7f5f90fe3848",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "remoteAuthorUsername",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:54"
+        },
+        {
+          "id": "e440ace42d7d13ce",
+          "reason": "unsupported runtime or exception",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "remoteAuthorUsername",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:60"
+        },
+        {
+          "id": "23ab9fdad7b4cfeb",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "site": "packages/http-router/src/parseQueryParams.test.ts:6"
+        },
+        {
+          "id": "f129d18b6818cf80",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "site": "packages/http-router/src/parseQueryParams.test.ts:11"
+        },
+        {
+          "id": "8dd313328b6d6180",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "site": "packages/http-router/src/parseQueryParams.test.ts:16"
+        },
+        {
+          "id": "23cf48f38084cbd4",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "site": "packages/http-router/src/parseQueryParams.test.ts:21"
+        },
+        {
+          "id": "4082e23c4ba57a3c",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "site": "packages/http-router/src/parseQueryParams.test.ts:26"
+        },
+        {
+          "id": "9de285a3b7cf1d9f",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "site": "packages/http-router/src/parseQueryParams.test.ts:31"
+        },
+        {
+          "id": "102df49108fe2c78",
+          "reason": "unsupported runtime or exception",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "site": "packages/http-router/src/parseQueryParams.test.ts:36"
+        }
+      ],
+      "fixed": {
+        "executed": 1,
+        "comparisons": 3,
+        "items": [
+          {
+            "id": "password-storage",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "login-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "signing-key",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "token-lifetime",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "record-ownership",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "input-schema",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "query-binding",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "body-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "origin-policy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "response-fields",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-secret",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-role",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "data-protection",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "session-renewal",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "refresh-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "production-debug",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "error-boundary",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "browser-headers",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "dependency-health",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "audit-trail",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "client-secrets",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retired-builds",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "untrusted-templates",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "age-and-consent",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "font-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "replay-privacy",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "marketing-opt-out",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "admin-access",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "price-integrity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "order-idempotency",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "payment-confirmation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 5,
+            "observations": []
+          },
+          {
+            "id": "coupon-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "traffic-budget",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "model-authority",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "display-encoding",
+            "status": "consistent",
+            "compared": 3,
+            "different": 0,
+            "required": 3,
+            "observations": [
+              {
+                "path": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx",
+                "site": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx:8",
+                "id": "5ce61b5233d82f7c",
+                "symbol": "BadgeCount",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 0,
+                "args": [
+                  "A & B"
+                ],
+                "expected": {
+                  "textContent": "A & B"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "A & B"
+                }
+              },
+              {
+                "path": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx",
+                "site": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx:8",
+                "id": "6adace3c4c0637d0",
+                "symbol": "BadgeCount",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 1,
+                "args": [
+                  "<strong>demo</strong>"
+                ],
+                "expected": {
+                  "textContent": "<strong>demo</strong>"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "<strong>demo</strong>"
+                }
+              },
+              {
+                "path": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx",
+                "site": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx:8",
+                "id": "22035fa5368f624a",
+                "symbol": "BadgeCount",
+                "prop": "children",
+                "origin": "React static render",
+                "catalogId": "display-encoding",
+                "vector": 2,
+                "args": [
+                  "中文"
+                ],
+                "expected": {
+                  "textContent": "中文"
+                },
+                "attempted": true,
+                "status": "consistent",
+                "observed": {
+                  "textContent": "中文"
+                }
+              }
+            ]
+          },
+          {
+            "id": "file-safety",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "repository-hygiene",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "row-policies",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "reset-lifecycle",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "cache-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "integration-timeouts",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "database-capacity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "deploy-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "one-time-codes",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "order-quantity",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 6,
+            "observations": []
+          },
+          {
+            "id": "capacity-model",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "hosting-limits",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "state-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "worker-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "live-channels",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "service-boundaries",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "build-pipeline",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "monitoring",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "retrieval-isolation",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 4,
+            "observations": []
+          },
+          {
+            "id": "training-data",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "mcp-permissions",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "idle-polling",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "spend-guard",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "change-approval",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          },
+          {
+            "id": "account-recovery",
+            "status": "unmatched",
+            "compared": 0,
+            "different": 0,
+            "required": 3,
+            "observations": []
+          }
+        ],
+        "scope": "All original vectors must return comparable outputs from one source declaration. Isolated examples do not establish deployed behavior."
+      },
+      "project": "RocketChat/Rocket.Chat",
+      "revision": "b76e2724904a79212955158c6dbc66b3e6ee2754",
+      "digest": "0fddbfb09b940f17ec7270661f1f6cdfe260dde5a6af5e07c0f4b4852f3706e7",
+      "excluded": [],
+      "files": 600,
+      "eligible": 12806,
+      "previous": null,
+      "fixedCandidates": 0,
+      "summary": {
+        "executedContracts": 15,
+        "linked": 128,
+        "attempted": 124,
+        "compared": 102,
+        "consistent": 102,
+        "different": 0,
+        "unknown": 26,
+        "skipped": 177
+      },
+      "contracts": [
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.ts",
+          "symbol": "parseLocalSearchQuery",
+          "consistent": 4,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.ts",
+          "symbol": "withoutSearchOrder",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/lib/e2eeSearch/searchIndexRuntime.ts",
+          "symbol": "backfillMonthsToMaxAgeMs",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/lib/getMarkdownParserLimit.ts",
+          "symbol": "getMarkdownParserLimit",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 2,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/lib/utils/detectEmoji.ts",
+          "symbol": "detectEmoji",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 2,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/lib/utils/isRefusal.ts",
+          "symbol": "isRefusal",
+          "consistent": 6,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.ts",
+          "symbol": "formatVolume",
+          "consistent": 4,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "apps/meteor/client/views/room/Header/RoomToolbox/hooks/parseLayoutSetting.ts",
+          "symbol": "resolveLayoutForRoomType",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/abac/src/helper.ts",
+          "symbol": "validateAndNormalizeAttributes",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 1,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/abac/src/helper.ts",
+          "symbol": "diffAttributeSets",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/abac/src/helper.ts",
+          "symbol": "buildNonCompliantConditions",
+          "consistent": 1,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/federation-matrix/src/helpers/getRoomOrigin.ts",
+          "symbol": "getRoomOrigin",
+          "consistent": 2,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/federation-matrix/src/helpers/isReservedByExclusiveBridge.ts",
+          "symbol": "isReservedByExclusiveBridge",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 7,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "mirroredRoomDisplayName",
+          "consistent": 2,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "perRoomOccupantJid",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 5,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "remoteAuthorUsername",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 2,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/fuselage/src/helpers/pickPositionStyle.ts",
+          "symbol": "pickPositionStyle",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/http-router/src/parseQueryParams.ts",
+          "symbol": "parseQueryParams",
+          "consistent": 0,
+          "different": 0,
+          "unknown": 7,
+          "executed": false
+        },
+        {
+          "family": "assertion",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "consistent": 19,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "consistent": 50,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "assertion",
+          "path": "packages/ui-voip/src/utils/deriveWidgetStateFromCallState.ts",
+          "symbol": "deriveWidgetStateFromCallState",
+          "consistent": 2,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        },
+        {
+          "family": "React static render",
+          "path": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx",
+          "symbol": "BadgeCount",
+          "consistent": 3,
+          "different": 0,
+          "unknown": 0,
+          "executed": true
+        }
+      ],
+      "differences": [],
+      "observations": [
+        {
+          "id": "f7efa653e6a3cf45",
+          "site": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.spec.ts:32",
+          "path": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.ts",
+          "symbol": "parseLocalSearchQuery",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "0bcd305810c9cc2d",
+          "site": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.spec.ts:36",
+          "path": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.ts",
+          "symbol": "parseLocalSearchQuery",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "647023d76bec7f27",
+          "site": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.spec.ts:37",
+          "path": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.ts",
+          "symbol": "parseLocalSearchQuery",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "69c2a4b61caf55c0",
+          "site": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.spec.ts:66",
+          "path": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.ts",
+          "symbol": "parseLocalSearchQuery",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "c37b4f07bd41a9c1",
+          "site": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.spec.ts:67",
+          "path": "apps/meteor/client/lib/e2eeSearch/parseLocalSearchQuery.ts",
+          "symbol": "withoutSearchOrder",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "f57685fbb75a10ee",
+          "site": "apps/meteor/client/lib/e2eeSearch/searchIndexRuntime.spec.ts:867",
+          "path": "apps/meteor/client/lib/e2eeSearch/searchIndexRuntime.ts",
+          "symbol": "backfillMonthsToMaxAgeMs",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "86ad03fe076717a5",
+          "site": "apps/meteor/client/lib/e2eeSearch/searchIndexRuntime.spec.ts:868",
+          "path": "apps/meteor/client/lib/e2eeSearch/searchIndexRuntime.ts",
+          "symbol": "backfillMonthsToMaxAgeMs",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "210d88d8ece8ead9",
+          "site": "apps/meteor/client/lib/e2eeSearch/searchIndexRuntime.spec.ts:870",
+          "path": "apps/meteor/client/lib/e2eeSearch/searchIndexRuntime.ts",
+          "symbol": "backfillMonthsToMaxAgeMs",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "377e7720d8906479",
+          "site": "apps/meteor/client/lib/utils/isRefusal.spec.ts:6",
+          "path": "apps/meteor/client/lib/utils/isRefusal.ts",
+          "symbol": "isRefusal",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b1c737fb1113a772",
+          "site": "apps/meteor/client/lib/utils/isRefusal.spec.ts:49",
+          "path": "apps/meteor/client/lib/utils/isRefusal.ts",
+          "symbol": "isRefusal",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "e55d9ab7a687c3c3",
+          "site": "apps/meteor/client/lib/utils/isRefusal.spec.ts:60",
+          "path": "apps/meteor/client/lib/utils/isRefusal.ts",
+          "symbol": "isRefusal",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "d05ec75d7f1a2483",
+          "site": "apps/meteor/client/lib/utils/isRefusal.spec.ts:61",
+          "path": "apps/meteor/client/lib/utils/isRefusal.ts",
+          "symbol": "isRefusal",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "92cde4f54920796f",
+          "site": "apps/meteor/client/lib/utils/isRefusal.spec.ts:62",
+          "path": "apps/meteor/client/lib/utils/isRefusal.ts",
+          "symbol": "isRefusal",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "c9ac8cca3a4bccc6",
+          "site": "apps/meteor/client/lib/utils/isRefusal.spec.ts:64",
+          "path": "apps/meteor/client/lib/utils/isRefusal.ts",
+          "symbol": "isRefusal",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "23dbc9816172cc3a",
+          "site": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.spec.ts:5",
+          "path": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.ts",
+          "symbol": "formatVolume",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "710f5f7f9dd4f2c5",
+          "site": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.spec.ts:9",
+          "path": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.ts",
+          "symbol": "formatVolume",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ea468e3a1dbf5134",
+          "site": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.spec.ts:13",
+          "path": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.ts",
+          "symbol": "formatVolume",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9d81a58825160158",
+          "site": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.spec.ts:17",
+          "path": "apps/meteor/client/providers/CustomSoundProvider/lib/formatVolume.ts",
+          "symbol": "formatVolume",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b5cc78261f80eb1e",
+          "site": "apps/meteor/client/views/room/Header/RoomToolbox/hooks/parseLayoutSetting.spec.ts:50",
+          "path": "apps/meteor/client/views/room/Header/RoomToolbox/hooks/parseLayoutSetting.ts",
+          "symbol": "resolveLayoutForRoomType",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "1f568cf1f64a110c",
+          "site": "ee/packages/abac/src/helper.spec.ts:125",
+          "path": "ee/packages/abac/src/helper.ts",
+          "symbol": "diffAttributeSets",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "cd4c35c5b396b60d",
+          "site": "ee/packages/abac/src/helper.spec.ts:269",
+          "path": "ee/packages/abac/src/helper.ts",
+          "symbol": "buildNonCompliantConditions",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "83115c4918b355ce",
+          "site": "ee/packages/federation-matrix/src/helpers/getRoomOrigin.spec.ts:8",
+          "path": "ee/packages/federation-matrix/src/helpers/getRoomOrigin.ts",
+          "symbol": "getRoomOrigin",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "609eb8a596f9005d",
+          "site": "ee/packages/federation-matrix/src/helpers/getRoomOrigin.spec.ts:12",
+          "path": "ee/packages/federation-matrix/src/helpers/getRoomOrigin.ts",
+          "symbol": "getRoomOrigin",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "fff6897458f88fc5",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:21",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "mirroredRoomDisplayName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ac9604f12d5cf6f9",
+          "site": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.spec.ts:22",
+          "path": "ee/packages/xmpp-server/src/service/helpers/remoteRoom.ts",
+          "symbol": "mirroredRoomDisplayName",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "eb73f5830d9bf85a",
+          "site": "packages/fuselage/src/helpers/pickPositionStyle.spec.ts:5",
+          "path": "packages/fuselage/src/helpers/pickPositionStyle.ts",
+          "symbol": "pickPositionStyle",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "7455093fc3ec9039",
+          "site": "packages/fuselage/src/helpers/pickPositionStyle.spec.ts:16",
+          "path": "packages/fuselage/src/helpers/pickPositionStyle.ts",
+          "symbol": "pickPositionStyle",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "45ff602f27008bed",
+          "site": "packages/fuselage/src/helpers/pickPositionStyle.spec.ts:20",
+          "path": "packages/fuselage/src/helpers/pickPositionStyle.ts",
+          "symbol": "pickPositionStyle",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "e0127c256d6c4dc2",
+          "site": "packages/tools/src/timezone.spec.ts:5",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "639d8d38da5874f3",
+          "site": "packages/tools/src/timezone.spec.ts:9",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "2672607f0a20a7ed",
+          "site": "packages/tools/src/timezone.spec.ts:13",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8a06cc718a97be76",
+          "site": "packages/tools/src/timezone.spec.ts:14",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "22dae4fd1c7b1be7",
+          "site": "packages/tools/src/timezone.spec.ts:18",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "69665a2411c0a2a2",
+          "site": "packages/tools/src/timezone.spec.ts:19",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "7de43592ac0dff9e",
+          "site": "packages/tools/src/timezone.spec.ts:20",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "c30dcdd4281389e4",
+          "site": "packages/tools/src/timezone.spec.ts:21",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "5f6b3dc1d5170112",
+          "site": "packages/tools/src/timezone.spec.ts:22",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "0be17df935d2a5ef",
+          "site": "packages/tools/src/timezone.spec.ts:26",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "14538f42ae484e72",
+          "site": "packages/tools/src/timezone.spec.ts:27",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ac9b862e01055139",
+          "site": "packages/tools/src/timezone.spec.ts:28",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ad0e58b62fc1f569",
+          "site": "packages/tools/src/timezone.spec.ts:29",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "5d089cea18ecf93d",
+          "site": "packages/tools/src/timezone.spec.ts:30",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "43b130b6a4fc8a46",
+          "site": "packages/tools/src/timezone.spec.ts:31",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "cd533fdf45f1e198",
+          "site": "packages/tools/src/timezone.spec.ts:32",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "2cbcdd2d18cd9678",
+          "site": "packages/tools/src/timezone.spec.ts:36",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "eaf52842cbb94dd0",
+          "site": "packages/tools/src/timezone.spec.ts:37",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "6020ab282eeca30c",
+          "site": "packages/tools/src/timezone.spec.ts:38",
+          "path": "packages/tools/src/timezone.ts",
+          "symbol": "canonicalizeTimezone",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ef9b868deeab0934",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:9",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "35f8429048736079",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:10",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b2e7d4004fdde58e",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:11",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bef2c4ebdbd572e5",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:12",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "27384ac777ddfd2f",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:13",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "1c3328a37b4f8b3a",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:14",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "1913a29f845276f0",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:18",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "369a86ed69ddec59",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:19",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "f04c067174a6fc61",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:24",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "a526b89ff08c355e",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:25",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "bfe9b9d1f3d3efa0",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:29",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "03b0c4b254c2a1d1",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:30",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "091f8cd89db2bb0d",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:34",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9591e95deabc431b",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:39",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ad213e93a34545ee",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:44",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "9f5f667813539bd3",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:48",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "53b334ec25c883fa",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:49",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "e03decb8d39294fd",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:50",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "12728a11a2c2acd6",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:54",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "69c55b07337e11af",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:58",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "a6fa95b9251adfcf",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:62",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "2c9b42e75c7ef50b",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:63",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "230a546899c214f1",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:67",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "75ee83db1f07296f",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:68",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "53e23b4ec43628eb",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:72",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "e1c7ae11099259ca",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:73",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "ad5e23211b6d5165",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:74",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "b9d8e6cb7f57fea1",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:75",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "3888d78d780a97a3",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:76",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "32fcee3eed50255b",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:77",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "afe42d1d8a8c73f4",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:81",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "8da732e9d7173ef5",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:82",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "963b382900c555f5",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:83",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "181ccb03e6270ce6",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:84",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "71bfbe10aa5c58c5",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:90",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "0cea73f3769906e9",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:91",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "a1c48e31de38f4e5",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:92",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "50dc9e42954281e0",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:93",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "7ba39de1f82c466b",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:97",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "119ec395d9ef7c78",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:98",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "f863e2456d7ef2cf",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:99",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "5f196d7185a4b056",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:103",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "165f36b2cc7dc354",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:104",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "2de8ee3ab6496e00",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:105",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "97673dad53319dd0",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:106",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "449c8cbeda0e7318",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:110",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "6456a5b023a3f369",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:111",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "c18aea683e28e2a8",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:112",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "27a369daad48ca88",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:113",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "99540b24e1232a3b",
+          "site": "packages/ui-client/src/lib/dateFormat.spec.ts:114",
+          "path": "packages/ui-client/src/lib/dateFormat.ts",
+          "symbol": "momentFormatToDateFns",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "6393fc47a0a8bff8",
+          "site": "packages/ui-voip/src/utils/deriveWidgetStateFromCallState.spec.ts:29",
+          "path": "packages/ui-voip/src/utils/deriveWidgetStateFromCallState.ts",
+          "symbol": "deriveWidgetStateFromCallState",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "d7e0ae12fd85757c",
+          "site": "packages/ui-voip/src/utils/deriveWidgetStateFromCallState.spec.ts:30",
+          "path": "packages/ui-voip/src/utils/deriveWidgetStateFromCallState.ts",
+          "symbol": "deriveWidgetStateFromCallState",
+          "origin": "assertion",
+          "status": "consistent"
+        },
+        {
+          "id": "5ce61b5233d82f7c",
+          "site": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx:8",
+          "path": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx",
+          "symbol": "BadgeCount",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "6adace3c4c0637d0",
+          "site": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx:8",
+          "path": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx",
+          "symbol": "BadgeCount",
+          "origin": "React static render",
+          "status": "consistent"
+        },
+        {
+          "id": "22035fa5368f624a",
+          "site": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx:8",
+          "path": "apps/meteor/client/views/navigation/sidebar/badges/layout/BadgeCount.tsx",
+          "symbol": "BadgeCount",
+          "origin": "React static render",
+          "status": "consistent"
+        }
+      ]
+    }
+  ]
+}

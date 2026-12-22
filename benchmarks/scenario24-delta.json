@@ -1,0 +1,1243 @@
+[
+  {
+    "project": "nocobase/nocobase",
+    "revision": "5f049cc0d804054988cd7aaeaee95379a56b3eba",
+    "digest": "25d2daf9422fa1da177c39825969a2db1167dcc0454abaf8d5347802e20b3c76",
+    "lost": [],
+    "gained": [
+      {
+        "id": "b5741843f0fccbf0",
+        "site": "packages/libs/config/tests/providers-and-parsers.test.ts:87",
+        "path": "packages/libs/config/src/providers/env.ts",
+        "symbol": "envStrings",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "secret"
+          ]
+        }
+      },
+      {
+        "id": "5d0467a1cb08dbac",
+        "site": "packages/libs/config/tests/providers-and-parsers.test.ts:88",
+        "path": "packages/libs/config/src/providers/env.ts",
+        "symbol": "envBoolean",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "description"
+          ]
+        }
+      },
+      {
+        "id": "8e8b13dc29a3d7bf",
+        "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:19",
+        "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+        "symbol": "inferWidget",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "widget"
+          ]
+        }
+      },
+      {
+        "id": "168a2c8c43fbd1e2",
+        "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:22",
+        "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+        "symbol": "inferWidget",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "widget"
+          ]
+        }
+      },
+      {
+        "id": "0f56ac4dada4c977",
+        "site": "packages/plugins/app-plugin-approvals/tests/shared/field-display.test.ts:28",
+        "path": "packages/plugins/app-plugin-approvals/shared/field-display.ts",
+        "symbol": "inferWidget",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "widget"
+          ]
+        }
+      },
+      {
+        "id": "128ac7cf19b8de5c",
+        "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:33",
+        "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+        "symbol": "ssoConfig",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "8b0aafc74b6fdf3d",
+        "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:35",
+        "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+        "symbol": "ssoConfig",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "2dd380f550161185",
+        "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:36",
+        "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+        "symbol": "ssoConfig",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "f086de9de8536881",
+        "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:39",
+        "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+        "symbol": "ssoConfig",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "dbb29cf8808df1d0",
+        "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:76",
+        "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+        "symbol": "ssoConfig",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "8f8fba91a6809697",
+        "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:77",
+        "path": "packages/plugins/app-plugin-authentication/client/pages/sso-config.ts",
+        "symbol": "ssoConfig",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "9811ec6266c4f626",
+        "site": "packages/plugins/app-plugin-authentication/client/tests/unit/settings-helpers.test.ts:145",
+        "path": "packages/plugins/app-plugin-authentication/client/pages/sign-in-entries.ts",
+        "symbol": "providerEntries",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": [
+            "shown"
+          ]
+        }
+      }
+    ],
+    "changed": []
+  },
+  {
+    "project": "appwrite/console",
+    "revision": "843f17e6e0ebe1f6c6ef01efa1ec96ae9bb2f85c",
+    "digest": "3e605403420bc0518dc5e4194dc4dcc5d464e0c9455b3d342cf85e2bc269ccd2",
+    "lost": [
+      {
+        "id": "fd45217ec20140ad",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:27",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent"
+      },
+      {
+        "id": "d1f4dd73652ecb26",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:54",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "different"
+      }
+    ],
+    "gained": [
+      {
+        "id": "adeef84cb3276886",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:8",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeNull",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "81f296d88197a125",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:15",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "77486077d406e57a",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:16",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "disabled"
+          ]
+        }
+      },
+      {
+        "id": "41dcb3554a931a07",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:20",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "disabled"
+          ]
+        }
+      },
+      {
+        "id": "2bd940a271a6dd43",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:24",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeNull",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "1c3312677eff7110",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:25",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeNull",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "82d0e086fec938e7",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:29",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeNull",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "8fe402869a5fcc53",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:31",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeNull",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "3b12a33050d1b374",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:35",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "disabled"
+          ]
+        }
+      },
+      {
+        "id": "4c0fcb4ee9b0a045",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:36",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "disabled"
+          ]
+        }
+      },
+      {
+        "id": "21b47bbcfa01b211",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:40",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "disabled"
+          ]
+        }
+      },
+      {
+        "id": "bc0f3d834ac159ee",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:46",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeNull",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "e033879e8b54376e",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:47",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeNull",
+          "clock": false,
+          "fields": [
+            "error"
+          ]
+        }
+      },
+      {
+        "id": "4368d9c1802b9776",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:51",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "disabled"
+          ]
+        }
+      },
+      {
+        "id": "c45b182e7346f84a",
+        "site": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.test.ts:55",
+        "path": "src/routes/(console)/project-[region]-[project]/auth/security/usersLimit.ts",
+        "symbol": "usersLimitState",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "disabled"
+          ]
+        }
+      },
+      {
+        "id": "da1fa10a2460baef",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:27",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "8e0d63a700bf452e",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:32",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "3cae86acad9ca847",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:37",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "0af5be56153c8a02",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:42",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "014a9980eb6d1f72",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:47",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "e791cb1fcab53432",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:54",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "384ca4942bc99c0a",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:59",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "3622daaad2923394",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:64",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "8953cfcaf0db43ad",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:69",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "7cad6e62cd604a66",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:76",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "dcda860e0272e163",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:81",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "1da74a9606254a96",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:86",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "b642927312c6c164",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:91",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "834896663df20d53",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:108",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      },
+      {
+        "id": "4d9d87eff3a16085",
+        "site": "src/routes/(console)/wizard/support/store.test.ts:113",
+        "path": "src/routes/(console)/wizard/support/store.ts",
+        "symbol": "isSupportOnline",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": true,
+          "fields": []
+        }
+      }
+    ],
+    "changed": []
+  },
+  {
+    "project": "posthog/posthog",
+    "revision": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+    "digest": "65abbfa37c05c52b66a7db94292178f1e4779e37c26d232e240154458091df47",
+    "lost": [],
+    "gained": [
+      {
+        "id": "6902ece7a7b603ea",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:86",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getOrderBy",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": [
+            "length"
+          ]
+        }
+      },
+      {
+        "id": "554d33eaa0ccf223",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:163",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "orderArrayByPreference",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "19a4b436b38950ea",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:172",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "orderArrayByPreference",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "67ccfef8fd737ccc",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:181",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "orderArrayByPreference",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "5713caf3174e4427",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:190",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "orderArrayByPreference",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "ce40727c77b891e6",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:199",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "orderArrayByPreference",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "4459d81a01d90abf",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:208",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "orderArrayByPreference",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "5cec1cbd00fc6dde",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:219",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "ed2b96a62b74a034",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:228",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "e4293ec5563375d3",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:237",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "740f15ca2845e17e",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:246",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "62e33c30e81f5c56",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:255",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "da203090371794ca",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:264",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "23374e74ba12357b",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:273",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "e6b5c390d4252924",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:282",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "getSortedColumnsByArray",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "ba080512745e3eda",
+        "site": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.test.ts:763",
+        "path": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/logic/utils.ts",
+        "symbol": "sanitizeIntegrationFilter",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "42f2833409f4ca7f",
+        "site": "products/apm/frontend/healthDisplay.test.ts:46",
+        "path": "products/apm/frontend/healthDisplay.ts",
+        "symbol": "formatApdex",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": []
+        }
+      }
+    ],
+    "changed": []
+  },
+  {
+    "project": "RocketChat/Rocket.Chat",
+    "revision": "b76e2724904a79212955158c6dbc66b3e6ee2754",
+    "digest": "0fddbfb09b940f17ec7270661f1f6cdfe260dde5a6af5e07c0f4b4852f3706e7",
+    "lost": [],
+    "gained": [
+      {
+        "id": "c5dda8cadf1c5474",
+        "site": "apps/meteor/client/views/marketplace/helpers/filterAppsByCategories.spec.ts:11",
+        "path": "apps/meteor/client/views/marketplace/helpers/filterAppsByCategories.ts",
+        "symbol": "filterAppsByCategories",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "b1d4436365437350",
+        "site": "apps/meteor/client/views/marketplace/helpers/filterAppsByCategories.spec.ts:20",
+        "path": "apps/meteor/client/views/marketplace/helpers/filterAppsByCategories.ts",
+        "symbol": "filterAppsByCategories",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBe",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "5e48c8a113d8d8da",
+        "site": "ee/packages/abac/src/helper.spec.ts:137",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "816af27bae7e34b9",
+        "site": "ee/packages/abac/src/helper.spec.ts:149",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "2d14090eec0b42cc",
+        "site": "ee/packages/abac/src/helper.spec.ts:164",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "48f534afdfc5062e",
+        "site": "ee/packages/abac/src/helper.spec.ts:179",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "4405cf37d97d27d3",
+        "site": "ee/packages/abac/src/helper.spec.ts:188",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "e152ffe31711830d",
+        "site": "ee/packages/abac/src/helper.spec.ts:197",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "5cd0f2c588a35cac",
+        "site": "ee/packages/abac/src/helper.spec.ts:206",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "f5d0dd9bcd867faa",
+        "site": "ee/packages/abac/src/helper.spec.ts:218",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "620bcd135d25d379",
+        "site": "ee/packages/abac/src/helper.spec.ts:230",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "81c4c89adfea4f06",
+        "site": "ee/packages/abac/src/helper.spec.ts:245",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "7ea45b0740145c57",
+        "site": "ee/packages/abac/src/helper.spec.ts:260",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "diffAttributeSets",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "06193c208e9e302d",
+        "site": "ee/packages/abac/src/helper.spec.ts:276",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "buildNonCompliantConditions",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "a51dede7add28ae6",
+        "site": "ee/packages/abac/src/helper.spec.ts:298",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "buildNonCompliantConditions",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "bb2e715f4bab72ac",
+        "site": "ee/packages/abac/src/helper.spec.ts:329",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "buildRoomNonCompliantConditionsFromSubject",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "4c67e712ecdb5ab0",
+        "site": "ee/packages/abac/src/helper.spec.ts:423",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "extractAttribute",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeUndefined",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "89ce265b75819a08",
+        "site": "ee/packages/abac/src/helper.spec.ts:424",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "extractAttribute",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeUndefined",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "2342b46dc24d9e07",
+        "site": "ee/packages/abac/src/helper.spec.ts:430",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "extractAttribute",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeUndefined",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "e7e8c0876eefe154",
+        "site": "ee/packages/abac/src/helper.spec.ts:438",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "extractAttribute",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "b60b6ba34871fa8c",
+        "site": "ee/packages/abac/src/helper.spec.ts:452",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "extractAttribute",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "fdf69d9753e5e2b2",
+        "site": "ee/packages/abac/src/helper.spec.ts:465",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "extractAttribute",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toEqual",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "eeb3d1a2cc329729",
+        "site": "ee/packages/abac/src/helper.spec.ts:478",
+        "path": "ee/packages/abac/src/helper.ts",
+        "symbol": "extractAttribute",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toBeUndefined",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "72450f2fc8bf93a1",
+        "site": "packages/tools/src/timezone.spec.ts:50",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "different",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "63eb1fb47c8527b8",
+        "site": "packages/tools/src/timezone.spec.ts:51",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "45639511de8363f1",
+        "site": "packages/tools/src/timezone.spec.ts:52",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "different",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "ab372c479c19452e",
+        "site": "packages/tools/src/timezone.spec.ts:53",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "22e1adaa4011aea5",
+        "site": "packages/tools/src/timezone.spec.ts:54",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "different",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      },
+      {
+        "id": "b73bca7aa8bf4984",
+        "site": "packages/tools/src/timezone.spec.ts:55",
+        "path": "packages/tools/src/timezone.ts",
+        "symbol": "getTimezoneNames",
+        "origin": "assertion",
+        "status": "consistent",
+        "scenario": {
+          "matcher": "toContain",
+          "clock": false,
+          "fields": []
+        }
+      }
+    ],
+    "changed": []
+  }
+]

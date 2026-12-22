@@ -68,17 +68,25 @@ function invoke(engine,program,item,end,answers=[]){
  let handle
  try{
   const setup=(item.setup??[]).map(x=>'if(module.exports['+encode(x.slot??x.symbol)+'](...'+guestLiteral(x.args)+')?.then)throw Error();').join('')
-  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?output:""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
+  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?'+(item.scenario?.clock?'String(__instant)+"|"+output':'output')+':""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
   if(answer.error&&!expired&&vm.typeof(handle)==='string'&&answers.length<24&&Date.now()<deadline){const request=vm.getString(handle);return invoke(engine,program,item,deadline,[...answers,[request,answerRequest(request,formatRequest)]])}
   if(answer.error||vm.typeof(handle)!=='string')return {status:'unknown',reason:expired||Date.now()>=deadline?'deadline':'unsupported runtime or exception'}
-  const raw=vm.getString(handle)
+  let raw=vm.getString(handle)
+  let clockUTC
+  if(item.scenario?.clock&&raw.includes('|')){
+   const separator=raw.indexOf('|')
+   const time=new Date(Number(raw.slice(0,separator)))
+   if(!Number.isFinite(time.valueOf()))return {status:'unknown',reason:'invalid test clock'}
+   clockUTC=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][time.getUTCDay()]+' '+time.toISOString().slice(11,19)+' UTC'
+   raw=raw.slice(separator+1)
+  }
   if(!raw)return {status:'unknown',reason:'output too large'}
   if(raw==='TypeError'||raw==='NaN'||raw==='undefined')return {status:(raw==='NaN'&&Number.isNaN(item.expected))||(raw==='undefined'&&item.expected===undefined)?'consistent':'different',observed:raw}
   const actual=JSON.parse(raw)
   if(item.html)return {htmlText:componentText(actual)}
-  return {preview:raw.length<=200?actual:'withheld',status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
+  return {...(clockUTC?{clockUTC}:{}),preview:raw.length<=200?actual:'withheld',status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
  }catch{return {status:'unknown',reason:'guest failure'}}
  finally{handle?.dispose();vm.dispose()}
 }

@@ -44,11 +44,11 @@ export async function pairedExamples(files,base,after){
   if(!prior||!differences.includes(r.path)||r.path!==prior.path||r.symbol!==prior.symbol||r.site!==prior.site||r.origin!=='assertion')continue
   const matched=prior.status!=='unknown'&&r.status!=='unknown'
   const state=!matched?'unverified':prior.status===r.status?(r.status==='different'?'still different':'unchanged'):r.status==='consistent'?'recovered':'regressed'
-  rows.push({id:r.id,site:r.site,path:r.path,symbol:r.symbol,before:prior.status,after:r.status,oldOutput:prior.observed,newOutput:r.observed,state})
+  rows.push({id:r.id,site:r.site,path:r.path,symbol:r.symbol,before:prior.status,after:r.status,...(r.clockUTC?{clockUTC:r.clockUTC}:{}),oldOutput:prior.observed,newOutput:r.observed,state})
  }
  const counts=Object.fromEntries(['recovered','regressed','still different','unchanged','unverified'].map(k=>[k,rows.filter(r=>r.state===k).length]))
  return {base:base.revision,counts,rows,scope:'Identical current test inputs and expectations replayed against two source revisions. Only comparable calls in changed files count. Dependencies, unexecuted setup and sampled files limit the result.'}
 }
 export function renderPair(pair){
- return ['## Did this revision fix the example?',pair.base+' · '+Object.entries(pair.counts).map(([k,v])=>v+' '+k).join(' · '),...pair.rows.filter(r=>!['unchanged','unverified'].includes(r.state)).slice(0,30).map(r=>r.site+' · '+r.symbol+' · '+r.state+' ('+r.before+' → '+r.after+')'),pair.scope].join('\n\n')
+ return ['## Did this revision fix the example?',pair.base+' · '+Object.entries(pair.counts).map(([k,v])=>v+' '+k).join(' · '),...pair.rows.filter(r=>!['unchanged','unverified'].includes(r.state)).slice(0,30).map(r=>r.site+' · '+r.symbol+(r.clockUTC?' at '+r.clockUTC:'')+' · '+r.state+' ('+r.before+' → '+r.after+')'+(typeof r.oldOutput==='boolean'&&typeof r.newOutput==='boolean'?' · returned '+r.oldOutput+' → '+r.newOutput:'')),pair.scope].join('\n\n')
 }

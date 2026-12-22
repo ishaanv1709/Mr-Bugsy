@@ -1,5 +1,9 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
+### Which customers would see the change?
+
+A support widget can return the right answer at noon and the wrong answer an hour before closing. Run `node bin/review.mjs . --compare-parent` from a local Git checkout with its tests. For supported synchronous examples, Bugsy replays the clock set by the test and reports the UTC weekday and time of each changed result. It also checks selected return fields, list lengths and contents. The [controlled regression](SCENARIO-REPORT.md) shows the change, its reversal and the matched source revisions.
+
 ### Did the example run with the right settings?
 
 Bugsy can replay literal configuration calls from the same test before running its assertion. It uses a fresh module for each example. If an isolated mismatch depends on a detected mock or asynchronous setup, the report shows which fixture to restore and keeps it out of defect counts. See the [paired results and limitations](CONTEXT-REPORT.md). This checks a subset of local examples. It does not run the full project test harness.
