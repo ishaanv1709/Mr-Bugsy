@@ -26,6 +26,14 @@ for(const width of [1360,390,320]){
  await page.fill('input[type=search]','docker');assert(await page.locator('aside a[href="#native"]').isVisible())}
  if(path==='demo'){
  await page.click('a[href="#case"]')
+ const play=action=>page.click('[data-action="'+action+'"]')
+ await play('pair1');await play('pay');await play('status')
+ assert((await page.innerText('#balance')).includes('$80 charged'))
+ await page.click('#startover')
+ for(const a of ['pair2','pay','retry','browse','bookings','open','share'])await play(a)
+ assert((await page.innerText('#balance')).includes('$160 charged'))
+ assert((await page.innerText('#journey-ui')).includes('C09'))
+ await play('review')
  await page.waitForSelector('.evidence')
  assert.equal(await page.locator('#badge').innerText(),'$160 charged')
  const expected=[['$80 charged','$80 charged','$80 charged'],['View tickets','View tickets'],['Email hidden','Email visible']]
@@ -47,10 +55,11 @@ for(const width of [1360,390,320]){
  assert((await page.innerText('#count')).startsWith('3 of 3'))
  await page.click('#resetcase')
  assert((await page.innerText('#count')).startsWith('0 of 3'))
- await page.click('#allfix')
+ await play('pay');await play('retry');await page.click('#allfix')
  assert((await page.innerText('#count')).startsWith('3 of 3'))
  const [download]=await Promise.all([page.waitForEvent('download'),page.click('#savecase')])
  const report=JSON.parse(await readFile(await download.path(),'utf8'))
+ assert.equal(report.visitorRun.replay.payment,'$80 charged');assert.equal(report.visitorRun.attempts,2)
  assert.equal(report.findings.flatMap(r=>r.after).filter(r=>r.pass).length,7)
  assert.equal(report.findings.flatMap(r=>r.before).filter(r=>!r.pass).length,4)
  await page.click('#archive > summary')
