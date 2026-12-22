@@ -1,0 +1,42 @@
+[
+  {
+    "project": "home-assistant/frontend",
+    "revision": "637428c64d9ba3b2f8d7a28cc50b2d6459e56919"
+  },
+  {
+    "project": "Automattic/wp-calypso",
+    "revision": "e3d20a8bfde30016027a0a03b03b9230d110e5ab"
+  },
+  {
+    "project": "mastodon/mastodon",
+    "revision": "bbe80fb4d2f63eebaefde9292e25fed608f307ed"
+  },
+  {
+    "project": "chatwoot/chatwoot",
+    "revision": "d372548ec7fdbe71ca9a31fa50513a2578a28e39"
+  },
+  {
+    "project": "apache/airflow",
+    "revision": "26ba9788179a4e321f0b7b7671bbe39358ebf8ca"
+  },
+  {
+    "project": "gristlabs/grist-core",
+    "revision": "5fecfbce4c4c482c768fa74c69facde2971fb6a7"
+  },
+  {
+    "project": "WordPress/gutenberg",
+    "revision": "eda2f2a72ce86b642b755b446a88b84b0c03b660"
+  },
+  {
+    "project": "TryGhost/Ghost",
+    "revision": "762d484bc43dd624758e440f8f1c6c97d7569b74"
+  },
+  {
+    "project": "go-gitea/gitea",
+    "revision": "a93ab78452932f0f1ab48a3ed84b0754b86898f1"
+  },
+  {
+    "project": "elastic/kibana",
+    "revision": "6dbf48077dad18efc9a4f2fab104b385879322ff"
+  }
+]
