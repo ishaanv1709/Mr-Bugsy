@@ -1,0 +1,119 @@
+{
+  "version": "0.24.0",
+  "url": "https://saas-audit-mcp-demo.vercel.app/demo/?version=repaired",
+  "tool": "run_staging_journey",
+  "scope": "Scripted browser assertions on synthetic UI, no real payments or automatic discovery.",
+  "rows": [
+    {
+      "name": "Payment",
+      "goal": "$80 charged",
+      "observed": "$80 charged",
+      "passed": true,
+      "failedAt": null,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "[data-action=pay]",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 280
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=retry]",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 223
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#balance:has-text(\"$80 charged\")",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 13
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "goal": "View tickets",
+      "observed": "View tickets",
+      "passed": true,
+      "failedAt": null,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "[data-action=pay]",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 150
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=retry]",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 249
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#journey-ui [data-action=browse]:has-text(\"View tickets\")",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 17
+        }
+      ]
+    },
+    {
+      "name": "Shared copy",
+      "goal": "Email hidden",
+      "observed": "Email hidden",
+      "passed": true,
+      "failedAt": null,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "[data-action=pay]",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 148
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=retry]",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 220
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=bookings]",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 72
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=open]",
+          "step": 4,
+          "status": "passed",
+          "durationMs": 102
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=share]",
+          "step": 5,
+          "status": "passed",
+          "durationMs": 64
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#journey-ui .stub:has-text(\"Email hidden\")",
+          "step": 6,
+          "status": "passed",
+          "durationMs": 11
+        }
+      ]
+    }
+  ]
+}

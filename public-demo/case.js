@@ -111,33 +111,36 @@ function record(action,result){events.push({step:events.length+1,action,result})
 function journeyReport(){
  return {seats:[...booking.seats],attempts,events:[...events],replay}
 }
+const fixedRun=new URLSearchParams(location.search).get('version')==='repaired'
+const livePolicy=fixedRun?repaired:original
+if(fixedRun)document.querySelector('.venue .kicker').textContent='Nightjar / Repaired simulator'
 function draw(){
  const seats=booking.seats.join(' + '), friend=booking.seats[1]
  const amount=booking.unit*booking.seats.length
  const action=(id,text)=>'<button data-action="'+id+'">'+text+'</button>'
  const format=n=>'$'+n+'.00'
- const current=checkout(original,attempts)
+ const current=checkout(livePolicy,attempts)
  let body=''
  if(step==='seats'){
  body='<h3>Pick two seats</h3><p>Choose a pair for you and a friend. Each ticket is $40.</p><div class="stage">STAGE</div>'+pairs.map((p,i)=>'<button aria-pressed="'+(pair===i)+'" data-action="pair'+i+'">'+p.join(' + ')+'</button>').join('')+'<div>'+action('pay','Pay '+format(amount)+' · simulation')+'</div>'
  }else if(step==='timeout'){
  body='<h3>We lost the connection.</h3><p>Your payment confirmation timed out. Check your booking or try again.</p>'+action('retry','Try payment again')+action('status','Check my booking')
  }else if(step==='confirmation'){
- body='<h3>Booking confirmed</h3><p>Midnight Radio · '+seats+'</p>'+action('browse',ticketPage(original,'Payment confirmation')[0])+action('bookings','My bookings')
+ body='<h3>Booking confirmed</h3><p>Midnight Radio · '+seats+'</p>'+action('browse',ticketPage(livePolicy,'Payment confirmation')[0])+action('bookings','My bookings')
  }else if(step==='browse'){
  body='<h3>Explore concerts</h3><p>Neon June · Friday<br>Silver Club · Saturday</p>'+action('bookings','My bookings')
  }else if(step==='bookings'){
- body='<h3>My bookings</h3><p>#1042 · Midnight Radio · '+seats+'</p>'+action('open',ticketPage(original,'My bookings')[0])
+ body='<h3>My bookings</h3><p>#1042 · Midnight Radio · '+seats+'</p>'+action('open',ticketPage(livePolicy,'My bookings')[0])
  }else if(step==='tickets'){
  body='<h3>Your tickets</h3><p>Admit two · '+seats+'</p><div class="stub">The Foundry · Friday 8 PM</div>'+action('share','Preview sharing '+friend)
  }else{
- const copy=ticketCopy(original,false)
- body='<h3>Your friend’s preview</h3><div class="stub">'+copy.show+' · Seat '+copy.seat+'<br>'+copy.email+'</div><p>Nothing was sent. The preview includes your email.</p>'+action('review','Review this booking ↓')
+ const copy=ticketCopy(livePolicy,false)
+ body='<h3>Your friend’s preview</h3><div class="stub">'+copy.show+' · Seat '+copy.seat+'<br>'+(copy.email||'Email hidden')+'</div><p>Nothing was sent.</p>'+action('review','Review this booking ↓')
  }
  el('journey-ui').innerHTML=body
  el('journal').innerHTML=events.length?events.map(e=>'<li><b>'+e.action+'</b> '+e.result+'</li>').join(''):'<li>Choose seats and pay to see the simulated processor’s receipts here.</li>'
  el('balance').textContent=attempts?current+' · '+format(amount)+' expected':'No charges'
- el('balance').classList.toggle('over',attempts>1)
+ el('balance').classList.toggle('over',attempts>1&&!fixedRun)
  el('run-result').hidden=!attempts
  if(attempts){
  el('run-result').textContent='Your run · '+seats+' · '+current+(replay?' → '+replay.payment+' on replay. Payment confirmation now offers “'+replay.action+'”. Shared ticket '+friend+' '+(replay.emailVisible?'includes':'omits')+' your email.':' · Apply all fixes to replay these payment attempts.')
@@ -151,15 +154,15 @@ function play(action){
  checks[2].story=checks[2].story.replace(/seat [ABC]\d+/, 'seat '+booking.seats[1])
  load(selected)
  }else if(action==='pay'){
- attempts=1;step='timeout';record('Payment #1',checkout(original,1)+' · confirmation lost')
+ attempts=1;step='timeout';record('Payment #1',checkout(livePolicy,1)+' · confirmation lost')
  }else if(action==='retry'||action==='status'){
  attempts+=Number(action==='retry');step='confirmation'
- record(action==='retry'?'Payment #2':'Status lookup',checkout(original,attempts)+' in total')
- record('Confirmation',ticketPage(original,'Payment confirmation')[0]+' · no direct ticket link')
- }else if(action==='browse'){step=action;record('Browse shows','Returned to listings')}
+ record(action==='retry'?'Payment #2':'Status lookup',checkout(livePolicy,attempts)+' in total')
+ record('Confirmation',ticketPage(livePolicy,'Payment confirmation')[0]+(fixedRun?' · direct ticket link':' · no direct ticket link'))
+ }else if(action==='browse'){step=fixedRun?'tickets':action;record(fixedRun?'View tickets':'Browse shows',fixedRun?'Tickets displayed':'Returned to listings')}
  else if(action==='bookings'){step=action;record('My bookings','Found booking #1042')}
  else if(action==='open'){step='tickets';record('View tickets',booking.seats.join(' + '))}
- else if(action==='share'){step='shared';record('Shared preview',friend+' · buyer email visible')}
+ else if(action==='share'){step='shared';record('Shared preview',friend+(fixedRun?' · email hidden':' · buyer email visible'))}
  else if(action==='review'){load(attempts===2?0:1);el('findings').scrollIntoView();return}
  else if(action==='restart'){step='seats';attempts=0;events=[];pair=0;booking.seats=[...pairs[0]];checks[2].story=checks[2].story.replace(/seat [ABC]\d+/,'seat A13');load(0)}
  replay=null;draw()

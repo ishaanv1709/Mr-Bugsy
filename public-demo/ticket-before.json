@@ -1,0 +1,140 @@
+{
+  "version": "0.24.0",
+  "url": "https://saas-audit-mcp-demo.vercel.app/demo/",
+  "tool": "run_staging_journey",
+  "scope": "Scripted browser assertions on synthetic UI, no real payments or automatic discovery.",
+  "rows": [
+    {
+      "name": "Payment",
+      "goal": "$80 charged",
+      "observed": "$160 charged",
+      "passed": false,
+      "failedAt": 4,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "[data-action=pay]",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 188
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=retry]",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 291
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#balance:has-text(\"$160 charged\")",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 12
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#balance:has-text(\"$80 charged\")",
+          "step": 4,
+          "status": "failed",
+          "durationMs": 10007
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "goal": "View tickets",
+      "observed": "Browse shows",
+      "passed": false,
+      "failedAt": 4,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "[data-action=pay]",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 111
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=retry]",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 181
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#journey-ui [data-action=browse]:has-text(\"Browse shows\")",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 10
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#journey-ui [data-action=browse]:has-text(\"View tickets\")",
+          "step": 4,
+          "status": "failed",
+          "durationMs": 10019
+        }
+      ]
+    },
+    {
+      "name": "Shared copy",
+      "goal": "Email hidden",
+      "observed": "maya@example.invalid",
+      "passed": false,
+      "failedAt": 7,
+      "steps": [
+        {
+          "type": "click",
+          "selector": "[data-action=pay]",
+          "step": 1,
+          "status": "passed",
+          "durationMs": 154
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=retry]",
+          "step": 2,
+          "status": "passed",
+          "durationMs": 236
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=bookings]",
+          "step": 3,
+          "status": "passed",
+          "durationMs": 82
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=open]",
+          "step": 4,
+          "status": "passed",
+          "durationMs": 97
+        },
+        {
+          "type": "click",
+          "selector": "[data-action=share]",
+          "step": 5,
+          "status": "passed",
+          "durationMs": 74
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#journey-ui .stub:has-text(\"maya@example.invalid\")",
+          "step": 6,
+          "status": "passed",
+          "durationMs": 12
+        },
+        {
+          "type": "expect_visible",
+          "selector": "#journey-ui .stub:has-text(\"Email hidden\")",
+          "step": 7,
+          "status": "failed",
+          "durationMs": 10009
+        }
+      ]
+    }
+  ]
+}

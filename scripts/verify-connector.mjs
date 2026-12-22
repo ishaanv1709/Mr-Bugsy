@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import {createServer} from 'node:http'
+import {pathToFileURL} from 'node:url'
+import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client'
+let url=process.argv[2],server
+if(!url.startsWith('https://')){
+ const endpoint=(await import(pathToFileURL(url))).default
+ server=createServer(async(req,res)=>{
+ let body='';for await(const chunk of req)body+=chunk
+ req.body=JSON.parse(body||'{}')
+ res.status=code=>{res.statusCode=code;return res}
+ await endpoint(req,res)
+ })
+ await new Promise(r=>server.listen(0,'127.0.0.1',r))
+ url='http://127.0.0.1:'+server.address().port+'/api/mcp'
+}
+const client=new Client({name:'bugsy-connector-proof',version:'1.0'},{versionNegotiation:{mode:'auto'}})
+try{
+ await client.connect(new StreamableHTTPClientTransport(new URL(url)))
+ console.log(client.getServerVersion(),(await client.listTools()).tools.map(t=>t.name))
+ async function call(name,args){const r=await client.callTool({name,arguments:args});assert(!r.isError,r.content[0].text.slice(0,160));return r.structuredContent}
+ const data=await call('replay_ticket_demo',{attempts:2})
+ assert.equal(data.before.charge,'$160 charged');assert.equal(data.after.charge,'$80 charged')
+ assert.equal(data.after.sharedEmailVisible,false);assert.equal(data.before.sharedEmailVisible,true)
+ assert.equal(data.after.firstAction,'View tickets')
+ assert(data.browserEvidence.after.rows.every(x=>x.passed))
+ assert.equal((await call('simulate_recovery',{checkpoint:true,retry:true,deduplicate:true,waitForReceipt:true,rejectStale:true})).results.length,8)
+ assert((await call('review_product_copy',{copy:'<h1>Book shows</h1>',audiences:['fans']})).report.summary)
+ console.log('All three remote tool calls passed')
+}finally{await client.close();server?.close()}
