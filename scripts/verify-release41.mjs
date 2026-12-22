@@ -48,10 +48,10 @@ try{
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
    const example=JSON.parse(readFileSync('public-demo/interface50.json'))
    assert.equal(example.version,'0.22.3')
-   for(const set of ['workspace52','fresh53']){
+   for(const set of ['helpers54','fresh55','workspace52','fresh53']){
    await page.selectOption('#workspace-group',set)
    const ledger=JSON.parse(readFileSync('public-demo/'+set+'.json'))
-   assert.equal(ledger.version,release.version)
+   assert.equal(ledger.version,['helpers54','fresh55'].includes(set)?release.version:'0.22.4')
    assert.deepEqual(await (await fetch(base+'/'+set+'.json')).json(),ledger)
    for(const p of [ledger.totals,...ledger.projects]){
     await page.selectOption('#workspace-project',p.project??'')

@@ -10,7 +10,8 @@ import {moduleIndex} from './bind-project.js'
 const requirePinned=createRequire(import.meta.url)
 const {dependencies}=requirePinned('../package.json')
 const runtimes=new Map(['vue','ssf','i18next','js-yaml','json5','svelte/store','svelte','zod','acorn','acorn-walk','css-tree','papaparse','chroma-js'].map(spec=>[spec,spec.split('/')[0]]))
-for(const name of ['@codemirror/state','@codemirror/language','fast-diff','@lezer/highlight','ramda','inflection','decimal.js'])runtimes.set(name,name)
+runtimes.set('zustand/vanilla','zustand')
+for(const name of ['@codemirror/state','@codemirror/language','fast-diff','@lezer/highlight','decimal.js-light','emoji-regex','ramda','inflection','decimal.js'])runtimes.set(name,name)
 runtimes.set('@codemirror/legacy-modes/mode/yaml','@codemirror/legacy-modes')
 for(const key of ['isObject','clone','memoize','isEmpty','set','cloneDeep','get','isEqual','merge','omit','pick','debounce','unset','has','isPlainObject']){
  for(const suffix of ['','.js'])if(!['isEqual','memoize'].includes(key)||suffix)runtimes.set('lodash/'+key+suffix,'lodash')

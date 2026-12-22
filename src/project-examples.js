@@ -50,11 +50,13 @@ export function projectExamples(files,extra=false,whole=false){
  const limit=whole?Infinity:750
  const disabled=[],candidates=[],extended=[],seen=new Set(),{locate:direct,ast}=moduleIndex(files)
  const locate=extra?projectReferenceLookup(files,direct):direct
+ const discovery={testFiles:0,parseErrors:0}
  let skipped=0
  for(const f of files){
   if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec|unit|check)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
+  discovery.testFiles++
   const s=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
-  if(s.parseDiagnostics.length)continue
+  if(s.parseDiagnostics.length){discovery.parseErrors++;continue}
   const strictAssert=s.statements.some(stmt=>ts.isImportDeclaration(stmt)&&!stmt.importClause?.isTypeOnly&&stmt.importClause?.name?.text==='assert'&&['node:assert/strict','assert/strict'].includes(stmt.moduleSpecifier.text))
   const refs=new Map(),tables=new Map(),namespaces=new Map()
   const common=extra?commonImports(s,refs,namespaces,locate,ast):null
@@ -76,7 +78,8 @@ export function projectExamples(files,extra=false,whole=false){
     if(ts.isIdentifier(a)&&refs.has(a.text))refs.set(d.name.text,refs.get(a.text))
    }
   }
-  if(!refs.size&&!namespaces.size)continue
+  const onlyDisabled=!refs.size&&!namespaces.size
+  if(onlyDisabled){visit(s);continue}
   const withFlags=extra?testFlags(s,ast):x=>x
   function record(ref,node,args,expected){
    const group=ref?.namespaceCall||ref?.commonCall?extended:candidates
@@ -122,6 +125,7 @@ export function projectExamples(files,extra=false,whole=false){
      return
     }
    }
+   if(onlyDisabled)return ts.forEachChild(n,visit)
    if(ts.isCallExpression(n)){
     if(extra&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text.startsWith('to')){
      const scenarioItem=scenario(n,refs,a=>literal(a,0,true))
@@ -221,5 +225,5 @@ export function projectExamples(files,extra=false,whole=false){
   skipped+=other.skipped
   }
  }
- return {count:candidates.length,skipped,disabled,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}
+ return {discovery,count:candidates.length,skipped,disabled,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}
 }

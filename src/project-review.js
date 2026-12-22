@@ -48,7 +48,7 @@ function nextStep(priority,rows,delta,reasons){
 }
 export async function projectReview(files,baseline,whole=false,behaviorBaseline){
  const source=files.replayFiles??files
- const {candidates,skipped,disabled}=projectExamples(source,true,whole)
+ const {candidates,skipped,disabled,discovery}=projectExamples(source,true,whole)
  const eligible=candidates.filter(c=>!c.origin&&!c.catalogId&&!c.generated&&!c.unit&&!excluded.test(c.path+' '+c.symbol+' '+c.site))
  const ids=new Set(eligible.map(c=>c.id))
  const replay={rows:[],summary:{compared:0,consistent:0,different:0,unknown:0}}
@@ -69,7 +69,7 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  if(ids.size)throw Error('Incomplete example ledger.')
  const outcomes=rows.map(({id,status})=>({id,status}))
  const delta=baseline?changes(baseline,outcomes):null
- const summary={disabledBlocks:disabled.length,...(whole?{whole:true,skippedSources:source.skippedSources??0}:{}),files:source.length,eligible:rows.length,compared:replay.summary.compared,consistent:replay.summary.consistent,different:replay.summary.different,unknown:replay.summary.unknown,skipped,excluded:candidates.length-eligible.length}
+ const summary={...discovery,disabledBlocks:disabled.length,...(whole?{whole:true,skippedSources:source.skippedSources??0}:{}),files:source.length,eligible:rows.length,compared:replay.summary.compared,consistent:replay.summary.consistent,different:replay.summary.different,unknown:replay.summary.unknown,skipped,excluded:candidates.length-eligible.length}
  const digest=createHash('sha256')
  for(const f of [...source].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0))digest.update(JSON.stringify([f.path,f.content]))
  const revision=digest.digest('hex')
@@ -93,7 +93,6 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  if(timed.length)text.push(timed.length+' examples used recovered clock setup. Fixed dates use a synthetic UTC calendar. Check local timezone and browser events in the original test suite.')
  text.push(...describeFormatter({rows}))
  if(reasons.size)text.push('## Missing evidence',...[...reasons].sort((a,b)=>b[1]-a[1]).map(([label,n])=>'- '+n+' · '+label))
- if(!rows.length)text.push('No supported literal assertions were linked. Check whether the test files and their imported source modules are both in this folder.')
  const hypotheses=whole?await behaviorExamples(source,behaviorBaseline):null
  if(hypotheses?.disagrees&&!firstAction){
   const r=hypotheses.rows.find(x=>x.status==='disagrees')
@@ -101,6 +100,18 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
   const evidence=order?'Input IDs '+JSON.stringify(r.args[0].map(x=>x.id))+' came back as '+JSON.stringify(r.actual.map(i=>r.args[0][i]?.id??'(unmatched)'))+'.':'Input '+JSON.stringify(r.args)+' gave '+JSON.stringify(r.actual)+' under the proposed rule “'+r.rule+'”.'
   firstAction={kind:'hypothesis',id:r.id,site:r.site,message:r.site+' · '+r.symbol+'. '+evidence+' '+(order?'Check whether the UI depends on the original order. If it does, retain an explicit ordered ID list and rerun this round trip.':'Confirm the intended behavior with the owner and save the chosen result as a project test.')+' This generated example needs confirmation.'}
   text.splice(3,0,'## Question to resolve',firstAction.message)
+ }
+ if(!rows.length){
+  const {testFiles,parseErrors,excluded,disabledBlocks}=summary
+  const facts='No supported literal assertions were linked. '+testFiles+(testFiles===1?' candidate test file, ':' candidate test files, ')+parseErrors+' with parse errors, '+disabledBlocks+' disabled blocks and '+excluded+' excluded examples.'
+  const action=!testFiles?'Open the project root that contains both the JS or TS tests and their source. If your tests use a different language, run the native suite.':
+   parseErrors?'Run the original suite with its normal compiler. Check whether the test syntax needs a framework transform.':
+   disabledBlocks?'Check which tests are intentionally disabled and run an active example in the original suite.':
+   'Ask your coding agent to show one active test and trace its imported helper to the source. Browser interactions and custom fixtures may require the original runner.'
+  if(!firstAction){
+   firstAction={kind:'no-examples',message:facts+' '+action}
+   text.splice(3,0,'## What to check first',firstAction.message)
+  }else text.push(facts)
  }
  if(hypotheses?.disagrees||hypotheses?.delta?.lost.length||hypotheses?.delta?.changed.length){
   verdict+=' · Review generated behavior'

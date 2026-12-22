@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.22.4",
+  "version": "0.22.5",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -183,8 +183,10 @@
     "date-fns-tz": "3.2.0",
     "dayjs": "1.11.23",
     "decimal.js": "10.6.0",
+    "decimal.js-light": "2.5.1",
     "deepmerge": "4.3.1",
     "druid-query-toolkit": "1.9.0",
+    "emoji-regex": "11.0.0",
     "es-toolkit": "1.44.0",
     "esbuild": "0.25.12",
     "escape-string-regexp": "5.0.0",
@@ -227,7 +229,8 @@
     "url-join": "4.0.1",
     "yaml": "2.8.2",
     "zod": "4.6.7",
-    "zod3": "npm:zod@3.23.8"
+    "zod3": "npm:zod@3.23.8",
+    "zustand": "5.0.14"
   },
   "homepage": "https://saas-audit-mcp-demo.vercel.app/",
   "repository": {

@@ -177,7 +177,7 @@ async function workspaceResults(){
  const picker=select('workspace-project'),detail=select('workspace-detail')
  try{
   const group=select('workspace-group')
-  const data=await Promise.all(['workspace52','fresh53'].map(async key=>{
+  const data=await Promise.all(['helpers54','fresh55','workspace52','fresh53'].map(async key=>{
    const res=await fetch('/'+key+'.json')
    if(!res.ok)throw Error()
    return res.json()
@@ -202,9 +202,12 @@ async function workspaceResults(){
    }
    line('strong',p.before+' → '+p.after+' completed comparisons')
    if(!p.after)line('p','No authored coverage demonstrated for this project.')
-   line('p',p.recovered+' of '+p.priorUnknown+' earlier unknowns now run. '+p.still+' remain unresolved from that group.')
+   if(p.testFiles!==undefined)line('p',p.testFiles+' candidate test files. '+p.parseErrors+' could not be parsed.')
+   if(!p.after&&p.testFiles!==undefined)line('p',!p.testFiles?'Open the folder containing the JS or TS tests and source together.':p.parseErrors?'Check the test compiler and run the original suite.':'Ask your agent to trace an active test to its imported helper. Browser interactions can require the original runner.')
+   if(p.priorUnknown)line('p',p.recovered+' of '+p.priorUnknown+' earlier unknowns now run. '+p.still+' remain unresolved from that group.')
    line('p',p.newlyCompleted+' new comparisons · '+p.lost+' lost · '+p.changed+' changed · '+p.excluded+' excluded by test markers · '+p.removed+' other removals')
-   line('p',p.unknown+' unresolved in the current run. '+p.different+' results differ and need reproduction in the original test environment.')
+   if(p.unknown)line('p',p.unknown+' examples still need evidence.')
+   if(p.different)line('p',p.different+' results differ. Reproduce these in the original test environment before changing the app.')
    if(p.top)line('p','Most frequent blocker · '+p.top[0]+' ('+p.top[1]+')')
    if(p.example){
     const {site,symbol,status}=p.example
