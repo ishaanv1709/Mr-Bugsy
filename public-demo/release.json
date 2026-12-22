@@ -1,12 +1,12 @@
 {
-  "version": "0.22.3",
-  "sha256": "141fc5f3efa3ce223f9eb8c77cad73b19a12dad5e78ea02f9dc0890ac710ae3f",
-  "package": "/saas-audit-mcp-0.22.3.tgz",
+  "version": "0.22.4",
+  "sha256": "c0e19b964dfb4230077408138cdfaf001dec6e2941ec1f80221efee1ad17adbe",
+  "package": "/saas-audit-mcp-0.22.4.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows, Node 24, clean package installation",
     "scope": "Project replay and runtime regression suite",
-    "passed": 105,
+    "passed": 114,
     "skipped": 0
   },
   "synthetic": {
@@ -1113,9 +1113,12 @@
     "paired": "https://github.com/ishaanv1709/Mr-Bugsy/blob/v0.22.1/RUNTIME-47.md"
   },
   "latestReplay": {
+    "workspace": "/workspace52.json",
+    "freshWorkspace": "/fresh53.json",
+    "workspaceReport": "https://github.com/ishaanv1709/Mr-Bugsy/blob/v0.22.4/WORKSPACE-52.md",
     "interfaces": "/interface50.json",
     "additional": "/fresh51.json",
-    "demo": "/demo/#order-proof",
+    "demo": "/demo/#workspace-results",
     "interfaceReport": "https://github.com/ishaanv1709/Mr-Bugsy/blob/v0.22.3/INTERFACE-50.md",
     "fresh": "/fresh49.json",
     "summary": "/replay48.json",

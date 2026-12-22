@@ -48,7 +48,7 @@ function literal(n,level=0,special=false){
 }
 export function projectExamples(files,extra=false,whole=false){
  const limit=whole?Infinity:750
- const candidates=[],extended=[],seen=new Set(),{locate:direct,ast}=moduleIndex(files)
+ const disabled=[],candidates=[],extended=[],seen=new Set(),{locate:direct,ast}=moduleIndex(files)
  const locate=extra?projectReferenceLookup(files,direct):direct
  let skipped=0
  for(const f of files){
@@ -102,7 +102,26 @@ export function projectExamples(files,extra=false,whole=false){
    const refsUsed=[...refs].filter(([k])=>text.includes(k+'('))
    if(refsUsed.length===1)tables.set(n.name.text,refsUsed[0][1])
   }
+  function disabledCall(n){
+   let fn=n.expression
+   const chain=[]
+   while(ts.isCallExpression(fn)||ts.isPropertyAccessExpression(fn)||ts.isTaggedTemplateExpression(fn)){
+    if(ts.isPropertyAccessExpression(fn))chain.unshift(fn.name.text)
+    fn=ts.isTaggedTemplateExpression(fn)?fn.tag:fn.expression
+   }
+   if(!ts.isIdentifier(fn))return
+   if(['xit','xtest','xdescribe','xsuite'].includes(fn.text))return fn.text
+   if(!['it','test','describe','suite','specify'].includes(fn.text))return
+   return chain.find(x=>['skip','todo','fixme','failing','fails'].includes(x))
+  }
   function visit(n){
+   if(ts.isCallExpression(n)){
+    const reason=disabledCall(n)
+    if(reason){
+     disabled.push({path:f.path,start:s.getLineAndCharacterOfPosition(n.getStart()).line+1,end:s.getLineAndCharacterOfPosition(n.end).line+1,reason})
+     return
+    }
+   }
    if(ts.isCallExpression(n)){
     if(extra&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text.startsWith('to')){
      const scenarioItem=scenario(n,refs,a=>literal(a,0,true))
@@ -202,5 +221,5 @@ export function projectExamples(files,extra=false,whole=false){
   skipped+=other.skipped
   }
  }
- return {count:candidates.length,skipped,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}
+ return {count:candidates.length,skipped,disabled,candidates,links:candidates.map(({path,symbol,id,site})=>({path,symbol,id,site})),scope:'Candidate test calls from sampled project assertions. No execution or pass implied.'}
 }

@@ -2,8 +2,16 @@ import {posix} from 'node:path'
 import ts from 'typescript'
 
 export function workspaceIndex(files,paths){
- const packages=new Map()
+ const packages=new Map(),outputs=new Map()
  for(const {path,content} of files){
+  if(posix.basename(path)==='tsconfig.json'){
+   const config=ts.parseConfigFileTextToJson(path,content)
+   const {rootDir,outDir}=config.config?.compilerOptions??{}
+   if(!config.error&&rootDir!==outDir&&[rootDir,outDir].every(v=>typeof v==='string'&&v&&!v.includes('..')&&!v.includes('\\')&&!posix.isAbsolute(v)&&!v.includes(':'))){
+    const dir=posix.dirname(path)
+    outputs.set(dir,{out:posix.join(dir,outDir)+'/',src:posix.join(dir,rootDir)})
+   }
+  }
   if(!/(^|\/)package\.json$/.test(path))continue
   try{
    const pkg=JSON.parse(content)
@@ -20,14 +28,16 @@ export function workspaceIndex(files,paths){
    if(!item)return
    const {pkg,path}=item
    const sub=parts.length?'./'+parts.join('/') : '.'
-   let value=pkg.exports?.[sub]??(sub==='.'?(pkg.exports??pkg.main):undefined)
-   if(value&&typeof value==='object')value=value.source??value.import??value.default
+   let value=pkg.exports?.[sub]??(sub==='.'?(pkg.exports??pkg.source??pkg.module??pkg.main):undefined)
+   for(let depth=0;depth<3&&value&&typeof value==='object';depth++)value=value.source??value.import??value.default
    if(typeof value!=='string'||value.includes('..')||value.includes('*'))return
-   stem=posix.join(posix.dirname(path),value.replace(/^(?:\.\/)?(?:dist|lib|build|target(?:\/node)?)\//,'src/'))
+   const dir=posix.dirname(path),entry=posix.join(dir,value),mapping=outputs.get(dir)
+   if(mapping&&entry.startsWith(mapping.out))stem=posix.join(mapping.src,entry.slice(mapping.out.length))
+   else stem=posix.join(posix.dirname(path),value.replace(/^(?:\.\/)?(?:dist|lib|build|target(?:\/node)?)\//,'src/'))
    manifest=path
   }
-  stem=stem.replace(/\.m?js$/,'')
-  const hits=['','.ts','.tsx','.js','/index.ts','/index.tsx','/index.js'].map(ext=>stem+ext).filter(p=>paths.has(p))
+  stem=stem.replace(/\.[cm]?js$/,'')
+  const hits=['','.ts','.tsx','.js','.mts','.cts','.mjs','.cjs','/index.ts','/index.tsx','/index.js','/index.mts','/index.cts','/index.mjs','/index.cjs'].map(ext=>stem+ext).filter(p=>paths.has(p))
   if(hits.length===1)return {path:hits[0],manifest}
  }
  return resolve
@@ -84,6 +94,10 @@ export async function expandWorkspace(paths,selected,load,add){
  for(const key of [...paths.keys()].filter(k=>/(^|\/)package\.json$/.test(k)).sort().slice(0,500)){
   const f=await load(key)
   if(f)manifests.set(key,f)
+ }
+ for(const path of [...manifests.keys()]){
+  const config=posix.join(posix.dirname(path),'tsconfig.json')
+  if(paths.has(config)){const f=await load(config);if(f)manifests.set(config,f)}
  }
  const resolve=workspaceIndex(manifests.values(),paths)
  const parsed=new Map(),queued=new Set()

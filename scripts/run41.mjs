@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {Client} from '@modelcontextprotocol/client'
 import {StdioClientTransport} from '@modelcontextprotocol/client/stdio'
 const root=process.env.BUGSY_FULL
-const unseen=['42','43','47','49','51'].includes(process.env.BUGSY_UNSEEN)
+const unseen=['42','43','47','49','51','53'].includes(process.env.BUGSY_UNSEEN)
 const baseline=unseen?null:JSON.parse(gunzipSync(readFileSync('benchmarks/release40.json.gz')))
 const pins=JSON.parse(readFileSync(unseen?'benchmarks/holdout'+process.env.BUGSY_UNSEEN+'-pins.json':'benchmarks/holdout37-pins.json','utf8').replace(/^\uFEFF/,''))
 for(const i of (process.argv.length>2?process.argv.slice(2).map(Number):pins.map((_,i)=>i))){
@@ -26,12 +26,12 @@ for(const i of (process.argv.length>2?process.argv.slice(2).map(Number):pins.map
   console.log('Start',i,meta.project,meta.eligible)
   const reply=await client.callTool({name:'review_saas_product',arguments:{source_type:'folder',source,replay_examples:'whole',...(unseen?{}:{functional_baseline:baseline[i].outcomes})}},{timeout:1800000})
   assert(!reply.isError,reply.content[0].text.slice(0,220))
-  const {summary,rows,revision,delta,hypotheses}=reply.structuredContent
+  const {summary,rows,revision,delta,hypotheses,disabled}=reply.structuredContent
   assert(summary.whole)
   assert.equal(summary.files,meta.eligible)
   assert.equal(new Set(rows.map(r=>r.id)).size,rows.length)
   assert.equal(summary.compared,rows.filter(r=>r.attempted&&r.status!=='unknown').length)
   console.log('Finished',i,summary,delta?.lost.length??0,'lost',delta?.regressed.length??0,'regressed')
-  writeFileSync(dest,gzipSync(JSON.stringify({version,meta,summary,revision,...(process.env.BUGSY_PRODUCT==='1'?{generated:hypotheses.rows.filter(r=>['order','product'].includes(r.mode))}:{}),rows:rows.map(({id,site,symbol,status,attempted,reason,testMocks,environment})=>({id,site,symbol,status,attempted,reason,testMocks,...(environment?.includes('Localized descriptor')?{environment}:{})}))})))
+  writeFileSync(dest,gzipSync(JSON.stringify({version,meta,summary,revision,disabled,...(process.env.BUGSY_PRODUCT==='1'?{generated:hypotheses.rows.filter(r=>['order','product'].includes(r.mode))}:{}),rows:rows.map(({id,site,symbol,status,attempted,reason,testMocks,environment})=>({id,site,symbol,status,attempted,reason,testMocks,...(environment?.includes('Localized descriptor')?{environment}:{})}))})))
  }finally{await client.close()}
 }

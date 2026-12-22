@@ -47,7 +47,18 @@ try{
    assert.equal(await page.locator('a[href$=\"/FUNCTIONAL-RESULTS.md\"]').count(),1)
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
    const example=JSON.parse(readFileSync('public-demo/interface50.json'))
-   assert.equal(example.version,release.version)
+   assert.equal(example.version,'0.22.3')
+   for(const set of ['workspace52','fresh53']){
+   await page.selectOption('#workspace-group',set)
+   const ledger=JSON.parse(readFileSync('public-demo/'+set+'.json'))
+   assert.equal(ledger.version,release.version)
+   assert.deepEqual(await (await fetch(base+'/'+set+'.json')).json(),ledger)
+   for(const p of [ledger.totals,...ledger.projects]){
+    await page.selectOption('#workspace-project',p.project??'')
+    assert.equal(await page.textContent('#workspace-detail strong'),p.before+' → '+p.after+' completed comparisons')
+    if(p.example)assert((await page.getAttribute('#workspace-detail a','href')).includes(p.revision))
+   }
+   }
    assert.deepEqual(await (await fetch(base+'/interface50.json')).json(),example)
    for(const [label,output] of [['b, a','b, a'],['10, 2','2, 10']]){
     await page.selectOption('#order-input',{label})

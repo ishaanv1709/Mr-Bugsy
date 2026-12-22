@@ -48,7 +48,7 @@ function nextStep(priority,rows,delta,reasons){
 }
 export async function projectReview(files,baseline,whole=false,behaviorBaseline){
  const source=files.replayFiles??files
- const {candidates,skipped}=projectExamples(source,true,whole)
+ const {candidates,skipped,disabled}=projectExamples(source,true,whole)
  const eligible=candidates.filter(c=>!c.origin&&!c.catalogId&&!c.generated&&!c.unit&&!excluded.test(c.path+' '+c.symbol+' '+c.site))
  const ids=new Set(eligible.map(c=>c.id))
  const replay={rows:[],summary:{compared:0,consistent:0,different:0,unknown:0}}
@@ -69,7 +69,7 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  if(ids.size)throw Error('Incomplete example ledger.')
  const outcomes=rows.map(({id,status})=>({id,status}))
  const delta=baseline?changes(baseline,outcomes):null
- const summary={...(whole?{whole:true,skippedSources:source.skippedSources??0}:{}),files:source.length,eligible:rows.length,compared:replay.summary.compared,consistent:replay.summary.consistent,different:replay.summary.different,unknown:replay.summary.unknown,skipped,excluded:candidates.length-eligible.length}
+ const summary={disabledBlocks:disabled.length,...(whole?{whole:true,skippedSources:source.skippedSources??0}:{}),files:source.length,eligible:rows.length,compared:replay.summary.compared,consistent:replay.summary.consistent,different:replay.summary.different,unknown:replay.summary.unknown,skipped,excluded:candidates.length-eligible.length}
  const digest=createHash('sha256')
  for(const f of [...source].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0))digest.update(JSON.stringify([f.path,f.content]))
  const revision=digest.digest('hex')
@@ -80,6 +80,7 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
  const priority=rows.filter(x=>x.status==='different').sort((a,b)=>Number(delta?.regressed.includes(b.id)??false)-Number(delta?.regressed.includes(a.id)??false))
  let firstAction=nextStep(priority,rows,delta,reasons)
  const text=['# '+verdict,summary.compared+' completed · '+summary.consistent+' matched · '+summary.different+' different · '+summary.unknown+' unknown · '+summary.files+' files',scope]
+ if(disabled.length)text.push(disabled.length+' explicitly skipped or special test blocks excluded. They provide no passing or failing evidence.')
  if(firstAction)text.push('## What to check first',firstAction.message)
  if(delta){
   text.push('## Changes since the previous run',delta.regressed.length+' newly different · '+delta.lost.length+' lost comparisons · '+delta.recovered.length+' recovered · '+delta.gained.length+' newly measured')
@@ -127,5 +128,5 @@ export async function projectReview(files,baseline,whole=false,behaviorBaseline)
   if(hypotheses.disagrees)text.push('Ask the owner which result is intended, add the agreed example to the project tests and rerun the same input.')
  }
  text.push('No edits made. To compare a later run of this same project, reuse the returned outcomes as functional_baseline.')
- return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,firstAction,outcomes,delta,rows,...(whole?{hypotheses}:{})}}
+ return {content:[{type:'text',text:text.join('\n\n')}],structuredContent:{mode:'project',revision,verdict,scope,summary,disabled,firstAction,outcomes,delta,rows,...(whole?{hypotheses}:{})}}
 }

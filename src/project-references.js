@@ -1,3 +1,4 @@
+import {workspaceIndex} from './workspace-exports.js'
 import {posix} from 'node:path'
 import ts from 'typescript'
 
@@ -23,10 +24,13 @@ export function projectReferenceLookup(files,locate){
    roots.push({dir:dir==='.'?'':dir+'/',prefix:ref.path.slice(2)+'/'})
   }
  }
- if(!roots.length)return locate
+ const workspace=workspaceIndex(files,new Set(files.map(f=>f.path)))
  return (from,spec)=>{
   const direct=locate(from,spec)
-  if(direct?.length||!spec||external.has(spec.split('/')[0])||!/^([\w-]+\/)+[\w.-]+$/.test(spec))return direct
+  if(direct?.length||!spec)return direct
+  const mapped=workspace(from,spec)
+  if(mapped?.manifest)return [mapped.path]
+  if(!roots.length||external.has(spec.split('/')[0])||!/^([\w-]+\/)+[\w.-]+$/.test(spec))return direct
   const hits=new Set()
   for(const {dir,prefix} of roots){
    if(!from.startsWith(dir)||!spec.startsWith(prefix))continue

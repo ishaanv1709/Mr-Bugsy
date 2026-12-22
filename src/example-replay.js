@@ -228,7 +228,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
    const fixture=clockFixture(data.get(site.replace(/:\d+$/,'')),site,data.get(path)?.content??'')
    if(fixture){program=withClock(program,fixture);row.fixture=fixture;if(fixture.time!==undefined)row.environment='Synthetic UTC calendar'}
   }
-  const isParser=program.length>100000||!!row.sourceModules?.some(name=>['antlr4ng','druid-query-toolkit','ssf','js-yaml','i18next','zod','css-tree','acorn','chroma-js','papaparse','svelte','svelte/store'].includes(name)||name.startsWith('date-fns/locale/'))
+  const isParser=program.length>100000||!!row.sourceModules?.some(name=>['antlr4ng','druid-query-toolkit','ssf','js-yaml','i18next','zod','zod3','css-tree','acorn','chroma-js','papaparse','svelte','svelte/store'].includes(name)||name.startsWith('date-fns/locale/'))
   if(isParser)candidate.parserRuntime=true
   if(isParser&&parserBudget<=0){rows.push({...row,status:'unknown',reason:'parser budget'});continue}
   if(/get (?:labels|titles|paramNames|title|label|description|displayName|helpText|name)\(\)\s*\{\s*return \[?\s*.{0,100}?\.(?:translate|t)\(/.test(program))row.environment=[row.environment,'Localized descriptor properties evaluated on demand'].filter(Boolean).join('; ')

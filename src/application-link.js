@@ -10,6 +10,11 @@ import {moduleIndex} from './bind-project.js'
 const requirePinned=createRequire(import.meta.url)
 const {dependencies}=requirePinned('../package.json')
 const runtimes=new Map(['vue','ssf','i18next','js-yaml','json5','svelte/store','svelte','zod','acorn','acorn-walk','css-tree','papaparse','chroma-js'].map(spec=>[spec,spec.split('/')[0]]))
+for(const name of ['@codemirror/state','@codemirror/language','fast-diff','@lezer/highlight','ramda','inflection','decimal.js'])runtimes.set(name,name)
+runtimes.set('@codemirror/legacy-modes/mode/yaml','@codemirror/legacy-modes')
+for(const key of ['isObject','clone','memoize','isEmpty','set','cloneDeep','get','isEqual','merge','omit','pick','debounce','unset','has','isPlainObject']){
+ for(const suffix of ['','.js'])if(!['isEqual','memoize'].includes(key)||suffix)runtimes.set('lodash/'+key+suffix,'lodash')
+}
 for(const path of Object.keys(requirePinned('date-fns/package.json').exports)){
  if(/^\.\/locale\/[a-z]{2,3}(?:-[A-Z]{2,3})?$/.test(path))runtimes.set('date-fns/'+path.slice(2),'date-fns')
 }
@@ -64,6 +69,8 @@ export function applicationLink(files){
     const pkg=manifests.get(dir)
     if(!pkg)return false
     const range=pkg.dependencies?.[name]??pkg.devDependencies?.[name]??pkg.peerDependencies?.[name]
+    if(name==='lodash'&&typeof range==='string'&&!satisfies(version,range)&&satisfies(dependencies.lodash418.slice('npm:lodash@'.length),range))return 'lodash418/'+spec.slice(7)
+    if(spec==='zod'&&typeof range==='string'&&dependencies.zod3==='npm:zod@'+range)return 'zod3'
     if(range!==undefined)return typeof range==='string'&&satisfies(version,range)
    }
    const parent=posix.dirname(dir)
@@ -129,14 +136,14 @@ export function applicationLink(files){
    JSON.parse(raw)
    return 'exports.default=JSON.parse('+JSON.stringify(raw)+');'
   }
-  if(allowed.has(path)){
+  if(path==='zod3'||path.startsWith('lodash418/')&&runtimes.has('lodash/'+path.slice(10))||allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
    if(path!=='antlr4ng'&&names.length!==requested.length)throw Error()
    if(path==='vue'&&names.some(n=>!['shallowRef','ref','reactive','unref','isRef','computed','toRaw'].includes(n)))throw Error()
    const contents=path==='vue'?'export {'+names.join(',')+'} from "@vue/reactivity"':path==='antlr4ng'?'export * from "antlr4ng"':path==='lodash'&&!names.includes('default')?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash/'+name+'.js')).join(';'):path==='lodash-es'
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
-   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','vue','yaml','json5','i18next','ssf','js-yaml','papaparse','svelte','svelte/store'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','@codemirror/language','vue','yaml','json5','i18next','ssf','js-yaml','papaparse','svelte','svelte/store'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
    if(path==='@wordpress/deprecated'){const quiet='const console=Object.freeze({warn(){}});'+code;cache.set(key,quiet);return quiet}
    cache.set(key,code)
    return code
@@ -268,7 +275,8 @@ export function applicationLink(files){
      refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({['+JSON.stringify(field)+']:'+JSON.stringify(value)+'},{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});')
      continue
     }
-    const next=!compatible(path,spec)?null:allowed.has(spec)||spec==='node:path'||spec==='path'?spec:resolve(path,spec)
+    const runtime=compatible(path,spec)
+    const next=typeof runtime==='string'?runtime:!runtime?null:allowed.has(spec)||spec==='node:path'||spec==='path'?spec:resolve(path,spec)
     const props=[...new Set([...code.matchAll(new RegExp('\\b'+local.replaceAll('$','\\$')+'\\.(\\w+)','g'))].map(z=>z[1]))]
     if(next==='antlr4ng'&&props.length){
      const runtime=add(next,props)

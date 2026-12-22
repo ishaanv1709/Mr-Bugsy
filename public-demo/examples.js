@@ -172,3 +172,50 @@ async function orderProof(){
  }catch{detail.textContent='Open the ten-project follow-up to view the recorded results.'}
 }
 orderProof()
+
+async function workspaceResults(){
+ const picker=select('workspace-project'),detail=select('workspace-detail')
+ try{
+  const group=select('workspace-group')
+  const data=await Promise.all(['workspace52','fresh53'].map(async key=>{
+   const res=await fetch('/'+key+'.json')
+   if(!res.ok)throw Error()
+   return res.json()
+  }))
+  let projects,totals
+  function switchGroup(){
+   projects=data[group.selectedIndex].projects
+   totals=data[group.selectedIndex].totals
+   picker.replaceChildren(new Option('All '+projects.length+' projects',''))
+   for(const p of projects)picker.add(new Option(p.project,p.project))
+   select('workspace-download').href='/'+group.value+'.json'
+   render()
+  }
+  function render(){
+   const p=projects.find(x=>x.project===picker.value)??totals
+   detail.replaceChildren()
+   function line(tag,message){
+    const el=document.createElement(tag)
+    el.textContent=message
+    detail.append(el)
+    return el
+   }
+   line('strong',p.before+' → '+p.after+' completed comparisons')
+   if(!p.after)line('p','No authored coverage demonstrated for this project.')
+   line('p',p.recovered+' of '+p.priorUnknown+' earlier unknowns now run. '+p.still+' remain unresolved from that group.')
+   line('p',p.newlyCompleted+' new comparisons · '+p.lost+' lost · '+p.changed+' changed · '+p.excluded+' excluded by test markers · '+p.removed+' other removals')
+   line('p',p.unknown+' unresolved in the current run. '+p.different+' results differ and need reproduction in the original test environment.')
+   if(p.top)line('p','Most frequent blocker · '+p.top[0]+' ('+p.top[1]+')')
+   if(p.example){
+    const {site,symbol,status}=p.example
+    const link=line('a',symbol+' · '+(status==='different'?'verify this difference':'open the matched test')+' ↗')
+    link.href='https://github.com/'+p.project+'/blob/'+p.revision+'/'+site.replace(/:(\d+)$/,'#L$1')
+   }
+  }
+  picker.disabled=false
+  picker.addEventListener('change',render)
+  group.addEventListener('change',switchGroup)
+  switchGroup()
+ }catch{detail.textContent='Open the full comparisons below for the complete results.'}
+}
+workspaceResults()
