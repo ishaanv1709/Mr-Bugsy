@@ -1,0 +1,1908 @@
+{
+  "version": "0.24.0",
+  "totals": {
+    "Original": {
+      "size": 15,
+      "before": 0,
+      "native": 12,
+      "cases": 350,
+      "credited": 29,
+      "attempted": 71,
+      "outside": 571
+    },
+    "Follow-up": {
+      "size": 1,
+      "before": 0,
+      "native": 1,
+      "cases": 8,
+      "credited": 2,
+      "attempted": 6,
+      "outside": 90
+    },
+    "New": {
+      "size": 10,
+      "before": 5,
+      "native": 3,
+      "cases": 28,
+      "credited": 4,
+      "attempted": 42,
+      "outside": 1404
+    }
+  },
+  "projects": [
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 169
+      },
+      "project": "nextcloud/deck",
+      "revision": "3c7e8bbfe61b425d5831282ffbb33419822af2a4",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "b32126cd55b4d0ce5a36d8ff82822ebbb8d3eccb6f355a443ae8598e7d78158f",
+      "rows": [
+        {
+          "file": "tests/unit/Activity/FilterTest.php",
+          "runner": "phpunit",
+          "passed": 6,
+          "skipped": 0,
+          "modules": [
+            "lib/Activity/Filter.php"
+          ],
+          "examples": [
+            "testGetIdentifier",
+            "testGetName",
+            "testGetPriority"
+          ]
+        },
+        {
+          "file": "tests/unit/Db/LabelTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        },
+        {
+          "file": "tests/unit/Service/LabelServiceTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        },
+        {
+          "file": "tests/unit/Activity/ActivityManagerTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "lib/Activity/ActivityManager.php",
+            "lib/AppInfo/Application.php",
+            "lib/Db/Acl.php",
+            "lib/Db/AclMapper.php",
+            "lib/Db/Assignment.php",
+            "lib/Db/Attachment.php",
+            "lib/Db/Board.php",
+            "lib/Db/BoardMapper.php"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "tests/unit/Activity/ChangeSetTest.php",
+          "runner": "phpunit",
+          "passed": 2,
+          "skipped": 0,
+          "modules": [
+            "lib/Activity/ChangeSet.php"
+          ],
+          "examples": [
+            "testChangeSetScalar",
+            "testChangeSetObject"
+          ]
+        },
+        {
+          "file": "tests/unit/Activity/DeckProviderTest.php",
+          "runner": "phpunit",
+          "passed": 21,
+          "skipped": 0,
+          "modules": [
+            "lib/Activity/ActivityManager.php",
+            "lib/Activity/DeckProvider.php",
+            "lib/Db/Acl.php",
+            "lib/Db/Card.php",
+            "lib/Db/RelationalEntity.php",
+            "lib/Service/CardService.php",
+            "lib/Service/CirclesService.php"
+          ],
+          "examples": [
+            "testParseFailureApp",
+            "testDeckUrl",
+            "testParseObjectTypeBoard"
+          ]
+        }
+      ],
+      "candidates": 53,
+      "passed": 29,
+      "blocked": 3,
+      "untested": 47,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 355
+      },
+      "project": "chaskiq/chaskiq",
+      "revision": "46dfdd11c63c6849ecde16a0dcc54d388e2613a3",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "14865ddbc6e3a61606aea4e7b96426e15ff71ce1cfa45286c77b9c50201c78d7",
+      "rows": [],
+      "candidates": 0,
+      "passed": 0,
+      "blocked": 0,
+      "untested": 0,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 116
+      },
+      "project": "nextcloud/bookmarks",
+      "revision": "896f1dfafd6486e8188e2db5b4a0dd0feeee2682",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "ede5477daee0fa7ee5548d9cb0979e7e2872f70369bdab578f9222e8df6b5a75",
+      "rows": [
+        {
+          "file": "tests/UsersGroupsCirclesListenerTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        },
+        {
+          "file": "tests/TagMapperTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 11,
+          "modules": [
+            "lib/Db/Bookmark.php"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        },
+        {
+          "file": "tests/SharesRepairStepsTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        },
+        {
+          "file": "tests/BackgroundJobTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        },
+        {
+          "file": "tests/BackupManagerTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        },
+        {
+          "file": "tests/BookmarkMapperTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 8,
+          "modules": [
+            "lib/Db/Bookmark.php"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        }
+      ],
+      "candidates": 17,
+      "passed": 0,
+      "blocked": 6,
+      "untested": 11,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 52
+      },
+      "project": "frappe/drive",
+      "revision": "5123b66a91edcb96e07927e7ff5e2f70a3e4b7db",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "ed1774a6c3a91d6f6e0fe1e4c48a8123f3687bde670ffe18dc534d2cb5937c77",
+      "rows": [
+        {
+          "file": "drive/tests/test_storage_helpers.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: frappe"
+        }
+      ],
+      "candidates": 1,
+      "passed": 0,
+      "blocked": 1,
+      "untested": 0,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 162
+      },
+      "project": "nextcloud/polls",
+      "revision": "470c09e1a196b972065e87dd7fb68ede42e814e3",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "c9da90ed4bf5bb40867b394f91f1a4bb619a5c0dbe97b36e2834f58046a22f91",
+      "rows": [
+        {
+          "file": "tests/Unit/Model/DateIntervalTest.php",
+          "runner": "phpunit",
+          "passed": 28,
+          "skipped": 0,
+          "modules": [
+            "lib/Model/DateInterval.php",
+            "lib/Model/DateTimeImmutable.php"
+          ],
+          "examples": [
+            "testConstructorWithISO8601DayString",
+            "testConstructorWithISO8601HourString",
+            "testConstructorWithISO8601ComplexString"
+          ]
+        },
+        {
+          "file": "tests/Unit/Model/DateTimeImmutableTest.php",
+          "runner": "phpunit",
+          "passed": 17,
+          "skipped": 0,
+          "modules": [
+            "lib/Model/DateTimeImmutable.php"
+          ],
+          "examples": [
+            "testConstructorWithNullYieldsEpoch",
+            "testConstructorWithZeroIntYieldsEpoch",
+            "testConstructorWithNegativeIntYieldsEpoch"
+          ]
+        },
+        {
+          "file": "tests/Unit/Model/DateTimeIntervalTextTest.php",
+          "runner": "phpunit",
+          "passed": 13,
+          "skipped": 0,
+          "modules": [
+            "lib/Model/DateInterval.php",
+            "lib/Model/DateTimeImmutable.php",
+            "lib/Model/DateTimeIntervalText.php"
+          ],
+          "examples": [
+            "testGetDateTimeReturnsSetStart",
+            "testGetIntervalReturnsSetInterval",
+            "testGetEndDateTimeAddsIntervalToStart"
+          ]
+        },
+        {
+          "file": "tests/Unit/Service/DiffServiceTest.php",
+          "runner": "phpunit",
+          "passed": 16,
+          "skipped": 0,
+          "modules": [
+            "lib/Db/EntityWithUser.php",
+            "lib/Db/Poll.php",
+            "lib/Db/Share.php",
+            "lib/Model/User/Contact.php",
+            "lib/Model/User/Email.php",
+            "lib/Model/User/User.php",
+            "lib/Model/UserBase.php",
+            "lib/Service/DiffService.php"
+          ],
+          "examples": [
+            "testFullDiffIsEmptyBeforeComparison",
+            "testNewValuesDiffIsEmptyBeforeComparison",
+            "testFullDiffIsEmptyForIdenticalObjects"
+          ]
+        },
+        {
+          "file": "tests/Unit/Model/SequenceTest.php",
+          "runner": "phpunit",
+          "passed": 16,
+          "skipped": 0,
+          "modules": [
+            "lib/Model/DateTimeImmutable.php",
+            "lib/Model/Sequence.php",
+            "lib/Model/SequenceUnit.php"
+          ],
+          "examples": [
+            "testGetUnitReturnsConstructedUnit",
+            "testGetStepWidthReturnsConstructedValue",
+            "testGetRepetitionsReturnsConstructedValue"
+          ]
+        },
+        {
+          "file": "tests/Unit/Model/SequenceUnitTest.php",
+          "runner": "phpunit",
+          "passed": 20,
+          "skipped": 0,
+          "modules": [
+            "lib/Model/SequenceUnit.php"
+          ],
+          "examples": [
+            "testGetIdReturnsDayConstant",
+            "testGetIdReturnsWeekConstant",
+            "testJsonSerializeForYear"
+          ]
+        }
+      ],
+      "candidates": 23,
+      "passed": 110,
+      "blocked": 0,
+      "untested": 17,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 134
+      },
+      "project": "nextcloud/maps",
+      "revision": "052a4c8403e9726e53d598daac125699bdbf18a0",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "664b7199b04be96388dd18f1fe1cef6f6b2ab24c5cdef91946bb42a865b3b54f",
+      "rows": [
+        {
+          "file": "tests/Unit/Helper/ExifGeoDataTest.php",
+          "runner": "phpunit",
+          "passed": 35,
+          "skipped": 0,
+          "modules": [
+            "lib/Helper/ExifDataNoLocationException.php",
+            "lib/Helper/ExifGeoData.php"
+          ],
+          "examples": []
+        },
+        {
+          "file": "tests/Unit/Service/MyMapsServiceTest.php",
+          "runner": "phpunit",
+          "passed": 1,
+          "skipped": 0,
+          "modules": [
+            "lib/Service/MyMapsService.php"
+          ],
+          "examples": [
+            "testGetMyMapReturnsNullWhenNodeDoesNotExist"
+          ]
+        },
+        {
+          "file": "tests/Unit/Service/TracksServiceTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "lib/Service/TracksService.php"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "tests/Unit/Controller/PublicUtilsControllerTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "lib/Controller/AddCspTrait.php",
+            "lib/Controller/PublicPageController.php",
+            "lib/Controller/PublicUtilsController.php"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: OC_User"
+        },
+        {
+          "file": "tests/Unit/Controller/UtilsControllerTest.php",
+          "runner": "phpunit",
+          "passed": 1,
+          "skipped": 0,
+          "modules": [
+            "lib/Controller/UtilsController.php"
+          ],
+          "examples": [
+            "testSetRoutingSettingsTrimsValuesAndIgnoresUnknownKeys"
+          ]
+        },
+        {
+          "file": "tests/Unit/Controller/PublicFavoritesApiControllerTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: OC"
+        }
+      ],
+      "candidates": 13,
+      "passed": 37,
+      "blocked": 3,
+      "untested": 7,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 227
+      },
+      "project": "frappe/builder",
+      "revision": "052346521a513ace147a6f71511408c403611702",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "a32c736fc7ff97c953294da498a0f8933c2ae6efff868faeb9f29a0930ec91fb",
+      "rows": [
+        {
+          "file": "frontend/src/components/ai/commandMenu.test.ts",
+          "runner": "vitest",
+          "passed": 4,
+          "skipped": 0,
+          "modules": [
+            "frontend/src/components/ai/commandMenu.ts",
+            "frontend/src/components/ai/slashCommands.ts",
+            "frontend/src/utils/createRegistry.ts"
+          ],
+          "examples": []
+        },
+        {
+          "file": "frontend/src/components/Settings/index.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "frontend/src/translation.ts",
+            "frontend/src/utils/createRegistry.ts"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: @frappe/cloud-sdk"
+        },
+        {
+          "file": "frontend/src/plugins/blocks.test.ts",
+          "runner": "vitest",
+          "passed": 4,
+          "skipped": 0,
+          "modules": [
+            "frontend/src/plugins/blocks.ts"
+          ],
+          "examples": []
+        },
+        {
+          "file": "frontend/src/plugins/context.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: frappe-ui"
+        },
+        {
+          "file": "frontend/src/plugins/loader.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "frontend/src/utils/createRegistry.ts"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: frappe-ui"
+        },
+        {
+          "file": "frontend/src/plugins/sharedModules.test.ts",
+          "runner": "vitest",
+          "passed": 2,
+          "skipped": 0,
+          "modules": [
+            "frontend/plugin-sdk/src/shared/manifest.js",
+            "frontend/plugin-sdk/vite.js",
+            "frontend/vite/hostModules.mjs"
+          ],
+          "examples": []
+        }
+      ],
+      "candidates": 10,
+      "passed": 10,
+      "blocked": 3,
+      "untested": 4,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 265
+      },
+      "project": "frappe/hrms",
+      "revision": "d6a884eb24ab4e61c32ee6b7d97249943cf9c314",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "25698d3e3897f90e3a41c6122b67be7f2a89419985dc2e13c32ff593bd3a6f6d",
+      "rows": [
+        {
+          "file": "frontend/tests/list_dates.test.js",
+          "runner": "node",
+          "passed": 2,
+          "skipped": 0,
+          "modules": [
+            "frontend/src/utils/dayjs.js"
+          ],
+          "examples": [
+            "request dates show the year only when it differs from the current year",
+            "request date ranges preserve same-day, ongoing, and cross-year values"
+          ]
+        }
+      ],
+      "candidates": 1,
+      "passed": 2,
+      "blocked": 0,
+      "untested": 0,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 224
+      },
+      "project": "frappe/gameplan",
+      "revision": "c973637657dae4c7c0aeee19ba33b0e02f8254bf",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "dd75125d12219409448dad9ec97bd245c06ab3328352e90f7fe587e1144cc71c",
+      "rows": [
+        {
+          "file": "frontend/tests/optimistic-save.test.mjs",
+          "runner": "node",
+          "passed": 3,
+          "skipped": 0,
+          "modules": [
+            "frontend/src/utils/optimisticSave.ts"
+          ],
+          "examples": [
+            "sends one save at a time, and only the latest change made meanwhile",
+            "keeps a newer change when an earlier save fails, and still sends it",
+            "goes back to the saved value when the last change fails"
+          ]
+        },
+        {
+          "file": "frontend/tests/profile-bento.test.mjs",
+          "runner": "node",
+          "passed": 23,
+          "skipped": 0,
+          "modules": [
+            "frontend/src/components/ProfileBento/profileBentoLayout.ts",
+            "frontend/src/components/ProfileBento/profileBoundValues.ts",
+            "frontend/src/components/ProfileBento/types.ts",
+            "frontend/src/components/ProfileBento/useProfileBentoCustomization.ts",
+            "frontend/src/components/ProfileBento/useProfileBentoDrag.ts",
+            "frontend/src/components/ProfileBento/useProfileFieldDraft.ts"
+          ],
+          "examples": [
+            "lays the default out in three bands",
+            "fills the first hole a card fits, in reading order",
+            "clamps a card wider than the grid instead of never placing it"
+          ]
+        },
+        {
+          "file": "frontend/tests/offline-worker.test.mjs",
+          "runner": "node",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "No application module observed"
+        }
+      ],
+      "candidates": 3,
+      "passed": 26,
+      "blocked": 1,
+      "untested": 0,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 153
+      },
+      "project": "nextcloud/news",
+      "revision": "fb7d836326d5fcad23254b8738f46c4572e638f8",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "48e28d40fca5bb4788d8f433cf3529b93664a1fb85a21b39017a286376e59bef",
+      "rows": [
+        {
+          "file": "tests/javascript/unit/store/app.spec.ts",
+          "runner": "vitest",
+          "passed": 31,
+          "skipped": 0,
+          "modules": [
+            "src/enums/index.ts",
+            "src/store/app.ts",
+            "src/types/MutationTypes.ts"
+          ],
+          "examples": []
+        },
+        {
+          "file": "tests/javascript/unit/store/folder.spec.ts",
+          "runner": "vitest",
+          "passed": 13,
+          "skipped": 0,
+          "modules": [
+            "src/dataservices/folder.service.ts",
+            "src/store/folder.ts",
+            "src/types/ApiRoutes.ts",
+            "src/types/MutationTypes.ts"
+          ],
+          "examples": []
+        },
+        {
+          "file": "tests/javascript/unit/store/item.spec.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/dataservices/feed.service.ts",
+            "src/dataservices/folder.service.ts",
+            "src/dataservices/item.service.ts",
+            "src/enums/index.ts",
+            "src/store/app.ts",
+            "src/store/feed.ts",
+            "src/store/item.ts",
+            "src/types/ApiRoutes.ts"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "tests/javascript/unit/store/feed.spec.ts",
+          "runner": "vitest",
+          "passed": 37,
+          "skipped": 0,
+          "modules": [
+            "src/dataservices/feed.service.ts",
+            "src/dataservices/folder.service.ts",
+            "src/dataservices/item.service.ts",
+            "src/enums/index.ts",
+            "src/store/app.ts",
+            "src/store/feed.ts",
+            "src/types/ApiRoutes.ts",
+            "src/types/MutationTypes.ts"
+          ],
+          "examples": []
+        },
+        {
+          "file": "tests/Unit/Config/FetcherConfigTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "lib/AppInfo/Application.php",
+            "lib/Fetcher/Client/FeedIoClient.php"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: OCA\\News\\Vendor\\FeedIo\\Adapter\\ClientInterface"
+        },
+        {
+          "file": "tests/Unit/Db/FolderTest.php",
+          "runner": "phpunit",
+          "passed": 7,
+          "skipped": 0,
+          "modules": [
+            "lib/Db/EntityJSONSerializer.php",
+            "lib/Db/Folder.php",
+            "lib/Db/IAPI.php"
+          ],
+          "examples": [
+            "testToAPI",
+            "testToAPI2",
+            "testSerialize"
+          ]
+        }
+      ],
+      "candidates": 84,
+      "passed": 88,
+      "blocked": 2,
+      "untested": 78,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 127
+      },
+      "project": "khoj-ai/khoj",
+      "revision": "df727c9994dabfe12139b5bbcb55bf05280306e9",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "4c2070549a52a855215819568b774a473f82e22fa328061ae65e969f222089c5",
+      "rows": [
+        {
+          "file": "tests/test_word_filter.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/khoj/search_filter/base_filter.py"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: anthropic"
+        },
+        {
+          "file": "tests/test_orgnode.py",
+          "runner": "pytest",
+          "passed": 15,
+          "skipped": 0,
+          "modules": [
+            "src/khoj/processor/content/org_mode/orgnode.py"
+          ],
+          "examples": [
+            "test_parse_entry_with_no_headings",
+            "test_parse_minimal_entry",
+            "test_parse_complete_entry"
+          ]
+        },
+        {
+          "file": "tests/test_date_filter.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/khoj/search_filter/base_filter.py"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: anthropic"
+        },
+        {
+          "file": "tests/test_file_filter.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: cron_descriptor"
+        },
+        {
+          "file": "tests/test_image_to_entries.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Application framework setup required"
+        },
+        {
+          "file": "tests/test_cli.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/khoj/utils/cli.py"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        }
+      ],
+      "candidates": 21,
+      "passed": 15,
+      "blocked": 5,
+      "untested": 15,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 169
+      },
+      "project": "cypress-io/cypress-realworld-app",
+      "revision": "0729f68ac220f7cda4ad09c5693dba11d7c532c6",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "3173e7c95dd78035533169fdac0f045fe060487ba642fcfba61d36519849ea6d",
+      "rows": [
+        {
+          "file": "src/utils/__tests__/transactionUtils.test.ts",
+          "runner": "vitest",
+          "passed": 6,
+          "skipped": 0,
+          "modules": [
+            "src/models/banktransfer.ts",
+            "src/models/comment.ts",
+            "src/models/contact.ts",
+            "src/models/index.ts",
+            "src/models/like.ts",
+            "src/models/notification.ts",
+            "src/models/transaction.ts",
+            "src/models/user.ts"
+          ],
+          "examples": []
+        },
+        {
+          "file": "src/__tests__/transactions.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: bcryptjs"
+        },
+        {
+          "file": "src/__tests__/comments.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: bcryptjs"
+        },
+        {
+          "file": "src/__tests__/likes.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: bcryptjs"
+        },
+        {
+          "file": "src/__tests__/notifications.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: bcryptjs"
+        },
+        {
+          "file": "src/__tests__/users.test.ts",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: bcryptjs"
+        }
+      ],
+      "candidates": 7,
+      "passed": 6,
+      "blocked": 5,
+      "untested": 1,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 2,
+        "files": 2740
+      },
+      "project": "automatisch/automatisch",
+      "revision": "41f3c56a163103cae761bb44f03638cb84e859ee",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "d0109c1f69633a79f04f2c37b83848bec578869050b454fcf5515118cde586b5",
+      "rows": [
+        {
+          "file": "packages/backend/src/models/datastore.test.js",
+          "runner": "vitest",
+          "passed": 2,
+          "skipped": 0,
+          "modules": [
+            "packages/backend/src/models/base.js",
+            "packages/backend/src/models/datastore.js",
+            "packages/backend/src/models/query-builder.js"
+          ],
+          "examples": []
+        },
+        {
+          "file": "packages/backend/src/serializers/app.test.js",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: dotenv"
+        },
+        {
+          "file": "packages/backend/src/engine/tests/scheduler/execution-with-filter.test.js",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: nock"
+        },
+        {
+          "file": "packages/backend/src/engine/tests/third-party-polling/execution-with-filter.test.js",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: nock"
+        },
+        {
+          "file": "packages/backend/src/serializers/action.test.js",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: dotenv"
+        },
+        {
+          "file": "packages/backend/src/serializers/app-config.test.js",
+          "runner": "vitest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: @/factories/app-config.js"
+        }
+      ],
+      "candidates": 79,
+      "passed": 2,
+      "blocked": 5,
+      "untested": 73,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 101
+      },
+      "project": "taigaio/taiga-front",
+      "revision": "da8afa50b2a59c3aaec78854c0ae8145a16e6cd8",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "22c752f41c920c5ec0a11e2ed6eca9464cb626f7d888c25ad64c495b9da0b656",
+      "rows": [
+        {
+          "file": "app/modules/services/project-logo.service.spec.coffee",
+          "runner": "mocha",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "app/modules/services/project-logo.service.coffee"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "app/modules/services/theme.service.spec.coffee",
+          "runner": "mocha",
+          "passed": 1,
+          "skipped": 0,
+          "modules": [
+            "app/modules/services/theme.service.coffee"
+          ],
+          "examples": [
+            "use a test theme"
+          ]
+        },
+        {
+          "file": "app/modules/user-timeline/user-timeline-item/user-timeline-item-type.service.spec.coffee",
+          "runner": "mocha",
+          "passed": 1,
+          "skipped": 0,
+          "modules": [
+            "app/modules/user-timeline/user-timeline-item/user-timeline-item-type.service.coffee"
+          ],
+          "examples": [
+            "get the timeline type"
+          ]
+        },
+        {
+          "file": "app/modules/feedback/feedback.service.spec.coffee",
+          "runner": "mocha",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "app/modules/services/paginate-response.service.spec.coffee",
+          "runner": "mocha",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "app/modules/services/paginate-response.service.coffee"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "app/modules/components/joy-ride/joy-ride.service.spec.coffee",
+          "runner": "mocha",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        }
+      ],
+      "candidates": 92,
+      "passed": 2,
+      "blocked": 4,
+      "untested": 86,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Original",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 191
+      },
+      "project": "kanboard/kanboard",
+      "revision": "1c102fffdf78de1bba8d5947c0d65d35baa0acf3",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "3d46ad986d9e5817dbe6341971969e69a628d6703630ad8534078d2f74158d8f",
+      "rows": [
+        {
+          "file": "tests/units/Core/ICalendar/CalendarTest.php",
+          "runner": "phpunit",
+          "passed": 13,
+          "skipped": 0,
+          "modules": [
+            "app/Core/ICalendar/Calendar.php",
+            "app/Core/ICalendar/Component.php",
+            "app/Core/ICalendar/ContentLine.php",
+            "app/Core/ICalendar/Event.php",
+            "app/Core/ICalendar/Todo.php"
+          ],
+          "examples": [
+            "testEmptyCalendar",
+            "testRender",
+            "testRenderTodo"
+          ]
+        },
+        {
+          "file": "tests/units/Core/ICalendar/ContentLineTest.php",
+          "runner": "phpunit",
+          "passed": 10,
+          "skipped": 0,
+          "modules": [
+            "app/Core/ICalendar/ContentLine.php"
+          ],
+          "examples": [
+            "testTextEscapesSpecialCharacters",
+            "testTextNormalizesLineEndings",
+            "testTextStripsControlCharactersExceptTab"
+          ]
+        },
+        {
+          "file": "tests/units/Action/TaskAssignCategoryLabelTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: KanboardTests\\units\\Base"
+        },
+        {
+          "file": "tests/units/Action/TaskAssignColorOnDueDateTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: KanboardTests\\units\\Base"
+        },
+        {
+          "file": "tests/units/Action/TaskAssignDueDateOnCreationTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: KanboardTests\\units\\Base"
+        },
+        {
+          "file": "tests/units/Action/TaskMoveColumnOnDueDateTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: KanboardTests\\units\\Base"
+        }
+      ],
+      "candidates": 238,
+      "passed": 23,
+      "blocked": 4,
+      "untested": 232,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "Follow-up",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 4
+      },
+      "project": "wger-project/wger",
+      "revision": "d4ce46b9e8ea22bddc4173e06c246b31abed52c3",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "7226d1aa9c474edfbd0365c9c48137b5aab1c00242ffae0a20da7f519978d04e",
+      "rows": [
+        {
+          "file": "wger/nutrition/tests/test_helpers.py",
+          "runner": "pytest",
+          "passed": 2,
+          "skipped": 0,
+          "modules": [
+            "wger/nutrition/consts.py",
+            "wger/nutrition/helpers.py",
+            "wger/version.py"
+          ],
+          "examples": [
+            "test_change_html_entities_to_human_readable",
+            "test_remove_problematic_characters"
+          ]
+        },
+        {
+          "file": "wger/manager/tests/test_dataclasses_helper.py",
+          "runner": "pytest",
+          "passed": 6,
+          "skipped": 0,
+          "modules": [
+            "wger/manager/dataclasses.py",
+            "wger/version.py"
+          ],
+          "examples": [
+            "test_round_no_value",
+            "test_round_value",
+            "test_round_value2"
+          ]
+        },
+        {
+          "file": "wger/core/tests/test_app_store_links.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "wger/version.py"
+          ],
+          "examples": [],
+          "reason": "Application framework setup required"
+        },
+        {
+          "file": "wger/manager/tests/test_api_config_filter.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "wger/version.py"
+          ],
+          "examples": [],
+          "reason": "Application framework setup required"
+        },
+        {
+          "file": "wger/nutrition/tests/test_weight_unit_ingredient.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "wger/version.py"
+          ],
+          "examples": [],
+          "reason": "Application framework setup required"
+        },
+        {
+          "file": "wger/manager/tests/test_weight_log.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "wger/version.py"
+          ],
+          "examples": [],
+          "reason": "Application framework setup required"
+        }
+      ],
+      "candidates": 96,
+      "passed": 8,
+      "blocked": 4,
+      "untested": 90,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 91
+      },
+      "project": "snipe/snipe-it",
+      "revision": "4e27ccee2afe3e5176ac801b5f4a07dd652be011",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "a3ab5dfc3aeb6470b3cad90ad335f9519a58166cd2f892bed3c9a762ebc86f18",
+      "rows": [
+        {
+          "file": "tests/Feature/Assets/AssetObserverOrderTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/Assets/OrderByJobTitleTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/CalendarEvents/CalendarEventsSyncTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/Components/ComponentObserverOrderTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/Components/Ui/OrdersTabBadgeTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/Components/Ui/StoreComponentWithFullMultipleCompanySupportTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        }
+      ],
+      "candidates": 384,
+      "passed": 0,
+      "blocked": 6,
+      "untested": 378,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 39
+      },
+      "project": "wallabag/wallabag",
+      "revision": "6f4f7a96fb9368f37a9d4cd5b1c33f3bd278312f",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "c41e0f8f40fe6ac5d7683399424c5a59fe9e97702c078f733651b17812fc1b30",
+      "rows": [
+        {
+          "file": "tests/unit/Form/DataTransformer/StringToListTransformerTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Wallabag\\Form\\DataTransformer\\StringToListTransformer"
+        },
+        {
+          "file": "tests/unit/Helper/UpdateCheckerTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Symfony\\Component\\HttpClient\\MockHttpClient"
+        },
+        {
+          "file": "tests/unit/HttpClient/HostnameDenyListTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Wallabag\\HttpClient\\HostnameDenyList"
+        },
+        {
+          "file": "tests/unit/Import/UrlListImportTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Wallabag\\Entity\\User"
+        },
+        {
+          "file": "tests/unit/Menu/AboutTabsMenuBuilderTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Wallabag\\Menu\\AboutTabsMenuBuilder"
+        },
+        {
+          "file": "tests/unit/Menu/ConfigTabsMenuBuilderTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Wallabag\\Menu\\ConfigTabsMenuBuilder"
+        }
+      ],
+      "candidates": 80,
+      "passed": 0,
+      "blocked": 6,
+      "untested": 74,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 23,
+        "different": 0,
+        "unknown": 18,
+        "files": 652
+      },
+      "project": "koel/koel",
+      "revision": "daaaeb3ae088d6ef664e6a2b3578f6126983e8da",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "84a42f50376248a1645d355d38110f2bb75f6730ae55d618d966ccf222be670e",
+      "rows": [
+        {
+          "file": "tests/Feature/AlbumInformationTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/ArtistInformationTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/Commands/AnnounceUpdateCommandTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/ListenBrainzTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/ListeningStatisticsTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        },
+        {
+          "file": "tests/Feature/PlaylistFolderTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Tests\\TestCase"
+        }
+      ],
+      "candidates": 399,
+      "passed": 0,
+      "blocked": 6,
+      "untested": 393,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 7,
+        "different": 0,
+        "unknown": 4,
+        "files": 324
+      },
+      "project": "invoiceninja/invoiceninja",
+      "revision": "40a67c46068791a36990b208e1f189a3cf83e392",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "af1fcbbef3a9bf1e5455c7910239dfb626bee58e28bacf41331af9457b9602a7",
+      "rows": [
+        {
+          "file": "tests/Unit/MollieAmountFormatTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "No application module observed"
+        },
+        {
+          "file": "tests/Unit/EDocument/StorecoveRoutingServicesTest.php",
+          "runner": "phpunit",
+          "passed": 8,
+          "skipped": 0,
+          "modules": [
+            "app/Services/EDocument/Gateway/Storecove/Identifiers/StorecoveIdentifierValidator.php",
+            "app/Services/EDocument/Gateway/Storecove/Identifiers/StorecoveSchemeResolver.php",
+            "app/Services/EDocument/Gateway/Storecove/Routing/StorecoveRequiredClientFields.php",
+            "app/Services/EDocument/Gateway/Storecove/Routing/StorecoveRoutingRules.php",
+            "app/Services/EDocument/Gateway/Storecove/StorecoveDeliveryMap.php"
+          ],
+          "examples": [
+            "test_routing_rules_resolve_legal_tax_and_routing_identifiers",
+            "test_routability_is_strict_but_legacy_lookup_keeps_existing_fallback",
+            "test_required_client_fields_include_italy_specific_policy"
+          ]
+        },
+        {
+          "file": "tests/Unit/FranceEReporting/FranceReportingDeltaCalculatorTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "app/DataMapper/FranceEReporting/FRReportEntryData.php",
+            "app/Services/EDocument/Standards/France/FranceReportEntryInverter.php",
+            "app/Services/EDocument/Standards/France/FranceReportingDeltaCalculator.php",
+            "app/Services/EDocument/Standards/France/FranceReportingSubject.php"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: Illuminate\\Contracts\\Support\\Arrayable"
+        },
+        {
+          "file": "tests/Unit/OpenApiSpecMenuTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: Symfony\\Component\\Yaml\\Yaml"
+        },
+        {
+          "file": "tests/Unit/Services/Quickbooks/QuickbooksFaultParserTest.php",
+          "runner": "phpunit",
+          "passed": 6,
+          "skipped": 0,
+          "modules": [
+            "app/Services/Quickbooks/QuickbooksFault.php",
+            "app/Services/Quickbooks/QuickbooksFaultParser.php"
+          ],
+          "examples": [
+            "testParsesIntuitValidationFault",
+            "testParsesMultipleIntuitErrors",
+            "testFallsBackForPlainExceptionMessages"
+          ]
+        },
+        {
+          "file": "tests/Unit/TransactionEventFranceConstantsTest.php",
+          "runner": "phpunit",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "app/Models/StaticModel.php",
+            "app/Models/TransactionEvent.php",
+            "app/Services/EDocument/Standards/France/FranceReportingEventType.php",
+            "app/Services/EDocument/Standards/France/FranceReportingStatus.php"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: Illuminate\\Database\\Eloquent\\Model"
+        }
+      ],
+      "candidates": 460,
+      "passed": 14,
+      "blocked": 4,
+      "untested": 454,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 10
+      },
+      "project": "django-oscar/django-oscar",
+      "revision": "4890ee2a01465c6a4cf0b69302081606b1ee9eac",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "fa19c8bd8045683b148af572c99f34e854e17b618264029fafccd5ce17c9f03c",
+      "rows": [
+        {
+          "file": "tests/unit/templatetags/test_display_tags.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/oscar/core/exceptions.py",
+            "src/oscar/templatetags/display_tags.py",
+            "src/oscar/utils/deprecation.py"
+          ],
+          "examples": [],
+          "reason": "Application framework setup required"
+        },
+        {
+          "file": "tests/functional/customer/test_wishlists.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/oscar/core/exceptions.py",
+            "src/oscar/utils/deprecation.py"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: factory"
+        },
+        {
+          "file": "tests/unit/forms/test_widgets.py",
+          "runner": "pytest",
+          "passed": 1,
+          "skipped": 0,
+          "modules": [
+            "src/oscar/forms/widgets.py"
+          ],
+          "examples": [
+            "test_js_input_mask"
+          ]
+        },
+        {
+          "file": "tests/unit/templatetags/test_sorting_tags.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/oscar/templatetags/sorting_tags.py"
+          ],
+          "examples": [],
+          "reason": "Application framework setup required"
+        },
+        {
+          "file": "tests/functional/basket/test_manipulation.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Application framework setup required"
+        },
+        {
+          "file": "tests/unit/catalogue/test_views_reviews.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/oscar/core/exceptions.py",
+            "src/oscar/core/validators.py",
+            "src/oscar/utils/deprecation.py"
+          ],
+          "examples": [],
+          "reason": "Application framework setup required"
+        }
+      ],
+      "candidates": 20,
+      "passed": 1,
+      "blocked": 5,
+      "untested": 14,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 193
+      },
+      "project": "pretix/pretix",
+      "revision": "b73cea601ad6fdefaea0c42937e35ca5ba82f7f7",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "6e61894f354309fd1a3ee395d45f9e785f2050541a67f9a3d5d7115a975edb34",
+      "rows": [],
+      "candidates": 0,
+      "passed": 0,
+      "blocked": 0,
+      "untested": 0,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 23,
+        "different": 0,
+        "unknown": 4,
+        "files": 478
+      },
+      "project": "paperless-ngx/paperless-ngx",
+      "revision": "af44a00277e43df512029852ea04cf02e1a59819",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "a2050abf7e3471c543e93d61013da18a2d2ff329a13064c8c9ff7825264b7347",
+      "rows": [
+        {
+          "file": "src/documents/tests/search/test_date_keyword_phrase_removal.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/paperless/celery.py",
+            "src/paperless/parsers/registry.py",
+            "src/paperless/signed_pickle.py"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "src/documents/tests/test_api_search_unterminated_date_range.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/paperless/celery.py",
+            "src/paperless/parsers/registry.py",
+            "src/paperless/signed_pickle.py"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: rest_framework"
+        },
+        {
+          "file": "src/paperless/tests/test_utils.py",
+          "runner": "pytest",
+          "passed": 13,
+          "skipped": 0,
+          "modules": [
+            "src/paperless/celery.py",
+            "src/paperless/signed_pickle.py",
+            "src/paperless/utils.py"
+          ],
+          "examples": [
+            "test_ocr_to_dateparser_map_values_supported_by_dateparser",
+            "test_ocr_to_dateparser_languages_exception"
+          ]
+        },
+        {
+          "file": "src/documents/tests/search/test_compact_date_forms.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/paperless/celery.py",
+            "src/paperless/parsers/registry.py",
+            "src/paperless/signed_pickle.py"
+          ],
+          "examples": [],
+          "reason": "Runner or suite failed. Reproduce with project setup."
+        },
+        {
+          "file": "src/documents/tests/search/test_date_keyword_timezone.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/paperless/celery.py",
+            "src/paperless/parsers/registry.py",
+            "src/paperless/signed_pickle.py"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: time_machine"
+        },
+        {
+          "file": "src/documents/tests/test_api_document_update_concurrent_delete.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [
+            "src/paperless/celery.py",
+            "src/paperless/parsers/registry.py",
+            "src/paperless/signed_pickle.py"
+          ],
+          "examples": [],
+          "reason": "Missing dependency or class: rest_framework"
+        }
+      ],
+      "candidates": 94,
+      "passed": 13,
+      "blocked": 5,
+      "untested": 88,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 0,
+        "different": 0,
+        "unknown": 0,
+        "files": 531
+      },
+      "project": "openstreetmap/iD",
+      "revision": "60b1af096c6635c1d23d37a69a6e8d2f43d45e06",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "f5d2c4d39951dae055e5a3edb10c3650490a0468119864b5c8a10a0886b40459",
+      "rows": [],
+      "candidates": 0,
+      "passed": 0,
+      "blocked": 0,
+      "untested": 0,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 26,
+        "different": 0,
+        "unknown": 18,
+        "files": 271
+      },
+      "project": "Automattic/simplenote-electron",
+      "revision": "b67c0e25de1ae6385bb975180305419bc7b8f03e",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "3abfd39df715581c93121da32147a50c94d03cb2c5e69085b64a00d9ff214a02",
+      "rows": [],
+      "candidates": 0,
+      "passed": 0,
+      "blocked": 0,
+      "untested": 0,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    },
+    {
+      "group": "New",
+      "before": {
+        "authored": 8,
+        "different": 0,
+        "unknown": 9,
+        "files": 1646
+      },
+      "project": "jupyterlab/jupyterlab",
+      "revision": "9ae268ffc733aba7470b60bcd877e68e35c68354",
+      "engine": "6f6b08c8e44d3c668b42c558565b8e7ea9204249c212efbb10eead77718dc3b8",
+      "sourceDigest": "72af763745b9322bfeef350530ebab9d82377fd5200a6d13ccdbe09c6c970ac3",
+      "rows": [
+        {
+          "file": "jupyterlab/tests/test_custom_css_handler.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: jupyter_server"
+        },
+        {
+          "file": "jupyterlab/tests/test_announcements.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: jupyter_server"
+        },
+        {
+          "file": "jupyterlab/tests/test_unpack_snapshots.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: jupyter_server"
+        },
+        {
+          "file": "jupyterlab/tests/test_registry.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: jupyter_server"
+        },
+        {
+          "file": "jupyterlab/tests/test_build_api.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: jupyter_server"
+        },
+        {
+          "file": "jupyterlab/tests/test_plugin_manager_handler.py",
+          "runner": "pytest",
+          "passed": 0,
+          "skipped": 0,
+          "modules": [],
+          "examples": [],
+          "reason": "Missing dependency or class: jupyter_server"
+        }
+      ],
+      "candidates": 9,
+      "passed": 0,
+      "blocked": 6,
+      "untested": 3,
+      "scope": "Project-authored tests in isolated runners. Module evidence is per file. Project mocks and partial framework setup may apply. No generated observations or whole-application assurance."
+    }
+  ]
+}

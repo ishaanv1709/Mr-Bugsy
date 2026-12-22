@@ -44,6 +44,15 @@ try{
    await page.click('#start summary')
   }
   if(path.includes('demo')){
+   const native=JSON.parse(readFileSync('public-demo/native64.json'))
+   assert.deepEqual(await (await fetch(base+'/native64.json')).json(),native)
+   await page.waitForFunction(()=>document.querySelector('#native-project').options.length===26)
+   for(const [i,r] of native.projects.entries()){
+    await page.selectOption('#native-project',String(i))
+    const text=await page.locator('#native-result').innerText()
+    assert(text.includes(r.project+' · '+r.passed+' native cases passed'))
+    for(const row of r.rows)assert(text.includes(row.file)&&text.includes(row.reason||row.modules[0]))
+   }
    for(const f of ['observe63','history62'])assert.deepEqual(await (await fetch(base+'/'+f+'.json')).json(),JSON.parse(readFileSync('public-demo/'+f+'.json')))
    await page.waitForFunction(()=>document.querySelector('#obs-project').options.length===10&&document.querySelector('#history-case').options.length===10)
    const ledger=JSON.parse(readFileSync('public-demo/observe63.json'))

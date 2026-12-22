@@ -382,3 +382,17 @@ evidencePanel('history','/history62.json',({cases},put,picker)=>{
   put('Review the change on GitHub',base+'/commit/'+c.fix)
  })
 })
+
+evidencePanel('native','/native64.json',({projects},put,picker)=>{
+ picker('native-project',projects.map(r=>r.group+' · '+r.project),i=>{
+  const r=projects[i],base='https://github.com/'+r.project+'/blob/'+r.revision+'/'
+  put(r.project+' · '+r.passed+' native cases passed · '+r.blocked+' files blocked · '+r.untested+' outside budget')
+  put('Earlier isolated JS/TS assertions compared: '+r.before.authored+'. These use a different unit and are kept separate.')
+  if(!r.rows.length)put('No supported functional suite selected. No evidence of a pass or a product defect.')
+  for(const row of r.rows){
+   put(row.runner+' · '+row.file,base+row.file)
+   put(row.reason||row.passed+' passed · '+(row.examples[0]||'See test source'))
+   if(row.passed)put('Application module · '+row.modules[0],base+row.modules[0])
+  }
+ })
+})
