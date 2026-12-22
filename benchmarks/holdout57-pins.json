@@ -1,0 +1,42 @@
+[
+  {
+    "project": "nextcloud/contacts",
+    "revision": "2721deeb0226a1e263424e5d029b239691f7046f"
+  },
+  {
+    "project": "nextcloud/polls",
+    "revision": "470c09e1a196b972065e87dd7fb68ede42e814e3"
+  },
+  {
+    "project": "nextcloud/maps",
+    "revision": "052a4c8403e9726e53d598daac125699bdbf18a0"
+  },
+  {
+    "project": "nextcloud/text",
+    "revision": "edede68b1021a5007f3b3f5f18f1bbc0cafdedf5"
+  },
+  {
+    "project": "nextcloud/photos",
+    "revision": "f5dbf70ef95d7937a0c1575d5d7e15248db39906"
+  },
+  {
+    "project": "frappe/builder",
+    "revision": "052346521a513ace147a6f71511408c403611702"
+  },
+  {
+    "project": "frappe/insights",
+    "revision": "a5580d641be6c691548f8bc14e8e6cc04bcc244a"
+  },
+  {
+    "project": "frappe/hrms",
+    "revision": "d6a884eb24ab4e61c32ee6b7d97249943cf9c314"
+  },
+  {
+    "project": "frappe/gameplan",
+    "revision": "c973637657dae4c7c0aeee19ba33b0e02f8254bf"
+  },
+  {
+    "project": "frappe/wiki",
+    "revision": "1c78bfb888ee846e832823f5d97b3e65c212bd7d"
+  }
+]

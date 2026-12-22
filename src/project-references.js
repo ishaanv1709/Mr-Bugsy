@@ -1,3 +1,4 @@
+import {testAliases} from './test-aliases.js'
 import {workspaceIndex} from './workspace-exports.js'
 import {posix} from 'node:path'
 import ts from 'typescript'
@@ -5,6 +6,7 @@ import ts from 'typescript'
 // Some monorepo tests import a sibling compiler project by its directory.
 // Never infer a root from a basename or override an explicit resolution.
 export function projectReferenceLookup(files,locate){
+ const alias=testAliases(files,locate)
  const roots=[],external=new Set()
  for(const f of files){
   if(/(^|\/)package\.json$/.test(f.path)){
@@ -26,6 +28,8 @@ export function projectReferenceLookup(files,locate){
  }
  const workspace=workspaceIndex(files,new Set(files.map(f=>f.path)))
  return (from,spec)=>{
+  const configured=alias(from,spec)
+  if(configured)return configured
   const direct=locate(from,spec)
   if(direct?.length||!spec)return direct
   const mapped=workspace(from,spec)

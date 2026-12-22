@@ -92,6 +92,7 @@ export function projectExamples(files,extra=false,whole=false){
    if(feature.absentIntl)identity.push(feature)
    if(node.expression?.name?.text==='toStrictEqual'&&expected&&typeof expected==='object')identity.push('strict')
    if(context.setup?.length)identity.push(context.setup)
+   if(context.storage)identity.push({storage:context.storage})
    const id=createHash('sha256').update(JSON.stringify(identity,(_,v)=>v===undefined?"\u0000undefined#":Number.isNaN(v)?"\u0000nan#":Object.is(v,-0)?"\u0000negativeZero#":v)).digest('hex').slice(0,16)
    const item=withFlags({...ref,...context,...feature,id,matcher:node.expression?.name?.text,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected},node)
    if(seen.has(item.id))return

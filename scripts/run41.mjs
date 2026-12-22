@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {Client} from '@modelcontextprotocol/client'
 import {StdioClientTransport} from '@modelcontextprotocol/client/stdio'
 const root=process.env.BUGSY_FULL
-const unseen=['42','43','47','49','51','53','55'].includes(process.env.BUGSY_UNSEEN)
+const unseen=['42','43','47','49','51','53','55','57'].includes(process.env.BUGSY_UNSEEN)
 const baseline=unseen?null:JSON.parse(gunzipSync(readFileSync('benchmarks/release40.json.gz')))
 const pins=JSON.parse(readFileSync(unseen?'benchmarks/holdout'+process.env.BUGSY_UNSEEN+'-pins.json':'benchmarks/holdout37-pins.json','utf8').replace(/^\uFEFF/,''))
 for(const i of (process.argv.length>2?process.argv.slice(2).map(Number):pins.map((_,i)=>i))){

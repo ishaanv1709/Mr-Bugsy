@@ -48,11 +48,19 @@ try{
    assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
    const example=JSON.parse(readFileSync('public-demo/interface50.json'))
    assert.equal(example.version,'0.22.3')
-   for(const set of ['helpers54','fresh55','workspace52','fresh53']){
+   for(const set of ['aliases56','fresh57','helpers54','fresh55','workspace52','fresh53']){
    await page.selectOption('#workspace-group',set)
    const ledger=JSON.parse(readFileSync('public-demo/'+set+'.json'))
-   assert.equal(ledger.version,['helpers54','fresh55'].includes(set)?release.version:'0.22.4')
+   assert.equal(ledger.version,['aliases56','fresh57'].includes(set)?release.version:['helpers54','fresh55'].includes(set)?'0.22.5':'0.22.4')
    assert.deepEqual(await (await fetch(base+'/'+set+'.json')).json(),ledger)
+   const controls=page.locator('#workspace-detail .workspace-jump')
+   const gain=ledger.projects.slice().sort((a,b)=>(b.after-b.before)-(a.after-a.before))[0]
+   const empty=ledger.projects.find(x=>!x.after)
+   for(const project of [gain.after>gain.before?gain:null,empty].filter(Boolean)){
+    await controls.filter({hasText:project.project}).click()
+    assert.equal(await page.inputValue('#workspace-project'),project.project)
+    await page.selectOption('#workspace-project','')
+   }
    for(const p of [ledger.totals,...ledger.projects]){
     await page.selectOption('#workspace-project',p.project??'')
     assert.equal(await page.textContent('#workspace-detail strong'),p.before+' → '+p.after+' completed comparisons')

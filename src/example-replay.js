@@ -215,6 +215,12 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
 
   if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
+  if(onlyIds&&row.origin==='assertion'&&!context?.code&&!candidate.caveat&&
+   (candidate.storage||candidate.setup?.some(s=>/^store[A-Z]/.test(s.symbol)))&&/\blocalStorage\.getItem\(/.test(program)){
+   const seed=JSON.stringify(candidate.storage??[])
+   program='const localStorage=(()=>{const m=new Map('+seed+');return Object.freeze({getItem:k=>m.get(String(k))??null,setItem:(k,v)=>{m.set(String(k),String(v))},removeItem:k=>{m.delete(String(k))},clear:()=>m.clear(),key:i=>[...m.keys()][i>>>0]??null,get length(){return m.size}})})();\n'+program
+   row.environment='Isolated in-memory localStorage'
+  }
   if(candidate.absentIntl){
    row.absentIntl=candidate.absentIntl
    program='delete Intl['+JSON.stringify(candidate.absentIntl)+'];\n'+program

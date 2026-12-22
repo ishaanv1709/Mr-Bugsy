@@ -1,3 +1,4 @@
+import {domainToASCII} from 'node:url'
 import {createRequire} from 'node:module'
 const loadPackage=createRequire(import.meta.url)
 import {parseFragment,defaultTreeAdapter as tree} from 'parse5'
@@ -6,6 +7,14 @@ export function answerRequest(raw,format){
  if(raw.length>12000)throw Error()
  const [op,x,y,z]=JSON.parse(raw)
  if(typeof op!=='string')return format(raw)
+ if(op==='utf8-length'){
+  if(typeof x!=='string'||x.length>1024)throw Error()
+  return Buffer.byteLength(x,'utf8')
+ }
+ if(op==='ascii-domain'){
+  if(typeof x!=='string'||x.length>1024)throw Error()
+  return domainToASCII(x)
+ }
  if(op==='object-id-text'){
   if(typeof x!=='string'||x.length>1024)throw Error()
   return loadPackage('bson').ObjectId.isValid(x)

@@ -177,7 +177,7 @@ async function workspaceResults(){
  const picker=select('workspace-project'),detail=select('workspace-detail')
  try{
   const group=select('workspace-group')
-  const data=await Promise.all(['helpers54','fresh55','workspace52','fresh53'].map(async key=>{
+  const data=await Promise.all(['aliases56','fresh57','helpers54','fresh55','workspace52','fresh53'].map(async key=>{
    const res=await fetch('/'+key+'.json')
    if(!res.ok)throw Error()
    return res.json()
@@ -201,6 +201,20 @@ async function workspaceResults(){
     return el
    }
    line('strong',p.before+' → '+p.after+' completed comparisons')
+   if(!p.project){
+    const before=projects.filter(x=>x.before>0).length,after=projects.filter(x=>x.after>0).length
+    line('p','Projects with completed comparisons went from '+before+' to '+after+' out of '+projects.length+'.')
+    const gain=projects.slice().sort((a,b)=>(b.after-b.before)-(a.after-a.before))[0]
+    const empty=projects.find(x=>!x.after)
+    function jump(project,label){
+     const button=line('button',label+' '+project.project)
+     button.type='button'
+     button.className='workspace-jump'
+     button.addEventListener('click',()=>{picker.value=project.project;render();picker.focus()})
+    }
+    if(gain.after>gain.before)jump(gain,'Explore the largest gain in')
+    if(empty)jump(empty,'See a coverage gap in')
+   }
    if(!p.after)line('p','No authored coverage demonstrated for this project.')
    if(p.testFiles!==undefined)line('p',p.testFiles+' candidate test files. '+p.parseErrors+' could not be parsed.')
    if(!p.after&&p.testFiles!==undefined)line('p',!p.testFiles?'Open the folder containing the JS or TS tests and source together.':p.parseErrors?'Check the test compiler and run the original suite.':'Ask your agent to trace an active test to its imported helper. Browser interactions can require the original runner.')
@@ -208,6 +222,11 @@ async function workspaceResults(){
    line('p',p.newlyCompleted+' new comparisons · '+p.lost+' lost · '+p.changed+' changed · '+p.excluded+' excluded by test markers · '+p.removed+' other removals')
    if(p.unknown)line('p',p.unknown+' examples still need evidence.')
    if(p.different)line('p',p.different+' results differ. Reproduce these in the original test environment before changing the app.')
+   for(const loss of p.lostEvidence??[]){
+    const link=line('a','Earlier result was '+loss.status+'. Check '+loss.site+' ('+loss.reason+').')
+    link.href='https://github.com/'+p.project+'/blob/'+p.revision+'/'+loss.site.replace(/:(\d+)$/,'#L$1')
+   }
+   if(p.note)line('p',p.note)
    if(p.top)line('p','Most frequent blocker · '+p.top[0]+' ('+p.top[1]+')')
    if(p.example){
     const {site,symbol,status}=p.example

@@ -1,12 +1,12 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.22.5",
+  "version": "0.22.6",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "saas-audit-mcp",
-      "version": "0.22.5",
+      "version": "0.22.6",
       "license": "MIT",
       "dependencies": {
         "@axe-core/playwright": "^4.14.1",
@@ -14,6 +14,7 @@
         "@codemirror/legacy-modes": "6.5.4",
         "@codemirror/state": "6.7.6",
         "@elastic/datemath": "5.0.3",
+        "@haraka/email-address": "3.1.7",
         "@lezer/highlight": "1.2.4",
         "@modelcontextprotocol/client": "^2.6.0",
         "@modelcontextprotocol/server": "^2.6.0",
@@ -591,6 +592,15 @@
       ],
       "engines": {
         "node": ">=18"
+      }
+    },
+    "node_modules/@haraka/email-address": {
+      "version": "3.1.7",
+      "resolved": "https://registry.npmjs.org/@haraka/email-address/-/email-address-3.1.7.tgz",
+      "integrity": "sha512-AzKKiGpw6k9sEP6v210nGMkMKZ+DTEEBNLJDA24VyucbEuo4jF4BUf7wOxarx/iqhPp44YC4mt5Rc0GHbHFgKg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=22"
       }
     },
     "node_modules/@jitl/quickjs-ffi-types": {
