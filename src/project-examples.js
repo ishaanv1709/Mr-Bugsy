@@ -1,3 +1,4 @@
+import {testContext} from './test-context.js'
 import {runtimeCases} from './runtime-catalog.js'
 import {additionalExamples} from './extra-examples.js'
 import {moduleIndex} from './bind-project.js'
@@ -67,10 +68,13 @@ export function projectExamples(files,extra=false){
   if(!refs.size)continue
   function record(ref,node,args,expected){
    if(!ref||candidates.length>=750){skipped++;return}
-   const id=createHash('sha256').update(JSON.stringify([ref,args,expected],(_,v)=>v===undefined?"\u0000undefined#":Number.isNaN(v)?"\u0000nan#":Object.is(v,-0)?"\u0000negativeZero#":v)).digest('hex').slice(0,16)
+   const context=extra?testContext(ts,node,ref,refs,a=>literal(a,0,true)):{}
+   const identity=[ref,args,expected]
+   if(context.setup?.length)identity.push(context.setup)
+   const id=createHash('sha256').update(JSON.stringify(identity,(_,v)=>v===undefined?"\u0000undefined#":Number.isNaN(v)?"\u0000nan#":Object.is(v,-0)?"\u0000negativeZero#":v)).digest('hex').slice(0,16)
    if(seen.has(id))return
    seen.add(id)
-   candidates.push({...ref,id,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected})
+   candidates.push({...ref,...context,id,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected})
   }
   for(const n of s.statements){
    if(!ts.isFunctionDeclaration(n)||!n.name||!n.body||n.parameters.length!==1)continue

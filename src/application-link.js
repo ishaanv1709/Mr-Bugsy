@@ -16,7 +16,7 @@ export function needsBrowser(code){
  return missing
 }
 export function applicationLink(files){
- const allowed=new Set(['colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  function resolve(path,spec){
   const direct=locate(path,spec)
@@ -33,16 +33,34 @@ export function applicationLink(files){
    if(pkg)for(const dir of ['','src'])roots.push(posix.join('packages',pkg,dir,...rest))
   }
   if(/^@[a-zA-Z0-9_-]+\//.test(spec)){const tail=spec.slice(spec.indexOf('/')+1);for(const p of map.keys())if(p.endsWith('/src/'+tail+'.ts')||p.endsWith('/src/'+tail+'.tsx'))roots.push(p)}
+  if(spec.startsWith('#')&&!spec.includes('..')){
+   const dir=path.lastIndexOf('/src/')
+   if(dir>=0)roots.push(path.slice(0,dir)+'/src/'+spec.slice(1))
+  }
+  // Resolve scoped package subpaths only when the package directory and
+  // complete path suffix together identify exactly one source in the sample.
+  const scoped=/^@[\w-]+\/([\w-]+)\/(.+)$/.exec(spec)
+  if(scoped&&!scoped[2].includes('..'))for(const p of map.keys()){
+   const [pkg,tail]=[scoped[1],scoped[2].replace(/\.js$/,'')]
+   const dir=p.split('/src/')[0].split('/').at(-1)
+   if((dir===pkg||dir.endsWith('-'+pkg))&&p.replace(/\.[jt]sx?$/,'').endsWith('/src/'+tail))roots.push(p)
+  }
   const hits=new Set(roots.flatMap(r=>['','.js','.ts','.jsx','.tsx','/index.ts','/index.tsx'].map(e=>r+e)).filter(p=>map.has(p)))
   if(hits.size===1)return [...hits][0]
  }
  function compiled(path,requested){
   const key=JSON.stringify([path,requested])
   if(cache.has(key))return cache.get(key)
+  if(path==='node:path'||path==='path'){
+   return 'const posix={sep:"/",delimiter:":"},win32={sep:String.fromCharCode(92),delimiter:";"};function strict(obj){return new Proxy(obj,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}})}exports.win32=strict(win32);exports.posix=strict(posix);exports.default=strict({win32:exports.win32,posix:exports.posix})'
+  }
   if(allowed.has(path)){
    const names=requested.filter(k=>/^[a-zA-Z_$][\w$]*$/.test(k))
    if(names.length!==requested.length)throw Error()
-   const code=buildSync({stdin:{contents:'export {'+names.join(',')+'} from '+JSON.stringify(path),resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   const contents=path==='lodash-es'
+    ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
+    :'export {'+names.join(',')+'} from '+JSON.stringify(path)
+   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
    cache.set(key,code)
    return code
   }
@@ -77,7 +95,7 @@ export function applicationLink(files){
   cache.set(key,result)
   return result
  }
- return (file,symbol)=>{
+ return (file,symbol,setup=[])=>{
   const ids=new Map(),parts=[],used=[]
   let size=0
   function add(path,requested){
@@ -92,14 +110,14 @@ export function applicationLink(files){
    const refs=[]
    for(const m of code.matchAll(/\b(?:var|const|let) (\w+) = require\("([^"\n]+)"\)/g)){
     const [,local,spec]=m
-    const next=allowed.has(spec)?spec:resolve(path,spec)
+    const next=allowed.has(spec)||spec==='node:path'||spec==='path'?spec:resolve(path,spec)
     const props=[...new Set([...code.matchAll(new RegExp('\\b'+local.replaceAll('$','\\$')+'\\.(\\w+)','g'))].map(z=>z[1]))]
     if(next&&props.length)refs.push('if(s==='+JSON.stringify(spec)+')return load('+add(next,props)+');')
    }
    parts[id]='function(exports,load){const module={exports};function require(s){'+refs.join('')+'return load(-1)}\n'+code+'\n;if(module.exports!==exports)Object.assign(exports,module.exports)}'
    return id
   }
-  if(add(file.path,[symbol])!==0)return
+  if(add(file.path,[symbol,...setup])!==0)return
   return {used,program:'module.exports=(()=>{const parts=['+parts.join(',')+'],cache=[];function load(i){if(!cache[i]){const out={};cache[i]=new Proxy(out,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});if(i>=0)parts[i](out,load)}return cache[i]}return load(0)})();'}
  }
 }

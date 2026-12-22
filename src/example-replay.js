@@ -66,7 +66,8 @@ function invoke(engine,program,item,end,answers=[]){
  })
  let handle
  try{
-  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?output:""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
+  const setup=(item.setup??[]).map(x=>'if(module.exports['+encode(x.symbol)+'](...'+guestLiteral(x.args)+')?.then)throw Error();').join('')
+  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?output:""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
   if(answer.error&&!expired&&vm.typeof(handle)==='string'&&answers.length<24&&Date.now()<deadline){const request=vm.getString(handle);return invoke(engine,program,item,deadline,[...answers,[request,answerRequest(request,formatRequest)]])}
@@ -95,6 +96,9 @@ export async function replayExamples(files,{browser=true}={}){
   if(['decimal example','price-integrity arithmetic'].includes(candidate.origin)||candidate.origin==='email compatibility')Object.assign(row,{args,expected:candidate.expected})
   if(candidate.catalogId)Object.assign(row,{catalogId:candidate.catalogId,vector:candidate.vector,symbol:candidate.declaration,args,expected:candidate.expected})
   if(candidate.generated)Object.assign(row,{symbol:candidate.declaration,args,expected:candidate.expected,fix:candidate.fix})
+  const setup=candidate.setup?.map(x=>x.symbol)??[]
+  if(setup.length)row.setup=setup
+  if(candidate.caveat)row.contextWarning=candidate.caveat
   const k=candidate.unit??path
   if(!programs.has(k))programs.set(k,prepare(candidate.unit?{path:candidate.origin==='form-prop-forwarding'?'example.tsx':'example.ts',content:candidate.unit}:data.get(path)))
   let program=programs.get(k)
@@ -105,19 +109,19 @@ export async function replayExamples(files,{browser=true}={}){
   }
   if(!program&&!candidate.unit&&data.has(path)){
    const key=JSON.stringify([path,symbol])
-   if(!programs.has(key))programs.set(key,sliceFunction(data.get(path),symbol))
-   program=programs.get(key)
+   if(!setup.length&&!programs.has(key))programs.set(key,sliceFunction(data.get(path),symbol))
+   program=setup.length?null:programs.get(key)
    if(program)row.extracted=true
   }
   if(!program&&!candidate.unit&&data.has(path)){
-   const key='linked:'+JSON.stringify([path,symbol])
-   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol))
+   const key='linked:'+JSON.stringify([path,symbol,setup])
+   if(!bundles.has(key))bundles.set(key,link(data.get(path),symbol,setup))
    const linked=bundles.get(key)
    if(linked){program=linked.program;row.sourceModules=linked.used}
   }
   if(program&&!blocked.has(program))blocked.set(program,/\b(?:document|navigator|window|chrome|browser)\b/.test(program)&&needsBrowser(program))
   if(program&&blocked.get(program)&&!candidate.unit&&data.has(path)){
-   const local=link(data.get(path),symbol)
+   const local=link(data.get(path),symbol,setup)
    if(local&&!needsBrowser(local.program)){program=local.program;row.sourceModules=local.used;blocked.set(program,false)}
   }
   if(program&&blocked.get(program)&&!candidate.generated&&!candidate.unit){rows.push({...row,status:'unknown',reason:'browser fixture required'});continue}
@@ -132,6 +136,10 @@ export async function replayExamples(files,{browser=true}={}){
   const result=invoke(engine,program,candidate,end)
   if((candidate.generated||candidate.catalogId)&&result.status!=='unknown')result.observed=result.preview
   delete result.preview
+  if(result.status==='different'&&row.contextWarning){
+   rows.push({...row,attempted:true,status:'unknown',reason:row.contextWarning,isolatedDifference:true})
+   continue
+  }
   if(row.origin==='email compatibility'&&result.status!=='unknown'&&typeof result.observed!=='boolean')rows.push({...row,attempted:true,status:'unknown',reason:'not a boolean predicate'})
   else rows.push({...row,attempted:true,...result})
  }

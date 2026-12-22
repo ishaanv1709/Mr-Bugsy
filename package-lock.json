@@ -23,6 +23,7 @@
         "dayjs": "1.11.23",
         "esbuild": "0.25.12",
         "escape-string-regexp": "5.0.0",
+        "lodash-es": "4.17.23",
         "parse5": "7.3.0",
         "playwright": "^1.66.1",
         "quickjs-emscripten": "0.32.0",
@@ -771,6 +772,12 @@
       "funding": {
         "url": "https://github.com/sponsors/panva"
       }
+    },
+    "node_modules/lodash-es": {
+      "version": "4.17.23",
+      "resolved": "https://registry.npmjs.org/lodash-es/-/lodash-es-4.17.23.tgz",
+      "integrity": "sha512-kVI48u3PZr38HdYz98UmfPnXl2DXrpdctLrFLCd3kOx1xUkOmpFPx7gCWWM5MPkL/fD8zb+Ph0QzjGFs4+hHWg==",
+      "license": "MIT"
     },
     "node_modules/parse5": {
       "version": "7.3.0",

@@ -1,0 +1,10 @@
+[
+  {
+    "project": "nocobase/nocobase",
+    "revision": "5f049cc0d804054988cd7aaeaee95379a56b3eba"
+  },
+  {
+    "project": "appwrite/console",
+    "revision": "843f17e6e0ebe1f6c6ef01efa1ec96ae9bb2f85c"
+  }
+]
