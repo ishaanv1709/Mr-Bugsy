@@ -19,12 +19,41 @@ for(const width of [1360,390,320]){
  page.on('pageerror',e=>errors.push(e.message))
  for(const path of ['','docs','demo']){
  await page.goto(base+'/'+(path?path+'/':''));await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)))
- if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
+ if(process.env.SHOTS)await page.screenshot({animations:"disabled",path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
  assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('p').isVisible())}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
  for(const btn of await page.locator('.tabs button').all()){await btn.click();for(const code of await btn.locator('xpath=../..').locator('.pane:visible .code').all()){await code.locator('.copy').click();assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r',''),await code.locator('code').textContent())}}
  await page.fill('input[type=search]','docker');assert(await page.locator('aside a[href="#native"]').isVisible())}
  if(path==='demo'){
+ await page.click('a[href="#case"]')
+ await page.waitForSelector('.evidence')
+ assert.equal(await page.locator('#badge').innerText(),'$160 charged')
+ const expected=[['$80 charged','$80 charged','$80 charged'],['View tickets','View tickets'],['Email hidden','Email visible']]
+ for(const [i,set] of expected.entries()){
+ await page.locator('.cases button').nth(i).click()
+ assert.equal(await page.locator('.evidence.pass').count(),0)
+ if(i===1){await page.click('#ticket-action');assert((await page.innerText('#screen')).includes('Tickets not shown'))}
+ await page.click('#repair')
+ if(i===1){await page.click('#ticket-action');assert((await page.innerText('#screen')).includes('Ready to scan'))}
+ for(const [j,v] of set.entries()){
+ await page.selectOption('#scenario',String(j))
+ assert((await page.locator('.evidence.pass').innerText()).includes('Observed · '+v))
+ }
+ await page.selectOption('#scenario','0')
+ await page.click('#before')
+ assert.equal(await page.locator('.evidence.pass').count(),0)
+ await page.click('#after')
+ }
+ assert((await page.innerText('#count')).startsWith('3 of 3'))
+ await page.click('#resetcase')
+ assert((await page.innerText('#count')).startsWith('0 of 3'))
+ await page.click('#allfix')
+ assert((await page.innerText('#count')).startsWith('3 of 3'))
+ const [download]=await Promise.all([page.waitForEvent('download'),page.click('#savecase')])
+ const report=JSON.parse(await readFile(await download.path(),'utf8'))
+ assert.equal(report.findings.flatMap(r=>r.after).filter(r=>r.pass).length,7)
+ assert.equal(report.findings.flatMap(r=>r.before).filter(r=>!r.pass).length,4)
+ await page.click('#archive > summary')
  await page.click('.round-options button');assert((await page.locator('output').textContent()).includes('floor'))
  await page.click('#proof-start');await page.click('#proof-apply');await page.waitForFunction(()=>document.querySelector('#proof-score').textContent.includes('60 / 60'))
  assert.equal(await page.locator('#projects option').count(),26);for(let i=0;i<26;i++){await page.selectOption('#projects',String(i));assert((await page.locator('#results').textContent()).length>15)}
