@@ -3,6 +3,7 @@ export function answerRequest(raw,format){
  if(raw.length>12000)throw Error()
  const [op,x,y,z]=JSON.parse(raw)
  if(typeof op!=='string')return format(raw)
+ if(op==='zones'&&x==='timeZone')return Intl.supportedValuesOf('timeZone')
  if(op==='supported'&&typeof x==='string'&&x.length<=80){try{return Intl.NumberFormat.supportedLocalesOf(x)}catch{return null}}
  if(op==='url'){
   if(typeof x!=='string'||y!=null&&typeof y!=='string')throw Error()
@@ -63,7 +64,7 @@ class URL{
  static canParse(x,b){try{new URL(x,b);return true}catch{return false}}
 }
 class TextEncoder{encode(s=''){return new Uint8Array(request('utf8',String(s)))}}
-const Intl={};
+const Intl={supportedValuesOf(key){if(key!=='timeZone')return unavailable();return request('zones',key)}};
 for(const [name,op] of [['NumberFormat','number'],['DateTimeFormat','date']]){
  Intl[name]=function(locale,options){
   const opts=request(op,null,locale,options);if(opts.invalid)throw RangeError()

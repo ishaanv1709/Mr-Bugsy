@@ -39,7 +39,7 @@ function prepare(file){
  }
  visit(source)
  if(!allowed)return null
- return ts.transpileModule(file.content,{fileName:file.path,compilerOptions:{jsx:ts.JsxEmit.React,jsxFactory:"element",target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,removeComments:true}}).outputText
+ return ts.transpileModule(file.content,{fileName:file.path.replace(/\.m([jt])s$/,'.$1s'),compilerOptions:{jsx:ts.JsxEmit.React,jsxFactory:"element",target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,removeComments:true}}).outputText
 }
 function encode(v){
  return JSON.stringify(v).replaceAll('<','\\u003c')

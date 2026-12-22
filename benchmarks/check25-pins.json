@@ -1,0 +1,10 @@
+[
+  {
+    "project": "mattermost/mattermost",
+    "revision": "909513e958230e26a2f5652025b686dbfca6e036"
+  },
+  {
+    "project": "grafana/grafana",
+    "revision": "7eebc8724258823de6726fc8b64567ebb24e7a68"
+  }
+]

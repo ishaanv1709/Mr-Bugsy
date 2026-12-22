@@ -1,5 +1,6 @@
 import {buildSync} from 'esbuild'
 import ts from 'typescript'
+import {sourceRoot} from './source-root.js'
 import {posix} from 'node:path'
 import {moduleIndex} from './bind-project.js'
 
@@ -16,12 +17,14 @@ export function needsBrowser(code){
  return missing
 }
 export function applicationLink(files){
- const allowed=new Set(['lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  function resolve(path,spec){
   const direct=locate(path,spec)
   if(direct?.length)return direct.length===1?direct[0]:null
   const roots=[]
+  const root=sourceRoot(path,spec)
+  if(root)roots.push(root)
   if(/^[@~]\//.test(spec)){
    const parts=posix.dirname(path).split('/')
    for(let i=parts.length;i>=0;i--){
@@ -60,7 +63,7 @@ export function applicationLink(files){
    const contents=path==='lodash-es'
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
-   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
    cache.set(key,code)
    return code
   }
@@ -88,7 +91,7 @@ export function applicationLink(files){
    if(n&&!keep.has(n)){keep.add(n);visit(n)}
   }
   const source=tree.statements.filter(n=>keep.has(n)).map(n=>n.getText()).join('\n')
-  const code=ts.transpileModule(source,{fileName:path,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,removeComments:true}}).outputText
+  const code=ts.transpileModule(source,{fileName:path.replace(/\.m([jt])s$/,'.$1s'),compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,removeComments:true}}).outputText
   if(/\b(?:fetch|globalThis|eval|Function|WebAssembly)\b/.test(code))throw Error()
   const result=/\bprocess\.env\b/.test(code)?'const process={env:__fixtureEnv};\n'+code:code
   if(result===code&&/\bprocess\b/.test(code))throw Error()
