@@ -1,3 +1,4 @@
+import {projectReferenceLookup} from './project-references.js'
 import {commonImports,shadowed} from './common-imports.js'
 import {featureContext} from './feature-context.js'
 import {fixtureValues} from './fixture-values.js'
@@ -45,7 +46,8 @@ function literal(n,level=0,special=false){
  fail()
 }
 export function projectExamples(files,extra=false){
- const candidates=[],seen=new Set(),{locate,ast}=moduleIndex(files)
+ const candidates=[],extended=[],seen=new Set(),{locate:direct,ast}=moduleIndex(files)
+ const locate=extra?projectReferenceLookup(files,direct):direct
  let skipped=0
  for(const f of files){
   if(!/(^|\/)(?:__tests__\/|tests?\/|test[-.]|[^/]+\.(?:test|spec)\.)/.test(f.path)||!/[jt]sx?$/.test(f.path))continue
@@ -74,11 +76,13 @@ export function projectExamples(files,extra=false){
   if(!refs.size&&!namespaces.size)continue
   const withFlags=extra?testFlags(s,ast):x=>x
   function record(ref,node,args,expected){
-   if(!ref||candidates.length>=750){skipped++;return}
+   const group=ref?.namespaceCall||ref?.commonCall?extended:candidates
+   if(!ref||group.length>=750){skipped++;return}
    const feature=extra?featureContext(node,ref,refs):{}
    if(!feature){skipped++;return}
    const context=extra?testContext(ts,node,ref,refs,a=>literal(a,0,true)):{}
-   const identity=[ref,args,expected]
+   const {namespaceCall,commonCall,...target}=ref
+   const identity=[target,args,expected]
    if(feature.absentIntl)identity.push(feature)
    if(node.expression?.name?.text==='toStrictEqual'&&expected&&typeof expected==='object')identity.push('strict')
    if(context.setup?.length)identity.push(context.setup)
@@ -86,7 +90,7 @@ export function projectExamples(files,extra=false){
    const item=withFlags({...ref,...context,...feature,id,matcher:node.expression?.name?.text,site:f.path+':'+(s.getLineAndCharacterOfPosition(node.getStart()).line+1),args,expected},node)
    if(seen.has(item.id))return
    seen.add(item.id)
-   candidates.push(item)
+   group.push(item)
   }
   for(const n of s.statements){
    if(!ts.isFunctionDeclaration(n)||!n.name||!n.body||n.parameters.length!==1)continue
@@ -126,7 +130,7 @@ export function projectExamples(files,extra=false){
      const expr=subject.expression
      if(ts.isPropertyAccessExpression(expr)&&ts.isIdentifier(expr.expression)&&namespaces.has(expr.expression.text)&&!expr.questionDotToken){
       if(shadowed(subject,expr.expression.text))subject=null
-      else refs.set(expr.getText(),{path:namespaces.get(expr.expression.text),symbol:expr.name.text})
+      else refs.set(expr.getText(),{path:namespaces.get(expr.expression.text),symbol:expr.name.text,namespaceCall:true})
      }else if(common?.has(expr.getText())&&shadowed(subject,expr.getText()))subject=null
     }
     if(subject&&ts.isCallExpression(subject)&&refs.has(subject.expression.getText())){
@@ -156,6 +160,7 @@ export function projectExamples(files,extra=false){
   visit(s)
  }
  if(extra){
+  candidates.push(...extended)
   const other=additionalExamples(files,literal)
   candidates.push(...other.entries,...runtimeCases(files))
   skipped+=other.skipped

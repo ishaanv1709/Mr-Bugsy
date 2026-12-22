@@ -1,0 +1,1 @@
+Final blind functional comparison. Use the holdout35 plan with the same preview.10 baseline, unchanged sampling and eligibility, and preview.12 SHA256 E899FDB9DA4A6CF3DF13D5C4778DED8D0D4D3D80E3B0E60FDAC9153E3E27797D. No replacements. No engine changes. Report every project, including zeroes, decreases and missing cases. No inference about the full catalog or production apps.

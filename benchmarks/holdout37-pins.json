@@ -1,0 +1,42 @@
+[
+  {
+    "project": "Unleash/unleash",
+    "revision": "6ee7b437c3bcacbba465bd35ce2948b77ad4eb08"
+  },
+  {
+    "project": "opensearch-project/OpenSearch-Dashboards",
+    "revision": "c0579dae6fbeff0dc151a26f0e28d316f010ee8b"
+  },
+  {
+    "project": "dagster-io/dagster",
+    "revision": "c3dc062102f203f52053d742a557c301b6adcb9c"
+  },
+  {
+    "project": "freeCodeCamp/freeCodeCamp",
+    "revision": "06265f1bdbce5a67dc718ed81c36df06151351af"
+  },
+  {
+    "project": "saleor/saleor-dashboard",
+    "revision": "ea202e9d9bac5e5e2b65e3a991f960c01be4a5f4"
+  },
+  {
+    "project": "instructure/canvas-lms",
+    "revision": "1c9f0bb8013ed69c4f2efe11fd483025469b7e6c"
+  },
+  {
+    "project": "apache/druid",
+    "revision": "115b4f08e28e41ec894de0579ab467751e6d71cf"
+  },
+  {
+    "project": "gitpod-io/gitpod",
+    "revision": "8e500df4443667d0d26b175c3056c5308d03c0cd"
+  },
+  {
+    "project": "discourse/discourse",
+    "revision": "1ef3a178325303bb6ffe8fe6f73c206e10929af2"
+  },
+  {
+    "project": "woocommerce/woocommerce",
+    "revision": "d185efada5b2e0a075d442d6e8c22ca609d0109c"
+  }
+]

@@ -27,15 +27,20 @@ export function commonImports(s,refs,namespaces,locate,ast){
  if(!s.text.includes('require('))return
  const helpers=new Map(),bindings=new Set()
  for(const stmt of s.statements){
-  if(!ts.isVariableStatement(stmt)||!(stmt.declarationList.flags&ts.NodeFlags.Const))continue
+  if(!ts.isVariableStatement(stmt))continue
   for(const d of stmt.declarationList.declarations){
+   if(!(stmt.declarationList.flags&ts.NodeFlags.Const)){
+    if(!ts.isIdentifier(d.name)||!/^[a-zA-Z_]\w*$/.test(d.name.text))continue
+    const writes=s.text.match(new RegExp('\\b'+d.name.text+'\\s*=(?!=|>)','g'))
+    if(writes?.length!==1)continue
+   }
    const c=d.initializer
    if(!c||!ts.isCallExpression(c)||!ts.isIdentifier(c.expression)||c.arguments.length!==1||!ts.isStringLiteral(c.arguments[0]))continue
    const spec=c.arguments[0].text,loader=c.expression.text
    const helper=helpers.get(loader)
    if(loader!=='require'&&(!helper||!/^[\w-]+(?:\/[\w-]+)*$/.test(spec)))continue
    const path=helper?helper.build(spec):spec
-   if(!path?.startsWith('.'))continue
+   if(!path||(!path.startsWith('.')&&!path.includes('/')))continue
    const hits=locate(helper?.from??s.fileName,path)
    if(hits?.length!==1)continue
    const target=hits[0]
@@ -48,7 +53,7 @@ export function commonImports(s,refs,namespaces,locate,ast){
      const alias=el.name.text,symbol=el.propertyName?.text??alias
      const build=wrapper(ast(target),symbol)
      if(build)helpers.set(alias,{from:target,build})
-     else {refs.set(alias,{path:target,symbol});bindings.add(alias)}
+     else {refs.set(alias,{path:target,symbol,commonCall:true});bindings.add(alias)}
     }
    }
   }

@@ -1,11 +1,12 @@
 """Pin before download. Keep up to 250 text files, prioritizing local product test pairs."""
 import concurrent.futures,hashlib,json,os,pathlib,posixpath,re,tarfile,time,urllib.request
 import sys
-last='--holdout35' in sys.argv
+final='--holdout37' in sys.argv
+last=final or '--holdout35' in sys.argv
 holdout=last or '--holdout' in sys.argv
 validation='--validation' in sys.argv
 fresh=holdout or validation or '--fresh' in sys.argv
-pins=json.load(open('benchmarks/holdout35-pins.json' if last else 'benchmarks/holdout33-pins.json' if holdout else 'benchmarks/validation31-pins.json' if validation else 'benchmarks/final28-pins.json' if fresh else 'benchmarks/unseen-pins.json'))
+pins=json.load(open('benchmarks/holdout37-pins.json' if final else 'benchmarks/holdout35-pins.json' if last else 'benchmarks/holdout33-pins.json' if holdout else 'benchmarks/validation31-pins.json' if validation else 'benchmarks/final28-pins.json' if fresh else 'benchmarks/unseen-pins.json'))
 base=pathlib.Path(os.environ['BUGSY_SAMPLES'] if holdout else '.migration-runs/validation31' if validation else '.migration-runs/final28' if fresh else '.migration-runs/recheck21')
 base.mkdir(exist_ok=True,parents=True)
 def sample(i):

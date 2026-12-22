@@ -1,4 +1,4 @@
-import {gzipSync} from 'node:zlib'
+import {gzipSync,gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
@@ -6,17 +6,19 @@ import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
 const read=p=>JSON.parse(readFileSync(p))
-const followup=process.argv.includes('--followup')
-const last=process.argv.includes('--holdout35')
+const repair=process.argv.includes('--repair35')
+const followup=repair||process.argv.includes('--followup')
+const final=process.argv.includes('--holdout37')
+const last=final||process.argv.includes('--holdout35')
 assert(!(last&&followup))
-const original=followup?read('benchmarks/holdout33-results.json'):null
-const pins=read(last?'benchmarks/holdout35-pins.json':'benchmarks/holdout33-pins.json')
+const original=repair?JSON.parse(gunzipSync(readFileSync('benchmarks/holdout35-results.json.gz'))):followup?read('benchmarks/holdout33-results.json'):null
+const pins=read(final?'benchmarks/holdout37-pins.json':last||repair?'benchmarks/holdout35-pins.json':'benchmarks/holdout33-pins.json')
 const base=process.env.BUGSY_SAMPLES
 assert(base)
 const engines=[]
-for(const [i,root] of [process.env.BUGSY_PREVIOUS||(last?'.migration-runs/release32/package':'.migration-runs/release30/final/package'),process.env.BUGSY_CURRENT||(last||followup?'.migration-runs/release34/package':'.migration-runs/release32/package')].entries()){
+for(const [i,root] of [process.env.BUGSY_PREVIOUS||(last?'.migration-runs/release32/package':'.migration-runs/release30/final/package'),process.env.BUGSY_CURRENT||(final||repair?'.migration-runs/release36/package':last||followup?'.migration-runs/release34/package':'.migration-runs/release32/package')].entries()){
  const version=read(root+'/package.json').version
- assert.equal(version,'0.20.0-preview.'+(last?10+i:followup&&i?11:9+i))
+ assert.equal(version,'0.20.0-preview.'+(final?(i?12:10):repair?(i?12:9):last?10+i:followup&&i?11:9+i))
  const module=name=>import(pathToFileURL(resolve(root,'src',name+'.js')))
  const {projectExamples}=await module('project-examples')
  const {replayExamples}=await module('example-replay')
@@ -42,7 +44,7 @@ for(const [i,pin] of pins.entries()){
  assert.equal(pin.project,project)
  assert.equal(pin.revision,revision)
  const digest=createHash('sha256').update(JSON.stringify(files)).digest('hex')
- const receipt=resolve(base,(last?'paired35-':followup?'replay34-':'paired-')+i+'.json')
+ const receipt=resolve(base,(final?'paired37-':repair?'replay36-':last?'paired35-':followup?'replay34-':'paired-')+i+'.json')
  if(!existsSync(receipt)){
   const results=[]
   if(followup){
@@ -63,7 +65,8 @@ for(const [i,pin] of pins.entries()){
  receipts.push(row)
  console.log(project,row.previous.completed,row.current.completed,row.current.unknown,row.current.different,row.dropped.length,row.changed.length)
 }
-if(last&&receipts.length===pins.length)writeFileSync('benchmarks/holdout35-results.json.gz',gzipSync(JSON.stringify(receipts)))
+if(repair&&receipts.length===pins.length)writeFileSync('benchmarks/replay36-results.json.gz',gzipSync(JSON.stringify(receipts)))
+else if(last&&receipts.length===pins.length)writeFileSync(final?'benchmarks/holdout37-results.json.gz':'benchmarks/holdout35-results.json.gz',gzipSync(JSON.stringify(receipts)))
 else if(receipts.length===pins.length)writeFileSync(followup?'benchmarks/replay34-results.json':'benchmarks/holdout33-results.json',JSON.stringify(receipts)+'\n')
 console.log(receipts.length,'of',pins.length)
 
