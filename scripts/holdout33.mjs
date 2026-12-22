@@ -5,13 +5,15 @@ import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
 const read=p=>JSON.parse(readFileSync(p))
+const followup=process.argv.includes('--followup')
+const original=followup?read('benchmarks/holdout33-results.json'):null
 const pins=read('benchmarks/holdout33-pins.json')
 const base=process.env.BUGSY_SAMPLES
 assert(base)
 const engines=[]
-for(const [i,root] of [process.env.BUGSY_PREVIOUS||'.migration-runs/release30/final/package',process.env.BUGSY_CURRENT||'.migration-runs/release32/package'].entries()){
+for(const [i,root] of [process.env.BUGSY_PREVIOUS||'.migration-runs/release30/final/package',process.env.BUGSY_CURRENT||(followup?'.migration-runs/release34/package':'.migration-runs/release32/package')].entries()){
  const version=read(root+'/package.json').version
- assert.equal(version,'0.20.0-preview.'+(9+i))
+ assert.equal(version,'0.20.0-preview.'+(followup&&i?11:9+i))
  const module=name=>import(pathToFileURL(resolve(root,'src',name+'.js')))
  const {projectExamples}=await module('project-examples')
  const {replayExamples}=await module('example-replay')
@@ -37,10 +39,14 @@ for(const [i,pin] of pins.entries()){
  assert.equal(pin.project,project)
  assert.equal(pin.revision,revision)
  const digest=createHash('sha256').update(JSON.stringify(files)).digest('hex')
- const receipt=resolve(base,'paired-'+i+'.json')
+ const receipt=resolve(base,(followup?'replay34-':'paired-')+i+'.json')
  if(!existsSync(receipt)){
   const results=[]
-  for(const n of i%2?[1,0]:[0,1])results[n]=await engines[n](structuredClone(files))
+  if(followup){
+   assert.equal(original[i].digest,digest)
+   results[0]=original[i].current
+  }
+  for(const n of followup?[1]:i%2?[1,0]:[0,1])results[n]=await engines[n](structuredClone(files))
   const [previous,current]=results
   const measured=r=>new Map(r.cases.filter(c=>c.attempted&&c.status!=='unknown').map(c=>[c.id,c.status]))
   const a=measured(previous),b=measured(current)
@@ -54,6 +60,6 @@ for(const [i,pin] of pins.entries()){
  receipts.push(row)
  console.log(project,row.previous.completed,row.current.completed,row.current.unknown,row.current.different,row.dropped.length,row.changed.length)
 }
-if(receipts.length===pins.length)writeFileSync('benchmarks/holdout33-results.json',JSON.stringify(receipts)+'\n')
+if(receipts.length===pins.length)writeFileSync(followup?'benchmarks/replay34-results.json':'benchmarks/holdout33-results.json',JSON.stringify(receipts)+'\n')
 console.log(receipts.length,'of',pins.length)
 

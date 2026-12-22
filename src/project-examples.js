@@ -1,3 +1,4 @@
+import {commonImports,shadowed} from './common-imports.js'
 import {featureContext} from './feature-context.js'
 import {fixtureValues} from './fixture-values.js'
 import {testFlags} from './test-flags.js'
@@ -51,6 +52,7 @@ export function projectExamples(files,extra=false){
   const s=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
   if(s.parseDiagnostics.length)continue
   const refs=new Map(),tables=new Map(),namespaces=new Map()
+  const common=extra?commonImports(s,refs,namespaces,locate,ast):null
   for(const n of s.statements){
    if(!ts.isImportDeclaration(n)||!n.importClause||!n.moduleSpecifier.text)continue
    const matches=locate(f.path,n.moduleSpecifier.text)
@@ -69,7 +71,7 @@ export function projectExamples(files,extra=false){
     if(ts.isIdentifier(a)&&refs.has(a.text))refs.set(d.name.text,refs.get(a.text))
    }
   }
-  if(!refs.size)continue
+  if(!refs.size&&!namespaces.size)continue
   const withFlags=extra?testFlags(s,ast):x=>x
   function record(ref,node,args,expected){
    if(!ref||candidates.length>=750){skipped++;return}
@@ -119,6 +121,13 @@ export function projectExamples(files,extra=false){
       const d=previous.declarationList.declarations.find(v=>ts.isIdentifier(v.name)&&v.name.text===subject.text)
       if(d)subject=d.initializer
      }
+    }
+    if(subject&&ts.isCallExpression(subject)&&extra){
+     const expr=subject.expression
+     if(ts.isPropertyAccessExpression(expr)&&ts.isIdentifier(expr.expression)&&namespaces.has(expr.expression.text)&&!expr.questionDotToken){
+      if(shadowed(subject,expr.expression.text))subject=null
+      else refs.set(expr.getText(),{path:namespaces.get(expr.expression.text),symbol:expr.name.text})
+     }else if(common?.has(expr.getText())&&shadowed(subject,expr.getText()))subject=null
     }
     if(subject&&ts.isCallExpression(subject)&&refs.has(subject.expression.getText())){
      try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a,0,extra)),literal(expect,0,extra))}catch{
