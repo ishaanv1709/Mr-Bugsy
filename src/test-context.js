@@ -22,6 +22,7 @@ export function testContext(ts,node,ref,refs,read){
  for(const prev of block.statements){
   if(prev===statement)break
   const text=prev.getText()
+  if(/\b(?:vi|jest)\.stubGlobal\(/.test(text))return {caveat:"requires global fixture"}
   if(/\b(?:await|mockImplementation|mockReturnValue|spyOn|useFakeTimers|setSystemTime)\b/.test(text))caveat='requires asynchronous setup or a mock'
   if(!ts.isExpressionStatement(prev)||!ts.isCallExpression(prev.expression))continue
   const call=prev.expression

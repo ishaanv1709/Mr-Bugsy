@@ -55,4 +55,4 @@ try{
  }
 }finally{await client.close()}
 assert.equal(rows.length,cohorts.length)
-writeFileSync(settings?'benchmarks/retention-settings.json':'benchmarks/retention27.json',JSON.stringify(rows,null,2)+'\n')
+writeFileSync(process.argv.includes('--preview7')?'benchmarks/retention28.json':settings?'benchmarks/retention-settings.json':'benchmarks/retention27.json',JSON.stringify(rows,null,2)+'\n')

@@ -10,6 +10,7 @@ const entries=[process.env.BASELINE_ENTRY||'.migration-runs/baseline22/mcp.js',p
 const dir=resolve('.migration-runs/final28')
 assert(entries[0]!==entries[1]&&entries.every(p=>existsSync(p)))
 const clients=[]
+const followup=process.argv.includes('--followup')
 const rows=[]
 async function call(n,root,data){
  if(!clients[n]){
@@ -22,7 +23,7 @@ async function call(n,root,data){
  assert(review,reply.content[0].text.slice(0,200))
  const {summary,files,fixed}=review
  assert.equal(files,data.files.length)
- const cases=review.rows.map(({id,path,symbol,site,origin,status,attempted,reason,scenario})=>({id,path,symbol,site,origin,status,attempted,reason,scenario}))
+ const cases=review.rows.map(({id,path,symbol,site,origin,status,attempted,reason,scenario,contextWarning})=>({id,path,symbol,site,origin,status,attempted,reason,scenario,contextWarning}))
  assert.equal(new Set(cases.map(c=>c.id)).size,cases.length)
  assert.equal(cases.filter(c=>c.attempted&&['consistent','different'].includes(c.status)).length,summary.compared)
  assert.equal(cases.filter(c=>c.status==='unknown').length,summary.unknown)
@@ -39,7 +40,7 @@ try{
   assert.equal(data.project,pin.project)
   const root=resolve(dir,'src-'+i)
   const digest=createHash('sha256').update(JSON.stringify(data.files)).digest('hex')
-  const cache=resolve(dir,'receipt-'+i+'.json')
+  const cache=resolve(dir,(followup?'followup-':'receipt-')+i+'.json')
   if(existsSync(cache)){
    const row=read(cache)
    assert.equal(row.digest,digest)
@@ -54,7 +55,13 @@ try{
    assert.equal(readFileSync(path,'utf8'),f.content)
   }
   const results=[]
-  for(const n of (i%2?[1,0]:[0,1])){
+  if(followup){
+   assert(process.env.CANDIDATE_ENTRY)
+   const original=read(resolve(dir,'receipt-'+i+'.json'))
+   assert.equal(original.digest,digest)
+   results[0]=original.after
+  }
+  for(const n of (followup?[1]:i%2?[1,0]:[0,1])){
    results[n]=await call(n,root,data)
    console.log(pin.project,n?'candidate':'baseline',results[n].summary.compared,results[n].summary.unknown)
   }
@@ -64,5 +71,5 @@ try{
   rows.push(row)
  }
 }finally{for(const client of clients)await client?.close()}
-if(rows.length===pins.length)writeFileSync('benchmarks/final28-results.json',JSON.stringify(rows,null,2)+'\n')
+if(rows.length===pins.length)writeFileSync(followup?'benchmarks/final28-followup.json':'benchmarks/final28-results.json',JSON.stringify(rows,null,2)+'\n')
 console.log(rows.length,'of',pins.length,'verified')

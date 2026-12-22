@@ -69,7 +69,7 @@ function invoke(engine,program,item,end,answers=[]){
  let handle
  try{
   const setup=(item.setup??[]).map(x=>'if(module.exports['+encode(x.slot??x.symbol)+'](...'+guestLiteral(x.args)+')?.then)throw Error();').join('')
-  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result);return output.length<=4096?'+(item.scenario?.clock?'String(__instant)+"|"+output':'output')+':""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
+  const code='(()=>{const replies='+encode(answers)+';let cursor=0;'+api+'try{const __fixtureEnv=Object.create(null);const exports={},module={exports};const format=JSON.stringify;\n'+program+'\n;'+setup+'let result;try{result=module.exports['+encode(item.symbol)+'](...'+guestLiteral(item.args)+');}catch(e){if('+Number.isNaN(item.expected)+'&&e instanceof TypeError)return "TypeError";throw e}if(result!==result&&'+Number.isNaN(item.expected)+')return "NaN";if(result===undefined&&'+(item.expected===undefined&&!item.html)+')return "undefined"; if(result===undefined||typeof result==="function"||typeof result==="symbol"||typeof result==="number"&&!Number.isFinite(result)||result&&typeof result.then==="function")throw Error();const output=Object.is(result,-0)?"-0":format(result,(_,v)=>v===undefined?"~u":typeof v==="string"&&v.startsWith("~")?"~"+v:v);return output.length<=4096?'+(item.scenario?.clock?'String(__instant)+"|"+output':'output')+':""}finally{if(pending)throw pending;if(unsupported)throw Error()}})()'
   const answer=vm.evalCode(code,'case.js',{type:'global'})
   handle=answer.error||answer.value
   if(answer.error&&!expired&&vm.typeof(handle)==='string'&&answers.length<24&&Date.now()<deadline){const request=vm.getString(handle);return invoke(engine,program,item,deadline,[...answers,[request,answerRequest(request,formatRequest)]])}
@@ -85,7 +85,13 @@ function invoke(engine,program,item,end,answers=[]){
   }
   if(!raw)return {status:'unknown',reason:'output too large'}
   if(raw==='TypeError'||raw==='NaN'||raw==='undefined')return {status:(raw==='NaN'&&Number.isNaN(item.expected))||(raw==='undefined'&&item.expected===undefined)?'consistent':'different',observed:raw}
-  const actual=JSON.parse(raw)
+  function restore(v){
+   if(v==='~u')return undefined
+   if(typeof v==='string'&&v.startsWith('~~'))return v.slice(1)
+   if(v&&typeof v==='object')for(const key of Object.keys(v))v[key]=restore(v[key])
+   return v
+  }
+  const actual=restore(JSON.parse(raw))
   if(item.html)return {htmlText:componentText(actual)}
   return {...(clockUTC?{clockUTC}:{}),preview:raw.length<=200?actual:'withheld',status:isDeepStrictEqual(item.expected,actual)?'consistent':'different',observed:['decimal example','price-integrity arithmetic'].includes(item.origin)&&typeof actual==='string'&&/^-?[0-9.]{1,40}$/.test(actual)?actual:typeof actual==='number'||typeof actual==='boolean'?actual:'withheld'}
  }catch{return {status:'unknown',reason:'guest failure'}}
@@ -114,6 +120,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   if(shared)candidate.setup=candidate.setup.map((x,i)=>({...x,...setup[i]}))
   if(setup.length)row.setup=setup.map(x=>x.symbol)
   if(candidate.caveat)row.contextWarning=candidate.caveat
+  if(candidate.caveat==='requires global fixture'){rows.push({...row,status:'unknown',reason:candidate.caveat});continue}
   const k=candidate.unit??path
   if(!programs.has(k))programs.set(k,prepare(candidate.unit?{path:candidate.origin==='form-prop-forwarding'?'example.tsx':'example.ts',content:candidate.unit}:data.get(path)))
   let program=shared?null:programs.get(k)
@@ -148,6 +155,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null}={}){
   if(!program){rows.push({...row,status:'unknown',reason:'requires dependencies or host features'});continue}
 
   if(Date.now()>=end){rows.push({...row,status:'unknown',reason:'run budget'});continue}
+  if(/\bIntl\.Segmenter\b/.test(program))row.contextWarning='Guest lacks Intl.Segmenter. This checks fallback behavior only.'
   if(candidate.scenario){
    const {matcher,clock,fields}=candidate.scenario
    row.scenario={matcher,clock,fields}

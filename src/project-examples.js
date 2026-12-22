@@ -1,3 +1,4 @@
+import {fixtureValues} from './fixture-values.js'
 import {testFlags} from './test-flags.js'
 import {scenario} from './scenario-replay.js'
 import {testContext} from './test-context.js'
@@ -115,7 +116,13 @@ export function projectExamples(files,extra=false){
      }
     }
     if(subject&&ts.isCallExpression(subject)&&refs.has(subject.expression.getText())){
-     try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a,0,extra)),literal(expect,0,extra))}catch{skipped++}
+     try{record(refs.get(subject.expression.getText()),n,subject.arguments.map(a=>literal(a,0,extra)),literal(expect,0,extra))}catch{
+      try{
+       if(!extra||!['toEqual','toStrictEqual'].includes(n.expression.name?.text)||subject!==n.expression.expression.arguments[0])throw Error()
+       const [args,value]=fixtureValues(n,subject,expect,x=>literal(x,0,true))
+       record(refs.get(subject.expression.getText()),n,args,value)
+      }catch{skipped++}
+     }
     }
     if(tables.has(op)&&n.arguments[0]&&ts.isObjectLiteralExpression(n.arguments[0])){
      const prop=k=>n.arguments[0].properties.find(p=>p.name?.getText()===k)?.initializer
