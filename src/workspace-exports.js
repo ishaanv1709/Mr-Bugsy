@@ -39,6 +39,9 @@ function edges(f){
  if(tree.parseDiagnostics.length)return {stars,names,imports}
  for(const s of tree.statements){
   if(ts.isExportDeclaration(s)&&!s.isTypeOnly&&s.moduleSpecifier&&!s.exportClause)stars.push(s.moduleSpecifier.text)
+  if(ts.isExportDeclaration(s)&&!s.isTypeOnly&&s.exportClause&&ts.isNamedExports(s.exportClause)){
+   for(const item of s.exportClause.elements)if(!item.isTypeOnly&&item.name.text!=='default')names.add(item.name.text)
+  }
   if(ts.isImportDeclaration(s)&&!s.importClause?.isTypeOnly){
    const symbols=s.importClause?.namedBindings?.elements?.filter(x=>!x.isTypeOnly).map(x=>(x.propertyName??x.name).text)
    if(symbols?.length)imports.push([s.moduleSpecifier.text,symbols])

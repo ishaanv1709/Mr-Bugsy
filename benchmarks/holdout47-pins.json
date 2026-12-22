@@ -1,0 +1,42 @@
+[
+  {
+    "project": "wekan/wekan",
+    "revision": "50060735a631403ada4963457001c5760495def4"
+  },
+  {
+    "project": "evidence-dev/evidence",
+    "revision": "ce622f3466ba9ea436f5e3686f89e7c062998e3c"
+  },
+  {
+    "project": "opencollective/opencollective-frontend",
+    "revision": "25ba0c9cf469236da7a360f08ad95536717dcdcc"
+  },
+  {
+    "project": "chartbrew/chartbrew",
+    "revision": "c950701f640da018972026859f3136cc8de23b8b"
+  },
+  {
+    "project": "shlinkio/shlink-web-client",
+    "revision": "f3aa3c761997b62f97451fda8234b51ff956dbc8"
+  },
+  {
+    "project": "decaporg/decap-cms",
+    "revision": "0951b4e1a4b22d4387baedc84611a377efcfceee"
+  },
+  {
+    "project": "apache/answer",
+    "revision": "dc6589fbe1517b69c7624faa92dfa13555aaee41"
+  },
+  {
+    "project": "webstudio-is/webstudio",
+    "revision": "1826be0193e96225e8c36cfcd3cba1d556573118"
+  },
+  {
+    "project": "keplergl/kepler.gl",
+    "revision": "6d8e2177c3265226e21c3f6f193d4334c4a97ac8"
+  },
+  {
+    "project": "formio/formio.js",
+    "revision": "90732a2192f3cd909574b4bf5292a1bbaa3a0717"
+  }
+]

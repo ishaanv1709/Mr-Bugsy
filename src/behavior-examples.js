@@ -112,8 +112,12 @@ function run(engine,js,{mode,args},deadline){
  try{
   vm.runtime.setMemoryLimit(8*1024*1024)
   vm.runtime.setMaxStackSize(256*1024)
-  const end=Math.min(Date.now()+100,deadline)
-  vm.runtime.setInterruptHandler(()=>Date.now()>=end)
+  const end=Math.min(Date.now()+750,deadline)
+  const started=process.cpuUsage()
+  vm.runtime.setInterruptHandler(()=>{
+   const cpu=process.cpuUsage(started)
+   return Date.now()>=end||cpu.user+cpu.system>=200000
+  })
   const code=mode==='query'?'(()=>{const text=subject(...a);if(typeof text!=="string"||text.length>512)throw Error();const pairs=text.replace(/^\\?/, "").split("&").filter(Boolean).map(p=>p.split("=").map(x=>decodeURIComponent(x.replace(/\\+/g," "))));const entries=Object.entries(a[0]);return pairs.length===entries.length&&entries.every(([k,v])=>pairs.some(p=>p.length===2&&p[0]===k&&p[1]===v))})()':mode==='field'?'subject(a[0])(a[1])[a[0]]':mode==='stable'?'(()=>{const first=subject(...a);if(typeof first!=="string"||!first.length)throw Error();return subject(first)===first})()':'subject(...a)'
   const reply=vm.evalCode('(()=>{"use strict";'+js+';return (()=>{const a='+JSON.stringify(args)+';const v='+code+';if(typeof v!=="boolean"&&!(typeof v==="number"&&Number.isFinite(v))&&!Array.isArray(v))throw Error();return JSON.stringify(v)})()})()')
   handle=reply.error||reply.value

@@ -1,12 +1,12 @@
 {
-  "version": "0.22.0",
-  "sha256": "fbcf7449038df05f2807babbce95064c19f1aec6e292de92ac190e7ad3348583",
-  "package": "/saas-audit-mcp-0.22.0.tgz",
+  "version": "0.22.1",
+  "sha256": "ea46c87c25f2a93bd747202560c8a3286d5dcb4bb89c030fc79ed1ffe14b33cb",
+  "package": "/saas-audit-mcp-0.22.1.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "platform": "Windows, Node 24, clean package installation",
     "scope": "Project replay and runtime regression suite",
-    "passed": 77,
+    "passed": 83,
     "skipped": 0
   },
   "synthetic": {
@@ -1091,24 +1091,24 @@
     "original": 1595,
     "before": 1440,
     "retained": 1440,
-    "gained": 49,
+    "gained": 80,
     "lost": 0,
     "changed": 0,
-    "after": 1489,
-    "remaining": 106,
+    "after": 1520,
+    "remaining": 75,
     "newlyLinked": 7221,
-    "extra": 5748,
+    "extra": 5826,
     "eligible": 8816,
-    "compared": 7237,
+    "compared": 7346,
     "different": 31,
-    "unknown": 1579,
+    "unknown": 1470,
     "absent": 0,
     "excluded": 272,
     "skipped": 8050,
     "baseline": "0.20.1",
     "report": "/examples.json",
     "demo": "/demo/#examples",
-    "scope": "Across all ten pinned trees, Mr Bugsy indexed 48,182 supported source and configuration files. It completed 7237 of 8816 linked examples (82.1%). 31 outputs differed and 1579 remain unknown. Isolated function replay does not start the applications or measure the 60 security controls.",
-    "paired": "https://github.com/ishaanv1709/Mr-Bugsy/blob/v0.22.0/BEHAVIOR-FOLLOWUP.md"
+    "scope": "Across all ten pinned trees, Mr Bugsy indexed 48,182 supported source and configuration files. It completed 7346 of 8816 linked examples (83.3%). 31 outputs differed and 1470 remain unknown. Isolated function replay does not start the applications or measure the 60 security controls.",
+    "paired": "https://github.com/ishaanv1709/Mr-Bugsy/blob/v0.22.1/RUNTIME-47.md"
   }
 }

@@ -18,8 +18,31 @@ export function needsBrowser(code){
  visit(tree)
  return missing
 }
+// A descriptor can contain localized display text even when the caller
+// only reads its numeric/data fields. Defer literal translation expressions
+// in plain records. Reading them still requires the real translation module.
+function descriptorText(node){
+ const text=node.getText()
+ if(!/\.(?:translate|t)\(/.test(text))return text
+ const changes=[]
+ function walk(n){
+  if(ts.isPropertyAssignment(n)&&ts.isIdentifier(n.name)&&['paramNames','labels','titles','title','label','description','displayName','helpText','name'].includes(n.name.text)){
+   const calls=ts.isArrayLiteralExpression(n.initializer)?n.initializer.elements:[n.initializer]
+   if(calls.length&&calls.every(fn=>ts.isCallExpression(fn)&&ts.isPropertyAccessExpression(fn.expression)&&ts.isIdentifier(fn.expression.expression)&&
+    /^(i18n|I18n|intl)$/.test(fn.expression.expression.text)&&['translate','t'].includes(fn.expression.name.text)&&
+    fn.arguments.length>=1&&fn.arguments.length<=2&&ts.isStringLiteralLike(fn.arguments[0])&&
+    (fn.arguments.length===1||ts.isObjectLiteralExpression(fn.arguments[1])&&fn.arguments[1].properties.every(p=>ts.isPropertyAssignment(p)&&ts.isIdentifier(p.name)&&ts.isStringLiteralLike(p.initializer))))){
+    changes.push([n.getStart()-node.getStart(),n.end-node.getStart(),'get '+n.name.text+'(){return '+n.initializer.getText()+'}'])
+    return
+   }
+  }
+  ts.forEachChild(n,walk)
+ }
+ walk(node)
+ return changes.reverse().reduce((s,[a,b,replacement])=>s.slice(0,a)+replacement+s.slice(b),text)
+}
 export function applicationLink(files){
- const allowed=new Set(['lodash/setWith','pluralize','jsonc-parser','url-join','moment','moment-timezone','psl','markdown-it','pinyin-tone/v2','format-message','big.js','bson','@wordpress/deprecated','@wordpress/url','druid-query-toolkit','@wordpress/hooks','antlr4ng','semver/functions/valid','semver/functions/compare','semver/functions/coerce','semver/functions/gt','semver/functions/gte','semver/functions/lt','semver/functions/lte','semver/functions/parse','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
+ const allowed=new Set(['lru-cache','lodash/uniqBy','lodash/setWith','pluralize','jsonc-parser','url-join','moment','moment-timezone','psl','markdown-it','pinyin-tone/v2','format-message','big.js','bson','@wordpress/deprecated','@wordpress/url','druid-query-toolkit','@wordpress/hooks','antlr4ng','semver/functions/valid','semver/functions/compare','semver/functions/coerce','semver/functions/gt','semver/functions/gte','semver/functions/lt','semver/functions/lte','semver/functions/parse','lodash/memoize','lodash/isEqual','lodash/uniq','lodash/sortBy','yaml','cronstrue','deepmerge','@elastic/datemath','uri-js','es-toolkit/compat','lodash','lodash.omit','semver','millify','numeral','bignumber.js','lossless-json','rrule','qs','lodash-es','colord','date-fns','dayjs','clsx','tailwind-merge','change-case','@sniptt/guards','chrono-node','date-fns-tz','date-fns/locale'])
  const {map,locate,ast}=moduleIndex(files),cache=new Map()
  const barrels=barrelResolver(files,map)
  function resolve(path,spec){
@@ -74,6 +97,7 @@ export function applicationLink(files){
     ?names.map(name=>'export {default as '+name+'} from '+JSON.stringify('lodash-es/'+name+'.js')).join(';')
     :'export {'+names.join(',')+'} from '+JSON.stringify(path)
    const code=buildSync({stdin:{contents,resolveDir:import.meta.dirname},bundle:true,format:'cjs',platform:'browser',minify:true,write:false,define:{...(['@wordpress/hooks','yaml'].includes(path)?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),...(path==='qs'?{window:'undefined',document:'undefined',navigator:'undefined'}:{}),'process.env.NODE_ENV':'"production"'}}).outputFiles[0].text
+   if(path==='@wordpress/deprecated'){const quiet='const console=Object.freeze({warn(){}});'+code;cache.set(key,quiet);return quiet}
    cache.set(key,code)
    return code
   }
@@ -106,7 +130,24 @@ export function applicationLink(files){
     for(const x of n.exportClause.elements)if(requested.includes(x.name.text))visit(x.propertyName??x.name)
    }else visit(n)
   }
+  // Preserve table initialization when a selected declaration reads a
+  // lookup populated by a top-level loop. Follow the loop's dependencies too.
+  const writers=new Map()
+  function indexWrites(n,root){
+   if(ts.isFunctionLike(n))return
+   if(ts.isBinaryExpression(n)&&n.operatorToken.kind===ts.SyntaxKind.EqualsToken&&
+      (ts.isElementAccessExpression(n.left)||ts.isPropertyAccessExpression(n.left))&&ts.isIdentifier(n.left.expression)){
+    const key=n.left.expression.text
+    if(defs.has(key)){
+     if(!writers.has(key))writers.set(key,new Set())
+     writers.get(key).add(root)
+    }
+   }
+   ts.forEachChild(n,x=>indexWrites(x,root))
+  }
+  for(const n of tree.statements)if(ts.isForOfStatement(n)&&!n.awaitModifier)indexWrites(n.statement,n)
   for(const name of names){
+   for(const loop of writers.get(name)??[])if(!keep.has(loop)){keep.add(loop);visit(loop)}
    const n=defs.get(name)
    if(n&&!keep.has(n)){keep.add(n);visit(n)}
   }
@@ -121,7 +162,7 @@ export function applicationLink(files){
    }
   }
   const source=tree.statements.filter(n=>keep.has(n)).map(n=>{
-   if(!ts.isExportDeclaration(n)||!n.exportClause||!ts.isNamedExports(n.exportClause))return n.getText()
+   if(!ts.isExportDeclaration(n)||!n.exportClause||!ts.isNamedExports(n.exportClause))return descriptorText(n)
    const members=n.exportClause.elements.filter(x=>requested.includes(x.name.text)).map(x=>x.getText())
    return 'export '+(n.isTypeOnly?'type ':'')+'{'+members.join(',')+'}'+(n.moduleSpecifier?' from '+n.moduleSpecifier.getText():'')+';'
   }).join('\n')+suffix
@@ -150,7 +191,7 @@ export function applicationLink(files){
    requested=[...new Set([...requested,...external.filter(x=>x.target===path).map(x=>x.symbol)])]
    const key=JSON.stringify([path,requested])
    if(ids.has(key))return ids.get(key)
-   if(parts.length>=15)return -1
+   if(parts.length>=40)return -1
    const targets=requested.length?barrels.select(path,requested):null
    if(targets){
     const id=parts.length
@@ -164,7 +205,7 @@ export function applicationLink(files){
    }
    let code
    try{code=compiled(path,requested)}catch{return -1}
-   if(!code||(size+=code.length)>(path==='moment-timezone'||used.includes('moment-timezone')?1600000:650000))return -1
+   if(!code||(size+=code.length)>(used.includes('antlr4ng')?2600000:path==='moment-timezone'||used.includes('moment-timezone')?1600000:650000))return -1
    const id=parts.length
    ids.set(key,id);parts.push('');used.push(path)
    const refs=[]
@@ -173,6 +214,10 @@ export function applicationLink(files){
     const mock=path===file.path&&mocks.find(([name])=>name===spec)
     if(mock){
      const fields=mock[1].map(([k,a,b])=>'['+JSON.stringify(k)+']:(x)=>'+JSON.stringify(a)+'+String(x)+'+JSON.stringify(b))
+     if(mock[2]){
+      const {key,items}=mock[2]
+      if(items)fields.push('['+JSON.stringify(key)+']:'+JSON.stringify(items)+'.map(x=>new Proxy(x,{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]},ownKeys(){return unavailable()},has(){return unavailable()}}))')
+     }
      refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({'+fields.join(',')+'},{get(t,k){if(!Object.hasOwn(t,k))return unavailable();return t[k]}});')
      continue
     }
@@ -192,9 +237,10 @@ export function applicationLink(files){
     }
     if(next&&props.length){
      const target=add(next,props)
-     // Grammars often refer to unrelated display/translation modules. Resolve
+     // Preserve lazy loading at the original slice boundary. Grammars also
+     // reference display-only modules during initialization. Resolve
      // their named imports only when the isolated parser actually reads one.
-     if(code.includes('require("antlr4ng")')&&target>=0)refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({},{get(_,key){return load('+target+')[key]}});')
+     if((code.includes('require("antlr4ng")')||target>=15)&&target>=0)refs.push('if(s==='+JSON.stringify(spec)+')return new Proxy({},{get(_,key){return load('+target+')[key]}});')
      else refs.push('if(s==='+JSON.stringify(spec)+')return load('+target+');')
     }
    }

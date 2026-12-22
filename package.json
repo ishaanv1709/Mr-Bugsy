@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "description": "Mr Bugsy | Local MCP for SaaS security, reliability and product reviews",
   "type": "module",
   "bin": {
@@ -125,7 +125,8 @@
     "REPLAY-RESULTS.md",
     "FUNCTIONAL-RESULTS.md",
     "BEHAVIOR-RESULTS.md",
-    "BEHAVIOR-FOLLOWUP.md"
+    "BEHAVIOR-FOLLOWUP.md",
+    "RUNTIME-47.md"
   ],
   "engines": {
     "node": ">=20"
@@ -184,6 +185,7 @@
     "lodash.omit": "4.5.0",
     "lossless-json": "4.3.0",
     "markdown-it": "14.1.1",
+    "lru-cache": "6.0.0",
     "millify": "6.1.0",
     "moment": "2.30.1",
     "moment-timezone": "0.6.0",

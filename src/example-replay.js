@@ -1,3 +1,4 @@
+import {registryFixtures} from './array-fixture.js'
 import {namedFixtures} from './functional-fixtures.js'
 import {setupFor} from './replay-setup.js'
 import {clockFixture,withClock} from './replay-clock.js'
@@ -68,7 +69,7 @@ function equivalent(item,actual){
 }
 function invoke(engine,program,item,end,answers=[]){
  const vm=engine.newContext()
- vm.runtime.setMemoryLimit(16*1024*1024)
+ vm.runtime.setMemoryLimit((item.parserRuntime?40:16)*1024*1024)
  vm.runtime.setMaxStackSize(512*1024)
  // A host pause during cold WASM startup must not consume the whole guest budget.
  // Keep a hard wall limit, a CPU bound and the enclosing run deadline.
@@ -141,6 +142,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   const flags=candidate.flags??context?.flags??[]
   if(flags.length){row.testFlags=flags;row.withoutFlags=candidate.withoutFlags}
   const mocks=guardBrowser&&!candidate.unit?namedFixtures(data.get(site.replace(/:\d+$/,'')),data.get(path)):[]
+  if(guardBrowser&&!candidate.unit)mocks.push(...registryFixtures(data.get(site.replace(/:\d+$/,'')),data.get(path),site,data))
   if(mocks.length)row.testMocks='Test-defined mock helpers: '+mocks.map(([name])=>name).join(', ')+'. This checks caller behavior only.'
   const shared=mocks.length||hooks.length||flags.length||setup.some(x=>x.spec)
   if(shared)candidate.setup=(candidate.setup??[]).map((x,i)=>({...x,...setup[i]}))
@@ -222,6 +224,7 @@ export async function replayExamples(files,{browser=true,onlyIds=null,linkedCase
   const isParser=!!row.sourceModules?.some(name=>name==='antlr4ng'||name==='druid-query-toolkit')
   if(isParser)candidate.parserRuntime=true
   if(isParser&&parserBudget<=0){rows.push({...row,status:'unknown',reason:'parser budget'});continue}
+  if(/get (?:labels|titles|paramNames|title|label|description|displayName|helpText|name)\(\)\s*\{\s*return \[?\s*.{0,100}?\.(?:translate|t)\(/.test(program))row.environment=[row.environment,'Localized descriptor properties evaluated on demand'].filter(Boolean).join('; ')
   const start=Date.now()
   const result=candidate.retry?runRetry(engine,program,candidate,end):invoke(engine,program,candidate,isParser?start+parserBudget:end)
   if(row.environment==='No browser state accessed'&&result.status==='unknown'){

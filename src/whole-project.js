@@ -2,7 +2,6 @@ import {readdir,lstat,readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {createReadStream} from 'node:fs'
 import {createGunzip} from 'node:zlib'
-import {createInterface} from 'node:readline'
 
 const supported=p=>!p.endsWith('.d.ts')&&(/\.[cm]?[jt]sx?$/.test(p)||/(^|\/)(package|tsconfig[^/]*|jsconfig)\.json$/.test(p))
 const ignore=name=>['.','..','.git','node_modules','.next','.mr-bugsy'].includes(name)||name.startsWith('.env')||name.includes('\\')
@@ -35,11 +34,28 @@ export async function wholeProject(root){
   const stream=createReadStream(root)
   const gz=createGunzip()
   stream.on('error',err=>gz.destroy(err))
-  const lines=createInterface({input:stream.pipe(gz),crlfDelay:Infinity})
-  try{for await(const line of lines){
+  // JSONL records end at LF only. Unicode line separators can legally
+  // occur in strings and must not be interpreted as record boundaries.
+  const decoder=new TextDecoder('utf8',{fatal:true,ignoreBOM:true})
+  let pending=''
+  function consume(line){
    const {path,content}=JSON.parse(line)
    add(path,content)
-  }}finally{stream.destroy();gz.destroy()}
+  }
+  try{
+   for await(const chunk of stream.pipe(gz)){
+    const text=pending+decoder.decode(chunk,{stream:true})
+    let start=0,end
+    while((end=text.indexOf('\n',start))!==-1){
+     consume(text.slice(start,end))
+     start=end+1
+    }
+    pending=text.slice(start)
+    if(pending.length>104857600)throw Error('Source index record too large')
+   }
+   pending+=decoder.decode()
+   if(pending)consume(pending)
+  }finally{stream.destroy();gz.destroy()}
  }else throw Error('Select a source directory or a local .jsonl.gz project index.')
  if(!files.length)throw Error('No supported JavaScript or TypeScript source files found.')
  Object.defineProperty(files,'skippedSources',{value:skipped})

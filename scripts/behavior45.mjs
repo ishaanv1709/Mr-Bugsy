@@ -35,7 +35,13 @@ for(const i of (args.length?args.map(Number):Array.from({length:10},(_,i)=>i))){
   }
   const current=new Map(outcomes.map(c=>[c.id,c.status]))
   assert.equal(current.size,outcomes.length)
-  for(const row of old.rows)assert.equal(current.get(row.id),row.status,meta.project+' '+row.id)
+  const previous=new Map(old.rows.map(r=>[r.id,r.status]))
+  const recovered=result.structuredContent.rows.filter(r=>previous.get(r.id)==='unknown'&&r.status!=='unknown')
+  for(const row of old.rows){
+   assert(current.has(row.id),'Missing ID '+row.id)
+   if(process.env.BUGSY_RECHECK&&row.status==='unknown')continue
+   assert.equal(current.get(row.id),row.status,meta.project+' '+row.id)
+  }
   const existing=new Set(old.rows.map(r=>r.id))
   const additions=result.structuredContent.rows.filter(r=>!existing.has(r.id))
   if(!process.env.BUGSY_FOLLOWUP)assert.equal(additions.length,0)
@@ -44,6 +50,12 @@ for(const i of (args.length?args.map(Number):Array.from({length:10},(_,i)=>i))){
   assert.equal(h.completed,h.agrees+h.disagrees)
   assert.equal(h.rows.length,h.completed+h.unknown)
   console.log(old.meta.project,summary.compared,'authored',h.completed,'generated',h.disagrees,'conflicts',h.unknown,'unknown',h.limited?'limited':'')
-  writeFileSync(resolve(root,(process.env.BUGSY_FOLLOWUP?'followup-':'behavior-')+i+'.json'),JSON.stringify({project:old.meta.project,revision:old.meta.revision,sourceDigest:meta.digest,additions,summary,hypotheses:h}))
+  if(process.env.BUGSY_RECHECK){
+   const first=JSON.parse(gunzipSync(readFileSync('benchmarks/behavior46.json.gz'))).find(p=>p.project===meta.project)
+   for(const addition of first.additions)assert.equal(current.get(addition.id),addition.status)
+   assert.deepEqual(h.outcomes,first.hypotheses.outcomes,'Generated results changed for '+meta.project)
+   console.log('Recovered',recovered.length)
+  }
+  writeFileSync(resolve(root,(process.env.BUGSY_RECHECK?'recheck-':process.env.BUGSY_FOLLOWUP?'followup-':'behavior-')+i+'.json'),JSON.stringify({project:old.meta.project,revision:old.meta.revision,sourceDigest:meta.digest,additions,recovered,summary,hypotheses:h}))
  }finally{await client.close()}
 }

@@ -1,26 +1,26 @@
-# Mr Bugsy 0.22.0 · Whole project replay
+# Mr Bugsy 0.22.1 · Whole project replay
 
-On the original 1,595 examples, completed comparisons went from 1,440 (90.3%) to 1489 (93.4%). 49 of the original 155 unknowns ran. 0 prior comparisons were lost and 0 changed outcome.
+On the original 1,595 examples, completed comparisons went from 1,440 (90.3%) to 1520 (95.3%). 80 of the original 155 unknowns ran. 0 prior comparisons were lost and 0 changed outcome.
 
-Across all ten pinned trees, Mr Bugsy indexed 48,182 supported source and configuration files. It completed 7237 of 8816 linked examples (82.1%). 31 outputs differed and 1579 remain unknown. Isolated function replay does not start the applications or measure the 60 security controls.
+Across all ten pinned trees, Mr Bugsy indexed 48,182 supported source and configuration files. It completed 7346 of 8816 linked examples (83.3%). 31 outputs differed and 1470 remain unknown. Isolated function replay does not start the applications or measure the 60 security controls.
 
 | Project | Indexed files | Original completed before | Original completed now | Original unresolved | All completed | All linked | Different | Unknown |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Unleash/unleash](https://github.com/Unleash/unleash/tree/6ee7b437c3bcacbba465bd35ce2948b77ad4eb08) | 7026 | 201 | 202 | 3 | 603 | 783 | 3 | 180 |
-| [opensearch-project/OpenSearch-Dashboards](https://github.com/opensearch-project/OpenSearch-Dashboards/tree/c0579dae6fbeff0dc151a26f0e28d316f010ee8b) | 12651 | 97 | 101 | 29 | 2941 | 3464 | 12 | 523 |
-| [dagster-io/dagster](https://github.com/dagster-io/dagster/tree/c3dc062102f203f52053d742a557c301b6adcb9c) | 1961 | 251 | 261 | 9 | 370 | 402 | 0 | 32 |
+| [opensearch-project/OpenSearch-Dashboards](https://github.com/opensearch-project/OpenSearch-Dashboards/tree/c0579dae6fbeff0dc151a26f0e28d316f010ee8b) | 12651 | 97 | 120 | 10 | 3034 | 3464 | 12 | 430 |
+| [dagster-io/dagster](https://github.com/dagster-io/dagster/tree/c3dc062102f203f52053d742a557c301b6adcb9c) | 1961 | 251 | 267 | 3 | 376 | 402 | 0 | 26 |
 | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp/tree/06265f1bdbce5a67dc718ed81c36df06151351af) | 1239 | 154 | 158 | 7 | 282 | 300 | 0 | 18 |
 | [saleor/saleor-dashboard](https://github.com/saleor/saleor-dashboard/tree/ea202e9d9bac5e5e2b65e3a991f960c01be4a5f4) | 5151 | 137 | 143 | 1 | 934 | 1039 | 5 | 105 |
-| [instructure/canvas-lms](https://github.com/instructure/canvas-lms/tree/1c9f0bb8013ed69c4f2efe11fd483025469b7e6c) | 10405 | 210 | 231 | 32 | 1160 | 1570 | 4 | 410 |
+| [instructure/canvas-lms](https://github.com/instructure/canvas-lms/tree/1c9f0bb8013ed69c4f2efe11fd483025469b7e6c) | 10405 | 210 | 233 | 30 | 1165 | 1570 | 4 | 405 |
 | [apache/druid](https://github.com/apache/druid/tree/115b4f08e28e41ec894de0579ab467751e6d71cf) | 649 | 116 | 116 | 4 | 168 | 200 | 0 | 32 |
 | [gitpod-io/gitpod](https://github.com/gitpod-io/gitpod/tree/8e500df4443667d0d26b175c3056c5308d03c0cd) | 1310 | 41 | 41 | 0 | 41 | 41 | 0 | 0 |
 | [discourse/discourse](https://github.com/discourse/discourse/tree/1ef3a178325303bb6ffe8fe6f73c206e10929af2) | 4151 | 7 | 7 | 0 | 316 | 496 | 6 | 180 |
-| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce/tree/d185efada5b2e0a075d442d6e8c22ca609d0109c) | 3639 | 226 | 229 | 21 | 422 | 521 | 1 | 99 |
-| Total | 48182 | 1440 | 1489 | 106 | 7237 | 8816 | 31 | 1579 |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce/tree/d185efada5b2e0a075d442d6e8c22ca609d0109c) | 3639 | 226 | 233 | 17 | 427 | 521 | 1 | 94 |
+| Total | 48182 | 1440 | 1520 | 75 | 7346 | 8816 | 31 | 1470 |
 
 ## Reading this report
 
-The first comparison keeps the original IDs fixed. An absent ID counts as unresolved. The full index added 7221 distinct examples, of which 5748 completed. 0 original IDs were absent. Only completed calls count as execution. Unknown results never count as passes.
+The first comparison keeps the original IDs fixed. An absent ID counts as unresolved. The full index added 7221 distinct examples, of which 5826 completed. 0 original IDs were absent. Only completed calls count as execution. Unknown results never count as passes.
 
 The input was the same ten public Git commits as the previous sample. The archive reader examined 148,708 files. It selected JavaScript and TypeScript source and project manifests, skipping dependency folders, declaration files, non-code assets and unsupported languages. 0 supported paths were unreadable or larger than 16 MiB. This measures supported linked expectations, not every test in those repositories. The replay excludes security probes, uses isolated guests, does not run repository install scripts and can omit setup, browser state and service dependencies. Timing and installed library versions can affect results.
 
@@ -62,16 +62,16 @@ These are differences in isolated execution. None is a confirmed defect in the u
 
 ## Unknowns by reason
 
-- 635 · unsupported runtime or exception
-- 242 · browser fixture required or runtime exception
-- 112 · Missing import ./core
+- 469 · unsupported runtime or exception
+- 251 · browser fixture required or runtime exception
+- 100 · Missing import ./core
 - 66 · requires dependencies or host features
+- 62 · Missing import @reduxjs/toolkit
 - 61 · Missing import ./spec/index.js
 - 35 · Missing import pg-connection-string
 - 31 · Missing import react-router
 - 30 · Missing import @wordpress/i18n
 - 26 · Missing import ./dynamodb.svg
-- 26 · Missing import @reduxjs/toolkit
 - 20 · Missing import dompurify
 - 19 · Missing import mathjs
 - 18 · Missing import timezone
@@ -80,9 +80,11 @@ These are differences in isolated execution. None is a confirmed defect in the u
 - 13 · Missing import url
 - 12 · Missing import crypto
 - 12 · Missing import @instructure/ui-themes
+- 10 · Missing import monaco-editor/esm/vs/editor/editor.api
 - 10 · Missing import debug
 - 9 · Missing import @wordpress/data
 - 8 · Missing import @glideapps/glide-data-grid
+- 8 · Missing import @instructure/ui-icons
 - 8 · Missing import @woocommerce/types
 - 7 · Missing import ./lang/en.json
 - 7 · Missing import @instructure/canvas-theme
@@ -97,9 +99,11 @@ These are differences in isolated execution. None is a confirmed defect in the u
 - 4 · Missing import assets/icons/sdks/Logo-android.svg
 - 4 · Missing import uuid
 - 4 · requires asynchronous setup or a mock
+- 4 · Missing import antlr4-c3
 - 4 · Missing import util/util
 - 4 · Missing import react-intl
 - 4 · Missing import prop-types
+- 4 · Missing import json-bigint-native
 - 3 · Missing module
 - 3 · Missing import mustache
 - 3 · Missing import ../
@@ -114,7 +118,6 @@ These are differences in isolated execution. None is a confirmed defect in the u
 - 3 · Missing import picomatch
 - 3 · Missing import locutus/php/strings/number_format
 - 2 · Missing import immer
-- 2 · Missing import monaco-editor/esm/vs/editor/editor.api
 - 2 · Missing import @saleor/app-sdk/app-bridge
 - 2 · Missing import lodash/difference
 - 2 · Missing import fuse.js

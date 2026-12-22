@@ -26,8 +26,24 @@ try{
   const res=await page.goto(base+path,{waitUntil:'domcontentloaded'})
   assert.equal(res.status(),200)
   assert.equal(await page.locator('.header-download').getAttribute('href'),release.package)
+  if(path.includes('docs')){
+   await page.context().grantPermissions(['clipboard-read','clipboard-write'])
+   for(const [label,cmd] of [['Claude Code','claude'],['Codex','codex']]){
+    await page.selectOption('#client',{label})
+    const blocks=page.locator('#start .code-block:visible')
+    assert.equal(await blocks.count(),2)
+    await blocks.first().locator('button').click()
+    await page.waitForFunction(async prefix=>(await navigator.clipboard.readText()).startsWith(prefix),cmd+' mcp add ')
+    const text=await page.evaluate(()=>navigator.clipboard.readText())
+    assert(text.includes(release.package)&&text.endsWith(' --simple'))
+   }
+   await page.getByRole('button',{name:'Copy First review',exact:true}).click()
+   await page.waitForFunction(async()=>(await navigator.clipboard.readText()).startsWith('Use Mr Bugsy to review this folder.'))
+   await page.click('#start summary')
+  }
   if(path.includes('demo')){
    assert.equal(await page.locator('a[href$=\"/FUNCTIONAL-RESULTS.md\"]').count(),1)
+   assert.equal(await page.locator('a[href$="/RUNTIME-47.md"]').count(),1)
    for(const [choice,n] of [[3,1],[4,1],[5,2]]){
     await page.click('[data-median="'+choice+'"]')
     assert((await page.textContent('#decision-results p')).startsWith(n+' of 4'))
