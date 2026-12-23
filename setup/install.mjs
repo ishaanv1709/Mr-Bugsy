@@ -25,6 +25,9 @@ function save(file,old,value){
  writeFileSync(tmp,value,{mode:0o600,flag:'wx'})
  renameSync(tmp,file)
 }
+function managed(prior){
+ return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&prior.args[0]===join(base,'0.25.0','node_modules',name,'mcp.js')
+}
 function codex(){
  const file=join(process.env.CODEX_HOME||join(home,'.codex'),'config.toml')
  const old=existsSync(file)?read(file):null
@@ -37,7 +40,7 @@ function codex(){
  if(prior){
   const at=text.indexOf(header)
   const legacy=prior.command==='npx'&&prior.args?.includes(name)&&prior.args.some(a=>String(a).startsWith('--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-'))
-  if(at<0||!legacy||Object.keys(prior).some(k=>!['command','args','startup_timeout_sec'].includes(k)))throw Error('Existing custom Codex settings kept. Remove or rename the conflicting Mr Bugsy entry first.')
+  if(at<0||(!legacy&&!managed(prior))||Object.keys(prior).some(k=>!['command','args','startup_timeout_sec'].includes(k)))throw Error('Existing custom Codex settings kept. Remove or rename the conflicting Mr Bugsy entry first.')
   const end=text.slice(at).search(/\n[ \t]*\[/)
   if(text.slice(at,end<0?undefined:at+end).split('\n').slice(1).some(line=>line.trim()&&!/^(command|args|startup_timeout_sec)\s*=/.test(line.trim())))throw Error('Custom Codex settings were kept.')
   next=text.slice(0,at)+settings+(end<0?'':text.slice(at+end))
@@ -56,7 +59,7 @@ function project(){
  if(typeof json.mcpServers!=='object'||Array.isArray(json.mcpServers))throw Error('Invalid server list.')
  if(json.mcpServers[name]){
   if(JSON.stringify(json.mcpServers[name])===JSON.stringify(config))return 'already configured'
-  throw Error('Project already has a Mr Bugsy entry. Kept it unchanged.')
+  if(!managed(json.mcpServers[name])||Object.keys(json.mcpServers[name]).some(k=>!['type','command','args'].includes(k)))throw Error('Project already has a Mr Bugsy entry. Kept it unchanged.')
  }
  json.mcpServers[name]=config
  save(file,old,JSON.stringify(json,null,2)+'\n')
@@ -117,7 +120,7 @@ async function main(){
    try{console.log(register.name+' · '+register())}
    catch(e){console.error(register.name+' · '+e.message);process.exitCode=1}
   }
-  if(!process.exitCode)console.log('Reopen the connected app. Ask “Use Mr Bugsy to review my open project. Show evidence and ask before changes.”')
+  if(!process.exitCode)console.log("Reopen the connected app, open your project and paste this request.\n\nMr Bugsy, review the open project for customer readiness. First call the Mr Bugsy MCP tool review_saas_product with workflow \"release\", source_type \"folder\" and the absolute open project path. Do this before any manual source review. If the tool is unavailable or its receipt is missing, say the Bugsy review is incomplete. Do not substitute a manual review.\n\nUse the returned receipts to say which checks ran and what was skipped. Distinguish Mr Bugsy findings from your own observations. Prioritize customer impact, product journeys, reliability, business rules and existing privacy evidence. For each issue give the evidence, smallest fix and retest. State one release recommendation. Ask before running project code, using external services or making changes. After approved changes repeat the same review and compare results.")
  }finally{unlinkSync(lock)}
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

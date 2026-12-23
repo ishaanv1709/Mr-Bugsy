@@ -1,3 +1,4 @@
+import {releaseReview} from './release-review.js'
 import {readFileSync} from 'node:fs'
 import {freezeServer} from './approval.js'
 import {rewind,rewindText} from './rewind.js'
@@ -25,7 +26,7 @@ import { reviewDependencyRisk } from './dependencies.js';
 import { crawl, fetchPublic, filesFromFolder, sourceFromGithub, aiReview, probeStaging, checkTenantIsolation, checkTenantBoundary } from '../core.js';
 import { crawlRendered, runJourney } from '../browser.js';
 
-const description='Start here. For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const description='For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
 
 async function websitePages(url){
@@ -47,6 +48,12 @@ async function loadInput(args){
 }
 
 async function review(args,options={}){
+  if(args.workflow==='release'){
+   if(args.source_type!=='folder'||Object.keys(args).some(k=>!['source_type','source','description','audiences','journeys','workflow'].includes(k)&&args[k]!==undefined))throw Error('Release workflow accepts a local folder, description, audiences and journeys only.')
+   return result(await releaseReview(args))
+  }
+  if(process.argv.includes('--source-only'))throw Error('This session requires workflow=release.')
+
   if(args.discover_ui){
    if(args.source_type!=='folder'||!args.source||args.execution_approved!==true)throw Error('Requires a trusted local static folder and explicit browser execution approval.')
    return result(await (await import('./discover-ui.js')).discover(args.source))
@@ -109,6 +116,7 @@ async function review(args,options={}){
 const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).min(1).max(8)
 const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewSchema=z.object({
+  workflow:z.literal('release').optional(),
   discover_ui:z.boolean().optional(),execution_approved:z.boolean().optional(),
   role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
   compare_parent:z.boolean().optional().describe("For a local Git folder, compare HEAD^ and current files including prior expectations removed or rewritten. Requires replay_examples approval."),
@@ -144,7 +152,7 @@ const failureCount=z.number().int().min(0).max(1000000000)
 const measurement=z.object({id:trialLabel,trial:trialLabel,samples:failureCount.min(1),failures:failureCount,remaining:failureCount.optional()}).strict()
 const headerPolicy=z.record(z.string().regex(/^(x-content-type-options|referrer-policy|x-permitted-cross-domain-policies)$/i),z.string().regex(/^[a-zA-Z0-9, -]{1,128}$/))
 const securitySchema=reviewSchema.pick({source_type:true,source:true,website_url:true,description:true}).extend({measurements:z.array(measurement).max(200).optional(),header_policy:headerPolicy.optional(),control_examples:z.array(z.object({id:z.string().max(64),expected:observedValue,actual:observedValue,trial:trialLabel.optional(),after:observedValue.optional()}).strict()).max(200).optional(),control_checks:z.record(z.string().max(64),z.enum(['passed','failed','unknown'])).optional()});
-const fdeSchema=reviewSchema.pick({source_type:true,source:true,website_url:true,description:true,journeys:true});
+const fdeSchema=reviewSchema.pick({workflow:true,source_type:true,source:true,website_url:true,description:true,journeys:true});
 const productSchema=reviewSchema;
 
 const probeSchema=z.object({
@@ -268,8 +276,8 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
   server.registerTool('check_access_matrix',{title:'Check role access matrix',description:'Run authorized, GET-only staging checks for up to five test roles and twelve same-origin routes. Compare expected allow/deny decisions and disposable response markers; never return credentials or bodies.',inputSchema:accessMatrixSchema,annotations:{readOnlyHint:true}},async args=>result(await checkAccessMatrix(args)));
   server.registerTool('compare_audit_reports',{title:'Compare audit reports',description:'Compare two reviews for introduced, resolved, and persistent findings. Does not store reports.',inputSchema:compareSchema,annotations:{readOnlyHint:true}},async args=>result(compareReports(args.before,args.after)));
   server.registerTool('review_security',{title:'Focused security review',description:'Defensive AI SaaS security review mapped to OWASP Web, API, LLM, and Agentic Top 10 lists, plus ASVS chapter scope. Generates contractTests.bindingPlan from local or GitHub files. Rechecks repository bugsy-observations.json against pinned contract scenarios without executing source. Supply measurements from local tests (id, trial, samples, failures, optional remaining after retest). Optional header_policy proposes missing response headers without writing files. Includes launchControls with fixes and acceptance checks. Use control_examples to compare synthetic boolean or numeric outcomes by ID (expected and actual). Optional control_checks records caller-reported outcomes by ID. Returns source evidence, plausible paths, preconditions, blue-team actions, and safe verification plans. No jailbreak prompts, exploits, or red team activity.',inputSchema:securitySchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);return result(reviewSecurity({files,pages,controlChecks:args.control_checks,controlExamples:args.control_examples,measurements:args.measurements,headerPolicy:args.header_policy,description:args.description||'',sourceType:args.source_type}));});
-  server.registerTool('review_fde',{title:'Focused FDE review',description:'Review SaaS architecture, deployment signals, resilience controls, failure modes, critical journeys, and an implementation plan with acceptance checks.',inputSchema:fdeSchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);return result(reviewFde({files,pages,description:args.description||'',journeys:args.journeys||[],sourceType:args.source_type}));});
-  server.registerTool('review_product_engineering',{title:'Focused product engineering review',description:'Review the product promise, audience paths, funnel, onboarding, pricing, trust, accessibility signals, and user journey verification plan.',inputSchema:productSchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);const {paths,invariants,delivery}=investigate({...args,files,pages});return result({...reviewProduct({files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],sourceType:args.source_type}),paths,invariants,delivery});});
+  server.registerTool('review_fde',{title:'Focused FDE review',description:'Review SaaS architecture, deployment signals, resilience controls, failure modes, critical journeys, and an implementation plan with acceptance checks.',inputSchema:fdeSchema,annotations:{readOnlyHint:true}},async args=>{if(args.workflow==='release'&&args.source_type==='folder')return result(await releaseReview(args,'review_fde'));const {files,pages}=await loadInput(args);return result(reviewFde({files,pages,description:args.description||'',journeys:args.journeys||[],sourceType:args.source_type}));});
+  server.registerTool('review_product_engineering',{title:'Focused product engineering review',description:'Review the product promise, audience paths, funnel, onboarding, pricing, trust, accessibility signals, and user journey verification plan.',inputSchema:productSchema,annotations:{readOnlyHint:true}},async args=>{if(args.workflow==='release'&&args.source_type==='folder')return result(await releaseReview(args,'review_product_engineering'));const {files,pages}=await loadInput(args);const {paths,invariants,delivery}=investigate({...args,files,pages});return result({...reviewProduct({files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],sourceType:args.source_type}),paths,invariants,delivery});});
   registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review});
   server.registerPrompt('launch_audit',{
     title:'Run a complete SaaS launch audit',

@@ -1,7 +1,7 @@
 {
-  "version": "0.25.0",
-  "sha256": "c5248295b1426a6e316c7f7391c1ad096fcbc922d8ecddb235002dd66a831bf3",
-  "package": "/saas-audit-mcp-0.25.0.tgz",
+  "version": "0.26.0",
+  "sha256": "4a417ff8cf393ed99299311826824a22ffc05bb98533241827a75861c43c10c8",
+  "package": "/saas-audit-mcp-0.26.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
     "scope": "Course and second synthetic app, Chromium UI discovery runs on original and repaired versions",
@@ -1137,5 +1137,12 @@
     "fresh": "/fresh49.json",
     "summary": "/replay48.json",
     "report": "https://github.com/ishaanv1709/Mr-Bugsy/blob/v0.22.2/RUNTIME-48.md"
+  },
+  "localReview": {
+    "scope": "Codex CLI read-only release workflow on six source snapshots. Nine out-of-scope tools disabled. No application tests executed.",
+    "clientCalls": 6,
+    "stages": 24,
+    "projects": 6,
+    "observationsAreNotDefects": true
   }
 }

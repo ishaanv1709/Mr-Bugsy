@@ -46,7 +46,7 @@ const routeSignals=[
   ['error reporting',/catch\s*\(|captureException|logger\.error|log\.error|reportError/i,'A controlled staging failure is traceable by the owner without leaking customer content.'],
 ];
 
-export function reviewFde({files=[],pages=[],description='',journeys=[],sourceType='folder'}){
+export function reviewFde({operationsOnly=false,files=[],pages=[],description='',journeys=[],sourceType='folder'}){
   files=files.map(f=>({...f,content:f.content.replace(/^\s*\/\/.*$/gm,'').replace(/\/\*[^]*?\*\//g,'')}));
   const hasSource=files.length>0;
   const text=files.map(f=>`${f.path}\n${f.content}`).join('\n');
@@ -63,7 +63,7 @@ export function reviewFde({files=[],pages=[],description='',journeys=[],sourceTy
     control.limitation='Infrastructure settings and shared services may be outside the sample.';
   }
   const routeFiles=files.filter(f=>/(^|\/)(api|routes|controllers|app)\/|route\.(?:js|ts)|views\.py/i.test(f.path)).slice(0,50).map(f=>f.path);
-  const routeReadiness=files.filter(f=>routeFiles.includes(f.path)).slice(0,20).map(file=>({path:file.path,
+  const routeReadiness=operationsOnly?[]:files.filter(f=>routeFiles.includes(f.path)).slice(0,20).map(file=>({path:file.path,
     signals:routeSignals.map(([name,pattern,acceptance])=>({name,status:pattern.test(file.content)?'local implementation signal':'not verified in this file',acceptance})),
     note:'Middleware and shared helpers may implement these controls elsewhere; this is a route-local review, not a failure verdict.'}));
   const paths=(journeys.length?journeys:['signup','first useful result','billing','support']).map(name=>({name,verification:'not executed',acceptance:`Complete “${name}” with a disposable staging account, capture the result, error path, and elapsed time.`}));

@@ -1,3 +1,4 @@
+import {releaseReview} from './release-review.js'
 import {ownershipScreens} from './proof-screens.js'
 import {replayJourneys} from './journey-replay.js'
 import {movie} from './rehearsal.js'
@@ -41,14 +42,15 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
   async ({brief,traces,captures,policy,billing,formulas,carrier,alternatives})=>({...repairPlan(brief),...(alternatives?{alternatives:nextExample(alternatives)}:{}),...(carrier?{carrier:fitCarrier(carrier)}:{}),...(formulas?{formulas:(await import("./formula-catalog.js")).formulaCatalog(formulas).details}:{}),...(billing?{billing:fitInvoices(billing)}:{}),...(policy?{policy:nextPolicy(policy)}:{}),...(captures?{comparison:compareCaptures(captures)}:{}),...(traces?compileSuite(traces):{})}));
  tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits,graph}=await inspect(args);return {map,limits,graph}});
  tool('map_agent_authority','Trace tool registrations, permission and approval hints, retrieval and model output.',reviewSchema,async args=>(await inspect(args)).agents);
- tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>({rules:(await inspect(args)).invariants}));
+ tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>args.workflow==='release'&&args.source_type==='folder'?releaseReview(args,'review_business_rules'):({rules:(await inspect(args)).invariants}));
  tool('generate_regression_tests','Generate a local Node and Playwright contract suite and adapter instructions. No execution.',reviewSchema,async args=>{
   const input=await loadInput(args);
   const investigation=investigate({...args,...input});return {...generate(investigation),bindings:investigation.graph.adapters,limits:investigation.graph.limits,revision:fingerprint(input,args).revision};
  });
  tool('simulate_recovery','Exercise an in-memory model with eight disposable failure scenarios. No connections to the app.',z.object({policy,scenarios:z.array(z.enum(Object.keys(failures))).min(1).max(8).optional()}).strict(),args=>({scope:'policy model only',results:simulate(args.policy,args.scenarios),movie:movie(args.policy,args.scenarios)}));
  tool('decide_release','Combine current review and caller-supplied local test evidence. Evidence is not independently authenticated.',reviewSchema.extend({tests:z.array(evidence).max(150)}),async args=>{
-  const report=(await review(args)).structuredContent;
+  if(args.workflow==='release'&&args.source_type==='folder'){if(args.tests.length)throw Error('Use standard mode for execution evidence.');return releaseReview(args)}
+   const report=(await review(args)).structuredContent;
   return assess(report,args.tests);
  });
  server.registerTool('review_audience_journey',{description:'Run authorized staging steps. Supply also for up to four more journeys. Pass the last snapshot as previous_journeys to see only changed outcomes. Connect the first failed step and optional screenshot to likely source files.',inputSchema:journeySchema.extend({also:z.array(z.object({audience:z.string().min(1).max(80),goal:z.string().min(1).max(140),steps:journeySchema.shape.steps})).max(4).optional(),previous_journeys:z.array(z.object({id:z.string().length(64),signature:z.string().length(64),script:z.string().length(64),outcome:z.enum(['reached','stopped','unverified'])})).max(5).optional(),audience:z.string().min(1),goal:z.string().min(1),folder:z.string().optional()}),annotations:{readOnlyHint:false,destructiveHint:true}},async args=>{
