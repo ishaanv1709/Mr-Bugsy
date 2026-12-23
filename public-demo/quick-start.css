@@ -1,0 +1,20 @@
+#start h2+*,#sources h2+*{margin-top:0}
+#start p+h2{margin-top:36px}
+#start label{display:block;font-weight:650;margin-bottom:8px}
+#setup-app{width:min(100%,350px);background-color:#fff;border:1px solid #a09ea9;border-radius:9px;padding:11px 14px;font-weight:650}
+#setup-steps p,#sources p{line-height:1.55}
+#setup-steps pre{font-size:14px}
+#sources #review-tabs{display:flex;border-bottom:1px solid var(--line);gap:clamp(10px,3vw,26px)}
+#review-tabs button{border:0;border-radius:0;background:transparent;color:#52505f;font:650 16px DM,Arial,sans-serif;padding:10px 2px 12px;margin:0 0 -1px;border-bottom:3px solid transparent}
+#review-tabs button:hover{transform:none;box-shadow:none;color:#191822}
+#review-tabs [aria-selected="true"]{border-color:#ff692c;color:#191822}
+#sources .code pre{font:400 16px/1.6 DM,Arial,sans-serif;padding:22px;white-space:pre-wrap}
+#sources pre code{font:inherit}
+#sources pre strong{color:#ffbd95;font-weight:700}
+#full-review{scroll-margin-top:20px}
+@media(max-width:520px){
+  #review-tabs button{font-size:14px}
+  #sources .code pre{font-size:15px;padding:16px}
+  #sources .code div,#start .code div{font-size:13px;padding:0 12px;gap:6px}
+  #start h2,#sources h2{font-size:29px}
+}
