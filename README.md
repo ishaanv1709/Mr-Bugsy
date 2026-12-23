@@ -1,8 +1,16 @@
 <p align="center"><img src="assets/banner.png" alt="Mr Bugsy. Review your SaaS before you ship." width="100%"></p>
 
-**[Download Mr Bugsy 0.24.0](https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz)** · [Explore ten complete source indexes](https://saas-audit-mcp-demo.vercel.app/demo/#examples) · [Read the results and limits](REPLAY-RESULTS.md)
+## Connect once
 
-[Choose Codex or Claude Code and copy the install command](https://saas-audit-mcp-demo.vercel.app/docs/). Open a fresh agent session in your project and paste this request.
+**Local · 26 tools.** With Node.js 24 and npm, run this once and choose Codex, Claude Code or both. The installer stores the verified package under your home folder and checks a bundled example. Claude user setup requires its CLI. The Claude desktop project option writes a machine-specific .mcp.json in the current folder.
+
+    npx -y --package=https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz mr-bugsy-setup
+
+**Hosted · 14 tools.** Add https://saas-audit-mcp-demo.vercel.app/api/mcp as a server without sign-in for examples and anonymous outcomes. Never submit private code or logs.
+
+[Tool lists and prompts](https://saas-audit-mcp-demo.vercel.app/docs/)
+
+Open a fresh agent session in your project and paste this request.
 
 > Use Mr Bugsy to review this folder. Show the biggest customer issue first, with evidence, the smallest fix and how to verify it. Cover product experience, reliability and security. Explain what you couldn’t check. Stay local and ask before running project code or editing files.
 
@@ -10,21 +18,17 @@
 
 ### Run existing project tests
 
-Ask your agent to “Run Mr Bugsy native tests on this folder. Show the first working customer behavior, the test file, the application modules it loaded and anything blocked.” Approve Docker setup and project execution when ready. Or run this in a trusted checkout with Docker running.
+Ask your agent to “Run Mr Bugsy native tests on this folder. Show the first working customer behavior, the test file, the application modules it loaded and anything blocked.” Approve Docker setup and project execution when ready.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz mr-bugsy-review . --native
-
-A public GitHub repository URL also works in place of the dot. The first run downloads dependencies to build a Linux amd64 Docker image. The offline test container gets a filtered source copy and no writable project mount. It tries up to six functional test files using Node test, Vitest, pytest, PHPUnit and selected Mocha CoffeeScript tests. A file earns credit only on clean runner exit with passing cases and evidence of a loaded project module. Mocked dependencies, an isolated configuration and unsupported services limit what the result establishes. Never treat a partial run as release clearance. [Inspect the benchmark and limitations](NATIVE-64.md).
+A public GitHub repository URL also works as a source. The first run downloads dependencies to build a Linux amd64 Docker image. The offline test container gets a filtered source copy and no writable project mount. It tries up to six functional test files using Node test, Vitest, pytest, PHPUnit and selected Mocha CoffeeScript tests. A file earns credit only on clean runner exit with passing cases and evidence of a loaded project module. Mocked dependencies, an isolated configuration and unsupported services limit what the result establishes. Never treat a partial run as release clearance. [Inspect the benchmark and limitations](NATIVE-64.md).
 
 ### No tests yet?
 
-Ask “Use Mr Bugsy to observe this folder in whole mode, then repeat after my edit and show the first input whose result changed.” Approve isolated replay once ready. The agent can reuse `samples.outcomes` as `sample_baseline`. No adapter or baseline file is required. To run the initial review yourself:
-
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz mr-bugsy-review . --observe
+Ask “Use Mr Bugsy to observe this folder in whole mode, then repeat after my edit and show the first input whose result changed.” Approve isolated replay once ready. The agent can reuse `samples.outcomes` as `sample_baseline`. No adapter or baseline file is required.
 
 Bugsy tries generated inputs on bounded JS/TS helpers twice in fresh isolated contexts. It reports repeatable input contrasts, changed outcomes and missing observations. Text stays private. Generated examples, including plural form range checks, are separate from existing project assertions. Review changes with the owner before editing. Unsupported dependencies, dynamic UI state and incomplete inputs may leave gaps. [See real project results](OBSERVE-63.md).
 
-For a single review tool in Codex or Claude Code, append `--simple` to the server command. Omit it to expose advanced tools.
+
 
 ### Can Mr Bugsy replay Cypress tests?
 
@@ -116,10 +120,9 @@ Bugsy reads HEAD^ and the working folder. Current assertions run against both. O
 
 An explicitly authorized staging journey also records which same-origin responses failed and where an expected message appeared. If a write failed, verify the receipt before treating the message as proof. The journey can change staging data. Use disposable data. The recorder adds no requests. It excludes paths, bodies and cookies from its own report. Review ordinary journey URLs and screenshots separately before sharing.
 
-
 <p align="center">Review customer access, reliability and onboarding inside Codex or Claude Code.</p>
 
-<p align="center"><a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.24.0/saas-audit-mcp-0.24.0.tgz"><img alt="Download Mr Bugsy" src="https://img.shields.io/badge/↓_Download_Mr_Bugsy-FF783D?style=for-the-badge&amp;labelColor=FF783D"></a></p>
+
 
 <p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.22.1">v0.22.1</a></p>
 
@@ -151,8 +154,6 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 
 [Run the browser proof](https://saas-audit-mcp-demo.vercel.app/demo/#proof) or [get a plain-language local report](FOUNDER.md). Node 20+ for read-only reviews. Node 24+ for contract execution.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz mr-bugsy-review --demo
-
 ## Specialist workflows
 
 > Use Mr Bugsy to review this folder. Show what blocks release, which checks are missing and the first fix to verify. Stay local and leave my files unchanged.
@@ -160,8 +161,6 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 **Scope** · A passing fixture demonstrates only the supplied checks. Production readiness, uninspected code and real customer outcomes remain unverified. Model simulation, runner execution and caller declarations have different origins. See [evidence and limitations](VERIFICATION.md).
 
 ## Try a repair with rollback
-
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz mr-bugsy-repair contracts auto-demo
 
 Node 24+. Runs 190 synthetic cases across 60 controls on a fresh sample service, edits the copied configuration and reruns the same cases. [Connect a trusted local app or import recorded observations from GitHub](CONTRACTS.md). Bindings are generated automatically for supported functions and fixtures. Unmatched cases stay untested. Try a read-only plan with **mr-bugsy-repair contracts ./checkout**.
 
@@ -177,8 +176,6 @@ Try the [live shipping solver](https://saas-audit-mcp-demo.vercel.app/demo/#ship
 
 ## Can you recover a billing system from invoices alone?
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz mr-bugsy-repair showcase
-
 Node 24+. This offline showcase estimates 54 metered rates from 1,620 synthetic invoices, then checks the candidate against 1,112 separate invoices. It also checks four calculations on a separate validation set, repairs a rounding mistake and recovers eligibility rules from examples. Original files stay unchanged.
 
 In a separate first-submission migration trial, the agent using Mr Bugsy passed 216/216 cases. Plain Node passed 202. Fast-check and Vitest also passed 216. All workflows tied on policy and invoice restoration. [Inspect every trial](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/REPAIR-TRIALS.md) or [use your own synthetic fixtures](REPAIR.md).
@@ -186,8 +183,6 @@ In a separate first-submission migration trial, the agent using Mr Bugsy passed 
 ## Catch regressions the original tests missed
 
 On a frozen synthetic benchmark, three unaided agent suites caught **91/120** regression runs. Adding Mr Bugsy's checks to the same suites caught **114/120**. No neutral refactor triggered an alert. First-pass coding correctness tied. [Inspect the exact trials](benchmarks/blind-repair/README.md) or reproduce the follow-up on Node 24+.
-
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz mr-bugsy-repair demo
 
 ## Make the repair prove itself
 
@@ -199,11 +194,9 @@ Ask your coding agent to use **prepare_repair** with the business requirements. 
 
 ## Watch the same tests fail and pass
 
-An invoice reads "sent" while its email is still queued. Run one command with Node 20+ and a local Chrome, Edge or Playwright Chromium installation.
+An invoice reads "sent" while its email is still queued.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz mr-bugsy-proof
-
-Or ask your agent to call **prove_fixture_improvement** with **approved_local_fixture** set to true. The CLI saves the generated suite, screenshots, execution receipts and three release decisions. The MCP returns screenshots inline. The proof compares three disposable snapshots. Six of 22 checks passed before repair. All 22 passed after repair, but three new controls required verification. The extended app passed all 25. [Watch the 24-second walkthrough](https://saas-audit-mcp-demo.vercel.app/proof.mp4). Production behavior remains unverified.
+> Use Mr Bugsy to compare the original and repaired synthetic fixture. Ask before running the demo.
 
 For your own app, pass **business_rules** and audience **goals** to **review_saas_product**. Inspect **review_business_rules**, save the suite from **generate_regression_tests** and submit the results to **decide_release**. See the [investigation guide](INVESTIGATION.md) for examples and the adapter contract.
 
@@ -218,17 +211,6 @@ Ask your agent to review the same folder and brief before and after an approved 
 ## What changed for customers?
 
 Ask Mr Bugsy to rewind a Git project and show the first example that changed. [Try the replay](https://saas-audit-mcp-demo.vercel.app/demo/#rewind) or [inspect evidence and limitations](REWIND.md).
-
-## Quick install
-
-Run one of these from a terminal with Node 20+ and npm. The first start downloads the versioned package and dependencies. Windows users can use the local setup below if npx is unavailable to the client.
-
-    codex mcp add saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz saas-audit-mcp
-    claude mcp add --scope user --transport stdio saas-audit-mcp -- npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz saas-audit-mcp
-
-Verify the executable with the offline fixture before registering it. The output must include the version, 26 tools, launch_audit and invoice review OK.
-
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz saas-audit-doctor
 
 ## Try the offline demo
 
@@ -248,54 +230,7 @@ See the [sample report](examples/sample-report.json), [blind baseline](benchmark
 
 Ask your agent to run **review_saas_product** with resources such as invoices, audiences such as agencies, and a concrete journey such as create invoice. The returned launchPlan gives each resource owner and non-owner expectations, a first-session script per audience, operations checks and prioritized defensive actions. Coverage reports sampling limits and unreadable entries. Use compare_audit_reports after a change and review moved locations manually.
 
-## Connect to Codex or Claude Code
-
-From the extracted package run `node bin/connect.mjs codex` or `node bin/connect.mjs claude`. The installer resolves both paths and registers this local package. Keep the folder in place. Restart the client and ask for a review of the bundled invoice example. Use only one registration method per client.
-
-### Manual setup
-
-In this folder, run `npm install` and `node bin/doctor.mjs`. Then add the local server to either client:
-
-```powershell
-codex mcp add saas-audit-mcp -- node D:\saas-audit-mcp\mcp.js
-codex mcp get saas-audit-mcp
-claude mcp add --scope user --transport stdio saas-audit-mcp -- node D:\saas-audit-mcp\mcp.js
-claude mcp get saas-audit-mcp
-```
-
-Replace `D:\saas-audit-mcp` with the actual extracted package path. On macOS or Linux use that system's absolute path. Claude Code also recognizes the bundled `.claude-plugin/plugin.json` and `.mcp.json`; Codex recognizes the portable `plugin.json` and `mcp.json`. Direct MCP registration is the tested path here. Plugin marketplace installation and fresh-user setup remain unverified. See the official [Codex plugin format](https://developers.openai.com/plugins/build/plugins) and [Claude Code MCP setup](https://code.claude.com/docs/en/mcp).
-
 Ask the coding agent to call `review_saas_product` on a local folder, or use its `launch_audit` prompt. The MCP runs locally. Public website and GitHub inputs cause network requests to those sites; `review_dependency_risk` sends package names and versions to npm; optional `SAAS_AUDIT_AI=1` with `OPENAI_API_KEY` sends extracted review evidence to OpenAI. Authorized staging tools send requests and supplied credentials to the named staging origin. Do not submit production secrets as product descriptions or test markers.
-
-### Generic MCP client configuration
-
-```json
-{
-  "mcpServers": {
-    "saas-audit-mcp": {
-      "command": "npx",
-      "args": ["-y", "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.24.0.tgz", "saas-audit-mcp"]
-    }
-  }
-}
-```
-
-On macOS or Linux, set `args` to the absolute path of `mcp.js` in your checkout, such as `/home/you/saas-audit-mcp/mcp.js`.
-
-Call `review_saas_product` with:
-
-```json
-{
-  "source_type": "folder",
-  "source": "D:\\my-saas-app",
-  "website_url": "https://example.com",
-  "description": "A SaaS for freelancers and agencies to manage client invoices.",
-  "audiences": ["freelancers", "agencies"],
-  "journeys": ["sign up", "create invoice", "invite teammate", "pay for subscription"]
-}
-```
-
-`source_type` can be `folder`, `github`, or `website`. For GitHub, use a public `https://github.com/owner/repo` URL. For a website, use a public HTTP(S) URL. `website_url` can be added to a folder or GitHub review for combined evidence. `audiences` and `journeys` make the product review specific. The optional `SAAS_AUDIT_AI=1` with `OPENAI_API_KEY` enables an additional AI product critique based on extracted evidence; source files themselves are not sent to the model.
 
 ## What the review actually does
 
@@ -308,7 +243,7 @@ Every report distinguishes an observed issue from missing evidence and a hypothe
 
 Run `npm test` to check the MCP handshake, focused reviews, tenant logic, and browser fixture.
 
-## Twenty-four MCP tools and one prompt
+## Local MCP tools
 
 | Tool | Purpose |
 | --- | --- |

@@ -39,7 +39,10 @@ for(const width of [1360,390,320]){
  const config=await page.request.get(base+'/bugsy-mcp.json')
  const args=(await config.json()).mcpServers['saas-audit-mcp'].args
  assert.equal(args.at(-1),'saas-audit-mcp')
- assert((await page.locator('#start .pane:visible code').allTextContents()).some(s=>s.includes(JSON.stringify(args))))
+ const setup=page.locator('#start .code').first()
+ assert.equal(await page.locator('.manual pre').filter({hasText:'npx'}).count(),1)
+ await setup.locator('.copy').click()
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),"npx -y --package=https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz mr-bugsy-setup")
  await page.locator('#start details').first().evaluate(el=>el.open=true)
  const url=page.locator('#hosted .code').first()
  await url.locator('.copy').click()

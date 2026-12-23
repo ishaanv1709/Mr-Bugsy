@@ -1,0 +1,1 @@
+{"name":"mr-bugsy-setup","version":"0.25.0","type":"module","private":true,"license":"MIT","engines":{"node":">=20"},"bin":{"mr-bugsy-setup":"install.mjs"},"files":["install.mjs","release.json","release.bin"],"dependencies":{"smol-toml":"1.4.2"}}
