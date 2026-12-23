@@ -2,7 +2,9 @@ import * as original from './fieldlight/original/model.js'
 import * as repaired from './fieldlight/repaired/model.js'
 const $=id=>document.getElementById(id)
 let run=null,fixed=false,lesson=false,report,first,second,timer,phase='idle'
+function activity(detail){document.dispatchEvent(new CustomEvent('bugsy:activity',{detail}))}
 function payment(name,news){
+ activity('demo_start')
  run={name,news,charge:49}
  fixed=false
  phase='paid'
@@ -33,6 +35,7 @@ function replay(){
   second.result=repaired.refresh(second.order,true)
   phase='reviewed'
   render()
+  if(second.result.enrolled)activity('demo_complete')
  },1100)
 }
 function render(){
@@ -60,7 +63,7 @@ function render(){
  }
  const view=fixed?second:first,state=view.result||view.order
  studio.innerHTML=lesson?'<h2>Lesson 1 · Blue hour</h2><p>Set up before sunset. Use a tripod and compare a one-second exposure with a four-second exposure.</p>':studio.innerHTML+'<strong id="message">'+(fixed?repaired:original).receipt(state)+'</strong><p id="access">'+(state.enrolled?'Lesson 1 unlocked':'Course locked')+'</p><p>Weekly tips · '+(state.newsletter?'On':'Off')+'</p>'+(state.enrolled?'<button id="start">Start lesson 1</button>':'')
- if($('start'))$('start').onclick=()=>{lesson=true;render()}
+ if($('start'))$('start').onclick=()=>{lesson=true;render();activity('demo_lesson')}
  $('events').innerHTML='<ol><li>Payment accepted · $49</li><li>Enrollment timed out · '+(view.order.pending?'Saved for retry':'Request lost')+'</li><li>Confirmation · '+view.message+'</li><li>Tips requested · '+(run.news?'Yes':'No')+' / Saved · '+(view.newsletter?'Yes':'No')+'</li><li>'+(ready?(state.enrolled?'Automatic retry succeeded · Access granted':'Enrollment service recovered · No retry scheduled'):fixed?'Retrying the saved request…':'Checking course access…')+'</li></ol>'
  if(!ready){$('score').textContent=fixed?'Replaying enrollment without another charge…':'Checking the paid order…';return}
  const done=!!second
@@ -78,6 +81,6 @@ $('replay').onclick=replay
 $('old').onclick=()=>{fixed=lesson=false;render()}
 $('fixed').onclick=()=>{fixed=true;lesson=false;render()}
 $('startover').onclick=()=>{clearTimeout(timer);run=first=second=report=null;fixed=lesson=false;phase='idle';render()}
-$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='fieldlight.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='fieldlight.json';a.click();activity('report_download');setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 render()
 if(['#question','#proof','#native','#examples'].includes(location.hash)){$('archive').open=true;document.querySelector(location.hash).scrollIntoView()}

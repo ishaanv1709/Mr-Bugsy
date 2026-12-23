@@ -1,9 +1,21 @@
 {
+  "redirects": [
+    {
+      "source": "/mr-bugsy-setup-0.29.0.tgz",
+      "destination": "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.29.0/mr-bugsy-setup-0.29.0.tgz",
+      "permanent": false
+    },
+    {
+      "source": "/saas-audit-mcp-0.29.0.tgz",
+      "destination": "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.29.0/saas-audit-mcp-0.29.0.tgz",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://gateway.umami.is/api/send; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]

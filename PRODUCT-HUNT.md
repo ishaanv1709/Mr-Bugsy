@@ -19,7 +19,7 @@ Free, open source and runs locally.
 
 | Field | Entry |
 | --- | --- |
-| Website | https://mr-bugsy.vercel.app/ |
+| Website | https://mr-bugsy.vercel.app/?utm_source=producthunt&utm_medium=referral&utm_campaign=launch |
 | Launch tags | Developer Tools, Open Source, Artificial Intelligence |
 | Pricing | Free |
 | Role | I made this |

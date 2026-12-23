@@ -6,7 +6,7 @@ const srv=createServer(async(req,res)=>{try{
 const f='public-demo'+req.url+(req.url.endsWith('/')?'index.html':'')
 if(f.includes('..'))throw Error()
 const data=await readFile(f)
-res.setHeader('Content-Type',({png:'image/png',svg:'image/svg+xml',js:'text/javascript',css:'text/css',html:'text/html',woff2:'font/woff2',json:'application/json'})[f.split('.').pop()]||'application/octet-stream')
+res.setHeader('Content-Type',({png:'image/png',webp:'image/webp',svg:'image/svg+xml',js:'text/javascript',css:'text/css',html:'text/html',woff2:'font/woff2',json:'application/json'})[f.split('.').pop()]||'application/octet-stream')
 res.end(data)}catch{res.writeHead(404);res.end()}})
 await new Promise(r=>srv.listen(0,'127.0.0.1',r))
 const base=process.argv[2]||'http://127.0.0.1:'+srv.address().port
@@ -20,7 +20,7 @@ for(const width of [1360,390,320]){
  for(const path of ['','docs','demo']){
  await page.goto(base+'/'+(path?path+'/':''));await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)))
  if(process.env.SHOTS)await page.screenshot({animations:"disabled",path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
- assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert.equal(await page.locator('.lenses li').count(),12);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
+ assert.equal(await page.locator('header .brand img').getAttribute('src'),'/brand.webp');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert.equal(await page.locator('.lenses li').count(),12);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
  assert.equal(await page.locator('.manual section').nth(1).getAttribute('id'),'start')
  assert.equal(await page.locator('#connector a').first().getAttribute('href'),'#full-review')

@@ -1,7 +1,12 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 async function copy(b,text){
  const old=b.innerText
- try{await navigator.clipboard.writeText(text);b.innerText='Copied!'}catch{window.prompt('Copy this text',text)}
+ try{
+  await navigator.clipboard.writeText(text)
+  b.innerText='Copied!'
+  const detail=text.startsWith('npx -y ')?'install_copy':'prompt_copy'
+  document.dispatchEvent(new CustomEvent('bugsy:activity',{detail}))
+ }catch{window.prompt('Copy this text',text)}
  setTimeout(()=>b.innerText=old,1400)
 }
 all('.copy').forEach(b=>b.onclick=()=>copy(b,b.closest('.code').querySelector('code').textContent))
