@@ -1,13 +1,8 @@
-import {releaseReview} from './release-review.js'
 import {readFileSync} from 'node:fs'
 import {freezeServer} from './approval.js'
-import {rewind,rewindText} from './rewind.js'
-import {founderReview,renderFounder} from './founder.js'
 import {assess,fingerprint} from './releases.js';
 import {registerInvestigations} from './investigation-tools.js';
-import {investigate} from './investigation.js';
 import {decision} from './recovery.js';
-import {launchPlan} from './plan.js';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import * as z from 'zod/v4';
@@ -15,16 +10,20 @@ import { stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { analyze } from './analyze.js';
 import { compareReports } from './compare.js';
-import { reviewSecurity } from './security/review.js';
 import { reviewFde } from './fde.js';
 import { reviewProduct } from './product.js';
-import { inspectPublicExperience } from './experience.js';
 import { checkAccessMatrix } from './access-matrix.js';
-import { explorePublicInteractions } from './interaction.js';
-import { inspectPublicSecurity } from './public-security.js';
 import { reviewDependencyRisk } from './dependencies.js';
 import { crawl, fetchPublic, filesFromFolder, sourceFromGithub, aiReview, probeStaging, checkTenantIsolation, checkTenantBoundary } from '../core.js';
-import { crawlRendered, runJourney } from '../browser.js';
+
+
+// Keep browser and analysis dependencies out of the MCP handshake.
+const releaseReview=async (...args)=>(await import('./release-review.js')).releaseReview(...args)
+const inspectPublicExperience=async (...args)=>(await import('./experience.js')).inspectPublicExperience(...args)
+const explorePublicInteractions=async (...args)=>(await import('./interaction.js')).explorePublicInteractions(...args)
+const inspectPublicSecurity=async (...args)=>(await import('./public-security.js')).inspectPublicSecurity(...args)
+const crawlRendered=async (...args)=>(await import('../browser.js')).crawlRendered(...args)
+const runJourney=async (...args)=>(await import('../browser.js')).runJourney(...args)
 
 const description='For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
@@ -77,9 +76,9 @@ async function review(args,options={}){
   const {files,pages}=await loadInput(args);
   const report=analyze({pages,files,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],mode:args.source_type});
   const resources=args.resources||[...new Set(files.flatMap(f=>[...f.content.matchAll(/prisma\.(\w+)\./g)].map(m=>m[1])))].slice(0,10);
-  report.launchPlan=launchPlan({files,pages,sourceType:args.source_type,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},resources);
+  report.launchPlan=(await import('./plan.js')).launchPlan({files,pages,sourceType:args.source_type,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},resources);
   report.coverage={files:files.coverage||{analyzed:files.length},pages:pages.length,failedPages:pages.filter(p=>!p.status||p.status>=400).length,behavior:'not executed'};
-  report.investigation=investigate({...args,files,pages});
+  report.investigation=(await import('./investigation.js')).investigate({...args,files,pages});
   const {revision,fileHashes}=fingerprint({files,pages},args);
   report.revision=revision;
   report.investigation.snapshot.files=fileHashes;
@@ -87,7 +86,7 @@ async function review(args,options={}){
   report.nextActions=[...report.release.blockers.map(id=>'Resolve '+id),...report.release.verify.map(id=>'Verify '+id),...report.release.improve].slice(0,5);
   report.scope='Sampled evidence only. A simulated outcome does not establish production readiness.';
   report.ai=options.offline?null:await aiReview(report,args.description||'');
-  report.founder=founderReview({...args,sourceType:args.source_type,files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},report,args.previous_snapshot)
+  report.founder=(await import('./founder.js')).founderReview({...args,sourceType:args.source_type,files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},report,args.previous_snapshot)
   if(args.compare_parent&&(!args.replay_examples||args.source_type!=='folder'))throw Error('Parent comparison requires a local Git folder and approved replay.')
   if(args.replay_examples)await (await import('./example-replay.js')).addReplay(report.founder,files,{browser:args.replay_examples!=='functions'})
   if(args.compare_parent){
@@ -108,9 +107,9 @@ async function review(args,options={}){
   }
   if(args.rewind){
     if(args.source_type==='website')throw Error('Rewind needs a Git folder or GitHub repository.')
-    report.founder.rewind=files.rewind??rewind(args.source,{depth:args.history_depth,complaint:args.complaint,working:files})
+    report.founder.rewind=files.rewind??(await import('./rewind.js')).rewind(args.source,{depth:args.history_depth,complaint:args.complaint,working:files})
   }
-  return {content:[{type:'text',text:(report.founder.rewind?rewindText(report.founder.rewind)+'\n\n':'')+renderFounder(report.founder)}],structuredContent:report};
+  return {content:[{type:'text',text:(report.founder.rewind?(await import('./rewind.js')).rewindText(report.founder.rewind)+'\n\n':'')+(await import('./founder.js')).renderFounder(report.founder)}],structuredContent:report};
 }
 
 const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).min(1).max(8)
@@ -255,7 +254,7 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
     const rawBody=(pages[0]?.html||'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
     const rawShell=pages.length>0&&!/<h1\b/i.test(pages[0]?.html||'')&&rawBody.length<100;
     const combined=pages.length&&!rawShell?analyze({pages,files,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],mode:'website'}):{status:'not verified',reason:rawShell?'Raw HTML has too little visible copy to judge; rendered browser review required.':sourceError};
-    const security=pages.length?reviewSecurity(common):{status:'not verified',error:sourceError};
+    const security=pages.length?(await import('./security/review.js')).reviewSecurity(common):{status:'not verified',error:sourceError};
     const fde=pages.length?reviewFde({...common,journeys:args.journeys||[]}):{status:'not verified',error:sourceError};
     const product=pages.length&&!rawShell?reviewProduct({...common,audiences:args.audiences||[],journeys:args.journeys||[]}):{status:'not verified',reason:rawShell?'Raw HTML has too little visible copy to judge; rendered browser review required.':sourceError};
     const browserPages=args.max_pages||2;
@@ -275,9 +274,9 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
   server.registerTool('review_dependency_risk',{title:'Review npm dependency advisories',description:'Use npm audit to look up current advisories in the npm registry for a local package-lock.json. Package names and versions leave this machine. Returns fix availability and an explicit not-verified status if the lookup fails; other ecosystems are not covered.',inputSchema:dependencySchema,annotations:{readOnlyHint:true}},async args=>result(await reviewDependencyRisk(args)));
   server.registerTool('check_access_matrix',{title:'Check role access matrix',description:'Run authorized, GET-only staging checks for up to five test roles and twelve same-origin routes. Compare expected allow/deny decisions and disposable response markers; never return credentials or bodies.',inputSchema:accessMatrixSchema,annotations:{readOnlyHint:true}},async args=>result(await checkAccessMatrix(args)));
   server.registerTool('compare_audit_reports',{title:'Compare audit reports',description:'Compare two reviews for introduced, resolved, and persistent findings. Does not store reports.',inputSchema:compareSchema,annotations:{readOnlyHint:true}},async args=>result(compareReports(args.before,args.after)));
-  server.registerTool('review_security',{title:'Focused security review',description:'Defensive AI SaaS security review mapped to OWASP Web, API, LLM, and Agentic Top 10 lists, plus ASVS chapter scope. Generates contractTests.bindingPlan from local or GitHub files. Rechecks repository bugsy-observations.json against pinned contract scenarios without executing source. Supply measurements from local tests (id, trial, samples, failures, optional remaining after retest). Optional header_policy proposes missing response headers without writing files. Includes launchControls with fixes and acceptance checks. Use control_examples to compare synthetic boolean or numeric outcomes by ID (expected and actual). Optional control_checks records caller-reported outcomes by ID. Returns source evidence, plausible paths, preconditions, blue-team actions, and safe verification plans. No jailbreak prompts, exploits, or red team activity.',inputSchema:securitySchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);return result(reviewSecurity({files,pages,controlChecks:args.control_checks,controlExamples:args.control_examples,measurements:args.measurements,headerPolicy:args.header_policy,description:args.description||'',sourceType:args.source_type}));});
+  server.registerTool('review_security',{title:'Focused security review',description:'Defensive AI SaaS security review mapped to OWASP Web, API, LLM, and Agentic Top 10 lists, plus ASVS chapter scope. Generates contractTests.bindingPlan from local or GitHub files. Rechecks repository bugsy-observations.json against pinned contract scenarios without executing source. Supply measurements from local tests (id, trial, samples, failures, optional remaining after retest). Optional header_policy proposes missing response headers without writing files. Includes launchControls with fixes and acceptance checks. Use control_examples to compare synthetic boolean or numeric outcomes by ID (expected and actual). Optional control_checks records caller-reported outcomes by ID. Returns source evidence, plausible paths, preconditions, blue-team actions, and safe verification plans. No jailbreak prompts, exploits, or red team activity.',inputSchema:securitySchema,annotations:{readOnlyHint:true}},async args=>{const {files,pages}=await loadInput(args);return result((await import('./security/review.js')).reviewSecurity({files,pages,controlChecks:args.control_checks,controlExamples:args.control_examples,measurements:args.measurements,headerPolicy:args.header_policy,description:args.description||'',sourceType:args.source_type}));});
   server.registerTool('review_fde',{title:'Focused FDE review',description:'Review SaaS architecture, deployment signals, resilience controls, failure modes, critical journeys, and an implementation plan with acceptance checks.',inputSchema:fdeSchema,annotations:{readOnlyHint:true}},async args=>{if(args.workflow==='release'&&args.source_type==='folder')return result(await releaseReview(args,'review_fde'));const {files,pages}=await loadInput(args);return result(reviewFde({files,pages,description:args.description||'',journeys:args.journeys||[],sourceType:args.source_type}));});
-  server.registerTool('review_product_engineering',{title:'Focused product engineering review',description:'Review the product promise, audience paths, funnel, onboarding, pricing, trust, accessibility signals, and user journey verification plan.',inputSchema:productSchema,annotations:{readOnlyHint:true}},async args=>{if(args.workflow==='release'&&args.source_type==='folder')return result(await releaseReview(args,'review_product_engineering'));const {files,pages}=await loadInput(args);const {paths,invariants,delivery}=investigate({...args,files,pages});return result({...reviewProduct({files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],sourceType:args.source_type}),paths,invariants,delivery});});
+  server.registerTool('review_product_engineering',{title:'Focused product engineering review',description:'Review the product promise, audience paths, funnel, onboarding, pricing, trust, accessibility signals, and user journey verification plan.',inputSchema:productSchema,annotations:{readOnlyHint:true}},async args=>{if(args.workflow==='release'&&args.source_type==='folder')return result(await releaseReview(args,'review_product_engineering'));const {files,pages}=await loadInput(args);const {paths,invariants,delivery}=(await import('./investigation.js')).investigate({...args,files,pages});return result({...reviewProduct({files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],sourceType:args.source_type}),paths,invariants,delivery});});
   registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review});
   server.registerPrompt('launch_audit',{
     title:'Run a complete SaaS launch audit',

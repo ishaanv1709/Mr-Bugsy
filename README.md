@@ -4,7 +4,7 @@
 
 **Local · 26 tools.** With Node.js 24 and npm, run this once and choose Codex, Claude Code or both. The installer stores the verified package under your home folder and checks a bundled example. Claude user setup requires its CLI. The Claude desktop project option writes a machine-specific .mcp.json in the current folder.
 
-    npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.26.0.tgz
+    npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.27.0.tgz
 
 Choose 3 for both Codex and Claude Code. Reopen the app, open your project and ask in chat.
 
@@ -12,9 +12,9 @@ Choose 3 for both Codex and Claude Code. Reopen the app, open your project and a
 
 Open a fresh agent session in your project and paste this request.
 
-> Mr Bugsy, review the open project for customer readiness. First call the Mr Bugsy MCP tool review_saas_product with workflow "release", source_type "folder" and the absolute open project path. Do this before any manual source review. If the tool is unavailable or its receipt is missing, say the Bugsy review is incomplete. Do not substitute a manual review.
+> Mr Bugsy, review the open project for customer readiness. The registered MCP server ID is saas-audit-mcp. If tools are deferred, search the complete tool inventory for review_saas_product and saas_audit_mcp (including mcp__saas_audit_mcp__review_saas_product). Check both hyphen and underscore spellings before reporting a missing tool. First call the Mr Bugsy MCP tool review_saas_product with workflow "release", source_type "folder" and the absolute open project path. Do this before any manual source review. If the tool is unavailable or its receipt is missing, say the Bugsy review is incomplete. Do not substitute a manual review.
 >
-> Use the returned receipts to say which checks ran and what was skipped. Distinguish Mr Bugsy findings from your own observations. Prioritize customer impact, product journeys, reliability, business rules and existing privacy evidence. For each issue give the evidence, smallest fix and retest. State one release recommendation. Ask before running project code, using external services or making changes. After approved changes repeat the same review and compare results.
+> Follow the tool routes in the receipt. Call every tool marked "call next" using the same release arguments. Verify its revision matches. Treat missing or failed calls as incomplete. Do not repeat completed stages. Use the returned receipts to say which checks ran and what was skipped. Distinguish Mr Bugsy findings from your own observations. Prioritize customer impact, product journeys, reliability, business rules and existing privacy evidence. For each issue give the evidence, smallest fix and retest. State one release recommendation. Ask before running project code, using external services or making changes. After approved changes repeat the same review and compare results.
 
 [Compare 50 projects in 0.22.1](RUNTIME-47.md). Whole-project replay now follows renamed exports and retains lookup table initialization. Generated checks remain separate.
 

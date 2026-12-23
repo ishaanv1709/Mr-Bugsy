@@ -1,6 +1,3 @@
-import {releaseReview} from './release-review.js'
-import {ownershipScreens} from './proof-screens.js'
-import {replayJourneys} from './journey-replay.js'
 import {movie} from './rehearsal.js'
 import {nextExample} from './next-example.js'
 import {fitCarrier} from './carrier-fit.js';
@@ -13,14 +10,20 @@ import {proveFixture} from './local-proof.js';
 import * as z from 'zod/v4';
 import {generate} from './regression.js';
 import {simulate,failures} from './recovery.js';
-import {runJourney} from '../browser.js';
-import {investigate} from './investigation.js';
+
+
+// Keep browser and analysis dependencies out of the MCP handshake.
+const releaseReview=async (...args)=>(await import('./release-review.js')).releaseReview(...args)
+const regressionSuite=async (...args)=>(await import('./release-review.js')).regressionSuite(...args)
+const ownershipScreens=async (...args)=>(await import('./proof-screens.js')).ownershipScreens(...args)
+const replayJourneys=async (...args)=>(await import('./journey-replay.js')).replayJourneys(...args)
+
 const controls=z.object({checkpoint:z.boolean(),deduplicate:z.boolean(),waitForReceipt:z.boolean(),retry:z.boolean(),rejectStale:z.boolean()});
 const policy=z.object(Object.fromEntries(['default',...Object.keys(failures)].map(k=>[k,controls.optional()]))).strict();
 const evidence=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/).optional(),id:z.string().min(1).max(300),status:z.enum(['passed','failed','unknown']),critical:z.boolean(),reference:z.string().min(1).max(200)});
 export function registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review}){
  const tool=(name,description,inputSchema,fn)=>server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true}},async args=>result(await fn(args)));
- const inspect=async args=>investigate({...args,...await loadInput(args)});
+ const inspect=async args=>(await import('./investigation.js')).investigate({...args,...await loadInput(args)});
  tool('prepare_repair','Use alternatives to compare two or more integer pricing, refund, quota or eligibility policies over a given range and find the best question. Recover one shipping contract from approved quotes using carrier. Repair calculations from approved examples using the formulas array. Turn a business brief into trace suggestions. Estimate metered rates from synthetic invoices. Request the next rule example with policy or compare approved and current JSON captures, group differences and generate regression tests. Optionally compile reviewed event traces to standalone Node assertions without executing project code.',
   z.object({brief:z.string().min(1).max(50000),alternatives:z.object({rules:z.array(z.object({id:z.string(),free:z.number().optional(),unit:z.number().optional(),price:z.number().optional(),base:z.number().optional(),round:z.enum(['floor','round','ceil']).optional(),cap:z.number().optional()}).strict()).min(2).max(40),min:z.number().optional(),max:z.number().optional(),examples:z.array(z.object({input:z.number(),expected:z.number()})).max(1000).optional()}).optional(),carrier:z.object({id:z.string().min(1).max(128),terms:z.record(z.string(),z.json()),quotes:z.array(z.json()).min(1).max(240)}).optional(),formulas:z.array(z.object({
     id:z.string().min(1).max(128),formula:z.string().min(1).max(240),
@@ -43,9 +46,10 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
  tool('map_customer_data','Map candidate resource boundaries, trace references, missing surfaces and ownership questions.',reviewSchema,async args=>{const {map,limits,graph}=await inspect(args);return {map,limits,graph}});
  tool('map_agent_authority','Trace tool registrations, permission and approval hints, retrieval and model output.',reviewSchema,async args=>(await inspect(args)).agents);
  tool('review_business_rules','Associate industry and founder rules with source references and acceptance scenarios.',reviewSchema,async args=>args.workflow==='release'&&args.source_type==='folder'?releaseReview(args,'review_business_rules'):({rules:(await inspect(args)).invariants}));
- tool('generate_regression_tests','Generate a local Node and Playwright contract suite and adapter instructions. No execution.',reviewSchema,async args=>{
+ tool('generate_regression_tests','Generate a local Node and Playwright contract suite and adapter instructions. For workflow release return runnable snapshot regression tests. No execution.',reviewSchema,async args=>{
+  if(args.workflow==='release')return regressionSuite(args);
   const input=await loadInput(args);
-  const investigation=investigate({...args,...input});return {...generate(investigation),bindings:investigation.graph.adapters,limits:investigation.graph.limits,revision:fingerprint(input,args).revision};
+  const investigation=(await import('./investigation.js')).investigate({...args,...input});return {...generate(investigation),bindings:investigation.graph.adapters,limits:investigation.graph.limits,revision:fingerprint(input,args).revision};
  });
  tool('simulate_recovery','Exercise an in-memory model with eight disposable failure scenarios. No connections to the app.',z.object({policy,scenarios:z.array(z.enum(Object.keys(failures))).min(1).max(8).optional()}).strict(),args=>({scope:'policy model only',results:simulate(args.policy,args.scenarios),movie:movie(args.policy,args.scenarios)}));
  tool('decide_release','Combine current review and caller-supplied local test evidence. Evidence is not independently authenticated.',reviewSchema.extend({tests:z.array(evidence).max(150)}),async args=>{
@@ -55,7 +59,7 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
  });
  server.registerTool('review_audience_journey',{description:'Run authorized staging steps. Supply also for up to four more journeys. Pass the last snapshot as previous_journeys to see only changed outcomes. Connect the first failed step and optional screenshot to likely source files.',inputSchema:journeySchema.extend({also:z.array(z.object({audience:z.string().min(1).max(80),goal:z.string().min(1).max(140),steps:journeySchema.shape.steps})).max(4).optional(),previous_journeys:z.array(z.object({id:z.string().length(64),signature:z.string().length(64),script:z.string().length(64),outcome:z.enum(['reached','stopped','unverified'])})).max(5).optional(),audience:z.string().min(1),goal:z.string().min(1),folder:z.string().optional()}),annotations:{readOnlyHint:false,destructiveHint:true}},async args=>{
   const files=args.folder?(await loadInput({source_type:'folder',source:args.folder})).files:[];
-  const path=investigate({files,goals:[args]}).paths[0];
+  const path=(await import('./investigation.js')).investigate({files,goals:[args]}).paths[0];
   const {data,images}=await replayJourneys(args)
   if(args.also||args.previous_journeys){const out=result(data);out.content.push(...images);return out}
   const journey=data.changes[0].journey,screenshot=images[0]?.data;

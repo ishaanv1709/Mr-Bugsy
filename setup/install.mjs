@@ -26,7 +26,7 @@ function save(file,old,value){
  renameSync(tmp,file)
 }
 function managed(prior){
- return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&prior.args[0]===join(base,'0.25.0','node_modules',name,'mcp.js')
+ return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
 }
 function codex(){
  const file=join(process.env.CODEX_HOME||join(home,'.codex'),'config.toml')
@@ -120,7 +120,7 @@ async function main(){
    try{console.log(register.name+' · '+register())}
    catch(e){console.error(register.name+' · '+e.message);process.exitCode=1}
   }
-  if(!process.exitCode)console.log("Reopen the connected app, open your project and paste this request.\n\nMr Bugsy, review the open project for customer readiness. First call the Mr Bugsy MCP tool review_saas_product with workflow \"release\", source_type \"folder\" and the absolute open project path. Do this before any manual source review. If the tool is unavailable or its receipt is missing, say the Bugsy review is incomplete. Do not substitute a manual review.\n\nUse the returned receipts to say which checks ran and what was skipped. Distinguish Mr Bugsy findings from your own observations. Prioritize customer impact, product journeys, reliability, business rules and existing privacy evidence. For each issue give the evidence, smallest fix and retest. State one release recommendation. Ask before running project code, using external services or making changes. After approved changes repeat the same review and compare results.")
+  if(!process.exitCode)console.log("Reopen the connected app, open your project and paste this request.\n\nMr Bugsy, review the open project for customer readiness. The registered MCP server ID is saas-audit-mcp. If tools are deferred, search the complete tool inventory for review_saas_product and saas_audit_mcp (including mcp__saas_audit_mcp__review_saas_product). Check both hyphen and underscore spellings before reporting a missing tool. First call the Mr Bugsy MCP tool review_saas_product with workflow \"release\", source_type \"folder\" and the absolute open project path. Do this before any manual source review. If the tool is unavailable or its receipt is missing, say the Bugsy review is incomplete. Do not substitute a manual review.\n\nFollow the tool routes in the receipt. Call every tool marked \"call next\" using the same release arguments. Verify its revision matches. Treat missing or failed calls as incomplete. Do not repeat completed stages. Use the returned receipts to say which checks ran and what was skipped. Distinguish Mr Bugsy findings from your own observations. Prioritize customer impact, product journeys, reliability, business rules and existing privacy evidence. For each issue give the evidence, smallest fix and retest. State one release recommendation. Ask before running project code, using external services or making changes. After approved changes repeat the same review and compare results.")
  }finally{unlinkSync(lock)}
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

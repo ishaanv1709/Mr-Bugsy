@@ -28,7 +28,7 @@ for(const width of [1360,390,320]){
  assert.equal(await page.locator('.manual').getByText('Server URL',{exact:true}).count(),0)
  const setup=page.locator('#start .code').first()
  await setup.locator('.copy').click()
- assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.26.0.tgz')
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.27.0.tgz')
  const full=page.locator('#full-review-prompt')
  assert.equal(await page.locator('#start .code').count(),2)
  await page.locator('#start .copy').last().click()

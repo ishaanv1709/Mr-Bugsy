@@ -16,7 +16,7 @@ try{
  await writeFile(join(root,'locales/en.json'),'{"greeting":"Hi {name}"}')
  await writeFile(join(root,'locales/fr.json'),'{"greeting":"Bonjour {user}"}')
  await writeFile(join(root,'.env'),'PRIVATE_EXAMPLE')
- await writeFile(join(root,'index.html'),'<h1 id="same">Hello</h1><p id="same"></p>')
+ await writeFile(join(root,'index.html'),'<label for="same">Name</label><h1 id="same">Hello</h1><p id="same"></p>')
  const input='async function copy(rows){await Promise.all(rows.map(async row=>{const [,err]=await safely(copyOne(row));if(err){logger.error(err);}}));return {copiedCount:rows.length}}'
  await writeFile(join(root,'batch.ts'),input)
  await writeFile(join(root,'one.test.ts'),"test('a behavior',()=>{})")
@@ -35,7 +35,7 @@ try{
  for(const opts of [{discover_ui:true},{execution_approved:true},{workflow:undefined},{source_type:'website'}])assert((await run(undefined,opts)).isError)
  await writeFile(join(root,'index.html'),'<h1 id="title">Hello</h1>')
  await writeFile(join(root,'locales/fr.json'),'{"greeting":"Bonjour {name}"}')
- await writeFile(join(root,'batch.ts'),input.replace('rows.length','successful.length'))
+ await writeFile(join(root,'batch.ts'),input.replace('rows.length','successful.length, failedCount:rows.length-successful.length, attemptedCount:rows.length'))
  const clean=await get()
  assert.notEqual(clean.revision,initial.revision)
  assert.equal(clean.findings.length,0)
