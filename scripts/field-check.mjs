@@ -20,7 +20,7 @@ for(const width of [1360,390,320]){
  for(const path of ['','docs','demo']){
  await page.goto(base+'/'+(path?path+'/':''));await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)))
  if(process.env.SHOTS)await page.screenshot({animations:"disabled",path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
- assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
+ assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert.equal(await page.locator('.lenses li').count(),12);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
  assert.equal(await page.locator('.manual section').nth(1).getAttribute('id'),'start')
  assert.equal(await page.locator('#connector a').first().getAttribute('href'),'#full-review')
@@ -35,6 +35,16 @@ for(const width of [1360,390,320]){
  const copied=(await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r','')
  assert.equal(copied,await full.textContent())
  assert(copied.includes('release recommendation')&&copied.includes('repeat the same checks'))
+ assert.equal(await page.locator('.manual section').nth(2).getAttribute('id'),'sources')
+ for(const [id,needle] of [['live-url','https://example.com'],['github-repo','https://github.com/OWNER/REPO'],['local-folder','currently open project']]){
+  const section=page.locator('#'+id)
+  await page.locator('#sources a[href="#'+id+'"]').click()
+  assert.equal(new URL(page.url()).hash,'#'+id)
+  await section.locator('.copy').click()
+  const text=await page.evaluate(()=>navigator.clipboard.readText())
+  assert(text.includes(needle))
+  assert.equal(text,await section.locator('pre code').textContent())
+ }
  const prompts=page.locator('#prompts details')
  assert.equal(await prompts.count(),26)
  const search=page.locator('#prompt-search')
