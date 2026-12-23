@@ -20,3 +20,11 @@ section{padding:84px 0}.tint,.end{background:#eeeafc;border-block:1px solid #d4c
 @keyframes ink-in{from{opacity:0;transform:translateY(.18em) rotate(-5deg)}}@keyframes lift-in{from{opacity:0;transform:translateY(16px)}}@keyframes tide{from{transform:scale(1.18,.65);opacity:.2}to{transform:scale(1);opacity:1}}
 
 .lenses article{min-width:0}.lenses details pre{margin-top:16px;border-radius:10px;background:#211f2c;padding:15px;line-height:1.65;font-size:14px}.lenses details[open] summary{color:#913600}.lenses details p{font-size:16px}.lenses .kicker{letter-spacing:.05em}
+
+#prompt-search{display:block;width:100%;border:1px solid #aaa7a1;border-radius:10px;background:white;color:#252339;padding:13px 16px;font:inherit;margin:8px 0}
+#prompt-count{display:block;min-height:22px}
+.prompt-group details{scroll-margin-top:100px;border-bottom:1px solid #25233926;padding:14px 0}
+.prompt-group summary{cursor:pointer;line-height:1.45}
+.prompt-group details[open] summary{color:#913600}
+.prompt-group details p code{overflow-wrap:anywhere}
+.prompt-group[hidden],.prompt-group details[hidden]{display:none}

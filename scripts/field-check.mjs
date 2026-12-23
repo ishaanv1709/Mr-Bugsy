@@ -23,35 +23,31 @@ for(const width of [1360,390,320]){
  assert.equal(await page.locator('header .brand img').getAttribute('src'),'/mr-bugsy.png');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
  assert.equal(await page.locator('.manual section').nth(1).getAttribute('id'),'start')
- assert.equal(await page.locator('#connector a').first().getAttribute('href'),'#hosted')
- for(const [id,count] of [['hosted',14],['start',26]]){
-  const list=page.locator('#'+id+' [data-tool]')
-  assert.equal(await list.count(),count)
-  await list.first().evaluate(el=>el.closest('details').open=true)
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
- }
- assert.equal(await page.locator('.manual section:not(#start) pre').filter({hasText:'npx'}).count(),0)
- assert.equal(await page.locator('#prompts details').count(),9)
- const prompt=page.locator('#prompts details').first()
- await prompt.locator('summary').click()
- await prompt.locator('.copy').click()
- assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await prompt.locator('code').textContent())
- const config=await page.request.get(base+'/bugsy-mcp.json')
- const args=(await config.json()).mcpServers['saas-audit-mcp'].args
- assert.equal(args.at(-1),'saas-audit-mcp')
- const setup=page.locator('#start .code').first()
+ assert.equal(await page.locator('#connector a').first().getAttribute('href'),'#prompts')
  assert.equal(await page.locator('.manual pre').filter({hasText:'npx'}).count(),1)
+ assert.equal(await page.locator('.manual').getByText('Server URL',{exact:true}).count(),0)
+ const setup=page.locator('#start .code').first()
  await setup.locator('.copy').click()
- assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),"npx -y --package=https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz mr-bugsy-setup")
- await page.locator('#start details').first().evaluate(el=>el.open=true)
- const url=page.locator('#hosted .code').first()
- await url.locator('.copy').click()
- assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://saas-audit-mcp-demo.vercel.app/api/mcp')
- const icon=await page.request.get(base+'/bugsy-icon.png')
- assert(icon.ok() && (await icon.body()).length<10240)
- assert((await page.locator('#hosted .pane:visible').innerText()).includes('Server URL'))
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx -y https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz')
+ const prompts=page.locator('#prompts details')
+ assert.equal(await prompts.count(),26)
+ const search=page.locator('#prompt-search')
+ await search.fill('review_fde')
+ assert.equal(await page.locator('#prompts details:visible').count(),1)
+ await search.fill('zzznomatches')
+ assert.equal(await page.locator('#prompts details:visible').count(),0)
+ await search.fill('')
+ for(const prompt of await prompts.all()){
+  await prompt.locator('summary').click()
+  assert.equal(await prompt.locator('p code').textContent(),await prompt.getAttribute('data-tool'))
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+  if(width===1360||await prompt.getAttribute('data-tool')==='review_saas_product'){
+   await prompt.locator('.copy').click()
+   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await prompt.locator('pre code').textContent())
+  }
+ }
  for(const btn of await page.locator('.tabs button').all()){await btn.click();for(const code of await btn.locator('xpath=../..').locator('.pane:visible .code').all()){await code.locator('.copy').click();assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r',''),await code.locator('code').textContent())}}
- await page.fill('input[type=search]','docker');assert(await page.locator('aside a[href="#native"]').isVisible())}
+ await page.fill('aside input[type=search]','docker');assert(await page.locator('aside a[href="#native"]').isVisible())}
  if(path==='demo'){
  await page.click('a[href="#case"]')
  await page.click('#pay')

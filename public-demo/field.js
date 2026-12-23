@@ -57,3 +57,30 @@ if($('.modes')){
  answers[i].forEach((text,j)=>$('.answer').children[j].innerHTML=text)
  })
 }
+
+if($('#prompt-search')){
+ const filter=$('#prompt-search')
+ const rows=all('#prompts [data-tool]')
+ filter.oninput=()=>{
+  const q=filter.value.toLowerCase().trim().split(/\s+/)
+  let count=0
+  for(const row of rows){
+   const content=(row.parentElement.querySelector('h3').textContent+' '+row.textContent).toLowerCase()
+   row.hidden=!q.every(word=>content.includes(word))
+   if(!row.hidden)count++
+  }
+  all('.prompt-group').forEach(group=>group.hidden=!group.querySelector('details:not([hidden])'))
+  $('#prompt-count').textContent=count?count+' of 26 examples':'No matches. Try a different word.'
+ }
+ const reveal=()=>{
+  if(!location.hash.startsWith('#tool-'))return
+  const row=document.getElementById(location.hash.slice(1))
+  if(!row)return
+  filter.value=''
+  filter.oninput()
+  row.open=true
+  row.scrollIntoView()
+ }
+ window.addEventListener('hashchange',reveal)
+ reveal()
+}

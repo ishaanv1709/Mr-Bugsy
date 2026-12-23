@@ -4,9 +4,9 @@
 
 **Local · 26 tools.** With Node.js 24 and npm, run this once and choose Codex, Claude Code or both. The installer stores the verified package under your home folder and checks a bundled example. Claude user setup requires its CLI. The Claude desktop project option writes a machine-specific .mcp.json in the current folder.
 
-    npx -y --package=https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz mr-bugsy-setup
+    npx -y https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz
 
-**Hosted · 14 tools.** Add https://saas-audit-mcp-demo.vercel.app/api/mcp as a server without sign-in for examples and anonymous outcomes. Never submit private code or logs.
+Choose 3 for both Codex and Claude Code. Reopen the app, open your project and ask in chat.
 
 [Tool lists and prompts](https://saas-audit-mcp-demo.vercel.app/docs/)
 
