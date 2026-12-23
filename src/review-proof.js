@@ -7,6 +7,10 @@ export function compareMessages(maps,add){
  for(const [path,{entries,f}] of maps){
   const ref=maps.get(path.replace(/\/[a-z]{2,3}(?:[-_][A-Za-z]{2,4})?(?=\/|\.json$)/,'/en'))
   if(!ref||ref.f===f)continue
+  const missing=[...ref.entries].filter(([key,value])=>value.trim()&&!entries.get(key)?.trim())
+  if(missing.length){
+   add({kind:'missing translation entries',evidence:[ref.f.path,path],detail:missing.length+' non-empty source messages have no translation in this catalog.',fix:'Add the missing translations or explicitly declare intentional fallback.',retest:'Compare both catalogs, then open the affected flow in the target locale.',certainty:'snapshot mismatch'})
+  }
   for(const [key,text] of entries){
    const original=ref.entries.get(key)
    if(!original||!text.trim()||/['\\]\{|[{}]\s*,\s*(?:plural|select)/.test(original+text))continue

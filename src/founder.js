@@ -34,7 +34,7 @@ export function founderReview(input,base,previous){
  const {files=[],pages=[],sourceType='folder'}=input
  const product=reviewProduct(input),fde=reviewFde(input),security=reviewSecurity(input)
  const contracts=security.contractTests,plan=contracts.bindingPlan
- const native=customerChecks(files,input,previous)
+ const native=customerChecks(files,{...input,audiences:product.audiencePaths.map(p=>p.audience)},previous)
  const evidencePlan=impact(input,native,base,previous)
  const counts={modeled:plan.modeled,partial:plan.partial,matched:plan.matched,ambiguous:plan.items.filter(i=>i.status==='ambiguous').length,unmatched:plan.items.filter(i=>i.status==='unmatched').length}
  const issues=[]
@@ -71,6 +71,8 @@ export function founderReview(input,base,previous){
   const [title,impact,verify]=copy[f.id]??[f.title,f.detail,null]
   add(/security/i.test(f.area)?'Security':/journey|product/i.test(f.area)?'Product':'Reliability',f.id,title,impact,f.evidence,f.action,verify||'Repeat the affected customer journey and record the expected and observed outcomes.',f.severity,f.confidence)
  }
+ for(const c of fde.operations.checks.filter(c=>c.status==='receipt mismatch'))
+  add('Reliability',c.id,c.title,c.detail,c.evidence,c.acceptance,c.acceptance,'high','Recorded evidence only')
  for(const c of fde.shipPlan??[])add('Reliability',c.title,c.title,'Confirm this behavior before depending on it during a customer incident.',c.reason,c.acceptance,c.acceptance,'low','Needs verification')
  issues.sort((a,b)=>(priorities[a.priority]??2)-(priorities[b.priority]??2))
  const keys=new Set(issues.map(i=>i.key)),old=new Set(previous?.issueKeys??[])
@@ -88,7 +90,7 @@ export function founderReview(input,base,previous){
  return {decision,first,projectChecks:plan.project,evidencePlan,native,coverage:{...counts,files:files.length,pages:pages.length,behavior:contracts.summary??'Not executed',scope:'Matches are candidate connections only. Recorded cases are synthetic. No production assurance.'},limitations,project:projectMap(files),connections:pathsToValue(files),
   sections:['Security','Reliability','Product'].map(name=>({name,issues:issues.filter(i=>i.area===name)})),
   changeSummary:previous?{introduced:[...keys].filter(k=>!old.has(k)),stillVisible:[...keys].filter(k=>old.has(k)),noLongerObserved:[...old].filter(k=>!keys.has(k)),note:'Disappearance alone does not verify a fix.'}:null,
-  snapshot:{activation:evidencePlan.activation.map(a=>a.id),surfaces:evidencePlan.changes.index,...native.snapshot,revision:base.revision,issueKeys:[...keys]},changesApplied:[],evidence:{security:security.sourceInventory,bindings:plan.items,customerPaths:product.audiencePaths,recovery:fde.failureModes,release:base.release,contractCases:contracts.items??[]}}
+  snapshot:{activation:evidencePlan.activation.map(a=>a.id),surfaces:evidencePlan.changes.index,...native.snapshot,revision:base.revision,issueKeys:[...keys]},changesApplied:[],evidence:{toolAuthority:fde.toolAuthority,operations:fde.operations,firstProductPriority:product.firstPriority,interfaceChecks:product.checks,security:security.sourceInventory,bindings:plan.items,customerPaths:product.audiencePaths,recovery:fde.failureModes,release:base.release,contractCases:contracts.items??[]}}
 }
 export function reviewFolder(files,args,previous){
  const input={...args,files,pages:[],sourceType:args.sourceType||'folder',mode:args.sourceType||'folder',audiences:args.audiences??[],journeys:args.journeys??[],description:args.description??''}

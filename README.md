@@ -4,7 +4,7 @@
 
 **Local · 26 tools.** With Node.js 24 and npm, run this once and choose Codex, Claude Code or both. The installer stores the verified package under your home folder and checks a bundled example. Claude user setup requires its CLI. The Claude desktop project option writes a machine-specific .mcp.json in the current folder.
 
-    npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.27.0.tgz
+    npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.28.0.tgz
 
 Choose 3 for both Codex and Claude Code. Reopen the app, open your project and ask in chat.
 
@@ -17,6 +17,62 @@ Open a fresh agent session in your project and paste this request.
 > Follow the tool routes in the receipt. Call every tool marked "call next" using the same release arguments. Verify its revision matches. Treat missing or failed calls as incomplete. Do not repeat completed stages. Use the returned receipts to say which checks ran and what was skipped. Distinguish Mr Bugsy findings from your own observations. Prioritize customer impact, product journeys, reliability, business rules and existing privacy evidence. For each issue give the evidence, smallest fix and retest. State one release recommendation. Ask before running project code, using external services or making changes. After approved changes repeat the same review and compare results.
 
 [Compare 50 projects in 0.22.1](RUNTIME-47.md). Whole-project replay now follows renamed exports and retains lookup table initialization. Generated checks remain separate.
+
+## Find the first customer problem
+
+Ask the agent to “Review this project with Mr Bugsy. Show one customer problem first, where you saw it, a small fix and how to check it. Keep open questions separate.”
+
+The product review returns `firstPriority`. It considers broken destinations before missing copy and gives more weight to a blocked recovery step than to a missing cue. This ordering is a heuristic. The review infers common named groups from phrases like “for freelancers and agencies.” Supply unusual audience names in the brief or as explicit audiences. A mention alone is not an entry point. An observed link, a matching route in source and a successfully loaded destination are different evidence levels.
+
+The review compares sampled interface text and markup, including empty screens, errors, next steps, billing periods, plan limits, terms before signup, help and separate exit paths. A source component may never render. The source view examines the homepage and up to 79 additional views within a 1.5 million character budget. Verify customer outcomes with an approved browser journey.
+
+<details>
+<summary>Optional evidence from your team</summary>
+
+
+The same folder review reads root-level `bugsy-evidence.json` when present. The focused reliability tool also accepts a GitHub source containing it. The agent can prepare this from your existing redacted CI and operations records. Never supply credentials, customer records, personal names or raw logs. Omit missing observations. Use opaque labels for IDs. This format does not contact your provider, authenticate the file, or prove that its build is deployed.
+
+An example of the format follows. Replace sample values with actual measurements. Use the actual ISO timestamp in UTC. Future or older-than-30-day documents stay unverified.
+
+```json
+{
+  "version": 1,
+  "build": "candidate-42",
+  "recordedAt": "2026-01-03T11:30:00Z",
+  "observations": {
+    "retry": {"attemptsMs":[0,100,300],"maxAttempts":3,"initialDelayMs":100,"factor":2,"maxDelayMs":500},
+    "alert": {"event":"test1","deliveredEvent":"test1","raisedAt":"2026-01-03T10:02:00Z","receivedAt":"2026-01-03T10:02:30Z","targetSeconds":60},
+    "restore": {"backup":"b42","restoreSource":"b42","manifest":"m1","restoredManifest":"m1","started":"2026-01-03T10:10:00Z","completed":"2026-01-03T10:12:00Z","targetSeconds":300,"records":50,"restored":50},
+    "rollback": {"previous":"stable","failed":"candidate-42","active":"stable","smokePassed":true,"dataMatches":true},
+    "staging": {"environment":"preview","expectedBuild":"candidate-42","observedBuild":"candidate-42","status":200},
+    "domain": {"expectedHost":"app.example.org","servedHost":"app.example.org","protocol":"https","validUntil":"2026-03-01T00:00:00Z","trustedConnection":true},
+    "uptime": {"samples":1000,"successful":999,"p95Ms":250,"minimumPercent":99,"targetMs":400},
+    "cache": {"change":"owner changed","previousRevision":1,"committedRevision":2,"displayedRevision":2,"committedAt":"2026-01-03T11:00:00Z","refreshedAt":"2026-01-03T11:01:00Z"},
+    "edits": {"base":2,"secondBase":2,"firstSaved":true,"secondResult":"merged","retainedFirst":true,"retainedSecond":true},
+    "incident": {"rotation":"primary","assigned":"member1","acknowledgedBy":"member1","escalation":"backup"}
+  }
+}
+```
+
+A consistent receipt means its recorded values agree. A mismatch gives a reason and an acceptance step. A missing or non-comparable receipt is unverified. Retry times are cumulative milliseconds with a minimum interval policy. A test link is an assertion candidate only. The review looks at up to 250 sampled JS/TS test files of up to 150,000 characters for matching test names and assertions. It does not run them.
+
+For a declared tool inventory, a root `bugsy-tools.json` may contain an array such as `[{"tool":"publish","actions":["send"],"resource":"draft","scope":"workspace","maxRecords":1}]`. These declarations are context, never an authorization source. A trusted host using `gateTools` can independently pass its own vetted `declarations` option for explicit approval. The host must enforce the actual resource scope and limits.
+
+</details>
+
+### What happens when you ask for a release review
+
+Ask your agent, “Review this project with Mr Bugsy. Show the first customer problem to fix, what you observed, and what you still need to verify. After the fix, check the same outcomes again.”
+
+The usual review looks at product pages, source signals and available records. It can flag a broken section link directly. A missing confirmation cue is a prompt to check the interaction. For an approved browser journey, use Tab, Shift+Tab, Escape and focus assertions to check whether keyboard users can reach a control and return to it after closing a dialog.
+
+For operational questions, the review automatically reads the same root `bugsy-evidence.json`. [Examples of the accepted records](examples/readiness-outcomes.mjs) include plan switches, time zones, refunds, job retries, seat reservations and recovery times. Supply redacted observations from the build under review. The example data is synthetic and should never be used to substantiate a real release.
+
+Each observation key accepts one record or an array of up to 200. Keep the full file within 96,000 characters. A single mismatch is enough to flag the group. Missing or invalid evidence cannot pass. For example, two attempts to send one message should produce one delivery. The generated retest checks for missing groups, fewer records and new mismatches. Add a unique, stable `caseId` to every record in a group to catch replacements even when the count is unchanged. Without IDs the retest can compare counts only.
+
+The local release review also reads existing Playwright, Jest and Vitest JSON results named `playwright-report.json`, `jest-results.json` or `vitest-results.json`. It also recognizes `test-results/results.json` and `playwright-report/report.json`. It distinguishes failed, skipped, flaky and expected failures. Retests compare the case inventory, so renaming a test or changing the report path requires a fresh baseline. Reports must be less than 30 days old, within 8 MiB per file, 100 reports and 50,000 cases per review. The review does not run these tests or verify which commit produced the file.
+
+The review does not install monitoring, collect private service logs or certify a deployment. Where the measurements are missing, the report identifies the fields needed to check the outcome.
 
 ### Run existing project tests
 

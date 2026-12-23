@@ -26,7 +26,7 @@ function save(file,old,value){
  renameSync(tmp,file)
 }
 function managed(prior){
- return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
+ return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0','0.27.0'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
 }
 function codex(){
  const file=join(process.env.CODEX_HOME||join(home,'.codex'),'config.toml')
@@ -72,6 +72,17 @@ function claude(){
  if(added.status===0)return 'connected for this user'
  const current=run(['get',name])
  if(current.status===0&&current.stdout.includes(entry)&&current.stdout.includes(command))return 'already configured'
+ const info=current.stdout||''
+ const previous=/^  Args: (.+)$/m.exec(info)?.[1]
+ const priorCommand=/^  Command: (.+)$/m.exec(info)?.[1]
+ if(current.status===0&&/^  Scope: User config /m.test(info)&&/^  Type: stdio\s*$/m.test(info)&&
+    /\n  Environment:\s*To remove this server,/.test(info)&&managed({command:priorCommand,args:[previous]})){
+  if(run(['remove',name,'--scope','user']).status!==0)throw Error('Could not update the previous Claude registration.')
+  const register=path=>run(['add','--scope','user','--transport','stdio',name,'--',command,path])
+  if(register(entry).status===0)return 'updated for this user'
+  if(register(previous).status===0)throw Error('Claude upgrade failed. Previous registration restored.')
+  throw Error('Claude registration failed and could not be restored. Rerun setup after checking the CLI.')
+ }
  throw Error('Claude Code could not register Mr Bugsy. Check for a conflicting server in Claude settings.')
 }
 function install(){
@@ -79,7 +90,7 @@ function install(){
  if(createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Download verification failed. No settings changed.')
  mkdirSync(root,{recursive:true})
  const ready=join(root,'.verified')
- if(!existsSync(entry)||(existsSync(ready)&&read(ready)!==sha256)){
+ if(!existsSync(entry)||!existsSync(ready)||read(ready)!==sha256){
   console.log('Installing Mr Bugsy '+version+' once. This may take a few minutes.')
   const tar=join(root,'release-'+randomUUID()+'.tgz')
   writeFileSync(tar,bytes,{mode:0o600,flag:'wx'})

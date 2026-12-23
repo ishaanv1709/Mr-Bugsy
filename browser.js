@@ -58,6 +58,16 @@ export async function runJourney({url,steps,authorized,capture_screenshot=false}
         }else if(step.type==='fill'){
           if(!step.selector||typeof step.value!=='string')throw new Error('fill requires selector and value.');
           await page.locator(step.selector).first().fill(step.value);
+        }else if(['tab','shift_tab','escape'].includes(step.type)){
+          await page.keyboard.press(({tab:'Tab',shift_tab:'Shift+Tab',escape:'Escape'})[step.type]);
+        }else if(step.type==='expect_focus'){
+          if(!step.selector)throw new Error('expect_focus requires selector.');
+          const target=page.locator(step.selector);
+          await target.waitFor({state:'visible'});
+          if(!await target.evaluate(el=>el===document.activeElement))throw new Error('Keyboard focus was not on the expected control.');
+        }else if(step.type==='expect_hidden'){
+          if(!step.selector)throw new Error('expect_hidden requires selector.');
+          await page.locator(step.selector).waitFor({state:'hidden'});
         }else if(step.type==='expect_visible'){
           if(!step.selector)throw new Error('expect_visible requires selector.');
           await page.locator(step.selector).first().waitFor({state:'visible'});

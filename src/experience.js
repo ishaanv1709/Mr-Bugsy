@@ -1,3 +1,4 @@
+import {interfaceReview} from './interface-review.js'
 import { chromium } from 'playwright';
 import { safeUrl } from '../core.js';
 import { browserExecutable } from '../browser.js';
@@ -55,6 +56,16 @@ export async function inspectPublicExperience({ url, max_pages = 6, capture_scre
           const inputs = [...document.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),select,textarea')];
           const links = [...document.querySelectorAll('a[href]')].map(a => ({ href: a.href, text: name(a).slice(0, 100) }));
           return {
+            distantErrors: inputs.filter(el => {
+              if (el.getAttribute('aria-invalid') !== 'true' || !el.getClientRects().length) return false;
+              const ids = el.getAttribute('aria-errormessage') || el.getAttribute('aria-describedby') || '';
+              const messages = ids.split(/\s+/).map(id => document.getElementById(id)).filter(node => node?.innerText?.trim() && node.getClientRects().length);
+              const field = el.getBoundingClientRect();
+              return messages.length > 0 && messages.every(node => {
+                const box = node.getBoundingClientRect();
+                return Math.max(field.top - box.bottom, box.top - field.bottom, field.left - box.right, box.left - field.right) > 96;
+              });
+            }).length,
             title: document.title, h1Count: document.querySelectorAll('h1').length,
             description: !!document.querySelector('meta[name="description"]'),
             language: document.documentElement.lang || null,
@@ -64,6 +75,7 @@ export async function inspectPublicExperience({ url, max_pages = 6, capture_scre
             links,
           };
         });
+        const issues=interfaceReview(await page.evaluate(()=>document.body?.outerHTML.slice(0,160000)??''),page.url())
         const ownLinks = detail.links.filter(link => {
           try { const u = new URL(link.href); return u.origin === start.origin && /^https?:$/.test(u.protocol); } catch { return false; }
         });
@@ -74,8 +86,8 @@ export async function inspectPublicExperience({ url, max_pages = 6, capture_scre
         const ctas = ownLinks.filter(link => /try|start|sign.?up|demo|download|book|create|join/i.test(link.text)).slice(0, 8);
         pages.push({ url: page.url(), httpStatus: response?.status() || 0, durationMs: Date.now() - began,
           title: getText(detail.title), h1Count: detail.h1Count, hasDescription: detail.description, language: detail.language,
-          missingControlNames: detail.missingControlNames, missingInputLabels: detail.missingInputLabels,
-          imagesMissingAlt: detail.imagesMissingAlt, internalLinks: ownLinks.length, ctas });
+          missingControlNames: detail.missingControlNames, missingInputLabels: detail.missingInputLabels, distantErrors: detail.distantErrors,
+          imagesMissingAlt: detail.imagesMissingAlt, internalLinks: ownLinks.length, ctas, interfaceIssues:issues });
         await page.setViewportSize({ width: 390, height: 844 });
         await page.waitForTimeout(200);
         const mobile = await page.evaluate(() => {
@@ -98,6 +110,8 @@ export async function inspectPublicExperience({ url, max_pages = 6, capture_scre
     }
     const findings = [];
     for (const entry of pages) {
+      if(entry.distantErrors)findings.push({id:'distant-error',severity:'medium',verdict:'measured spacing, review layout',page:entry.url,evidence:entry.distantErrors+' invalid fields had all linked messages over 96 CSS pixels away.',impact:'A user may miss the reason a field needs attention.',action:'Place the validation message beside its field.',acceptance:'Trigger validation and read the message alongside the invalid input.'})
+      for(const c of entry.interfaceIssues||[])findings.push({id:c.id,severity:c.rank>=80?'high':'medium',verdict:'hypothesis from rendered markup',page:entry.url,evidence:c.evidence,impact:c.title,action:c.detail,acceptance:c.acceptance})
       if (entry.httpStatus >= 400) findings.push({ id: 'broken-page', severity: 'high', verdict: 'observed once; reproduce before treating as confirmed', page: entry.url, evidence: `HTTP ${entry.httpStatus}`, impact: 'A linked page did not load successfully in this browser session.', action: 'Repair the linked page or remove the link.', acceptance: 'The link returns a successful document response in two fresh sessions.' });
       if (entry.missingControlNames) findings.push({ id: 'unnamed-controls', severity: 'medium', verdict: 'confirmed rendered DOM observation', page: entry.url, evidence: `${entry.missingControlNames} controls lacked an accessible name`, impact: 'Some controls cannot be identified by assistive technology.', action: 'Give each actionable control a visible or accessible name.', acceptance: 'Rendered controls expose accessible names in desktop and mobile browsers.' });
       if (entry.missingInputLabels) findings.push({ id: 'unlabeled-inputs', severity: 'medium', verdict: 'confirmed rendered DOM observation', page: entry.url, evidence: `${entry.missingInputLabels} inputs lacked an associated label`, impact: 'Some inputs cannot be identified by assistive technology.', action: 'Associate visible labels or accessible names with every input.', acceptance: 'Every rendered input has an associated visible or accessible label.' });

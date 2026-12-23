@@ -1,12 +1,13 @@
 {
-  "version": "0.27.0",
-  "sha256": "2bb86f902114726fe9d4a6f7ab0a5fe5fb4e0d3bf03bebaf19e36d73fea4562f",
-  "package": "/saas-audit-mcp-0.27.0.tgz",
+  "version": "0.28.0",
+  "sha256": "caf45bae7348b662ed169380cf0138583122fbf31cc0c88ed1f17ad2190484d4",
+  "package": "/saas-audit-mcp-0.28.0.tgz",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
   "tests": {
-    "scope": "Course and second synthetic app, Chromium UI discovery runs on original and repaired versions",
-    "completed": 20,
-    "skipped": 0
+    "scope": "0.28.0 selected local regression suites with synthetic data, SQLite, Chromium and MCP stdio. Clean install repeats a subset.",
+    "completed": 198,
+    "skipped": 0,
+    "installedSubset": 109
   },
   "synthetic": {
     "firstRun": [
@@ -1148,5 +1149,9 @@
       9
     ],
     "observationsAreNotDefects": true
+  },
+  "outcomes": {
+    "newComparisons": 44,
+    "scope": "Redacted recorded results. Build identity and provenance require confirmation."
   }
 }

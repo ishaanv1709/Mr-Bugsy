@@ -6,6 +6,7 @@ import ts from 'typescript'
 import {reviewProduct} from './product.js'
 import {reviewFde} from './fde.js'
 import {decision} from './recovery.js'
+import {receiptFile,testReceipts} from './test-receipts.js'
 
 const ignored=/^(?:\.git|\.env.*|\.next|\.nuxt|\.venv|\.cache|\.output|node_modules|coverage|dist|target|vendor|build|out|__pycache__|package-lock.json|.*\.min\.js)$/i
 const eligible=/\.(?:html?|jsx?|[cm]?[jt]s|tsx|vue|svelte|astro|json|mdx?|py|rb|go|php|java|cs|rs|ya?ml)$/i
@@ -34,7 +35,7 @@ export async function snapshot(folder){
    const rows=await Promise.all(batch.slice(start,start+16).map(async file=>{
     try{
      const info=await lstat(file)
-     if(!info.isFile()||info.size>1024*1024){coverage.oversize++;return}
+     if(!info.isFile()||info.size>(receiptFile.test(file.replaceAll('\\','/'))?8:1)*1024*1024){coverage.oversize++;return}
      const data=await readFile(file)
      if(data.includes(0)){coverage.excluded++;return}
      return {path:relative(root,file).replaceAll('\\','/'),content:data.toString('utf8'),size:data.length}
@@ -98,9 +99,11 @@ function product(input,add){
    seen.set(m[1],m.index)
   }
  }
- const ui=files.filter(f=>!tests.test(f.path)&&/\.(html?|tsx|jsx|vue|svelte|mdx)$/.test(f.path)&&f.size<100000)
- const p=reviewProduct({...input,files:ui})
- return {uiFiles:ui.length,homepageCandidate:p.scope.homepage,unverified:p.checks.filter(c=>c.status!=='signal found').map(c=>c.id),journeys:p.journeyTests?.length||0}
+ const ui=files.filter(f=>!tests.test(f.path)&&/\.(html?|tsx|jsx|vue|svelte|mdx|astro)$/.test(f.path)&&f.size<100000)
+ const p=reviewProduct({...input,files:ui.concat(files.filter(f=>f.path==='bugsy-evidence.json'))})
+ for(const c of p.recorded.filter(c=>c.status==='receipt mismatch'))
+   add({kind:c.title,evidence:[c.evidence],detail:c.detail,fix:c.acceptance,retest:c.acceptance,certainty:'recorded mismatch'})
+ return {recorded:p.recorded,firstPriority:p.firstPriority,debt:p.opportunities,audiences:p.audiencePaths,interfaceChecks:p.checks.filter(c=>c.rank),interfaceScope:p.interfaceScope,uiFiles:ui.length,homepageCandidate:p.scope.homepage,unverified:p.checks.filter(c=>c.status!=='signal found').map(c=>c.id),journeys:p.journeyTests?.length||0}
 }
 
 function reliability(input,add){
@@ -134,24 +137,37 @@ function reliability(input,add){
   }
   check(tree)
  }
- const fde=reviewFde({...input,files:input.files.filter(f=>f.size<100000&&!language.test(f.path)&&!f.path.endsWith('.json')),operationsOnly:true})
- return {signals:fde.controls.filter(c=>c.evidence.length).map(c=>c.id),unverified:fde.controls.filter(c=>c.status==='not verified').map(c=>c.id),batchSourceFiles:files.length}
+ const fde=reviewFde({...input,files:input.files.filter(f=>f.size<100000&&!language.test(f.path)&&(!f.path.endsWith('.json')||['bugsy-evidence.json','bugsy-tools.json'].includes(f.path))),operationsOnly:true})
+ for(const c of fde.operations.ranked){
+  add({kind:c.title,evidence:[c.evidence],detail:c.detail,fix:c.acceptance,retest:c.acceptance,certainty:'recorded mismatch'})
+ }
+ return {toolAuthority:fde.toolAuthority,operations:fde.operations,signals:fde.controls.filter(c=>c.evidence.length).map(c=>c.id),unverified:fde.controls.filter(c=>c.status==='not verified').map(c=>c.id),batchSourceFiles:files.length}
 }
 
-function rules({files}){
+function rules({files,paths},add){
+ const ci=testReceipts(files)
+ const expected=[...paths].filter(path=>receiptFile.test(path)).length
+ if(ci.reports<expected){ci.incomplete+=expected-ci.reports;ci.status='incomplete'}
+ if(!['not supplied','recorded pass'].includes(ci.status)){
+  add({kind:'Review recorded test outcomes',certainty:ci.failed?'recorded mismatch':'needs behavior check',
+   evidence:ci.examples.map(e=>e.source+(e.index?' · '+e.index:'')+' · '+e.state),
+   detail:ci.failed+' failed, '+ci.flaky+' flaky, '+ci.skipped+' skipped, '+ci.expectedFailure+' expected failures, '+ci.incomplete+' incomplete reports.',
+   fix:'Open the matching report locally. Resolve failures and rerun the affected cases in the same environment.',
+   retest:'Keep the same case identities and compare complete fresh results. A missing or skipped test cannot confirm a fix.'})
+ }
  const examples=[]
  for(const f of files)if(tests.test(f.path)){
   const m=/\b(?:it|test)\s*\(\s*['"`][^'"`\n]{3,180}['"`]/.exec(f.content)
   if(m)examples.push(location(f,m))
  }
- return {testFiles:files.filter(f=>tests.test(f.path)).length,exampleFiles:examples.length,examples:examples.slice(0,6),status:'Authored examples only. No business domain inferred from keywords.'}
+ return {ci,testFiles:files.filter(f=>tests.test(f.path)).length,exampleFiles:examples.length,examples:examples.slice(0,6),status:'Authored examples and recorded test outcomes are counted separately.'}
 }
 export const releaseHandlers={
  review_product_engineering:product,
  review_fde:reliability,
  review_business_rules:rules,
  decide_release:({coverage,findings})=>decision({
-  coverage:{files:coverage},findings:findings.filter(f=>f.certainty==='source control flow').map(f=>({title:f.kind,severity:'high'})),
+  coverage:{files:coverage},findings:findings.filter(f=>['source control flow','recorded mismatch'].includes(f.certainty)).map(f=>({title:f.kind,severity:'high'})),
   investigation:{map:[],agents:{tools:[]},invariants:[],paths:[],delivery:[],limits:{partial:coverage.truncated||coverage.oversize>0||coverage.unreadable>0}}
  })
 }
@@ -167,7 +183,7 @@ export async function releaseReview(args,only){
    receipts.push({name,status:'completed',observations:findings.length-before,ms:Date.now()-start})
   }catch(e){receipts.push({name,status:'incomplete',reason:e.name})}
  }
- const priority={'source control flow':0,'source difference':1,'snapshot mismatch':2,'needs behavior check':2}
+ const priority={'recorded mismatch':0,'source control flow':0,'source difference':1,'snapshot mismatch':2,'needs behavior check':2}
  findings.sort((a,b)=>priority[a.certainty]-priority[b.certainty])
  const unique=[...new Map(findings.map(f=>[JSON.stringify([f.kind,f.evidence,f.detail]),f])).values()]
  const routes=route(receipts,unique)
@@ -179,15 +195,24 @@ export async function regressionSuite(args){
  if(args.source_type!=='folder'||Object.keys(args).some(k=>!['workflow','source','source_type','description','audiences','journeys'].includes(k)))throw Error('Use release folder arguments only.')
  const report=await releaseReview(args)
  if(report.verdict==='Incomplete')throw Error('Incomplete snapshot')
+ const evidenceRows=[...report.results.review_fde.operations.checks,...report.results.review_product_engineering.recorded]
+ const required=evidenceRows.filter(r=>r.counts.supplied).map(r=>r.inventory?[r.id,r.counts.supplied,r.inventory]:[r.id,r.counts.supplied])
  const cases=[...new Set(report.findings.map(f=>f.kind))].map(kind=>({kind,observed:report.findings.filter(f=>f.kind===kind).length,expected:0}))
  const script=[
  "import assert from 'node:assert/strict'",
  "import {releaseReview} from "+JSON.stringify(import.meta.url),
  "const report=await releaseReview({source:process.cwd()})",
+ "const ci=report.results.review_business_rules?.ci",
+ "assert(ci&&['not supplied','recorded pass'].includes(ci.status),'Unresolved CI outcomes')",
+ ...(report.results.review_business_rules.ci.reports?["assert.equal(ci.inventory,"+JSON.stringify(report.results.review_business_rules.ci.inventory)+",'CI inventory changed. Review the case list before updating the baseline.')"]:[]),
  "assert(report.receipts.every(r=>r.status==='completed'))",
  "assert(!report.coverage.unreadable&&!report.coverage.truncated&&!report.omitted,'Partial review')",
+ "const rows=[...report.results.review_fde.operations.checks,...report.results.review_product_engineering.recorded]",
+ "const required="+JSON.stringify(required),
+ "for(const [id,count,inventory] of required){const row=rows.find(r=>r.id===id);assert(row?.status==='consistent receipt'&&row.counts.matched>=count,'Missing, reduced or mismatched evidence for '+id);if(inventory)assert.equal(row.inventory,inventory,'Observation inventory changed for '+id)}",
+ "assert(!rows.some(r=>r.status==='receipt mismatch'),'New recorded mismatch')",
  "const cases="+JSON.stringify(cases),
  "assert.deepEqual(report.findings.filter(f=>cases.some(c=>c.kind===f.kind)).map(f=>f.evidence),[])"
  ].join('\n')
- return {revision:report.revision,cases,script,scope:'Local source regression script for this installation. Run from the same project root only with approval. Detects remaining patterns, not application behavior.',omitted:report.omitted}
+ return {revision:report.revision,cases,required,script,scope:'Local source regression script for this installation. Run from the same project root only with approval. Detects remaining patterns, not application behavior.',omitted:report.omitted}
 }

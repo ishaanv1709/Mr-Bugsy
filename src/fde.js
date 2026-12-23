@@ -1,3 +1,6 @@
+import {authorityReport} from './approval.js'
+import {operationalReview} from './operational-review.js'
+import {deliverySignals} from './delivery-signals.js'
 const capabilities=[
   {id:'automated-tests',title:'Automated regression tests',match:(files)=>files.filter(f=>/(^|\/)(test|tests|__tests__|e2e)\/|\.(test|spec)\./i.test(f.path)),priority:'high',verify:'Run one signup-to-first-value test and one cross-customer permission regression in CI.'},
   {id:'ci',title:'Continuous integration',match:(files)=>files.filter(f=>/\.github\/workflows\/|\.gitlab-ci|circleci\/|azure-pipelines/i.test(f.path)),priority:'high',verify:'Confirm tests, type checks, and security checks block a bad release.'},
@@ -47,7 +50,11 @@ const routeSignals=[
 ];
 
 export function reviewFde({operationsOnly=false,files=[],pages=[],description='',journeys=[],sourceType='folder'}){
-  files=files.map(f=>({...f,content:f.content.replace(/^\s*\/\/.*$/gm,'').replace(/\/\*[^]*?\*\//g,'')}));
+  const toolAuthority=authorityReport(files)
+  const flows=journeys.length?journeys:['signup','checkout','invite','export','cancel','onboarding']
+  const operations=operationalReview(files,flows)
+  files=files.filter(f=>!['bugsy-evidence.json','bugsy-tools.json'].includes(f.path)).map(f=>({...f,content:f.content.replace(/^\s*\/\/.*$/gm,'').replace(/\/\*[^]*?\*\//g,'')}));
+  operations.sourceSignals=deliverySignals(files)
   const hasSource=files.length>0;
   const text=files.map(f=>`${f.path}\n${f.content}`).join('\n');
   const stack=technologies.map(([layer,regex])=>({layer,evidence:files.filter(f=>regex.test(f.path+' '+f.content)).slice(0,3).map(f=>f.path)})).filter(x=>x.evidence.length);
@@ -75,7 +82,7 @@ export function reviewFde({operationsOnly=false,files=[],pages=[],description=''
     {event:'A customer triggers many expensive requests',expected:'Per-customer limits contain latency and cost without affecting other tenants.',evidenceStatus:controls.find(c=>c.id==='rate-limits').status}
   ];
   const work=hasSource?controls.filter(c=>c.status==='not verified').sort((a,b)=>(a.priority==='high'?0:1)-(b.priority==='high'?0:1)).slice(0,10).map((c,index)=>({rank:index+1,title:c.title,reason:'No implementation signal found in sampled source; verify before treating this as a gap.',acceptance:c.acceptance,priority:c.priority})):[];
-  return {kind:'fde_review',createdAt:new Date().toISOString(),sourceType,scope:{files:files.length,pages:pages.length,sourceStatus:hasSource?'sampled':'unavailable',method:'Read-only architecture and operations review; source code and migrations are not executed.'},architecture:{detectedLayers:stack,routeFiles,unknowns:['Actual deployment topology','Production traffic and latency','Data volumes and recovery objectives','Provider SLAs and cost limits']},controls,routeReadiness,criticalJourneys:paths,failureModes,shipPlan:work,
+  return {kind:'fde_review',toolAuthority,operations,createdAt:new Date().toISOString(),sourceType,scope:{files:files.length,pages:pages.length,sourceStatus:hasSource?'sampled':'unavailable',method:'Read-only architecture and operations review; source code and migrations are not executed.'},architecture:{detectedLayers:stack,routeFiles,unknowns:['Actual deployment topology','Production traffic and latency','Data volumes and recovery objectives','Provider SLAs and cost limits']},controls,routeReadiness,criticalJourneys:paths,failureModes,shipPlan:work,
     releaseGates:[
       {gate:'First value',check:'Run the named critical journey with a disposable account on desktop and mobile.',proof:'Recorded result, elapsed time, first failure, and recovery path.'},
       {gate:'Customer boundary',check:'Run owned-record tests with two separate authorized staging customers across relevant routes.',proof:'Owner and non-owner status plus a unique owned marker; no credentials or response body in the report.'},

@@ -174,7 +174,7 @@ const isolationSchema=z.object({
 });
 
 const stepSchema=z.object({
-  type:z.enum(['goto','click','fill','expect_visible','expect_text','expect_url']),
+  type:z.enum(['goto','click','fill','expect_visible','expect_text','expect_url','tab','shift_tab','escape','expect_focus','expect_hidden']),
   selector:z.string().optional(),value:z.string().optional(),text:z.string().optional(),url:z.string().optional()
 });
 const journeySchema=z.object({
