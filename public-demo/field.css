@@ -29,3 +29,5 @@ section{padding:84px 0}.tint,.end{background:#eeeafc;border-block:1px solid #d4c
 .prompt-group details p code{overflow-wrap:anywhere}
 .prompt-group[hidden],.prompt-group details[hidden]{display:none}
 #sources article{scroll-margin-top:105px}#sources p code{overflow-wrap:anywhere}
+
+@media(max-width:900px){header nav{gap:clamp(13px,5vw,25px)}}
