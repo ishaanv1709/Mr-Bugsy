@@ -35,7 +35,9 @@ function readCases(data,emit){
      else if(test.status==='expected'&&test.expectedStatus==='passed'&&last==='passed')state='passed'
      else if(test.status==='expected'&&test.expectedStatus==='failed'&&last==='failed')state='expectedFailure'
      else throw Error()
-     emit(['browser',spec.id,test.projectId??test.projectName??''],state,'spec/'+count++)
+     const images=test.results?.at(-1)?.attachments?.filter(a=>a.contentType==='image/png')??[]
+     const visual=state==='failed'&&['expected','actual','diff'].every(tag=>images.some(image=>image.name?.endsWith('-'+tag+'.png')))
+     emit(['browser',spec.id,test.projectId??test.projectName??''],state,'spec/'+count++,visual)
     }
    }
    if(suite.suites)walk(suite.suites,depth+1)
@@ -49,6 +51,7 @@ function readCases(data,emit){
 export function testReceipts(files,now=Date.now()){
  const result={reports:0,cases:0,passed:0,failed:0,skipped:0,flaky:0,expectedFailure:0,incomplete:0,examples:[],scope:'Recorded CI results only. Build identity and provenance unverified. No project code executed.'}
  const keys=new Set()
+ result.visualDifferences=0
  for(const f of files.filter(f=>receiptFile.test(f.path))){
   result.reports++
   try{
@@ -57,10 +60,10 @@ export function testReceipts(files,now=Date.now()){
    const time=data.testResults?data.startTime:Date.parse(data.stats?.startTime)
    if(!Number.isFinite(time)||time>now||now-time>30*86400000)throw Error()
    const rows=new Map()
-   const format=readCases(data,(identity,state,index)=>{
+   const format=readCases(data,(identity,state,index,visual=false)=>{
     const key=hash([f.path,identity])
     if(rows.has(key)||keys.has(key)||keys.size+rows.size>=50000)throw Error()
-    rows.set(key,{state,index})
+    rows.set(key,{state,index,visual})
    })
    const totals=Array.from(rows.values())
    if(!rows.size)throw Error()
@@ -68,8 +71,9 @@ export function testReceipts(files,now=Date.now()){
     const failed=totals.filter(t=>t.state==='failed').length
     if(data.numFailedTests!==failed||(data.success===false&&!failed))throw Error()
    }else if(['flaky','skipped','unexpected'].some(k=>data.stats[k]!==totals.filter(t=>t.state===(k==='unexpected'?'failed':k)).length))throw Error()
-   for(const [key,{state,index}] of rows){
+   for(const [key,{state,index,visual}] of rows){
     keys.add(key)
+    if(visual)result.visualDifferences++
     result.cases++
     result[state]++
     if(state!=='passed'&&result.examples.length<12)result.examples.push({source:f.path,format,index,state,caseId:key.slice(0,16)})

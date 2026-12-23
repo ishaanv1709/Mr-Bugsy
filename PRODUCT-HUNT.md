@@ -66,8 +66,8 @@ Use Logo.png for the square icon. Upload the six numbered PNGs from gallery in o
 
 ## Notes for launch-day answers
 
-- **What changed in 0.28.0?** Folder reviews can read existing Playwright, Jest and Vitest JSON reports. Approved browser journeys can check keyboard focus. With redacted measurements, Mr Bugsy can compare outcomes such as saved drafts, seat allocation, duplicate deliveries and refund balances. A missing measurement stays unverified.
-- **How do I install it?** Run `npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.28.0.tgz` once. Choose your app, reopen it and use the complete prompt in the docs.
+- **What changed in 0.29.0?** The local review traces missing translations into customer journeys and flags changed screenshot comparisons in Playwright reports. Browser reviews compare desktop and mobile layouts. Reliability checks distinguish one-off memory spikes from sustained growth when measurements are available.
+- **How do I install it?** Run `npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.0.tgz` once. Choose your app, reopen it and use the complete prompt in the docs.
 - **Will my app be uploaded?** The MCP runs locally. Agent providers may process returned evidence. A public GitHub or website review requires network access.
 - **Does it fix everything?** It suggests fixes and can apply supported configuration changes with approval. Use your coding agent for broader edits, then ask for a retest.
 - **Does a clean review certify my app?** No. Results depend on the source and checks that actually ran. Production behavior, legal requirements and unverified access rules may still need human review.

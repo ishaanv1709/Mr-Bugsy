@@ -64,7 +64,19 @@ export async function runJourney({url,steps,authorized,capture_screenshot=false}
           if(!step.selector)throw new Error('expect_focus requires selector.');
           const target=page.locator(step.selector);
           await target.waitFor({state:'visible'});
-          if(!await target.evaluate(el=>el===document.activeElement))throw new Error('Keyboard focus was not on the expected control.');
+          // A dialog restores native focus before its asynchronous close handler runs.
+          // Require a stable target through subsequent browser tasks.
+          const settled=await target.evaluate(async el=>{
+            let consecutive=0
+            for(let sample=0;sample<31;sample++){
+              const focused=el.isConnected&&el===el.getRootNode().activeElement&&el.matches(':focus')
+              consecutive=focused?consecutive+1:0
+              if(consecutive>=5)return true
+              await new Promise(resolve=>setTimeout(resolve,40))
+            }
+            return false
+          },undefined,{timeout:5000});
+          if(!settled)throw new Error('Keyboard focus did not settle on the expected control.');
         }else if(step.type==='expect_hidden'){
           if(!step.selector)throw new Error('expect_hidden requires selector.');
           await page.locator(step.selector).waitFor({state:'hidden'});

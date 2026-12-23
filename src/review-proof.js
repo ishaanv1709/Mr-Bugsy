@@ -1,21 +1,23 @@
 import {posix} from 'node:path'
+import {translationPairs} from './journey-evidence.js'
 import ts from 'typescript'
 
 const getLine=(s,i)=>s.slice(0,i).split('\n').length
 const variables=s=>new Set([...s.matchAll(/\{\{?\s*([A-Za-z_]\w*)\s*(?:\}\}?|,\s*(?:plural|selectordinal|select|number|date|time)\b)/g)].map(m=>m[1]))
 export function compareMessages(maps,add){
- for(const [path,{entries,f}] of maps){
-  const ref=maps.get(path.replace(/\/[a-z]{2,3}(?:[-_][A-Za-z]{2,4})?(?=\/|\.json$)/,'/en'))
-  if(!ref||ref.f===f)continue
+ for(const {ref,target:{path,entries,f}} of translationPairs(maps)){
   const missing=[...ref.entries].filter(([key,value])=>value.trim()&&!entries.get(key)?.trim())
   if(missing.length){
-   add({kind:'missing translation entries',evidence:[ref.f.path,path],detail:missing.length+' non-empty source messages have no translation in this catalog.',fix:'Add the missing translations or explicitly declare intentional fallback.',retest:'Compare both catalogs, then open the affected flow in the target locale.',certainty:'snapshot mismatch'})
+   add({kind:'missing translation entries',evidence:[ref.f.path,path],proof:{missing:missing.length},detail:missing.length+' non-empty source messages have no translation in this catalog.',fix:'Add the missing translations or explicitly declare intentional fallback.',retest:'Compare both catalogs, then open the affected flow in the target locale.',certainty:'snapshot mismatch'})
   }
   for(const [key,text] of entries){
    const original=ref.entries.get(key)
    if(!original||!text.trim()||/['\\]\{|[{}]\s*,\s*(?:plural|select)/.test(original+text))continue
    const a=variables(original),b=variables(text)
    for(const name of a){
+    // A language may express one or two in the noun itself. Do not
+    // substitute arbitrary values into a fixed plural branch.
+    if(name==='count'&&/_(?:zero|one|two)$/.test(key)&&entries.has(key.replace(/_[^_]+$/,'_other')))continue
     if(b.has(name)||/\{\s*\w+\s*,|%[sd]|#/.test(original+text))continue
     const render=(s,value)=>s.replace(new RegExp('\\{\\{?\\s*'+name+'\\s*\\}\\}?','g'),()=>value)
     const samples=['Alpha42','Beta87']
@@ -33,6 +35,7 @@ export function compareMessages(maps,add){
 
 export function links(files,paths,add){
  for(const f of files){
+  if(/(?:^|\/)(?:\.cursor|\.codex|\.claude|\.agents)\//.test(f.path))continue
   if(!/\.md$/i.test(f.path)||/(?:^|\/)(?:fixtures?|examples?|test|__tests__|snapshots?|templates?|changelog|node_modules)(?:\/|\.md)/i.test(f.path))continue
   const source=f.content
   let fence

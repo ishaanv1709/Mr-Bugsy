@@ -1,3 +1,4 @@
+import {fixedEnvironment} from './runtime-evidence.js'
 // Inspect ordinary implementation evidence only in projects with a related workflow.
 // Text matches never count as measured outcomes.
 const rules=[
@@ -21,13 +22,5 @@ export function deliverySignals(files){
   const match=code.find(f=>marker.test(f.path+'\n'+f.content))
   result.push({id,context:relevant.path,evidence:match?.path??null,status:match?'implementation signal':'not verified',acceptance})
  }
- for(const f of code.slice(0,2000)){
-  if(!/\.(?:js|ts|tsx|py|rb|go|java|jsx)$/.test(f.path))continue
-  const literal=/\b(?:fetch|axios\.(?:get|post)|requests\.(?:get|post))\(\s*["']https?:\/\/(?:localhost|127\.0\.0\.1)(?:[:/]|["'])/i.exec(f.content)
-  if(literal){
-   result.push({id:'fixed-local-dependency',status:'needs review',context:f.path,evidence:f.path+':'+f.content.slice(0,literal.index).split('\n').length,acceptance:'Check whether this call is development-only. Verify the configured service destination in the deployed build.'})
-   if(result.length>=20)break
-  }
- }
- return result
+ return result.concat(fixedEnvironment(code))
 }

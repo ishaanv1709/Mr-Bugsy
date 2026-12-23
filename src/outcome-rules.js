@@ -1,4 +1,5 @@
 import {z} from 'zod'
+import {retainedGrowth} from './runtime-evidence.js'
 
 // Metrics from owner-supplied, redacted traces. Only the derived comparison is returned.
 const count=z.number().int().min(0).max(1e12)
@@ -168,7 +169,7 @@ export const reliabilityTraces=[
   x=>x.sizes.length!==x.queries.length||x.sizes.some((v,i)=>i&&v<=x.sizes[i-1])?null:within(Math.max(...x.queries)-x.queries[0],x.maxAdditional,'additional queries')),
  row('memory','Bound retained memory at steady load',{retainedMiB:list(positive,5),allowedGrowthMiB:count,intervalSeconds:positive},
   'Compare post-collection samples under the same load after warmup. Inspect sustained growth before declaring a leak.',
-  x=>within(x.retainedMiB.at(-1)-x.retainedMiB[0],x.allowedGrowthMiB,'MiB retained')),
+  x=>x.retainedMiB.length>=9?retainedGrowth(x):within(x.retainedMiB.at(-1)-x.retainedMiB[0],x.allowedGrowthMiB,'MiB retained')),
  row('storage','Handle a full disk without partial writes',{availableBytes:count,requestedBytes:positive,writtenBytes:count,recoverableMessage:z.boolean()},
   'Use a bounded temporary store and verify an oversized write leaves no partial object and offers recovery.',
   x=>x.requestedBytes<=x.availableBytes?null:x.writtenBytes!==0?'The failed write left a partial object.':x.recoverableMessage||'There was no recovery message.')

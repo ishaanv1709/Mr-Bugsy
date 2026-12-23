@@ -4,7 +4,7 @@
 
 **Local · 26 tools.** With Node.js 24 and npm, run this once and choose Codex, Claude Code or both. The installer stores the verified package under your home folder and checks a bundled example. Claude user setup requires its CLI. The Claude desktop project option writes a machine-specific .mcp.json in the current folder.
 
-    npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.28.0.tgz
+    npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.0.tgz
 
 Choose 3 for both Codex and Claude Code. Reopen the app, open your project and ask in chat.
 
@@ -73,6 +73,10 @@ Each observation key accepts one record or an array of up to 200. Keep the full 
 The local release review also reads existing Playwright, Jest and Vitest JSON results named `playwright-report.json`, `jest-results.json` or `vitest-results.json`. It also recognizes `test-results/results.json` and `playwright-report/report.json`. It distinguishes failed, skipped, flaky and expected failures. Retests compare the case inventory, so renaming a test or changing the report path requires a fresh baseline. Reports must be less than 30 days old, within 8 MiB per file, 100 reports and 50,000 cases per review. The review does not run these tests or verify which commit produced the file.
 
 The review does not install monitoring, collect private service logs or certify a deployment. Where the measurements are missing, the report identifies the fields needed to check the outcome.
+
+For example, ask “Which customer steps have untranslated labels? Did a screenshot change? Show me the evidence and check the same cases after the fix.” Local release reviews connect literal calls in common journey files to missing catalog entries, including regional English references. A fallback can keep the step usable. A Playwright JSON report with a failed expected, actual and diff image comparison flags a changed visual baseline. Confirm the intended design before replacing published images.
+
+The rendered review measures how close customer evidence is to purchase buttons on desktop and mobile. It also checks long tables for repeated single-row actions without selection controls. Both are design prompts. The reliability review checks fixed machine paths and service destinations. With nine or more equally spaced retained-memory samples, it compares three window medians to reduce false alarms from one spike. A finite measurement cannot prove a leak continues indefinitely.
 
 ### Run existing project tests
 

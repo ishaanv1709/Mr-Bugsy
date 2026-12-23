@@ -1,4 +1,5 @@
 import {interfaceReview} from './interface-review.js'
+import {measurePage,layoutFindings} from './journey-evidence.js'
 import { chromium } from 'playwright';
 import { safeUrl } from '../core.js';
 import { browserExecutable } from '../browser.js';
@@ -88,8 +89,11 @@ export async function inspectPublicExperience({ url, max_pages = 6, capture_scre
           title: getText(detail.title), h1Count: detail.h1Count, hasDescription: detail.description, language: detail.language,
           missingControlNames: detail.missingControlNames, missingInputLabels: detail.missingInputLabels, distantErrors: detail.distantErrors,
           imagesMissingAlt: detail.imagesMissingAlt, internalLinks: ownLinks.length, ctas, interfaceIssues:issues });
+        const layouts=[await page.evaluate(measurePage)]
         await page.setViewportSize({ width: 390, height: 844 });
         await page.waitForTimeout(200);
+        layouts.push(await page.evaluate(measurePage))
+        pages.at(-1).layouts=layouts
         const mobile = await page.evaluate(() => {
           const overflow = Math.max(0, document.documentElement.scrollWidth - innerWidth);
           const culprit = [...document.body.querySelectorAll('*')].find(el => { const box = el.getBoundingClientRect(); return box.width > innerWidth + 4 || box.right > innerWidth + 4; });
@@ -110,6 +114,7 @@ export async function inspectPublicExperience({ url, max_pages = 6, capture_scre
     }
     const findings = [];
     for (const entry of pages) {
+      findings.push(...layoutFindings(entry.layouts??[],entry.url))
       if(entry.distantErrors)findings.push({id:'distant-error',severity:'medium',verdict:'measured spacing, review layout',page:entry.url,evidence:entry.distantErrors+' invalid fields had all linked messages over 96 CSS pixels away.',impact:'A user may miss the reason a field needs attention.',action:'Place the validation message beside its field.',acceptance:'Trigger validation and read the message alongside the invalid input.'})
       for(const c of entry.interfaceIssues||[])findings.push({id:c.id,severity:c.rank>=80?'high':'medium',verdict:'hypothesis from rendered markup',page:entry.url,evidence:c.evidence,impact:c.title,action:c.detail,acceptance:c.acceptance})
       if (entry.httpStatus >= 400) findings.push({ id: 'broken-page', severity: 'high', verdict: 'observed once; reproduce before treating as confirmed', page: entry.url, evidence: `HTTP ${entry.httpStatus}`, impact: 'A linked page did not load successfully in this browser session.', action: 'Repair the linked page or remove the link.', acceptance: 'The link returns a successful document response in two fresh sessions.' });

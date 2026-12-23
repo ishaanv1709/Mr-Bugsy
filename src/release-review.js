@@ -7,6 +7,7 @@ import {reviewProduct} from './product.js'
 import {reviewFde} from './fde.js'
 import {decision} from './recovery.js'
 import {receiptFile,testReceipts} from './test-receipts.js'
+import {journeyTranslations} from './journey-evidence.js'
 
 const ignored=/^(?:\.git|\.env.*|\.next|\.nuxt|\.venv|\.cache|\.output|node_modules|coverage|dist|target|vendor|build|out|__pycache__|package-lock.json|.*\.min\.js)$/i
 const eligible=/\.(?:html?|jsx?|[cm]?[jt]s|tsx|vue|svelte|astro|json|mdx?|py|rb|go|php|java|cs|rs|ya?ml)$/i
@@ -84,11 +85,26 @@ function localeChecks(files,add){
   }
   visit(data);maps.set(f.path,{entries,f})
  }
- compareMessages(maps,add)
+ const gaps=[]
+ compareMessages(maps,row=>{if(row.kind==='missing translation entries')gaps.push(row);else add(row)})
+ const groups=new Map()
+ for(const row of gaps){
+  const [key]=row.evidence
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(row)
+ }
+ for(const [reference,rows] of groups){
+  const first=rows[0]
+  if(rows.length===1)add(first)
+  else add({...first,evidence:[reference,...rows.slice(0,3).map(r=>r.evidence[1])],detail:rows.length+' catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.',proof:{catalogs:rows.map(r=>({path:r.evidence[1],missing:r.proof.missing}))}})
+ }
+ return journeyTranslations(files,maps)
 }
 function product(input,add){
  const {files}=input
- localeChecks(files,add)
+ const localizedJourneys=localeChecks(files,add)
+ const byKey=new Map(localizedJourneys.map(h=>[h.reference+'#'+h.key,h]))
+ for(const hit of [...byKey.values()].slice(0,12))add({kind:'missing journey translation',evidence:[hit.source,hit.reference,...hit.affected.slice(0,3)],detail:'A '+hit.journey+' view references '+hit.key+' which is missing in '+hit.affected.length+' catalog(s). '+(hit.fallbackHint?'An English fallback may supply this label. See '+hit.fallbackHint+'.':'Fallback behavior needs confirmation.'),certainty:'snapshot mismatch',fix:'Translate the referenced message or declare an intentional fallback.',retest:'Open this flow in the affected languages and compare the rendered message.'})
  if(!input.coverage.unreadable&&!input.coverage.truncated)links(files,input.paths,add)
  for(const f of files){
   if(!/\.html?$/.test(f.path)||tests.test(f.path)||/prototype|mock|fixture|example|wireframe|storybook/i.test(f.path))continue
@@ -103,7 +119,7 @@ function product(input,add){
  const p=reviewProduct({...input,files:ui.concat(files.filter(f=>f.path==='bugsy-evidence.json'))})
  for(const c of p.recorded.filter(c=>c.status==='receipt mismatch'))
    add({kind:c.title,evidence:[c.evidence],detail:c.detail,fix:c.acceptance,retest:c.acceptance,certainty:'recorded mismatch'})
- return {recorded:p.recorded,firstPriority:p.firstPriority,debt:p.opportunities,audiences:p.audiencePaths,interfaceChecks:p.checks.filter(c=>c.rank),interfaceScope:p.interfaceScope,uiFiles:ui.length,homepageCandidate:p.scope.homepage,unverified:p.checks.filter(c=>c.status!=='signal found').map(c=>c.id),journeys:p.journeyTests?.length||0}
+ return {localizedJourneys,recorded:p.recorded,firstPriority:p.firstPriority,debt:p.opportunities,audiences:p.audiencePaths,interfaceChecks:p.checks.filter(c=>c.rank),interfaceScope:p.interfaceScope,uiFiles:ui.length,homepageCandidate:p.scope.homepage,unverified:p.checks.filter(c=>c.status!=='signal found').map(c=>c.id),journeys:p.journeyTests?.length||0}
 }
 
 function reliability(input,add){
@@ -138,6 +154,9 @@ function reliability(input,add){
   check(tree)
  }
  const fde=reviewFde({...input,files:input.files.filter(f=>f.size<100000&&!language.test(f.path)&&(!f.path.endsWith('.json')||['bugsy-evidence.json','bugsy-tools.json'].includes(f.path))),operationsOnly:true})
+ for(const c of fde.operations.sourceSignals.filter(c=>c.id.startsWith('fixed-')).slice(0,8)){
+  add({kind:c.id==='fixed-machine-path'?'machine-specific file path':'fixed service destination',evidence:[c.evidence],detail:'A literal dependency is present. Deployment reachability is unverified.',certainty:'needs behavior check',fix:'Read the destination from the environment or a project-relative path if this executes outside development.',retest:c.acceptance})
+ }
  for(const c of fde.operations.ranked){
   add({kind:c.title,evidence:[c.evidence],detail:c.detail,fix:c.acceptance,retest:c.acceptance,certainty:'recorded mismatch'})
  }
@@ -146,6 +165,7 @@ function reliability(input,add){
 
 function rules({files,paths},add){
  const ci=testReceipts(files)
+ if(ci.visualDifferences)add({kind:'visual baseline changed',certainty:'recorded mismatch',evidence:files.filter(f=>receiptFile.test(f.path)).slice(0,4).map(f=>f.path),detail:ci.visualDifferences+' failed image comparisons with expected, actual and diff images. Review whether changed views affect documentation.',fix:'Compare the three local images and confirm intended changes before refreshing related screenshots.',retest:'Repeat the visual comparison with the same viewport, theme and sample content.'})
  const expected=[...paths].filter(path=>receiptFile.test(path)).length
  if(ci.reports<expected){ci.incomplete+=expected-ci.reports;ci.status='incomplete'}
  if(!['not supplied','recorded pass'].includes(ci.status)){
