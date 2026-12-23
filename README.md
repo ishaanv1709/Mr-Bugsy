@@ -12,7 +12,13 @@ Choose 3 for both Codex and Claude Code. Reopen the app, open your project and a
 
 Open a fresh agent session in your project and paste this request.
 
-> Use Mr Bugsy to review this folder. Show the biggest customer issue first, with evidence, the smallest fix and how to verify it. Cover product experience, reliability and security. Explain what you couldn’t check. Stay local and ask before running project code or editing files.
+> Mr Bugsy, review the project I linked or the open folder and tell me whether it’s ready for customers. Choose the relevant tools yourself.
+>
+> Identify the main audiences and follow their key journeys. Compare product promises with actual behavior. Review business rules, failure recovery, retries, and existing security and privacy evidence.
+>
+> Ask before running project code, using external services or editing files. Run the applicable tests I approve. Keep private code and raw logs out of external tool calls.
+>
+> Give me one release recommendation. Rank issues by customer impact. For each, show proof, the smallest fix and how to verify it. Separate confirmed findings, assumptions and untested areas. After approved changes, repeat the same checks and report fixes, regressions and remaining gaps.
 
 [Compare 50 projects in 0.22.1](RUNTIME-47.md). Whole-project replay now follows renamed exports and retains lookup table initialization. Generated checks remain separate.
 
