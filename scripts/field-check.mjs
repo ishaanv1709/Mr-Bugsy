@@ -24,6 +24,18 @@ for(const width of [1360,390,320]){
  if(path==='docs'){
  assert.equal(await page.locator('.manual section').nth(1).getAttribute('id'),'start')
  assert.equal(await page.locator('#connector a').first().getAttribute('href'),'#hosted')
+ for(const [id,count] of [['hosted',14],['start',26]]){
+  const list=page.locator('#'+id+' [data-tool]')
+  assert.equal(await list.count(),count)
+  await list.first().evaluate(el=>el.closest('details').open=true)
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+ }
+ assert.equal(await page.locator('.manual section:not(#start) pre').filter({hasText:'npx'}).count(),0)
+ assert.equal(await page.locator('#prompts details').count(),9)
+ const prompt=page.locator('#prompts details').first()
+ await prompt.locator('summary').click()
+ await prompt.locator('.copy').click()
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await prompt.locator('code').textContent())
  const config=await page.request.get(base+'/bugsy-mcp.json')
  const args=(await config.json()).mcpServers['saas-audit-mcp'].args
  assert.equal(args.at(-1),'saas-audit-mcp')
