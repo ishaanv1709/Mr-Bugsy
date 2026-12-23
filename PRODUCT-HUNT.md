@@ -8,11 +8,14 @@ Mr Bugsy
 
 **Tagline**
 
-Catch bugs in your AI-built app before customers do
+Pre-launch checks for vibe-coded apps
 
 **Description**
 
-Would a customer lose their draft after signing in? Could two people book the last seat? Mr Bugsy is a free, open-source MCP for Codex and Claude Code. It reviews product flows, reliability and security evidence, shows what to fix first, and helps you retest the same cases.
+You told your AI how your app should work. You probably didn’t tell it what happens when two customers book the last seat, a payment succeeds but an order fails, or someone requests their data be deleted.
+Mr Bugsy acts as your product engineer, forward-deployed engineer (FDE) and software security reviewer inside Codex and Claude Code. It helps uncover issues you never thought about, flag gaps in compliance evidence and verify fixes before you ship.
+
+Free, open source and runs locally.
 
 | Field | Entry |
 | --- | --- |
@@ -26,6 +29,9 @@ Would a customer lose their draft after signing in? Could two people book the la
 | Demo | https://mr-bugsy.vercel.app/demo/ |
 | Docs | https://mr-bugsy.vercel.app/docs/ |
 | Feedback | https://mr-bugsy.vercel.app/about/#feedback |
+| Release | https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.29.0 |
+| Installer | https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.0.tgz |
+| MCP archive | https://mr-bugsy.vercel.app/saas-audit-mcp-0.29.0.tgz |
 | Promo code | Leave blank |
 
 ## First maker comment
@@ -55,7 +61,14 @@ I’d love to hear this from other builders. What’s one thing your first users
 
 ## Media
 
-Use Logo.png for the square icon. Upload the six numbered PNGs from gallery in order. Preview.jpg is the contact sheet. Mr-Bugsy-35s.mp4 is the launch cut with optional English captions. English.srt is provided separately. The 35-second video uses animated mockups and synthetic narration. It illustrates a team invite review, a suggested fix, approval and a retest. For a video link, use a supported public video host once the film has been approved for posting. The interactive demo already has a public link.
+Use Logo.png for the square icon and the six numbered gallery PNGs in order. Preview.jpg is the contact sheet.
+
+| Video | Role | English captions |
+| --- | --- | --- |
+| Mr-Bugsy-35s.mp4 | Main walkthrough | Mr-Bugsy-35s.srt |
+| Mr-Bugsy-22s.mp4 | Short introduction | Mr-Bugsy-22s.srt |
+
+Both cuts use animated mockups and synthetic narration. Use the longer cut first if the editor accepts only one video. The interactive demo is available at [mr-bugsy.vercel.app/demo](https://mr-bugsy.vercel.app/demo/).
 
 ## Demo walkthrough
 
