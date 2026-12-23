@@ -5,7 +5,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.25.0.tgz",
+        "--package=https://mr-bugsy.vercel.app/saas-audit-mcp-0.25.0.tgz",
         "saas-audit-mcp"
       ]
     }

@@ -1,6 +1,6 @@
 import {promptGuide} from './guide.mjs'
 import {writeFileSync,readFileSync} from 'node:fs'
-const repo='https://github.com/ishaanv1709/Mr-Bugsy',pkg=JSON.parse(readFileSync('public-demo/release.json')).package,npx='npx -y --package=https://saas-audit-mcp-demo.vercel.app'+pkg
+const repo='https://github.com/ishaanv1709/Mr-Bugsy',pkg=JSON.parse(readFileSync('public-demo/release.json')).package,npx='npx -y --package=https://mr-bugsy.vercel.app'+pkg
 const img=(n,cls='')=>'<img alt="" class="'+cls+'" src="/'+n+'.svg">'
 const brand='<a class="brand" href="/"><img alt="" src="/mr-bugsy.png">Mr Bugsy</a>'
 function page(title,path,body){
@@ -40,7 +40,7 @@ const args=['-y',npx.split(' ')[2],'saas-audit-mcp']
 
 const claude=JSON.stringify({mcpServers:{'saas-audit-mcp':{type:'stdio',command:'npx',args}}},null,2)
 writeFileSync('public-demo/bugsy-mcp.json',claude+'\n')
-const apps=block("npx -y https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz",'One-time setup')+'<p>Choose <b>3</b> to connect Codex and Claude Code together. For just one, choose <b>1</b> for Codex or <b>2</b> for Claude Code. Options 2 and 3 need the Claude Code CLI. For Claude Code desktop without the CLI, run setup in your project folder and choose <b>4</b>. This saves a project-specific .mcp.json with local paths. Keep it out of source control.</p><p>Wait for the sample review and connection confirmation. Reopen the app and approve the server if prompted. The app starts the installed copy automatically.</p>'
+const apps=block("npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.25.0.tgz",'One-time setup')+'<p>Choose <b>3</b> to connect Codex and Claude Code together. For just one, choose <b>1</b> for Codex or <b>2</b> for Claude Code. Options 2 and 3 need the Claude Code CLI. For Claude Code desktop without the CLI, run setup in your project folder and choose <b>4</b>. This saves a project-specific .mcp.json with local paths. Keep it out of source control.</p><p>Wait for the sample review and connection confirmation. Reopen the app and approve the server if prompted. The app starts the installed copy automatically.</p>'
 const topics=[['connector','Quick start'],['start','Install once'],['prompts','26 tools & prompts'],['sources','Choose a source'],['report','Read a report'],['native','Existing tests'],['discovery','UI discovery'],['changes','Verify a change'],['privacy','Security & privacy'],['help','Troubleshooting']]
 page('Docs','docs/',`<div class="wrap layout"><aside><label>Find a guide<input type="search" placeholder="Search docs…" aria-label="Search docs"></label><nav>${topics.map(([id,t])=>'<a href="#'+id+'">'+t+'</a>').join('')}</nav><small hidden id="empty">No matching guide</small></aside><div class="manual">
 <section id="connector">${img('book','spot')}<div class="kicker">Quick start</div><h1>Install once. Ask in chat.</h1>

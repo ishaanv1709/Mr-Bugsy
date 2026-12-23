@@ -4,11 +4,11 @@
 
 **Local · 26 tools.** With Node.js 24 and npm, run this once and choose Codex, Claude Code or both. The installer stores the verified package under your home folder and checks a bundled example. Claude user setup requires its CLI. The Claude desktop project option writes a machine-specific .mcp.json in the current folder.
 
-    npx -y https://saas-audit-mcp-demo.vercel.app/mr-bugsy-setup-0.25.0.tgz
+    npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.25.0.tgz
 
 Choose 3 for both Codex and Claude Code. Reopen the app, open your project and ask in chat.
 
-[Tool lists and prompts](https://saas-audit-mcp-demo.vercel.app/docs/)
+[Tool lists and prompts](https://mr-bugsy.vercel.app/docs/)
 
 Open a fresh agent session in your project and paste this request.
 
@@ -74,7 +74,7 @@ The MCP generates examples for a limited set of ordinary helpers, including nume
 
 [Compare the previous release across 30 pinned projects](FUNCTIONAL-RESULTS.md), including two groups of ten fresh projects. The report separates blind measurements from later tuning. A zero-example project has no demonstrated coverage.
 
-Run `node scripts/report41.mjs` from the repository to verify the 0.22.1 comparison receipts. Use the [interactive report](https://saas-audit-mcp-demo.vercel.app/demo/#examples) to filter by repository, newly measured examples or remaining blockers. Each row links to the pinned test.
+Run `node scripts/report41.mjs` from the repository to verify the 0.22.1 comparison receipts. Use the [interactive report](https://mr-bugsy.vercel.app/demo/#examples) to filter by repository, newly measured examples or remaining blockers. Each row links to the pinned test.
 
 ### Review the entire JavaScript and TypeScript tree
 
@@ -132,7 +132,7 @@ An explicitly authorized staging journey also records which same-origin response
 
 <p align="center">Free · MIT · Node 20+ · <a href="https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.22.1">v0.22.1</a></p>
 
-<p align="center"><a href="#quick-install">Install</a> · <a href="https://saas-audit-mcp-demo.vercel.app/docs/">Docs</a> · <a href="https://saas-audit-mcp-demo.vercel.app/demo/">Live demo</a> · <a href="examples/sample-report.json">Sample report</a> · <a href="BENCHMARK.md">Benchmarks</a></p>
+<p align="center"><a href="#quick-install">Install</a> · <a href="https://mr-bugsy.vercel.app/docs/">Docs</a> · <a href="https://mr-bugsy.vercel.app/demo/">Live demo</a> · <a href="examples/sample-report.json">Sample report</a> · <a href="BENCHMARK.md">Benchmarks</a></p>
 
 ## Mr Bugsy
 
@@ -158,7 +158,7 @@ Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub 
 
 > Review this project for launch. Show me the biggest customer issue first, the proof, the smallest fix and how to verify it. Cover security, reliability and product experience. Ask before executing code or making changes.
 
-[Run the browser proof](https://saas-audit-mcp-demo.vercel.app/demo/#proof) or [get a plain-language local report](FOUNDER.md). Node 20+ for read-only reviews. Node 24+ for contract execution.
+[Run the browser proof](https://mr-bugsy.vercel.app/demo/#proof) or [get a plain-language local report](FOUNDER.md). Node 20+ for read-only reviews. Node 24+ for contract execution.
 
 ## Specialist workflows
 
@@ -176,9 +176,9 @@ Run **review_security** and ask for **launchControls.reviewFirst**. [60 controls
 
 ## What if two repairs pass every test?
 
-Mr Bugsy can find an input where they disagree. In this [interactive replay](https://saas-audit-mcp-demo.vercel.app/demo/#question), choose how many credits 35 requests should cost. See which rounding rule fits the answer. Ask your agent to use `prepare_repair` with a formulas array to try your own examples. [See the data format](REPAIR.md).
+Mr Bugsy can find an input where they disagree. In this [interactive replay](https://mr-bugsy.vercel.app/demo/#question), choose how many credits 35 requests should cost. See which rounding rule fits the answer. Ask your agent to use `prepare_repair` with a formulas array to try your own examples. [See the data format](REPAIR.md).
 
-Try the [live shipping solver](https://saas-audit-mcp-demo.vercel.app/demo/#shipping). Four configurations fit 160 quotes but disagree on a 100-gram shipment. Supply one price to refit the contract in your browser. The local showcase checks three shipping contracts against 300 separate quotes.
+Try the [live shipping solver](https://mr-bugsy.vercel.app/demo/#shipping). Four configurations fit 160 quotes but disagree on a 100-gram shipment. Supply one price to refit the contract in your browser. The local showcase checks three shipping contracts against 300 separate quotes.
 
 ## Can you recover a billing system from invoices alone?
 
@@ -212,17 +212,17 @@ Ask your agent to review the same folder and brief before and after an approved 
 
 ## Would the customer see success too soon?
 
-[Rehearse eight failures](https://saas-audit-mcp-demo.vercel.app/demo/#rehearse), compare disposable invoice reads and choose a missing example. [Use the MCP to compare receipts, obligations and customer journeys](REHEARSAL.md).
+[Rehearse eight failures](https://mr-bugsy.vercel.app/demo/#rehearse), compare disposable invoice reads and choose a missing example. [Use the MCP to compare receipts, obligations and customer journeys](REHEARSAL.md).
 
 ## What changed for customers?
 
-Ask Mr Bugsy to rewind a Git project and show the first example that changed. [Try the replay](https://saas-audit-mcp-demo.vercel.app/demo/#rewind) or [inspect evidence and limitations](REWIND.md).
+Ask Mr Bugsy to rewind a Git project and show the first example that changed. [Try the replay](https://mr-bugsy.vercel.app/demo/#rewind) or [inspect evidence and limitations](REWIND.md).
 
 ## Try the offline demo
 
 After installing dependencies, run `npm run demo`. This starts the real MCP server, calls its tools on two bundled versions of a sample SaaS, and prints the before-and-after result. It needs no API key, staging account, or browser. The initial fixture has an invoice lookup without tenant scope and a homepage that omits agencies; the fixed fixture adds tenant scoping and an agency path. The output still shows remaining findings. This is source-review evidence, not a claim that a live cross-customer request was tested.
 
-Run `npm run demo:live` to add bounded HTTPS customer-isolation and role-matrix checks against the public [disposable demo fixture](https://saas-audit-mcp-demo.vercel.app/demo/). It uses invented records and the published `demo-owner` and `demo-other` test tokens: one route denies the second account, and one intentionally returns the same fixture record to both. With Chrome or Edge available, it also inspects the public Home, Docs, and Demo pages for navigation, mobile, and labeling issues, then clicks safe tabs on the homepage. These specific GET checks are authorized for visitors by the demo page. Use your own authorized staging accounts for any real product.
+Run `npm run demo:live` to add bounded HTTPS customer-isolation and role-matrix checks against the public [disposable demo fixture](https://mr-bugsy.vercel.app/demo/). It uses invented records and the published `demo-owner` and `demo-other` test tokens: one route denies the second account, and one intentionally returns the same fixture record to both. With Chrome or Edge available, it also inspects the public Home, Docs, and Demo pages for navigation, mobile, and labeling issues, then clicks safe tabs on the homepage. These specific GET checks are authorized for visitors by the demo page. Use your own authorized staging accounts for any real product.
 
 ## Evidence and limitations
 
