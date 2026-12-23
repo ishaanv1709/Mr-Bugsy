@@ -31,3 +31,4 @@ section{padding:84px 0}.tint,.end{background:#eeeafc;border-block:1px solid #d4c
 #sources article{scroll-margin-top:105px}#sources p code{overflow-wrap:anywhere}
 
 @media(max-width:900px){header nav{gap:clamp(13px,5vw,25px)}}
+footer .footer-brand{display:grid;gap:6px;margin-right:auto}footer .footer-brand small{font-size:14px;line-height:1.5;white-space:nowrap}@media(max-width:760px){footer .footer-brand{width:100%}}

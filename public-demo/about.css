@@ -1,17 +1,15 @@
 @font-face{font-family:Note;src:url(/italic.woff2)}
 .About .letter{max-width:970px;padding:70px 0 64px}
-.About .byline{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
-.About .byline img{mix-blend-mode:multiply;filter:brightness(1.14);margin-left:-9px}
 .About h1,.About h2,.About p{margin:0}
 .About h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.07em;line-height:1.02;margin:24px 0 58px}
-.About i,.About .sign{font:normal 1.02em/1.03 Note,Georgia,serif;letter-spacing:-.055em;color:#b23a0b}
+.About i{font:normal 1.02em/1.03 Note,Georgia,serif;letter-spacing:-.055em;color:#b23a0b}
 .About .story{max-width:725px;margin:auto;font-size:clamp(18px,2vw,22px);line-height:1.63;letter-spacing:-.024em}
 .About .story p+p,.About #feedback p{margin-top:22px}
 .About .pull{border-block:1px solid var(--line);display:flex;align-items:center;gap:40px;margin:54px auto;padding:42px 5%;font-size:clamp(28px,4vw,46px);font-weight:650;line-height:1.12;letter-spacing:-.05em}
 .About .pull i{display:block;margin-top:5px}
 .About h2{font-size:clamp(38px,5.3vw,65px);letter-spacing:-.06em;line-height:1.06;margin-bottom:24px}
-.About .story h2{font-size:clamp(33px,4vw,49px)}
-.About .sign{font-size:45px}
+.About .story a{text-decoration:underline;text-underline-offset:.16em}
+.About .story h2{margin-top:54px;font-size:clamp(33px,4vw,49px)}
 #feedback{background:#f7ecdc;padding:85px 0;scroll-margin-top:12px}
 .report-grid{max-width:970px;display:grid;grid-template-columns:4fr 5fr;gap:8%;font-size:18px}
 .report-grid h2{margin-top:22px}
