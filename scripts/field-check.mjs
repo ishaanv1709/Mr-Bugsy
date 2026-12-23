@@ -20,7 +20,18 @@ for(const width of [1360,390,320]){
  for(const path of ['','docs','demo']){
  await page.goto(base+'/'+(path?path+'/':''));await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)))
  if(process.env.SHOTS)await page.screenshot({animations:"disabled",path:process.env.SHOTS+'/'+(path||'home')+width+'.png',fullPage:width===390||width===1360})
- assert.equal(await page.locator('header .brand img').getAttribute('src'),'/brand.webp');if(!path){if(width===320)assert.equal(await page.locator('.console').evaluate(e=>getComputedStyle(e).animationName),'none');await page.click('.modes button:last-child');assert((await page.locator('.answer').innerText()).includes('workspace'));assert.equal(await page.locator('.lenses article').count(),3);assert.equal(await page.locator('.lenses li').count(),12);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
+ assert.equal(await page.locator('header .brand img').getAttribute('src'),'/brand.webp');if(!path){
+   if(width===320)assert.equal(await page.locator('.dawn .sun img').evaluate(e=>getComputedStyle(e).animationName),'none')
+   for(const [label,proof] of [['Product','empty workspace'],['Reliability','Enrollment times out'],['Security','billing permissions']]){
+     await page.locator('.dawn .input',{hasText:label}).click()
+     assert.equal(await page.locator('.dawn .input[aria-pressed=true]').textContent(),label)
+     await page.locator('.dawn .proof-link').click()
+     assert((await page.locator('.dawn dialog').innerText()).includes(proof))
+     assert.equal(await page.locator('.dawn dialog a').isVisible(),label==='Reliability')
+     await page.keyboard.press('Escape')
+     assert.equal(await page.locator('.dawn dialog').isVisible(),false)
+   }
+   assert.equal(await page.locator('.lenses article').count(),3);assert.equal(await page.locator('.lenses li').count(),12);assert((await page.locator('#features').innerText()).includes('Forward-Deployed Engineering (FDE)'));for(const el of await page.locator('.lenses summary').all()){await el.click();assert(await el.locator('..').locator('pre code').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)}await page.locator('.risk').last().click();await page.click('#briefcopy');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('retention'))}
  if(path==='docs'){
  assert.equal(await page.locator('.manual section').nth(1).getAttribute('id'),'start')
  assert.equal(await page.locator('#connector a').first().getAttribute('href'),'#full-review')
