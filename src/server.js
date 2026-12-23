@@ -75,6 +75,13 @@ async function review(args,options={}){
   if(args.functional_baseline)throw Error('functional_baseline requires project replay.')
   const {files,pages}=await loadInput(args);
   const report=analyze({pages,files,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],mode:args.source_type});
+  if(files.length){
+    const {reviewButtons,reviewCompletion}=await import('./action-evidence.js')
+    const rows=[]
+    reviewButtons(files,row=>rows.push(row))
+    for(const file of files)if(/\.[cm]?[jt]sx?$/.test(file.path))reviewCompletion(file,row=>rows.push(row))
+    report.actionEvidence=rows.slice(0,24)
+  }
   const resources=args.resources||[...new Set(files.flatMap(f=>[...f.content.matchAll(/prisma\.(\w+)\./g)].map(m=>m[1])))].slice(0,10);
   report.launchPlan=(await import('./plan.js')).launchPlan({files,pages,sourceType:args.source_type,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[]},resources);
   report.coverage={files:files.coverage||{analyzed:files.length},pages:pages.length,failedPages:pages.filter(p=>!p.status||p.status>=400).length,behavior:'not executed'};
@@ -109,7 +116,7 @@ async function review(args,options={}){
     if(args.source_type==='website')throw Error('Rewind needs a Git folder or GitHub repository.')
     report.founder.rewind=files.rewind??(await import('./rewind.js')).rewind(args.source,{depth:args.history_depth,complaint:args.complaint,working:files})
   }
-  return {content:[{type:'text',text:(report.founder.rewind?(await import('./rewind.js')).rewindText(report.founder.rewind)+'\n\n':'')+(await import('./founder.js')).renderFounder(report.founder)}],structuredContent:report};
+  return {content:[{type:'text',text:(report.founder.rewind?(await import('./rewind.js')).rewindText(report.founder.rewind)+'\n\n':'')+(await import('./founder.js')).renderFounder(report.founder)+(report.actionEvidence||[]).map(row=>'\n\n'+row.kind+' — '+row.evidence.join(', ')+'\n'+row.detail+'\n'+row.fix+'\n'+row.retest).join('')}],structuredContent:report};
 }
 
 const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).min(1).max(8)
@@ -143,7 +150,7 @@ const reviewSchema=z.object({
   description:z.string().max(3000).optional().describe('What the product promises, who it serves, and how it makes money.'),
   resources:z.array(z.string().trim().min(1).max(60)).max(12).optional().describe('Customer-owned resources for the access plan, such as invoices or projects.'),
   audiences:z.array(z.string().min(1).max(80)).max(10).optional().describe('Intended user or buyer groups.'),
-  journeys:z.array(z.string().min(1).max(100)).max(20).optional().describe('Critical user workflows such as signup, invite, checkout, and recovery.')
+  journeys:z.array(z.string().min(1).max(500)).max(20).optional().describe('Critical user workflows such as signup, invite, checkout, and recovery.')
 });
 const observedValue=z.union([z.boolean(),z.number().finite()]);
 const trialLabel=z.string().regex(/^[a-zA-Z0-9_.-]{1,64}$/)
@@ -205,7 +212,7 @@ const publicAuditSchema=z.object({
   url:z.url().describe('Public HTTPS SaaS website.'),
   description:z.string().max(3000).optional().describe('Product promise and intended users.'),
   audiences:z.array(z.string().min(1).max(80)).max(10).optional(),
-  journeys:z.array(z.string().min(1).max(100)).max(20).optional(),
+  journeys:z.array(z.string().min(1).max(500)).max(20).optional(),
   max_pages:z.number().int().min(1).max(5).optional().describe('Pages for each browser lens, default 2.'),
   max_actions:z.number().int().min(1).max(20).optional().describe('Total safe click attempts across desktop and mobile, default 6.')
 });
@@ -224,6 +231,34 @@ const compareSchema=z.object({before:reportSchema,after:reportSchema});
 export function createServer({publicAuditDeps={},approve,freeze=process.argv.includes('--freeze')}={}){
   const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version},{maxToolInputElements:80_000});
   if(freeze)freezeServer(server,approve)
+  if(process.argv.includes('--customer-review')){
+    const schema=reviewSchema.pick({workflow:true,source_type:true,source:true,description:true,audiences:true,journeys:true}).strict()
+    for(const name of ['review_saas_product','review_product_engineering','review_fde']){
+      const only=name==='review_saas_product'?undefined:name
+      server.registerTool(name,{description:'Read-only customer experience and reliability review. Use workflow release only for a local folder.',inputSchema:schema,annotations:{readOnlyHint:true}},async args=>{
+        if(args.source_type==='folder')return result(await releaseReview(args,only))
+        if(args.workflow)throw Error('Use release only with a local folder.')
+        if(args.source_type==='github'){
+          const data=await sourceFromGithub(args.source,undefined,false,async (source,commit)=>{
+            const report=await releaseReview({...args,source},only)
+            return {...report,commit,scope:'Read-only public GitHub snapshot. No project code executed.',routes:undefined}
+          })
+          return result(data)
+        }
+        const pages=await crawl(args.source)
+        if(!pages[0]?.status||pages[0].status>=400)throw Error('Homepage unavailable. Review incomplete.')
+        const input={...args,sourceType:'website',pages,files:[]}
+        const product=reviewProduct(input)
+        return result({
+          scope:'Public page content only. No signed-in workflows or backend execution.',
+          pages:(await import('./action-evidence.js')).publicPageEvidence(pages),
+          product:only==='review_fde'?undefined:{message:product.message,checks:product.checks,entryRoutes:product.entryRoutes,firstPriority:product.firstPriority},
+          reliability:only==='review_product_engineering'?undefined:reviewFde(input)
+        })
+      })
+    }
+    return server
+  }
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
   if(process.argv.includes('--simple'))return server;
   server.registerTool('probe_staging_resilience',{title:'Probe staging resilience',description:'Run up to 30 GET requests with at most 3 workers against an authorized public staging site. Report errors and latency percentiles; this is not a capacity benchmark.',inputSchema:probeSchema,annotations:{readOnlyHint:true}},async args=>result(await probeStaging(args.url,args.authorized,args.requests,args.concurrency)));

@@ -64,7 +64,11 @@ export async function checkoutGithub(value){
  await cloneGithub(u.href,target)
  return {target,revision:execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',windowsHide:true}).trim(),executed:false}
 }
-export async function sourceFromGithub(value,history,replay=false){const u=githubUrl(value);const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');if(history&&(!Number.isInteger(history.depth)||history.depth<2||history.depth>12))throw Error('Choose 2 to 12 revisions');await cloneGithub(u.href,target,history?.depth);
+export async function sourceFromGithub(value,history,replay=false,readSnapshot){const u=githubUrl(value);const base=await mkdtemp(join(tmpdir(),'saas-audit-mcp-'));try{const target=join(base,'repo');if(history&&(!Number.isInteger(history.depth)||history.depth<2||history.depth>12))throw Error('Choose 2 to 12 revisions');await cloneGithub(u.href,target,history?.depth);
+ if(readSnapshot){
+  const commit=execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',timeout:8000,windowsHide:true}).trim()
+  return await readSnapshot(target,commit)
+ }
  const files=await filesFromFolder(target,replay);
  files.coverage.revision=execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:target,encoding:'utf8',timeout:8000,windowsHide:true}).trim();
  if(history){const {rewind}=await import('./src/rewind.js');files.rewind=rewind(target,history)}

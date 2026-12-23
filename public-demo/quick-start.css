@@ -12,6 +12,21 @@
 #sources pre code{font:inherit}
 #sources pre strong{color:#ffbd95;font-weight:700}
 #full-review{scroll-margin-top:20px}
+#folder-report{scroll-margin-top:24px;margin-top:36px;background:white;border:1px solid var(--line);padding:clamp(16px,3vw,32px);border-radius:16px}
+#folder-report h3{margin-top:12px;font-size:clamp(25px,3vw,33px)}
+#folder-report h4{margin:24px 0 10px;line-height:1.25;font-size:19px;letter-spacing:-.025em}
+#folder-report .issue{margin-top:20px;border-top:1px solid var(--line)}
+#folder-report p{margin:10px 0;line-height:1.55;font-size:16px}
+#folder-report b{color:#211f2c}
+#folder-report .sample-scope{font-size:14px;color:#605b6b}
+#folder-report td,#folder-report th{padding:9px 6px;border-bottom:1px solid var(--line)}
+#folder-report td:last-child{font-weight:650;color:#176043}
+#codex-reply{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+#codex-reply summary{color:#272044}
+#codex-reply ul{padding-left:18px}
+#codex-reply li{margin:7px 0}
+#codex-reply td:last-child{color:inherit;font-weight:400}
+#codex-reply table{table-layout:fixed}
 @media(max-width:520px){
   #review-tabs button{font-size:14px}
   #sources .code pre{font-size:15px;padding:16px}

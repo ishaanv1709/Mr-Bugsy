@@ -1,0 +1,122 @@
+<article id="folder-report" aria-labelledby="folder-verdict">
+  <div class="kicker">Sample report · Local folder</div>
+  <h3 id="folder-verdict">Team Notes · Hold this release</h3>
+  <p>Fix note creation first. The only button on the opening screen goes nowhere. The save function also says “Saved” while the write can still fail.</p>
+  <p class="sample-scope">You’ll get a written reply in your coding agent. This example uses a three-file demo and a development build of Mr Bugsy. Your findings and formatting will vary.</p>
+  <details id="codex-reply"><summary>Read the actual Codex reply</summary>
+<h4>Mr Bugsy’s release review</h4>
+<p><strong>Recommendation: Hold the release.</strong> Customers cannot create their first note, and the save function can report success before their work is saved.</p>
+<h4>Fix these first</h4>
+<h4>1. Critical — Customers cannot create a note</h4>
+<p><strong>Mr Bugsy finding · <code>index.html:1</code></strong></p>
+<ul>
+<li><strong>Expected:</strong> Clicking “Create note” opens an editor.</li>
+<li><strong>Actual:</strong> The button has no connected action.</li>
+<li><strong>Smallest fix:</strong> Connect the button to a working note editor and save flow.</li>
+<li><strong>Retest:</strong> Activate the button by mouse and keyboard. Each activation should open exactly one editor.</li>
+</ul>
+<h4>2. High — Customers could lose work</h4>
+<p><strong>Mr Bugsy finding · <code>save.js:2–3</code></strong></p>
+<ul>
+<li><strong>Expected:</strong> “Saved” appears only after persistence succeeds.</li>
+<li><strong>Actual:</strong> The function announces success before awaiting persistence. A subsequent failure could leave customers believing their work is safe.</li>
+<li><strong>Smallest fix:</strong> Show “Saving…” while waiting, confirm success afterward, and preserve the draft with a retry option on failure.</li>
+<li><strong>Retest:</strong> Delay and reject a save. No success message should appear. Retry successfully and confirm “Saved” appears exactly once.</li>
+</ul>
+<h4>My independent source review</h4>
+<p>I cross-checked all three saved files and confirmed both findings.</p>
+<p>The customer journey stops at the first action.</p>
+<table>
+<thead>
+<tr>
+<th>Promised experience</th>
+<th>What the source provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signup</td>
+<td>No signup screen or flow</td>
+</tr>
+<tr>
+<td>Invite a teammate</td>
+<td>Promised in <code>README.md:2</code>, no visible invitation control</td>
+</tr>
+<tr>
+<td>Write a shared note</td>
+<td>An inactive Create note button</td>
+</tr>
+<tr>
+<td>Automatic draft saving</td>
+<td>A disconnected save function</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Additional finding — High.</strong> The page loads <code>save.js</code> as a classic script, but <code>save.js:1</code> uses an ES module export. The browser cannot parse that export in a classic script.</p>
+<p><strong>Fix:</strong> Load it as a module and connect the editor to <code>saveNote</code>. Supply a persistence implementation.</p>
+<p><strong>Retest:</strong> Create a note, type content, wait for confirmation and reload. The same content must remain available.</p>
+<h4>Unverified concerns</h4>
+<p>Missing evidence is not a confirmed defect.</p>
+<ul>
+<li><strong>Reliability:</strong> Recovery after interrupted saves and duplicate requests remains unproven.</li>
+<li><strong>Privacy and access:</strong> No supporting tests or records establish who can read, edit or share customer notes.</li>
+<li><strong>Automated coverage:</strong> Zero test files, examples or recorded CI results were found.</li>
+</ul>
+<h4>Review completion</h4>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>review_saas_product</code></td>
+<td>Completed</td>
+</tr>
+<tr>
+<td>Product engineering, FDE, business rules and release decision</td>
+<td>Completed internally</td>
+</tr>
+<tr>
+<td><code>generate_regression_tests</code></td>
+<td>Generated two checks, not executed</td>
+</tr>
+<tr>
+<td>Revision consistency</td>
+<td>Matched <code>c0b29787c085b7f9ceb2d4a1</code></td>
+</tr>
+</tbody>
+</table>
+<p>All required follow-ups completed. Browser testing, project execution, security testing, external services, edits and historical comparison were skipped.</p>
+<p><strong>Fix note creation first, then make saving trustworthy.</strong> No files were changed. After an approved fix, repeat this review against the new revision and compare both findings.</p>
+  </details>
+  <p class="sample-scope">The summary below includes separate browser and save tests. A first review suggests tests. Before-and-after results require a fix and a retest.</p>
+  <div class="issue">
+    <h4>1. New users can’t create a note</h4>
+    <p><b>Product · <code>index.html:1</code></b></p>
+    <p>Mr Bugsy found no form or click handler for “Create note”. In Chromium, clicking it left the page unchanged. No editor opened.</p>
+    <p><b>Fix</b> Connect the button to an editor and move focus to the text field.</p>
+    <p><b>Retest</b> Create a note, write a sentence, save and reload. Reopen the note and check that the sentence is still there.</p>
+  </div>
+  <div class="issue">
+    <h4>2. “Saved” appears before the write finishes</h4>
+    <p><b>Reliability · <code>save.js:2–3</code></b></p>
+    <p>Mr Bugsy found that the code sets the success message before waiting for storage. In a separate test, the message stayed “Saved” even when the write failed.</p>
+    <p><b>Fix</b> Show “Saving” while the write is pending. Keep the draft on failure and show “Saved” only after confirmation.</p>
+    <p><b>Retest</b> Delay the write, reject it, then retry successfully. Only the successful attempt should say “Saved”.</p>
+  </div>
+  <h4>After the sample fixes</h4>
+  <table><thead><tr><th>Check</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Create note</td><td>No editor</td><td>Editor opens</td></tr>
+      <tr><td>Write pending</td><td>Saved</td><td>Saving</td></tr>
+      <tr><td>Write rejected</td><td>Saved</td><td>Save failed</td></tr>
+      <tr><td>Retry succeeds</td><td>Saved</td><td>Saved</td></tr>
+    </tbody>
+  </table>
+  <h4>What still needs proof</h4>
+  <p><b>Security and privacy</b> This folder has no account or permission test results. Customer isolation remains unverified.</p>
+  <p><b>Release decision</b> Both original findings cleared on the second review. The agent also noticed that the README promises shared notes, while the repaired demo saves only in this browser. Limit the release to personal notes until sharing and permissions are verified.</p>
+</article>

@@ -18,9 +18,12 @@ export function reviewProduct({files=[],pages=[],description='',audiences=[],jou
   const visible=strip(html.replace(/<!--[^]*?-->/g,'').replace(/^\s*\/\/.*$/gm,''));
   const pageText=pages.map(p=>({label:p.url,text:strip(p.html||'')}));
   const fileText=files.map(f=>({label:f.path,text:strip(f.content.replace(/^\s*\/\/.*$/gm,'').replace(/\/\*[^]*?\*\//g,''))}));
-  const links=[...html.matchAll(/<(?:a|button)\b([^>]*)>([\s\S]*?)<\/(?:a|button)>/gi)].slice(0,40).filter(m=>!/(?:^|\s)disabled(?:\s|=|$)|aria-disabled=["\x27]true/i.test(m[1])).map(m=>({text:strip(m[2]).slice(0,80),href:m[1].match(/href=["']([^"']+)/i)?.[1]||null})).filter(x=>x.text);
-  const cta=links.find(x=>x.href!=='#'&&!/^javascript:/i.test(x.href||'')&&/start|try|sign.?up|register|book|demo|create|join|request access|get access/i.test(x.text));
-  const entryRoutes=links.filter(x=>x.href&&/start|try|sign.?up|register|book|demo|create|join|request access|get access|pricing|plans|docs|help/i.test(x.text)).slice(0,12).map(link=>{
+  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||html;
+  const actionsIn=markup=>[...markup.matchAll(/<(?:a|button)\b([^>]*)>([\s\S]*?)<\/(?:a|button)>/gi)].slice(0,40).filter(m=>!/(?:^|\s)disabled(?:\s|=|$)|aria-disabled=["\x27]true/i.test(m[1])).map(m=>({text:strip(m[2]).slice(0,80),href:m[1].match(/href=["']([^"']+)/i)?.[1]||null})).filter(x=>x.text);
+  const links=actionsIn(html);
+  const likelyAction=x=>x.href!=='#'&&!/^javascript:/i.test(x.href||'')&&/start|install|try|sign.?up|register|book|demo|create|join|request access|get access/i.test(x.text);
+  const cta=actionsIn(main).find(likelyAction)||links.find(likelyAction);
+  const entryRoutes=links.filter(x=>x.href&&/start|install|try|sign.?up|register|book|demo|create|join|request access|get access|pricing|plans|docs|help/i.test(x.text)).slice(0,12).map(link=>{
     let resolved=null;
     try{resolved=new URL(link.href,home?.label?.startsWith('http')?home.label:'https://local.invalid').href;}catch{}
     const sampled=pages.find(page=>page.url===resolved);

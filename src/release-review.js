@@ -8,6 +8,7 @@ import {reviewFde} from './fde.js'
 import {decision} from './recovery.js'
 import {receiptFile,testReceipts} from './test-receipts.js'
 import {journeyTranslations} from './journey-evidence.js'
+import {reviewButtons,reviewCompletion} from './action-evidence.js'
 
 const ignored=/^(?:\.git|\.env.*|\.next|\.nuxt|\.venv|\.cache|\.output|node_modules|coverage|dist|target|vendor|build|out|__pycache__|package-lock.json|.*\.min\.js)$/i
 const eligible=/\.(?:html?|jsx?|[cm]?[jt]s|tsx|vue|svelte|astro|json|mdx?|py|rb|go|php|java|cs|rs|ya?ml)$/i
@@ -102,6 +103,7 @@ function localeChecks(files,add){
 }
 function product(input,add){
  const {files}=input
+ reviewButtons(files,add)
  const localizedJourneys=localeChecks(files,add)
  const byKey=new Map(localizedJourneys.map(h=>[h.reference+'#'+h.key,h]))
  for(const hit of [...byKey.values()].slice(0,12))add({kind:'missing journey translation',evidence:[hit.source,hit.reference,...hit.affected.slice(0,3)],detail:'A '+hit.journey+' view references '+hit.key+' which is missing in '+hit.affected.length+' catalog(s). '+(hit.fallbackHint?'An English fallback may supply this label. See '+hit.fallbackHint+'.':'Fallback behavior needs confirmation.'),certainty:'snapshot mismatch',fix:'Translate the referenced message or declare an intentional fallback.',retest:'Open this flow in the affected languages and compare the rendered message.'})
@@ -125,6 +127,7 @@ function product(input,add){
 function reliability(input,add){
  const files=input.files.filter(f=>!tests.test(f.path)&&/\.(?:[cm]?[jt]sx?|vue|svelte)$/.test(f.path)&&f.size<250000)
  for(const f of files){
+  reviewCompletion(f,add)
   if(!/switch\s*\(|allSettled\s*\(|Promise\.all\s*\(/.test(f.content))continue
   const tree=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
   if(tree.parseDiagnostics.length)continue

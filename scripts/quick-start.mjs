@@ -58,7 +58,7 @@ Give me the most important improvement first. For each issue, include the exact 
 List the tools and pages actually reviewed. Keep assumptions separate. Mark signed-in behavior, backend processes and anything you couldn’t see as unknown. End with one recommendation for the public experience.`
 
 const sources=[
-  ['local-folder','Folder','Open your project in a new chat. Copy and send this prompt.',folder,'full-review-prompt'],
+  ['local-folder','Folder','Open your project in a new chat. Copy and send this prompt. <a href="#folder-report">See a sample report ↓</a>',folder,'full-review-prompt'],
   ['github-repo','GitHub','Replace <code>OWNER/REPO</code> with your public repository’s owner and name. For a private repo, open a local copy and choose Folder.',github,'github-review-prompt'],
   ['live-url','Live website','Replace <code>https://example.com</code> with your public homepage before sending.',website,'website-review-prompt']
 ]
