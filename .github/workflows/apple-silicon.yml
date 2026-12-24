@@ -1,7 +1,7 @@
 name: Apple Silicon public installation
 on:
   push:
-    branches: [apple-silicon-verify]
+    branches: [apple-silicon-verify, apple-silicon-preview]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        os: ${{ fromJSON(github.ref_name == 'apple-silicon-preview' && '["xcode-27"]' || '["macos-15","macos-26"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
