@@ -29,9 +29,9 @@ Free, open source and runs locally.
 | Demo | https://mr-bugsy.vercel.app/demo/ |
 | Docs | https://mr-bugsy.vercel.app/docs/ |
 | Feedback | https://mr-bugsy.vercel.app/about/#feedback |
-| Release | https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.29.4 |
-| Installer | https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.4.tgz |
-| MCP archive | https://mr-bugsy.vercel.app/saas-audit-mcp-0.29.4.tgz |
+| Release | https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.29.5 |
+| Installer | https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.5.tgz |
+| MCP archive | https://mr-bugsy.vercel.app/saas-audit-mcp-0.29.5.tgz |
 | Promo code | Leave blank |
 
 ## First maker comment
@@ -79,8 +79,8 @@ Both cuts use animated mockups and synthetic narration. Use the longer cut first
 
 ## Notes for launch-day answers
 
-- **What changed in 0.29.4?** Mr Bugsy now flags standalone HTML buttons with no visible action and success messages shown before a write finishes. Setup prints the same full folder prompt as the docs.
-- **How do I install it?** Run `npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.4.tgz` once. Choose your app, reopen it and use the complete prompt in the docs.
+- **What changed in 0.29.5?** Mr Bugsy now flags standalone HTML buttons with no visible action and success messages shown before a write finishes. Setup prints the same full folder prompt as the docs.
+- **How do I install it?** Run `npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.5.tgz` once. Choose your app, reopen it and use the complete prompt in the docs.
 - **Will my app be uploaded?** The MCP runs locally. Agent providers may process returned evidence. A public GitHub or website review requires network access.
 - **Does it fix everything?** It suggests fixes and can apply supported configuration changes with approval. Use your coding agent for broader edits, then ask for a retest.
 - **Does a clean review certify my app?** No. Results depend on the source and checks that actually ran. Production behavior, legal requirements and unverified access rules may still need human review.

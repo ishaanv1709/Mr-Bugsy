@@ -1,3 +1,4 @@
+import {documentOutcomes} from './document-outcomes.js'
 import {controlEvidence,markupControl} from './control-evidence.js'
 import ts from 'typescript'
 import {posix as path} from 'node:path'
@@ -198,6 +199,7 @@ export function reviewPagePromises(pages,add){
  for(const page of pages){
   if(!page.html||page.status>=400)continue
   const doc=parse(page.html,{sourceCodeLocationInfo:true})
+  if(page.status||/<(?:!doctype\s+html|html|body)\b/i.test(page.html))documentOutcomes(doc,page,add)
   const text=n=>n.value??n.childNodes?.map(text).join(' ')??''
   const stack=[doc]
   for(const n of stack){

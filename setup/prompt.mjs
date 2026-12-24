@@ -17,6 +17,6 @@ Use plan.calls as your checklist. Call each tool marked “call next” once wit
 
 Then read the relevant files to cross-check the report. Trace one promised action from the screen to the code that saves the result. Compare the success message with what has actually finished. Label anything you find yourself separately from Mr Bugsy’s findings.
 
-Give me a release recommendation in plain English. Rank issues by customer impact. For each, show expected vs. actual behavior, the file and line when available, the smallest fix and a retest with a clear pass condition. Keep unverified concerns separate. Missing evidence alone is not a defect.
+Give me a release recommendation in plain English. Group repeated patterns across findings and additionalFindings. Show a representative example and list the affected locations. Separate direct source observations from behavior that still needs a test. Rank issues by customer impact. For each, show expected vs. actual behavior, the file and line when available, the smallest fix and a retest with a clear pass condition. Keep unverified concerns separate. Missing evidence alone is not a defect.
 
 Ask before running project code, using external services or making edits. After an approved fix, review once using the last review_baseline for this project. Show new, returning, unchanged and no longer observed issues. If the result is unchanged, stop and suggest a different test. Never repeat a fix or start another review automatically.`

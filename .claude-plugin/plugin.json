@@ -1,6 +1,6 @@
 {
   "name": "saas-audit-mcp",
-  "version": "0.29.4",
+  "version": "0.29.5",
   "description": "Mr Bugsy local MCP for defensive SaaS security, FDE, and product engineering reviews",
   "author": {
     "name": "Mr Bugsy"

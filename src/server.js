@@ -82,7 +82,9 @@ async function review(args,options={}){
     const {reviewButtons,reviewCompletion}=await import('./action-evidence.js')
     const rows=[]
     const {reviewPromises}=await import('./promise-evidence.js')
+    const {reviewAsync}=await import('./async-outcomes.js')
     reviewPromises(files,row=>rows.push(row))
+    for(const f of files)reviewAsync(f,row=>rows.push(row))
     reviewButtons(files,row=>rows.push(row))
     for(const file of files)if(/\.[cm]?[jt]sx?$/.test(file.path))reviewCompletion(file,row=>rows.push(row))
     report.actionEvidence=rows.slice(0,24)
@@ -134,7 +136,7 @@ const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).m
 const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewId=z.string().regex(/^[a-f0-9]{24}$/)
 const reviewSchema=z.object({
-  review_baseline:z.object({modelIds:z.array(reviewId).max(2).optional(),scope:reviewId,revision:reviewId,ids:z.array(reviewId).max(24),past:z.array(reviewId).max(96),limited:z.boolean()}).strict().optional().describe('Previous release review_baseline for this project only. Reuse after changes if the MCP process restarted.'),
+  review_baseline:z.object({modelIds:z.array(reviewId).max(2).optional(),suggested:z.array(reviewId).max(26).optional(),scope:reviewId,revision:reviewId,ids:z.array(reviewId).max(96),past:z.array(reviewId).max(96),limited:z.boolean()}).strict().optional().describe('Previous release review_baseline for this project only. Reuse after changes if the MCP process restarted.'),
   render_public:z.literal(true).optional().describe('Only with permission for a public GET-only browser review in website release mode.'),
   workflow:z.literal('release').optional(),
   discover_ui:z.boolean().optional(),execution_approved:z.boolean().optional(),
@@ -276,6 +278,7 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
   }
   let plan
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},async args=>{
+    if(!args.workflow&&Object.keys(args).every(k=>['source_type','source','active_file','review_baseline','render_public'].includes(k)))args={...args,workflow:'release'}
     if(args.workflow&&!plan)plan=(await import('./review-plan.js')).reviewPlanner()
     return review(args,{plan})
   });

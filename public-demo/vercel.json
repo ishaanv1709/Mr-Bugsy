@@ -1,13 +1,13 @@
 {
   "redirects": [
     {
-      "source": "/mr-bugsy-setup-0.29.4.tgz",
-      "destination": "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.29.4/mr-bugsy-setup-0.29.4.tgz",
+      "source": "/mr-bugsy-setup-0.29.5.tgz",
+      "destination": "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.29.5/mr-bugsy-setup-0.29.5.tgz",
       "permanent": false
     },
     {
-      "source": "/saas-audit-mcp-0.29.4.tgz",
-      "destination": "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.29.4/saas-audit-mcp-0.29.4.tgz",
+      "source": "/saas-audit-mcp-0.29.5.tgz",
+      "destination": "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v0.29.5/saas-audit-mcp-0.29.5.tgz",
       "permanent": false
     }
   ],

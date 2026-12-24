@@ -1,5 +1,12 @@
 # Mr Bugsy releases
 
+## 0.29.5
+
+- Look for a busy state that skips its reset on rejection, a success message disconnected from the actual write, and side effects in a state updater. Keep potential customer impact separate from the source observation.
+- Review icon-only actions, groups of inactive choices, placeholder navigation and references to missing form or section targets.
+- Start release reviews for simple folder, GitHub and website requests. Preserve the explicit release workflow in Quick Start. Group repeated patterns and keep up to 96 observations available for comparisons.
+- Recognize equivalent source URLs and avoid repeating optional suggestions. Only request project or browser execution with permission.
+
 ## 0.29.4
 
 - Trace supported JSX milestones through local imports and event queries. Compare trial labels to the next plan-selection step. Flag keyboard and naming gaps for a rendered retest.

@@ -25,7 +25,7 @@ Follow plan.calls once using the supplied arguments. Do not repeat completed sta
 Show me what matters for release
 Rank issues by customer impact. For each, compare expected and observed behavior, cite the file and line when available, suggest the smallest change and give a retest with a clear pass condition. Distinguish tests written from tests actually run.
 
-List the tools, branch, commit and files covered when available. State what was skipped. Missing evidence alone is not a defect. Give one release recommendation limited to the revision reviewed.
+Group repeated patterns across findings and additionalFindings. Include affected locations and separate source observations from behavior that needs a test. List the tools, branch, commit and files covered when available. State what was skipped. Missing evidence alone is not a defect. Give one release recommendation limited to the revision reviewed.
 
 Ask before installing dependencies, running code or editing files. Do not push changes. After an approved update, use the last review_baseline for this repository and compare the two commits once. Show what changed, what returned and what remains unverified. Stop if the same concern persists. Suggest a different test.`
 
@@ -45,7 +45,7 @@ Follow plan.calls once. Report incomplete browser checks and ask before any inte
 
 Give me the most important improvement first. For each issue, include the exact page and wording, who it affects, a specific fix and how to check the result. Suggest replacement copy when the wording is the problem.
 
-List the tools and pages actually reviewed. Keep assumptions separate. Mark signed-in behavior, backend processes and anything you couldn’t see as unknown. End with one recommendation for the public experience.`
+Group repeated patterns across findings and additionalFindings. Include the affected pages. List the tools and pages actually reviewed. Keep assumptions separate. Mark signed-in behavior, backend processes and anything you couldn’t see as unknown. End with one recommendation for the public experience.`
 
 const sources=[
   ['local-folder','Folder','Use the chat where you worked on the project. In a new chat, open just that project or name it in your request. Copy and send this prompt. <a href="#folder-report">See a sample report ↓</a>',folder,'full-review-prompt'],
