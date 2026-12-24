@@ -52,6 +52,13 @@ for(const width of [1360,390,320]){
   await setup.locator('.copy').click()
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx -y https://mr-bugsy.vercel.app'+manifest.installer+' '+id)
  }
+ const archive=page.locator('details:has(#archive-command)')
+ await archive.locator('summary').click()
+ assert.equal(await archive.locator('a').getAttribute('href'),'https://mr-bugsy.vercel.app'+manifest.installer)
+ await archive.locator('.copy').click()
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx -y --package=".'+manifest.installer+'" mr-bugsy-setup')
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+ await archive.locator('summary').click()
  assert.equal(await page.locator('.manual section').nth(2).getAttribute('id'),'sources')
  assert.equal(await page.locator('#sources [role=tab]').count(),3)
  for(const [id,type,needle] of [['local-folder','folder','workflow "release"'],['github-repo','github','https://github.com/OWNER/REPO'],['live-url','website','https://example.com']]){
