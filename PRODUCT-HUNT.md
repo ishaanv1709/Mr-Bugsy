@@ -13,7 +13,7 @@ Pre-launch checks for vibe-coded apps
 **Description**
 
 You told your AI how your app should work. You probably didn’t tell it what happens when two customers book the last seat, a payment succeeds but an order fails, or someone requests their data be deleted.
-Mr Bugsy acts as your product engineer, forward-deployed engineer (FDE) and software security reviewer inside Codex and Claude Code. It helps uncover issues you never thought about, flag gaps in compliance evidence and verify fixes before you ship.
+Mr Bugsy acts as your product engineer, forward-deployed engineer (FDE) and software security reviewer inside Codex and Claude Code. It shows you what you missed, what to fix first and how to check that the fix actually works.
 
 Free, open source and runs locally.
 
