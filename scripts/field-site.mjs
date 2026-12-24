@@ -1,6 +1,7 @@
-import {quickStart} from './quick-start.mjs'
-import {promptGuide} from './guide.mjs'
+import {quickStart,fullRequests} from './quick-start.mjs'
+import {promptGuide,shortRequests} from './guide.mjs'
 import {writeFileSync,readFileSync} from 'node:fs'
+writeFileSync('src/prompt-library.json',JSON.stringify({fullRequests,shortRequests},null,2)+'\n')
 const release=JSON.parse(readFileSync('public-demo/release.json'))
 const repo=release.repository,pkg=release.package,npx='npx -y --package=https://mr-bugsy.vercel.app'+pkg
 const img=(n,cls='')=>'<img alt="" class="'+cls+'" src="/'+n+'.svg">'

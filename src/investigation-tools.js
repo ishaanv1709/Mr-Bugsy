@@ -72,10 +72,26 @@ export function registerInvestigations(server,{reviewSchema,journeySchema,loadIn
 
  const folder=reviewSchema.omit({website_url:true}).extend({source_type:z.literal('folder')});
  server.registerTool('record_release',{
-  description:'With permission, save a local folder review to private history and compare to its predecessor. Persists file paths, rules, route names and check metadata. Never saves source bodies or request credentials.',
-  inputSchema:folder.extend({save_locally:z.literal(true),label:z.string().trim().min(1).max(80),tests:z.array(evidence).max(150).default([])}).strict(),
+  description:'With save_expectations, create a new bugsy.behavior.json only after the owner approves the supplied controls and function digests for this revision. With permission, save a local folder review to private history and compare to its predecessor. Persists file paths, rules, route names and check metadata. Never saves source bodies or request credentials.',
+  inputSchema:folder.extend({save_expectations:z.object({revision:z.string().regex(/^[0-9a-f]{24}$/),guards:z.array(z.object({id:z.string().regex(/^[0-9a-f]{24}$/),type:z.string().regex(/^[a-z]{1,16}$/),label:z.string().regex(/^[a-z0-9 ]{1,40}$/),valid:z.boolean()}).strict()).max(150),functions:z.array(z.object({id:z.string().regex(/^[0-9a-f]{24}$/),digest:z.string().regex(/^[0-9a-f]{24}$/)}).strict()).max(40)}).strict().optional(),save_locally:z.literal(true),label:z.string().trim().min(1).max(80),tests:z.array(evidence).max(150).default([])}).strict(),
   annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false}
  },async args=>{
+  if(args.save_expectations){
+   const {revision,guards,functions}=args.save_expectations
+   if(!guards.length&&!functions.length)throw Error('Choose at least one approved expectation.')
+   const {snapshot}=await import('./release-review.js')
+   const {project,revision:current,files}=await snapshot(args.source,args.active_file)
+   if(current!==revision)throw Error('Review the latest project before saving expectations.')
+   const {collectControls}=await import('./control-replay.js')
+   const {functionPlans}=await import('./function-replay.js')
+   const controls=collectControls(files).rows,plans=functionPlans(files).chosen
+   if(guards.some(g=>!controls.some(c=>c.stable&&c.id===g.id&&c.type===g.type))||functions.some(g=>!plans.some(p=>p.id===g.id)))throw Error('Expectation does not belong to this project.')
+   const {writeFile}=await import('node:fs/promises')
+   const {join}=await import('node:path')
+   const path=join(project.root,'bugsy.behavior.json')
+   await writeFile(path,JSON.stringify({version:1,guards,functions},null,2)+'\n',{flag:'wx',mode:0o600})
+   return result({project,path,revision,saved:guards.length+functions.length,next:'Review the new snapshot. Run the approved checks again. Existing files are never replaced.'})
+  }
   const report=(await review(args,{offline:true})).structuredContent;
   return result(await record(args.source,args.label,report,assess(report,args.tests)));
  });

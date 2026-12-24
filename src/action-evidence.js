@@ -42,7 +42,7 @@ export function reviewButtons(files,add){
  for(const f of files){
   // A fragment can receive its handler from the host document.
   if(!/\.html?$/i.test(f.path)||!/<button\b/i.test(f.content)||f.content.length>250000||
-     !/<(?:!doctype\s+html|html|body)\b/i.test(f.content)||
+     (!/<(?:!doctype\s+html|html|body)\b/i.test(f.content)&&!(f.path==='index.html'&&byPath.has('package.json')&&/<(?:h1|main|form|title)\b/i.test(f.content)))||
      /(?:^|\/)(?:test|tests|testdata|fixture|fixtures|examples|mocks|vendor|dist)\//i.test(f.path)||
      /{{|<%|<\?|\b(?:ng-|hx-|x-data|v-|data-controller)|<base\b/i.test(f.content))continue
   const doc=parse(f.content,{sourceCodeLocationInfo:true})
@@ -80,13 +80,16 @@ export function reviewButtons(files,add){
 const literal=node=>node&&ts.isStringLiteralLike(node)?node.text.trim():''
 const property=node=>ts.isIdentifier(node)?node.text:ts.isPropertyAccessExpression(node)?node.name.text:''
 const outcomes=[
+ [/^(?:(?:booking|reservation|order|appointment) )?confirmed[.!]?$/i,/^(?:confirm|reserve|book|submit|placeOrder|save|create|persist)(?:[A-Z_].*)?$/],
+ [/^(?:(?:account|order|reservation|project|booking|workspace) )?created[.!]?$/i,/^(?:create|insert|add|save|persist)(?:[A-Z_].*)?$/],
+ [/^(?:(?:post|article|page) )?published[.!]?$/i,/^(?:publish|post|save|persist)(?:[A-Z_].*)?$/],
  [/^(?:saved|changes saved|saved successfully|draft saved|successfully saved)$/i,/^(?:persist|save|write|update|store|commit|put|patch)(?:[A-Z_].*)?$/],
  [/^(?:sent|email sent|message sent)$/i,/^(?:send|deliver|dispatch)(?:[A-Z_].*)?$/],
  [/^(?:uploaded|file uploaded|upload complete)$/i,/^(?:upload|put)(?:[A-Z_].*)?$/]
 ]
 // Report source order, never infer that a particular request failed.
 export function reviewCompletion(f,add){
- if(!/\bawait\b/.test(f.content)||!/(?:saved|sent|uploaded|upload complete|complete[A-Z]|mark[A-Z]\w*Completed)/i.test(f.content))return
+ if(!/\bawait\b/.test(f.content)||!/(?:saved|sent|uploaded|upload complete|published|created|confirmed|complete[A-Z]|mark[A-Z]\w*Completed)/i.test(f.content))return
  const tree=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
  if(tree.parseDiagnostics.length)return
  const loc=n=>at(f.path,tree.getLineAndCharacterOfPosition(n.getStart(tree)).line+1)
@@ -127,7 +130,7 @@ export function reviewCompletion(f,add){
    let success
    for(const stmt of node.statements){
     const expr=ts.isExpressionStatement(stmt)?stmt.expression:undefined
-    if(expr&&ts.isCallExpression(expr)&&/^(?:setStatus|setMessage|setNotice|notify|success|toast|showToast|showMessage)$/i.test(property(expr.expression))){
+    if(expr&&ts.isCallExpression(expr)&&/^(?:setStatus|setMessage|setNotice|notify|success|toast|show|display|announce|showToast|showMessage|displayMessage|setFeedback|setResult|flash)$/i.test(property(expr.expression))){
      const label=literal(expr.arguments[0])
      const effect=outcomes.find(([pattern])=>pattern.test(label))?.[1]
      success=effect?{stmt,label,effect}:undefined

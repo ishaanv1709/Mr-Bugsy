@@ -175,10 +175,16 @@ const requests={
   "Show which local release history belongs to this project and explain the scope of deletion. Wait for explicit confirmation before clearing anything."
  ]
 }
+export const shortRequests=Object.fromEntries(Object.entries(requests).map(([name,[,label,text]])=>{
+ const records=['check_tenant_isolation','check_access_matrix','inspect_public_security','review_dependency_risk','review_security','map_agent_authority','map_customer_data','probe_staging_resilience'].includes(name)
+ const intro=records?'Mr Bugsy, use existing records only for this question. Do not run active checks. ':'Mr Bugsy, use '+name+' for this request when its prerequisites are met. '
+ const message=intro+text+(records?' If evidence is missing, say what is needed.':' Ask before running code, contacting a service, saving or changing anything.')
+ return [name,{label,message}]
+}))
 export function promptGuide(block){
  if(Object.keys(requests).length!==26||Object.keys(local).some(key=>!requests[key]))throw Error('Missing quick-start prompt')
  const groups=[...new Set(Object.values(requests).map(row=>row[0]))]
  const rows=groups.map(group=>'<div class="prompt-group"><h3>'+group+'</h3>'+Object.entries(requests).filter(([,row])=>row[0]===group).map(([name,[,label,text]])=>
- '<details data-tool="'+name+'" id="tool-'+name+'"><summary>'+label+'</summary><p><code>'+name+'</code></p><p>'+local[name]+'</p>'+block('Mr Bugsy, '+text[0].toLowerCase()+text.slice(1),'Ask in chat')+'</details>').join('')+'</div>').join('')
+ '<details data-tool="'+name+'" id="tool-'+name+'"><summary>'+label+'</summary><p><code>'+name+'</code></p><p>'+local[name]+'</p>'+block(shortRequests[name].message,'Ask in chat')+'</details>').join('')+'</div>').join('')
  return '<section id="prompts"><div class="kicker">Quick start · Prompt library</div><h2>What do you want to do?</h2><p>Choose a question and copy it into chat. Each entry describes the related tool. Your agent decides which tools to call. Some questions only need existing records.</p><label for="prompt-search">Search all 26 tools and examples</label><input type="search" id="prompt-search" placeholder="Try onboarding, recovery or release"><small id="prompt-count" aria-live="polite">26 examples</small>'+rows+'</section>'
 }

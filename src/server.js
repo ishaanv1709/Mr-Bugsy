@@ -25,7 +25,7 @@ const inspectPublicSecurity=async (...args)=>(await import('./public-security.js
 const crawlRendered=async (...args)=>(await import('../browser.js')).crawlRendered(...args)
 const runJourney=async (...args)=>(await import('../browser.js')).runJourney(...args)
 
-const description='Start customer readiness reviews with workflow=release for folder, github or website. Follow plan.calls once, never repeat completed checks, stop on missing results or unchanged issues. For a local review, first identify the last project worked on in this chat. Pass its exact folder and active_file from recent project work when available. Do not assume the workspace, chat title or newest folder is the project. For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const description='Start customer readiness reviews with workflow=release for folder, github or website. Read behavior and agentReview. Only after approval use behavior_run with the exact revision for isolated controls. Follow plan.calls once, never repeat completed checks, stop on missing results or unchanged issues. For a local review, first identify the last project worked on in this chat. Pass its exact folder and active_file from recent project work when available. Do not assume the workspace, chat title or newest folder is the project. For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
 
 async function websitePages(url){
@@ -47,7 +47,7 @@ async function loadInput(args){
 }
 
 async function review(args,options={}){
-  if((args.review_baseline||args.render_public!==undefined)&&!args.workflow)throw Error('Use workflow release for scoped comparison or public rendering.')
+  if((args.behavior_run||args.review_baseline||args.render_public!==undefined)&&!args.workflow)throw Error('Use workflow release for scoped comparison or public rendering.')
   if(args.active_file&&(args.workflow!=='release'||args.source_type!=='folder'))throw Error('Use active_file only for a local release review.')
   if(args.workflow==='release'){
    const {customerRelease}=await import('./customer-release.js')
@@ -140,7 +140,8 @@ const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).m
 const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
 const reviewId=z.string().regex(/^[a-f0-9]{24}$/)
 const reviewSchema=z.object({
-  review_baseline:z.object({modelIds:z.array(reviewId).max(2).optional(),suggested:z.array(reviewId).max(26).optional(),scope:reviewId,revision:reviewId,ids:z.array(reviewId).max(96),past:z.array(reviewId).max(96),limited:z.boolean()}).strict().optional().describe('Previous release review_baseline for this project only. Reuse after changes if the MCP process restarted.'),
+  behavior_run:z.object({approved:z.literal(true),functions:z.literal(true).optional(),prepare_images:z.literal(true).optional(),revision:reviewId,expectations:z.array(z.object({id:reviewId,type:z.string().min(1).max(16),label:z.enum(['empty','short','sample','malformed','formatted','minimum','maximum','above','below','default','on','off','next','min','max','negative','zero','one']),valid:z.boolean()}).strict()).max(50).optional()}).strict().optional().describe('Release only. Explicit user approval plus the current revision runs isolated browser controls. functions=true requires separate approval to execute the listed function bodies offline in Docker. prepare_images=true also approves downloading missing official runtimes. Agent expectations are proposals.'),
+  review_baseline:z.object({retained:z.number().int().min(0).max(190).optional(),controlled:z.boolean().optional(),offered:z.boolean().optional(),modelIds:z.array(reviewId).max(2).optional(),suggested:z.array(reviewId).max(26).optional(),scope:reviewId,revision:reviewId,ids:z.array(reviewId).max(96),past:z.array(reviewId).max(96),limited:z.boolean()}).strict().optional().describe('Previous release review_baseline for this project only. Reuse after changes if the MCP process restarted.'),
   render_public:z.literal(true).optional().describe('Only with permission for a public GET-only browser review in website release mode.'),
   workflow:z.literal('release').optional(),
   discover_ui:z.boolean().optional(),execution_approved:z.boolean().optional(),
@@ -282,7 +283,7 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
   }
   let plan
   server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},async args=>{
-    if(!args.workflow&&Object.keys(args).every(k=>['source_type','source','active_file','review_baseline','render_public'].includes(k)))args={...args,workflow:'release'}
+    if(!args.workflow&&Object.keys(args).every(k=>['source_type','source','active_file','review_baseline','render_public','behavior_run'].includes(k)))args={...args,workflow:'release'}
     if(args.workflow&&!plan)plan=(await import('./review-plan.js')).reviewPlanner()
     return review(args,{plan})
   });
@@ -339,6 +340,12 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
   server.registerTool('review_fde',{title:'Focused FDE review',description:'Review SaaS architecture, deployment signals, resilience controls, failure modes, critical journeys, and an implementation plan with acceptance checks.',inputSchema:fdeSchema,annotations:{readOnlyHint:true}},async args=>{if(args.workflow==='release'&&args.source_type==='folder')return result(await releaseReview(args,'review_fde'));const {files,pages}=await loadInput(args);return result(reviewFde({files,pages,description:args.description||'',journeys:args.journeys||[],sourceType:args.source_type}));});
   server.registerTool('review_product_engineering',{title:'Focused product engineering review',description:'Review the product promise, audience paths, funnel, onboarding, pricing, trust, accessibility signals, and user journey verification plan.',inputSchema:productSchema,annotations:{readOnlyHint:true}},async args=>{if(args.workflow==='release'&&args.source_type==='folder')return result(await releaseReview(args,'review_product_engineering'));const {files,pages}=await loadInput(args);const {paths,invariants,delivery}=(await import('./investigation.js')).investigate({...args,files,pages});return result({...reviewProduct({files,pages,description:args.description||'',audiences:args.audiences||[],journeys:args.journeys||[],sourceType:args.source_type}),paths,invariants,delivery});});
   registerInvestigations(server,{reviewSchema,journeySchema,loadInput,result,review});
+  const library=JSON.parse(readFileSync(new URL('./prompt-library.json',import.meta.url),'utf8'))
+  function registerText(name,title,text){
+    server.registerPrompt(name,{title,description:title},async()=>({messages:[{role:'user',content:{type:'text',text}}]}))
+  }
+  for(const [type,text] of Object.entries(library.fullRequests))registerText('full_'+type,'Full review · '+type,text)
+  for(const [key,value] of Object.entries(library.shortRequests))registerText('ask_'+key,value.label,value.message)
   server.registerPrompt('launch_audit',{
     title:'Run a complete SaaS launch audit',
     description:'Guide an FDE, product engineer, and security tester review using this MCP’s tools.',

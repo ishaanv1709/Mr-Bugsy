@@ -1,0 +1,1798 @@
+{
+  "version": "1.0.0",
+  "scope": "Pinned public source snapshots. Isolated component runs, not deployments. See release-100.md for methodology.",
+  "totals": {
+    "old": 81,
+    "first": 81,
+    "static": 82,
+    "controls": 762,
+    "probes": 3369,
+    "observed": 30,
+    "inputs": 226,
+    "blocked": 4,
+    "formatComparisons": 9030
+  },
+  "rows": [
+    {
+      "repo": "sissbruecker/linkding",
+      "set": "original",
+      "commit": "33a9c58f57225a81d820ebd47bae653264fcbc59",
+      "sourceDigest": "798a45e4dca56b81277522c2",
+      "files": {
+        "analyzed": 339,
+        "bytes": 1773668,
+        "excluded": 104,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 339,
+      "old": 0,
+      "first": 0,
+      "static": 1,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [
+        "generate_regression_tests"
+      ],
+      "controls": 14,
+      "probes": 55,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 3,
+      "inputs": 15,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "bookmarks/forms.py:118",
+          "name": "convert_tag_string",
+          "lang": "py",
+          "status": "observed",
+          "tests": 5,
+          "digest": "4afc9539a5b9c8f520167431",
+          "adapted": null
+        },
+        {
+          "source": "bookmarks/views/bookmarks.py:215",
+          "name": "convert_tag_string",
+          "lang": "py",
+          "status": "observed",
+          "tests": 5,
+          "digest": "4afc9539a5b9c8f520167431",
+          "adapted": null
+        },
+        {
+          "source": "bookmarks/templatetags/pagination.py:59",
+          "name": "get_visible_page_numbers",
+          "lang": "py",
+          "status": "observed",
+          "tests": 5,
+          "digest": "b91837d8f5fb9d612481ed15",
+          "adapted": null
+        }
+      ],
+      "signals": [
+        {
+          "kind": "filtered results use a first-time empty state",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "bookmarks/views/contexts.py:220",
+            "bookmarks/templates/bookmarks/bookmark_list.html:2",
+            "bookmarks/templates/bookmarks/empty_bookmarks.html:9"
+          ]
+        }
+      ],
+      "disagreements": []
+    },
+    {
+      "repo": "miniflux/v2",
+      "set": "original",
+      "commit": "95c80627c8223e526bdfac4b00aea5a86f2342d4",
+      "sourceDigest": "4f0ff07d493abab51c7364ed",
+      "files": {
+        "analyzed": 636,
+        "bytes": 5015640,
+        "excluded": 117,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 636,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 150,
+      "probes": 576,
+      "unselected": 57,
+      "formatComparisons": 828,
+      "observed": 2,
+      "inputs": 14,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "internal/template/functions.go:286",
+          "name": "formatFileSize",
+          "lang": "go",
+          "status": "observed",
+          "tests": 9,
+          "digest": "97bbfdc8769cf423c20fd795",
+          "adapted": null,
+          "examples": [
+            {
+              "input": [
+                0
+              ],
+              "value": "0 B"
+            },
+            {
+              "input": [
+                1
+              ],
+              "value": "1 B"
+            },
+            {
+              "input": [
+                59
+              ],
+              "value": "59 B"
+            },
+            {
+              "input": [
+                60
+              ],
+              "value": "60 B"
+            },
+            {
+              "input": [
+                61
+              ],
+              "value": "61 B"
+            },
+            {
+              "input": [
+                1023
+              ],
+              "value": "1023 B"
+            },
+            {
+              "input": [
+                1024
+              ],
+              "value": "1.0 KiB"
+            },
+            {
+              "input": [
+                3600
+              ],
+              "value": "3.5 KiB"
+            },
+            {
+              "input": [
+                86400
+              ],
+              "value": "84.4 KiB"
+            }
+          ]
+        },
+        {
+          "source": "internal/locale/printer.go:62",
+          "name": "hasFormattingDirective",
+          "lang": "go",
+          "status": "observed",
+          "tests": 5,
+          "digest": "091ff9959224126278251eb8",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": []
+    },
+    {
+      "repo": "solidtime-io/solidtime",
+      "set": "original",
+      "commit": "b4ee40a3c727c8a2da05e9f06ead62c4ac3aeeba",
+      "sourceDigest": "ca754fd3be0adc5c12bf94f7",
+      "files": {
+        "analyzed": 1502,
+        "bytes": 6549529,
+        "excluded": 147,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 1502,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 8,
+      "probes": 31,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 2,
+      "inputs": 17,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "resources/js/packages/ui/src/utils/money.ts:49",
+          "name": "toCents",
+          "lang": "js",
+          "status": "observed",
+          "tests": 8,
+          "digest": "2936e775e1563daa3d21faf9",
+          "adapted": null
+        },
+        {
+          "source": "resources/js/packages/ui/src/utils/number.ts:10",
+          "name": "formatNumber",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "dc0e66c968739b0c5564f0c4",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": [
+        {
+          "kind": "calculation differs from a candidate rule",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "resources/js/packages/ui/src/utils/money.ts:49"
+          ],
+          "proof": {
+            "identity": "e05e3abcb4de14bc0424c549",
+            "method": "Isolated function execution",
+            "differences": [
+              {
+                "input": 1.005,
+                "actual": 100,
+                "expected": 101
+              },
+              {
+                "input": 1.015,
+                "actual": 101,
+                "expected": 102
+              }
+            ],
+            "oracle": "Proposed rule only. Round positive decimal amounts to cents with half units rounded up."
+          }
+        }
+      ]
+    },
+    {
+      "repo": "jitsi/jitsi-meet",
+      "set": "original",
+      "commit": "73e50274373c842a530db6bb2edb1f05d760b19e",
+      "sourceDigest": "979b657e6951e0cf2acc135c",
+      "files": {
+        "analyzed": 2807,
+        "bytes": 18431821,
+        "excluded": 817,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 2807,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 45,
+      "probes": 193,
+      "unselected": 0,
+      "formatComparisons": 8202,
+      "observed": 3,
+      "inputs": 27,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "react/features/subtitles/functions.web.ts:29",
+          "name": "calculateSubtitlesFontSize",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "9b7f0e2a202c23ba8239de69",
+          "adapted": null
+        },
+        {
+          "source": "react/features/file-sharing/functions.any.ts:75",
+          "name": "formatFileSize",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "a8e4ff563c11210aa862999d",
+          "adapted": null,
+          "examples": [
+            {
+              "input": [
+                0
+              ],
+              "value": "0 Bytes"
+            },
+            {
+              "input": [
+                1
+              ],
+              "value": "1 Bytes"
+            },
+            {
+              "input": [
+                59
+              ],
+              "value": "59 Bytes"
+            },
+            {
+              "input": [
+                60
+              ],
+              "value": "60 Bytes"
+            },
+            {
+              "input": [
+                61
+              ],
+              "value": "61 Bytes"
+            },
+            {
+              "input": [
+                1023
+              ],
+              "value": "1023 Bytes"
+            },
+            {
+              "input": [
+                1024
+              ],
+              "value": "1 KB"
+            },
+            {
+              "input": [
+                3600
+              ],
+              "value": "3.52 KB"
+            },
+            {
+              "input": [
+                86400
+              ],
+              "value": "84.38 KB"
+            }
+          ]
+        },
+        {
+          "source": "react/features/speaker-stats/components/timeFunctions.ts:30",
+          "name": "getSecondsCount",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "c4667ee980a6e7531ab25f09",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": []
+    },
+    {
+      "repo": "kimai/kimai",
+      "set": "blind",
+      "commit": "404369fcb5d32d06639fa7e3b90aff6017b510db",
+      "sourceDigest": "c1d547c4d75b76d999fa6e5b",
+      "files": {
+        "analyzed": 2293,
+        "bytes": 8507679,
+        "excluded": 690,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 2109,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 22,
+      "probes": 69,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 2,
+      "inputs": 18,
+      "blocked": 1,
+      "functions": [
+        {
+          "source": "src/Twig/Extensions.php:130",
+          "name": "calculateFontContrastColor",
+          "lang": "php",
+          "status": "incomplete",
+          "adapted": null
+        },
+        {
+          "source": "src/Utils/Duration.php:22",
+          "name": "formatDecimal",
+          "lang": "php",
+          "status": "observed",
+          "tests": 9,
+          "digest": "3c666e4eae6d7e78bcfbbef2",
+          "adapted": null
+        },
+        {
+          "source": "src/Timesheet/RateCalculator/ClassicRateCalculator.php:32",
+          "name": "roundDuration",
+          "lang": "php",
+          "status": "observed",
+          "tests": 9,
+          "digest": "2ed161fc9303099ed5804569",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": []
+    },
+    {
+      "repo": "jellyfin/jellyfin-web",
+      "set": "blind",
+      "commit": "447b302d1ca15a2d3a0d1bfca7ac97eda37ddd02",
+      "sourceDigest": "b190efcd5a074a230737d456",
+      "files": {
+        "analyzed": 1071,
+        "bytes": 22655686,
+        "excluded": 164,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 1071,
+      "old": 10,
+      "first": 10,
+      "static": 10,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [
+        "generate_regression_tests"
+      ],
+      "controls": 150,
+      "probes": 869,
+      "unselected": 125,
+      "formatComparisons": 0,
+      "observed": 3,
+      "inputs": 27,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "src/components/indicators/indicators.js:102",
+          "name": "formatCountIndicator",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "ae23b40df41ed4171997c41e",
+          "adapted": null
+        },
+        {
+          "source": "src/components/htmlMediaHelper.js:142",
+          "name": "isValidDuration",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "28c1ca6d39442f8d3eaf562a",
+          "adapted": null
+        },
+        {
+          "source": "src/scripts/datetime.js:62",
+          "name": "getDisplayDuration",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "4841e5a799026167c2954a22",
+          "adapted": null
+        }
+      ],
+      "signals": [
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/components/imageeditor/imageeditor.template.html:14"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/components/imageeditor/imageeditor.template.html:17"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/components/imageeditor/imageeditor.template.html:29"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/components/imageeditor/imageeditor.template.html:32"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/components/subtitlesync/subtitlesync.template.html:3"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/components/tvproviders/xmltv.template.html:14"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/apps/dashboard/controllers/livetvtuner.html:26"
+          ]
+        },
+        {
+          "kind": "navigation points to an empty fragment",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/apps/legacy/controllers/itemDetails/index.html:117"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/apps/legacy/controllers/playback/video/index.html:32"
+          ]
+        },
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/apps/legacy/controllers/playback/video/index.html:48"
+          ]
+        }
+      ],
+      "disagreements": []
+    },
+    {
+      "repo": "django-helpdesk/django-helpdesk",
+      "set": "blind",
+      "commit": "0e84d46997e3c006d871efde7eed821444546ac9",
+      "sourceDigest": "62f27e9c4c918ec4a1144b81",
+      "files": {
+        "analyzed": 340,
+        "bytes": 2077101,
+        "excluded": 146,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 340,
+      "old": 3,
+      "first": 3,
+      "static": 3,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [
+        "generate_regression_tests"
+      ],
+      "controls": 45,
+      "probes": 160,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 2,
+      "inputs": 18,
+      "blocked": 1,
+      "functions": [
+        {
+          "source": "src/helpdesk/lib.py:204",
+          "name": "format_time_spent",
+          "lang": "py",
+          "status": "observed",
+          "tests": 9,
+          "digest": "84101a67cb19bd8a03828c21",
+          "adapted": "duration in seconds"
+        },
+        {
+          "source": "src/helpdesk/lib.py:215",
+          "name": "convert_value",
+          "lang": "py",
+          "status": "observed",
+          "tests": 9,
+          "digest": "2ed161fc9303099ed5804569",
+          "adapted": null
+        },
+        {
+          "source": "src/helpdesk/templatetags/helpdesk_util.py:22",
+          "name": "datetime_string_format",
+          "lang": "py",
+          "status": "incomplete",
+          "adapted": null
+        }
+      ],
+      "signals": [
+        {
+          "kind": "repeated HTML id",
+          "certainty": "source difference",
+          "evidence": [
+            "src/helpdesk/templates/helpdesk/include/ticket_respond_form.html:146",
+            "src/helpdesk/templates/helpdesk/include/ticket_respond_form.html:155"
+          ]
+        },
+        {
+          "kind": "navigation points to an empty fragment",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/helpdesk/templates/helpdesk/confirm_delete_saved_query.html:5"
+          ]
+        },
+        {
+          "kind": "navigation points to an empty fragment",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/helpdesk/templates/helpdesk/dashboard.html:5"
+          ]
+        }
+      ],
+      "disagreements": []
+    },
+    {
+      "repo": "django-wiki/django-wiki",
+      "set": "blind",
+      "commit": "a5b10b19beac77270893fa878f0085567395f7a7",
+      "sourceDigest": "38f67a414f77d14dd68d0fa3",
+      "files": {
+        "analyzed": 306,
+        "bytes": 843351,
+        "excluded": 276,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 306,
+      "old": 2,
+      "first": 2,
+      "static": 2,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [
+        "generate_regression_tests"
+      ],
+      "controls": 7,
+      "probes": 30,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 0,
+      "inputs": 0,
+      "blocked": 0,
+      "functions": [],
+      "signals": [
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/wiki/templates/wiki/includes/pagination.html:33"
+          ]
+        },
+        {
+          "kind": "navigation points to an empty fragment",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "src/wiki/plugins/images/static/wiki/colorbox/example1/index.html:87"
+          ]
+        }
+      ],
+      "disagreements": []
+    },
+    {
+      "repo": "beancount/fava",
+      "set": "blind",
+      "commit": "cb9c00cc1b2dfc62cefffdcd18511d056afd8ab4",
+      "sourceDigest": "8d241cbe1a50966a0f4b4517",
+      "files": {
+        "analyzed": 465,
+        "bytes": 1769763,
+        "excluded": 95,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 465,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 21,
+      "probes": 73,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 1,
+      "inputs": 9,
+      "blocked": 2,
+      "functions": [
+        {
+          "source": "src/fava/beans/str.py:49",
+          "name": "amount_to_string",
+          "lang": "py",
+          "status": "observed",
+          "tests": 9,
+          "digest": "275f84fc7da31c504d18f927",
+          "adapted": "amount record with synthetic USD"
+        },
+        {
+          "source": "src/fava/core/number.py:22",
+          "name": "get_locale_format",
+          "lang": "py",
+          "status": "incomplete",
+          "adapted": null
+        },
+        {
+          "source": "frontend/src/format.ts:33",
+          "name": "percentage",
+          "lang": "js",
+          "status": "incomplete",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": []
+    },
+    {
+      "repo": "freescout-help-desk/freescout",
+      "set": "blind",
+      "commit": "30dddf7de90a037b56297c5190c243c8e58ef512",
+      "sourceDigest": "a697ae7724629ed17f8589bc",
+      "files": {
+        "analyzed": 1125,
+        "bytes": 10401341,
+        "excluded": 177,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 1125,
+      "old": 66,
+      "first": 66,
+      "static": 66,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [
+        "generate_regression_tests"
+      ],
+      "controls": 150,
+      "probes": 572,
+      "unselected": 53,
+      "formatComparisons": 0,
+      "observed": 3,
+      "inputs": 27,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "app/ActivityLog.php:103",
+          "name": "formatColTitle",
+          "lang": "php",
+          "status": "observed",
+          "tests": 9,
+          "digest": "5890b0d055e373971800a39b",
+          "adapted": null
+        },
+        {
+          "source": "app/Console/Commands/FetchEmails.php:1366",
+          "name": "formatMessageIdPrefix",
+          "lang": "php",
+          "status": "observed",
+          "tests": 9,
+          "digest": "5890b0d055e373971800a39b",
+          "adapted": null
+        },
+        {
+          "source": "app/Module.php:277",
+          "name": "formatName",
+          "lang": "php",
+          "status": "observed",
+          "tests": 9,
+          "digest": "5890b0d055e373971800a39b",
+          "adapted": null
+        }
+      ],
+      "signals": [
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/fr.json:262",
+            "resources/lang/fr.json:336"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:816",
+            "resources/lang/kz.json:899"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:818",
+            "resources/lang/kz.json:902"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:819",
+            "resources/lang/kz.json:903"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:824",
+            "resources/lang/kz.json:906"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:855",
+            "resources/lang/kz.json:909"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:829",
+            "resources/lang/kz.json:916"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:830",
+            "resources/lang/kz.json:919"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:831",
+            "resources/lang/kz.json:926"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:834",
+            "resources/lang/kz.json:929"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:836",
+            "resources/lang/kz.json:930"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:839",
+            "resources/lang/kz.json:935"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:848",
+            "resources/lang/kz.json:942"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:899",
+            "resources/lang/kz.json:964"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:900",
+            "resources/lang/kz.json:973"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:901",
+            "resources/lang/kz.json:974"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:902",
+            "resources/lang/kz.json:976"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:903",
+            "resources/lang/kz.json:977"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:906",
+            "resources/lang/kz.json:984"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:910",
+            "resources/lang/kz.json:988"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:914",
+            "resources/lang/kz.json:994"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:916",
+            "resources/lang/kz.json:996"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:918",
+            "resources/lang/kz.json:998"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:919",
+            "resources/lang/kz.json:999"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:920",
+            "resources/lang/kz.json:1003"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:921",
+            "resources/lang/kz.json:1004"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:923",
+            "resources/lang/kz.json:1008"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:926",
+            "resources/lang/kz.json:1011"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:930",
+            "resources/lang/kz.json:1019"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:938",
+            "resources/lang/kz.json:1026"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:847",
+            "resources/lang/kz.json:1041"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:947",
+            "resources/lang/kz.json:1085"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:951",
+            "resources/lang/kz.json:1088"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:952",
+            "resources/lang/kz.json:1094"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:953",
+            "resources/lang/kz.json:1103"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:957",
+            "resources/lang/kz.json:1119"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:958",
+            "resources/lang/kz.json:1120"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1088",
+            "resources/lang/kz.json:1138"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:863",
+            "resources/lang/kz.json:1141"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:869",
+            "resources/lang/kz.json:1142"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1094",
+            "resources/lang/kz.json:1143"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1103",
+            "resources/lang/kz.json:1145"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:955",
+            "resources/lang/kz.json:1156"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:851",
+            "resources/lang/kz.json:1168"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:860",
+            "resources/lang/kz.json:1169"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1141",
+            "resources/lang/kz.json:1171"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:874",
+            "resources/lang/kz.json:1172"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1118",
+            "resources/lang/kz.json:1175"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1119",
+            "resources/lang/kz.json:1178"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:854",
+            "resources/lang/kz.json:1241"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:909",
+            "resources/lang/kz.json:1242"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1108",
+            "resources/lang/kz.json:1256"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1175",
+            "resources/lang/kz.json:1260"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1178",
+            "resources/lang/kz.json:1261"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1029",
+            "resources/lang/kz.json:1262"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1036",
+            "resources/lang/kz.json:1265"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:817",
+            "resources/lang/kz.json:1290"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1168",
+            "resources/lang/kz.json:1296"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1169",
+            "resources/lang/kz.json:1307"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:862",
+            "resources/lang/kz.json:1314"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1089",
+            "resources/lang/kz.json:1317"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1171",
+            "resources/lang/kz.json:1324"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1142",
+            "resources/lang/kz.json:1327"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:1172",
+            "resources/lang/kz.json:1334"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:567",
+            "resources/lang/kz.json:1351"
+          ]
+        },
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "evidence": [
+            "resources/lang/kz.json:886",
+            "resources/lang/kz.json:1356"
+          ]
+        }
+      ],
+      "disagreements": []
+    },
+    {
+      "repo": "readthedocs/readthedocs.org",
+      "set": "blind",
+      "commit": "188b5f3aa6d7b7029d25b211c35ecec47324bd0d",
+      "sourceDigest": "c7949332cac5502a50bc635e",
+      "files": {
+        "analyzed": 1132,
+        "bytes": 6058952,
+        "excluded": 1515,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 1132,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 0,
+      "probes": 0,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 2,
+      "inputs": 7,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "readthedocs/config/validation.py:52",
+          "name": "validate_bool",
+          "lang": "py",
+          "status": "observed",
+          "tests": 4,
+          "digest": "263438aca61c06fcb278a58d",
+          "adapted": null
+        },
+        {
+          "source": "readthedocs/config/validation.py:110",
+          "name": "validate_string",
+          "lang": "py",
+          "status": "observed",
+          "tests": 3,
+          "digest": "42114fb61be09320820b60f9",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": []
+    },
+    {
+      "repo": "projectsend/projectsend",
+      "set": "blind",
+      "commit": "9f42dfb8353b153a2af5fefbff28d00b369eacc4",
+      "sourceDigest": "d2d8d5d834483170b7ceced7",
+      "files": {
+        "analyzed": 1447,
+        "bytes": 12561410,
+        "excluded": 64,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 1447,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 150,
+      "probes": 741,
+      "unselected": 2,
+      "formatComparisons": 0,
+      "observed": 3,
+      "inputs": 23,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "resources/js/lib/format-bytes.ts:1",
+          "name": "formatBytes",
+          "lang": "js",
+          "status": "observed",
+          "tests": 9,
+          "digest": "567232d4e529f7fc1a2d7fe7",
+          "adapted": null
+        },
+        {
+          "source": "app/Modules/Platform/Storage/StorageCapacity.php:35",
+          "name": "freeBytes",
+          "lang": "php",
+          "status": "observed",
+          "tests": 5,
+          "digest": "ac2d4697eafb07c2155d1b73",
+          "adapted": null
+        },
+        {
+          "source": "app/Modules/Mcp/Support/Bytes.php:54",
+          "name": "percent",
+          "lang": "php",
+          "status": "observed",
+          "tests": 9,
+          "digest": "d878d8bb820bc30e5e6dca9f",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": []
+    },
+    {
+      "repo": "cloudreve/cloudreve",
+      "set": "blind",
+      "commit": "4ed77c12b03fc4bba6b42cc06b941e35166aa2ad",
+      "sourceDigest": "fd6ca5e3862520e7a61f4207",
+      "files": {
+        "analyzed": 516,
+        "bytes": 5337905,
+        "excluded": 11,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 513,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 0,
+      "probes": 0,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 1,
+      "inputs": 9,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "middleware/share_preview.go:239",
+          "name": "formatFileSize",
+          "lang": "go",
+          "status": "observed",
+          "tests": 9,
+          "digest": "66b3c0943caa7f9c64f3ae88",
+          "adapted": null,
+          "examples": [
+            {
+              "input": [
+                0
+              ],
+              "value": "0 B"
+            },
+            {
+              "input": [
+                1
+              ],
+              "value": "1 B"
+            },
+            {
+              "input": [
+                59
+              ],
+              "value": "59 B"
+            },
+            {
+              "input": [
+                60
+              ],
+              "value": "60 B"
+            },
+            {
+              "input": [
+                61
+              ],
+              "value": "61 B"
+            },
+            {
+              "input": [
+                1023
+              ],
+              "value": "1023 B"
+            },
+            {
+              "input": [
+                1024
+              ],
+              "value": "1.00 KB"
+            },
+            {
+              "input": [
+                3600
+              ],
+              "value": "3.52 KB"
+            },
+            {
+              "input": [
+                86400
+              ],
+              "value": "84.38 KB"
+            }
+          ]
+        }
+      ],
+      "signals": [],
+      "disagreements": []
+    },
+    {
+      "repo": "OrangeHRM/orangehrm",
+      "set": "blind",
+      "commit": "230e9cfbe33c45a81e0186d5077709171cea2c7e",
+      "sourceDigest": "6b9d8e8271b9e9383df83545",
+      "files": {
+        "analyzed": 3922,
+        "bytes": 24286540,
+        "excluded": 195,
+        "oversize": 4,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "oldFiles": 3885,
+      "old": 0,
+      "first": 0,
+      "static": 0,
+      "checks": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followups": [],
+      "controls": 0,
+      "probes": 0,
+      "unselected": 0,
+      "formatComparisons": 0,
+      "observed": 3,
+      "inputs": 15,
+      "blocked": 0,
+      "functions": [
+        {
+          "source": "src/plugins/orangehrmCorePlugin/Api/V2/Validator/Rules/TimezoneName.php:42",
+          "name": "isValidTimezone",
+          "lang": "php",
+          "status": "observed",
+          "tests": 5,
+          "digest": "6f9354732740cdf81dc3ae56",
+          "adapted": null
+        },
+        {
+          "source": "src/plugins/orangehrmWorkspaceNotificationsPlugin/Service/WorkspaceNotificationService.php:172",
+          "name": "resolveTimezone",
+          "lang": "php",
+          "status": "observed",
+          "tests": 5,
+          "digest": "f4cdf174ac7689faf894e4a8",
+          "adapted": null
+        },
+        {
+          "source": "installer/Util/SystemCheck.php:645",
+          "name": "getSizeInBytes",
+          "lang": "php",
+          "status": "observed",
+          "tests": 5,
+          "digest": "3e5a140add34f46dc1041263",
+          "adapted": null
+        }
+      ],
+      "signals": [],
+      "disagreements": [
+        {
+          "kind": "calculation differs from a candidate rule",
+          "certainty": "needs behavior check",
+          "evidence": [
+            "installer/Util/SystemCheck.php:645"
+          ],
+          "proof": {
+            "identity": "2d6792959dfacda3136c164b",
+            "method": "Isolated function execution",
+            "differences": [
+              {
+                "input": "1024",
+                "expected": 1024,
+                "actual": 1048576
+              },
+              {
+                "input": "1048576",
+                "expected": 1048576,
+                "actual": 1073741824
+              }
+            ],
+            "oracle": "Proposed rule only. A quantity without a unit is already in bytes. Confirm accepted input formats."
+          }
+        }
+      ]
+    }
+  ],
+  "fixtures": {
+    "scope": "Paired source fixtures only. No estimate of real-project precision, recall or production repairs.",
+    "positive": 10,
+    "negative": 10,
+    "matched": 10,
+    "falseAlarms": 0,
+    "precision": 1,
+    "recall": 1,
+    "cleared": 10,
+    "returned": 10,
+    "missed": []
+  },
+  "linkding": [
+    [
+      false,
+      0,
+      "",
+      "You have no bookmarks yet You can get started"
+    ],
+    [
+      false,
+      1,
+      "absent",
+      "You have no bookmarks yet You can get started"
+    ],
+    [
+      false,
+      1,
+      "",
+      "Saved item"
+    ],
+    [
+      true,
+      0,
+      "",
+      "You have no bookmarks yet You can get started"
+    ],
+    [
+      true,
+      1,
+      "absent",
+      "No matching bookmarks. Clear search."
+    ],
+    [
+      true,
+      1,
+      "",
+      "Saved item"
+    ]
+  ],
+  "orangehrm": [
+    [
+      [
+        "1048576",
+        1048576,
+        1073741824,
+        4
+      ],
+      [
+        "1M",
+        1048576,
+        1048576,
+        2
+      ],
+      [
+        "128M",
+        134217728,
+        134217728,
+        3
+      ],
+      [
+        "256M",
+        268435456,
+        268435456,
+        4
+      ]
+    ],
+    [
+      [
+        "1048576",
+        1048576,
+        1048576,
+        2
+      ],
+      [
+        "1M",
+        1048576,
+        1048576,
+        2
+      ],
+      [
+        "128M",
+        134217728,
+        134217728,
+        3
+      ],
+      [
+        "256M",
+        268435456,
+        268435456,
+        4
+      ]
+    ]
+  ]
+}

@@ -16,12 +16,18 @@ Mr Bugsy brings product, reliability and security reviews into **Codex and Claud
 
 It’s a free, open-source MCP server that runs locally. Start with a project folder, a public GitHub repo or a live website.
 
+## What happens in a review
+
+Mr Bugsy maps screens, handlers and background work, then suggests a customer journey worth testing. For example, if a price becomes an integer number of cents, what should happen to 1.005? The result matters only if that precision is allowed.
+
+With approval, run isolated controls in Chromium or supported functions in offline Docker containers. Keep the expectations you approve in `bugsy.behavior.json` and check them after the next change. The report separates code references, proposed tests and executed examples.
+
 ## Quick start
 
 Install [Node.js 24](https://nodejs.org/) with npm, then run this once in your project folder.
 
 ```sh
-npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.6.tgz
+npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-1.0.0.tgz
 ```
 
 Upgrading? Run the new command once and choose the same app. For an app-specific command, use the [setup guide](https://mr-bugsy.vercel.app/docs/#start).
@@ -29,10 +35,10 @@ Upgrading? Run the new command once and choose the same app. For an app-specific
 <details>
 <summary>Already downloaded the setup archive?</summary>
 
-Open a terminal in the folder containing [the installer](https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.6.tgz). On Windows, macOS or Linux, run
+Open a terminal in the folder containing [the installer](https://mr-bugsy.vercel.app/mr-bugsy-setup-1.0.0.tgz). On Windows, macOS or Linux, run
 
 ```sh
-npx -y --package="./mr-bugsy-setup-0.29.6.tgz" mr-bugsy-setup
+npx -y --package="./mr-bugsy-setup-1.0.0.tgz" mr-bugsy-setup
 ```
 
 Keep the quotes for paths with spaces. For Claude project setup, run from the project and replace the quoted path with the full installer path. npm needs internet access for dependencies. A bare archive path can open a file viewer on Windows. Wait for “setup complete” before reopening your app.

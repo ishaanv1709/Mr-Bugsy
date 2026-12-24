@@ -59,8 +59,20 @@ export function reviewPlanner(){
   const explicit=args.review_baseline
   if(explicit&&explicit.scope!==scope)throw Error('The baseline belongs to another project or review scope. Start this review without it.')
   const prior=explicit||cache.get(scope)
+  const switched=!!prior&&!!prior.controlled!==!!args.behavior_run
+  if(prior?.revision===r.revision&&prior?.offered&&r.behavior){
+   delete r.behavior.approval
+   if(r.behavior.runtime)delete r.behavior.runtime.approval
+  }
+  const retained=r.behavior?(r.behavior.memory.saved+r.behavior.runtime.saved):0
+  if((prior?.retained||0)>retained&&r.behavior){
+   r.behavior.memory.error='Saved expectations decreased or disappeared. Verify whether removal was intentional before updating the baseline.'
+   r.receipts[0].status='incomplete'
+   r.receipts[0].reason=r.behavior.memory.error
+   r.verdict='Incomplete'
+  }
   const incomplete=r.receipts.some(x=>x.status!=='completed')
-  const limited=!!(incomplete||r.coverage.unreadable||r.coverage.truncated||r.coverage.oversize||r.coverage.unavailable||r.omitted)
+  const limited=!!(incomplete||r.behavior?.memory?.unverified||r.behavior?.runtime?.unverified||r.behavior?.runtime?.blocked||r.behavior?.formats?.limited||r.behavior?.controls?.limited||r.coverage.unreadable||r.coverage.truncated||r.coverage.oversize||r.coverage.unavailable||r.omitted)
   const tracked=[...r.findings,...(r.additionalFindings||[])]
   const ids=tracked.map(f=>f.id)
   const current=new Set(ids),old=new Set(prior?.ids),past=new Set(prior?.past)
@@ -70,11 +82,11 @@ export function reviewPlanner(){
    changes[f.change].push(f.id)
   }
   const removed=[...old].filter(id=>!current.has(id))
-  changes[limited||prior?.limited?'unverified':'noLongerObserved']=removed
+  changes[limited||prior?.limited||switched?'unverified':'noLongerObserved']=removed
   const models=r.models||{calls:[],skipped:[]}
   delete r.models
   const modelIds=models.calls.map(c=>hash(c.arguments))
-  const baseline={modelIds,scope,revision:r.revision,ids,past:[...new Set([...past,...old])].filter(id=>!current.has(id)).slice(-96),limited}
+  const baseline={...(retained?{retained}:{}),...(args.behavior_run?{controlled:true}:{}),...(r.behavior?.approval||r.behavior?.runtime?.approval||prior?.revision===r.revision&&prior?.offered?{offered:true}:{}),modelIds,scope,revision:r.revision,ids,past:[...new Set([...past,...old])].filter(id=>!current.has(id)).slice(-96),limited}
   const fresh=changes.new.length+changes.returned.length
   const repeat=!!prior&&!fresh
   r.routes=route(r.receipts,r.findings)
@@ -82,10 +94,10 @@ export function reviewPlanner(){
   baseline.suggested=available.map(s=>hash([s.tool,s.reason]))
   const suggestionsForAgent=available.filter((s,i)=>!prior?.suggested?.includes(baseline.suggested[i])).map(s=>({...s,approvalRequired:true}))
   const calls=[]
-  if(!simple&&local&&!incomplete&&fresh&&!r.omitted){
-   const {review_baseline,...input}=args
+  if(!simple&&local&&!incomplete&&fresh&&!r.omitted&&!args.behavior_run){
+   const {review_baseline,behavior_run,...input}=args
    calls.push({tool:'generate_regression_tests',arguments:input,expectedRevision:r.revision,reason:'Generate a local retest for new or returning observations. Do not run project code.'})
-  }else r.routes.generate_regression_tests=r.omitted?'Partial inventory. Narrow the project before generating a complete suite.':simple?'Unavailable in simple mode':!local?'Use the per-issue retests. A runnable source script needs a local folder.':incomplete?'Complete the failed stage first':repeat?'No new finding to generate tests for':'No specific mismatch to retest'
+  }else r.routes.generate_regression_tests=args.behavior_run?'Use the browser receipt and saved expectations':r.omitted?'Partial inventory. Narrow the project before generating a complete suite.':simple?'Unavailable in simple mode':!local?'Use the per-issue retests. A runnable source script needs a local folder.':incomplete?'Complete the failed stage first':repeat?'No new finding to generate tests for':'No specific mismatch to retest'
   for(const [index,call] of models.calls.entries()){
    const changed=!prior?.modelIds?.includes(modelIds[index])
    if(!simple&&!incomplete&&changed){

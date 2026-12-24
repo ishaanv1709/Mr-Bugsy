@@ -1,5 +1,13 @@
 # Mr Bugsy releases
 
+## 1.0.0
+
+- Trace literal routes and relative imports, identify candidate customer journeys, compare localized placeholders and distinguish search results from a first-use empty state.
+- Run isolated browser controls with approval. A separate opt-in runs selected Python, Go, PHP and JavaScript or TypeScript functions with generated inputs in offline Docker containers.
+- Challenge expectations, save approved outcomes locally and flag changes or missing cases during a retest. Proposals never count as confirmed defects.
+- Ship the same three review prompts and 26 focused requests via MCP and the docs. Upgrade existing managed installations.
+- See the [14-project evaluation](benchmarks/release-100.md) for results and limitations.
+
 ## 0.29.6
 
 - Track copy indicators across async helpers, early success notices, decimal amount conversions and fields read from incomplete records.

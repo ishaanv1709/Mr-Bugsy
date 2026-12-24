@@ -36,6 +36,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: node --test --test-concurrency=2 test/*.test.js replay/team/*.test.mjs
+      - run: node scripts/behavior-benchmark.mjs
       - run: node bin/review.mjs --demo --rewind
       - run: node bin/repair.mjs contracts auto-demo
       - run: node scripts/browser-contracts.mjs
@@ -54,6 +55,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install chromium
       - run: node --test --test-concurrency=1 test/founder.test.js test/mcp.test.js test/measure.test.js test/rehearsal.test.js test/rewind.test.js test/project-examples.test.js test/releases.test.js test/sdk.test.js
+      - run: node scripts/behavior-benchmark.mjs
       - run: node bin/review.mjs --demo --rewind
       - run: node scripts/verify-browser-proof.mjs
 

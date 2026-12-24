@@ -11,7 +11,7 @@ export async function engineVersion(){
  for(const file of (await readdir(bundle)).sort())if(!file.startsWith('.')&&!file.startsWith('_'))h.update(file).update((await readFile(join(bundle,file),'utf8')).replaceAll('\r\n','\n'))
  return h.digest('hex')
 }
-function docker(args,input,timeout=30000){
+export function docker(args,input,timeout=30000){
  const wsl=process.env.BUGSY_NATIVE_WSL
  return new Promise((resolve,reject)=>{
   const child=spawn(wsl?'wsl.exe':'docker',wsl?['-d',wsl,'--exec','docker',...args]:args,{windowsHide:true,stdio:['pipe','pipe','pipe']})

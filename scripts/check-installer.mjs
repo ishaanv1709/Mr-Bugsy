@@ -94,6 +94,15 @@ async function check(mode){
   assert.equal(client.getServerVersion().version,version)
   const tools=(await client.listTools()).tools
   assert.equal(new Set(tools.map(t=>t.name)).size,26)
+  const prompts=JSON.parse(read(join(mod,'src','prompt-library.json')))
+  const promptNames=new Set((await client.listPrompts()).prompts.map(p=>p.name))
+  for(const [id,text] of [...Object.entries(prompts.fullRequests).map(([k,v])=>['full_'+k,v]),...Object.entries(prompts.shortRequests).map(([k,v])=>['ask_'+k,v.message])]){
+   assert(promptNames.has(id),id)
+   const p=await client.getPrompt({name:id,arguments:{}})
+   assert.equal(p.messages[0].content.text,text)
+   assert(docs.replaceAll('\r','').includes(text.replaceAll('&','&amp;')),id+' docs mismatch')
+  }
+  console.log('Verified 29 prompt texts against docs',mode)
   const args={source,source_type:'folder',workflow:'release'}
   let before
   for(const fixed of [false,true]){

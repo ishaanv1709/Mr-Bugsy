@@ -2,6 +2,7 @@ import {chromium} from 'playwright'
 import {createServer} from 'node:http'
 import {readFile,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+const library=JSON.parse(await readFile('src/prompt-library.json','utf8'))
 const manifest=JSON.parse(await readFile('public-demo/release.json','utf8'))
 const emDash=/\u2014|&(?:mdash|#0*8212|#x0*2014);|\\u(?:2014|\{2014\})|\\2014\b/i
 for(const file of await readdir('public-demo',{recursive:true})){
@@ -69,6 +70,7 @@ for(const width of [1360,390,320]){
   assert.equal(await page.locator('#tab-'+id).getAttribute('aria-selected'),'true')
   await section.locator('.copy').click()
   const text=(await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r','')
+  assert.equal(text,library.fullRequests[type])
   assert(text.includes(needle)&&text.includes('review_saas_product')&&text.includes('source_type "'+type+'"'))
   assert(text.includes('workflow "release"')&&text.includes('review_baseline')&&text.includes('plan.calls'))
   assert.equal(text.includes('render_public true'),type==='website')
@@ -101,6 +103,7 @@ for(const width of [1360,390,320]){
   await prompt.locator('summary').click()
   assert.equal(await prompt.locator('p code').textContent(),await prompt.getAttribute('data-tool'))
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+  assert.equal(await prompt.locator('pre code').textContent(),library.shortRequests[await prompt.getAttribute('data-tool')].message)
   if(width===1360||await prompt.getAttribute('data-tool')==='review_saas_product'){
    await prompt.locator('.copy').click()
    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await prompt.locator('pre code').textContent())
