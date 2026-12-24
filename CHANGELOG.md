@@ -1,3 +1,11 @@
+# Mr Bugsy releases
+
+## 0.29.1
+
+- Flag buttons without visible actions in standalone HTML and premature success messages in supported JavaScript and TypeScript flows. The review reports source evidence. Confirm behavior with a retest.
+- Prefer the main action on a page over navigation links. Accept longer journey descriptions.
+- Upgrade managed 0.29.0 installs. Share the folder prompt between setup and Quick Start.
+
 # 0.12.0
 
 ## 0.18.0

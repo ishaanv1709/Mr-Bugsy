@@ -1,31 +1,12 @@
-const installer='https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.0.tgz'
+import {folder} from '../setup/prompt.mjs'
+import {readFileSync} from 'node:fs'
+const installer='https://mr-bugsy.vercel.app'+JSON.parse(readFileSync(new URL('../public-demo/release.json',import.meta.url))).installer
 const clients=[
   [1,'Codex Desktop','Open <b>PowerShell</b> on Windows or <b>Terminal</b> on Mac. Paste the command below and press Enter.','When you see “connected” or “already configured”, quit and reopen Codex. This also sets up the Codex CLI.'],
   [4,'Claude Code Desktop','Open your project in the <b>Code</b> tab of Claude Desktop. Open the project terminal, paste the command below and press Enter.','Reopen the same project and approve Mr Bugsy if prompted. This connects only this folder. Keep the generated <code>.mcp.json</code> out of Git because it contains local paths.'],
   [2,'Claude Code CLI','Open a terminal where the <code>claude</code> command works. Paste the command below and press Enter.','Once connected, start a new Claude Code session. Mr Bugsy is available across your projects.'],
   [3,'Codex + Claude Code CLI','To connect both apps, open a terminal where the <code>claude</code> command works. Paste the command below and press Enter.','Wait for both connections to finish, then restart Codex and Claude Code.']
 ]
-
-const folder=`Mr Bugsy, is the project I have open ready for customers? Review my saved changes and tell me what to fix first.
-
-Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use workflow "release", source_type "folder" and the full path of this project as the source.
-
-Review the customer experience
-• Product
-  Can someone get from signup to their first useful result? Compare the promises in the app with the steps a new user can actually take.
-• Reliability
-  What happens if a job fails halfway or a request runs twice? Look for evidence of recovery and accurate status messages.
-• Security and privacy
-  Which customer data and access rules have supporting tests or records? What still needs proof?
-
-Follow up on the results
-Run each tool marked “call next” with the same inputs. Check that the results refer to the same revision. List what ran and what was skipped. If a required result is missing or revisions disagree, mark the review incomplete and tell me how to resolve it. If the first call fails, stop here.
-
-Then read the relevant files to cross-check the report. Trace one promised action from the screen to the code that saves the result. Compare the success message with what has actually finished. Label anything you find yourself separately from Mr Bugsy’s findings.
-
-Give me a release recommendation in plain English. Rank issues by customer impact. For each, show expected vs. actual behavior, the file and line when available, the smallest fix and a retest with a clear pass condition. Keep unverified concerns separate. Missing evidence alone is not a defect.
-
-Ask before running project code, using external services or making edits. After an approved fix, repeat the same review and compare the results.`
 
 const github=`Mr Bugsy, review https://github.com/OWNER/REPO before I ship it. What could prevent a customer from getting the result this project promises?
 

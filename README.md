@@ -21,8 +21,10 @@ It’s a free, open-source MCP server that runs locally. Start with a project fo
 Install [Node.js 24](https://nodejs.org/) with npm, then run this once in your project folder.
 
 ```sh
-npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.0.tgz
+npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.1.tgz
 ```
+
+Upgrading? Run the new command once and choose the same app. For an app-specific command, use the [setup guide](https://mr-bugsy.vercel.app/docs/#start).
 
 Choose **Codex**, **Claude Code** or **both**. Once setup confirms the connection, reopen your app and paste this into a new project chat.
 

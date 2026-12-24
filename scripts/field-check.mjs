@@ -2,6 +2,7 @@ import {chromium} from 'playwright'
 import {createServer} from 'node:http'
 import {readFile,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+const manifest=JSON.parse(await readFile('public-demo/release.json','utf8'))
 const emDash=/\u2014|&(?:mdash|#0*8212|#x0*2014);|\\u(?:2014|\{2014\})|\\2014\b/i
 for(const file of await readdir('public-demo',{recursive:true})){
  if(/\.(?:html?|css|m?js|svg|txt|json)$/i.test(file)){
@@ -49,7 +50,7 @@ for(const width of [1360,390,320]){
   assert.equal(await setup.count(),1)
   assert((await setup.innerText()).includes(label))
   await setup.locator('.copy').click()
-  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.0.tgz '+id)
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'npx -y https://mr-bugsy.vercel.app'+manifest.installer+' '+id)
  }
  assert.equal(await page.locator('.manual section').nth(2).getAttribute('id'),'sources')
  assert.equal(await page.locator('#sources [role=tab]').count(),3)
