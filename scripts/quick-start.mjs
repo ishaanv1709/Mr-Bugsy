@@ -10,7 +10,7 @@ const clients=[
 
 const github=`Mr Bugsy, review https://github.com/OWNER/REPO before I ship it. What could prevent a customer from getting the result this project promises?
 
-Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use source_type "github" and the public repository URL as the source. Read only this repository. If the tool cannot retrieve it, stop, mark the review incomplete and tell me how to retry.
+Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use workflow "release", source_type "github" and the public repository URL as the source. Read only this repository. If the tool cannot retrieve it, stop, mark the review incomplete and tell me how to retry.
 
 Compare the promises with the implementation
 • Product
@@ -20,18 +20,18 @@ Compare the promises with the implementation
 • Security and privacy
   Compare documented data handling and permissions with existing tests and policies.
 
-If the product journey or recovery evidence is unclear, use review_product_engineering or review_fde for that gap with the same source. Keep conflicting results separate. Never combine different revisions into one verdict.
+Follow plan.calls once using the supplied arguments. Do not repeat completed stages. Explain optional suggestions and ask before taking extra actions. Keep conflicting results separate. Never combine different revisions into one verdict.
 
 Show me what matters for release
 Rank issues by customer impact. For each, compare expected and observed behavior, cite the file and line when available, suggest the smallest change and give a retest with a clear pass condition. Distinguish tests written from tests actually run.
 
 List the tools, branch, commit and files covered when available. State what was skipped. Missing evidence alone is not a defect. Give one release recommendation limited to the revision reviewed.
 
-Ask before installing dependencies, running code or editing files. Do not push changes. After an approved update, compare the two revisions and retest the affected workflow.`
+Ask before installing dependencies, running code or editing files. Do not push changes. After an approved update, use the last review_baseline for this repository and compare the two commits once. Show what changed, what returned and what remains unverified. Stop if the same concern persists. Suggest a different test.`
 
 const website=`Mr Bugsy, review https://example.com as a first-time visitor. Would I understand what this product does, trust it and know how to get started?
 
-Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use source_type "website" and the homepage URL as the source. If the page cannot be loaded, stop, mark the review incomplete and tell me how to retry. Stay on public pages. Do not sign in, submit forms or make purchases.
+Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use workflow "release", render_public true for GET-only browser checks, source_type "website" and the homepage URL as the source. If the page cannot be loaded, stop, mark the review incomplete and tell me how to retry. Stay on public pages. Do not sign in, submit forms or make purchases.
 
 Walk through the public experience
 • Product
@@ -41,7 +41,7 @@ Walk through the public experience
 • Security and privacy
   What do the public notices explain about data use, consent and deletion? Which claims need internal evidence?
 
-If needed, use review_product_engineering for unclear journeys or review_fde for recovery evidence with the same URL. A visible link does not prove its destination works. If pages disagree, quote both and explain the difference.
+Follow plan.calls once. Report incomplete browser checks and ask before any interaction. Never repeat completed stages. After a change, compare once with review_baseline for this URL and stop if nothing changed. A visible link does not prove its destination works. If pages disagree, quote both and explain the difference.
 
 Give me the most important improvement first. For each issue, include the exact page and wording, who it affects, a specific fix and how to check the result. Suggest replacement copy when the wording is the problem.
 

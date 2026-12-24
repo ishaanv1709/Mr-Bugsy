@@ -1,5 +1,12 @@
 # Mr Bugsy releases
 
+## 0.29.4
+
+- Trace supported JSX milestones through local imports and event queries. Compare trial labels to the next plan-selection step. Flag keyboard and naming gaps for a rendered retest.
+- Use one release workflow across local folders, public GitHub commits and public website samples. Report browser hypotheses separately from observed responses.
+- Supply tool arguments, optional prerequisites and stopping rules. Keep only bounded fingerprints in memory. Recognize unchanged and returning findings without silently closing partial reviews.
+- Compare bounded recovery policies and integer rule alternatives when present in project evidence. Distinguish modeling from application execution.
+
 ## 0.29.3
 
 - Identify the project from a recent file supplied by the coding agent. Show the selected folder and skipped nested repositories or environments. Stop ambiguous local reviews instead of scanning a drive.

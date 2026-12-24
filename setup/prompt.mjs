@@ -13,10 +13,10 @@ Review the customer experience
   Which customer data and access rules have supporting tests or records? What still needs proof?
 
 Follow up on the results
-Run each tool marked “call next” with the same inputs. Check that the results refer to the same revision. List what ran and what was skipped. If a required result is missing or revisions disagree, mark the review incomplete and tell me how to resolve it. If the first call fails, stop here.
+Use plan.calls as your checklist. Call each tool marked “call next” once with the supplied arguments. Check that the results refer to the same revision. Never repeat a completed stage. Explain which optional suggestions would add evidence and what permission they need. List what ran and what was skipped. If a required result is missing or revisions disagree, mark the review incomplete and tell me how to resolve it. If the first call fails, stop here.
 
 Then read the relevant files to cross-check the report. Trace one promised action from the screen to the code that saves the result. Compare the success message with what has actually finished. Label anything you find yourself separately from Mr Bugsy’s findings.
 
 Give me a release recommendation in plain English. Rank issues by customer impact. For each, show expected vs. actual behavior, the file and line when available, the smallest fix and a retest with a clear pass condition. Keep unverified concerns separate. Missing evidence alone is not a defect.
 
-Ask before running project code, using external services or making edits. After an approved fix, repeat the same review and compare the results.`
+Ask before running project code, using external services or making edits. After an approved fix, review once using the last review_baseline for this project. Show new, returning, unchanged and no longer observed issues. If the result is unchanged, stop and suggest a different test. Never repeat a fix or start another review automatically.`

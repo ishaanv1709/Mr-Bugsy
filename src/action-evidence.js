@@ -43,7 +43,7 @@ export function reviewButtons(files,add){
   // A fragment can receive its handler from the host document.
   if(!/\.html?$/i.test(f.path)||!/<button\b/i.test(f.content)||f.content.length>250000||
      !/<(?:!doctype\s+html|html|body)\b/i.test(f.content)||
-     /(?:^|\/)(?:test|tests|fixture|fixtures|examples|mocks|vendor|dist)\//i.test(f.path)||
+     /(?:^|\/)(?:test|tests|testdata|fixture|fixtures|examples|mocks|vendor|dist)\//i.test(f.path)||
      /{{|<%|<\?|\b(?:ng-|hx-|x-data|v-|data-controller)|<base\b/i.test(f.content))continue
   const doc=parse(f.content,{sourceCodeLocationInfo:true})
   const buttons=[],scripts=[],nodes=[doc]

@@ -25,7 +25,7 @@ const inspectPublicSecurity=async (...args)=>(await import('./public-security.js
 const crawlRendered=async (...args)=>(await import('../browser.js')).crawlRendered(...args)
 const runJourney=async (...args)=>(await import('../browser.js')).runJourney(...args)
 
-const description='For a local review, first identify the last project worked on in this chat. Pass its exact folder and active_file from recent project work when available. Do not assume the workspace, chat title or newest folder is the project. For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const description='Start customer readiness reviews with workflow=release for folder, github or website. Follow plan.calls once, never repeat completed checks, stop on missing results or unchanged issues. For a local review, first identify the last project worked on in this chat. Pass its exact folder and active_file from recent project work when available. Do not assume the workspace, chat title or newest folder is the project. For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
 
 async function websitePages(url){
@@ -47,10 +47,12 @@ async function loadInput(args){
 }
 
 async function review(args,options={}){
+  if((args.review_baseline||args.render_public!==undefined)&&!args.workflow)throw Error('Use workflow release for scoped comparison or public rendering.')
   if(args.active_file&&(args.workflow!=='release'||args.source_type!=='folder'))throw Error('Use active_file only for a local release review.')
   if(args.workflow==='release'){
-   if(args.source_type!=='folder'||Object.keys(args).some(k=>!['source_type','source','active_file','description','audiences','journeys','workflow'].includes(k)&&args[k]!==undefined))throw Error('Release workflow accepts a local folder, description, audiences and journeys only.')
-   return result(await releaseReview(args))
+   const {customerRelease}=await import('./customer-release.js')
+   const plan=options.plan||(await import('./review-plan.js')).reviewPlanner()
+   return result(await customerRelease(args,plan,{simple:process.argv.includes('--simple')}))
   }
   if(process.argv.includes('--source-only'))throw Error('This session requires workflow=release.')
 
@@ -79,8 +81,16 @@ async function review(args,options={}){
   if(files.length){
     const {reviewButtons,reviewCompletion}=await import('./action-evidence.js')
     const rows=[]
+    const {reviewPromises}=await import('./promise-evidence.js')
+    reviewPromises(files,row=>rows.push(row))
     reviewButtons(files,row=>rows.push(row))
     for(const file of files)if(/\.[cm]?[jt]sx?$/.test(file.path))reviewCompletion(file,row=>rows.push(row))
+    report.actionEvidence=rows.slice(0,24)
+  }
+  if(pages.length){
+    const {reviewPagePromises}=await import('./promise-evidence.js')
+    const rows=report.actionEvidence||[]
+    reviewPagePromises(pages,row=>rows.push(row))
     report.actionEvidence=rows.slice(0,24)
   }
   const resources=args.resources||[...new Set(files.flatMap(f=>[...f.content.matchAll(/prisma\.(\w+)\./g)].map(m=>m[1])))].slice(0,10);
@@ -122,7 +132,10 @@ async function review(args,options={}){
 
 const roleLabels=z.array(z.string().min(1).max(40).regex(/^[a-zA-Z0-9 _-]+$/)).min(1).max(8)
 const choiceValue=z.union([z.boolean(),z.number().finite(),z.string().max(120)])
+const reviewId=z.string().regex(/^[a-f0-9]{24}$/)
 const reviewSchema=z.object({
+  review_baseline:z.object({modelIds:z.array(reviewId).max(2).optional(),scope:reviewId,revision:reviewId,ids:z.array(reviewId).max(24),past:z.array(reviewId).max(96),limited:z.boolean()}).strict().optional().describe('Previous release review_baseline for this project only. Reuse after changes if the MCP process restarted.'),
+  render_public:z.literal(true).optional().describe('Only with permission for a public GET-only browser review in website release mode.'),
   workflow:z.literal('release').optional(),
   discover_ui:z.boolean().optional(),execution_approved:z.boolean().optional(),
   role_policies:z.object({roles:roleLabels,resources:roleLabels,actions:roleLabels,policies:z.array(z.object({name:z.string().min(1).max(80),allow:z.array(z.string().max(124)).max(512)})).min(2).max(12),approved:z.array(z.object({key:z.string().max(124),allowed:z.boolean()})).max(512).optional()}).optional().describe('Compare explicit default-deny policies using role/resource/action labels.'),
@@ -261,7 +274,11 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
     }
     return server
   }
-  server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},review);
+  let plan
+  server.registerTool('review_saas_product',{title:'Review SaaS product',description,inputSchema:reviewSchema,annotations:{readOnlyHint:true}},async args=>{
+    if(args.workflow&&!plan)plan=(await import('./review-plan.js')).reviewPlanner()
+    return review(args,{plan})
+  });
   if(process.argv.includes('--simple'))return server;
   server.registerTool('probe_staging_resilience',{title:'Probe staging resilience',description:'Run up to 30 GET requests with at most 3 workers against an authorized public staging site. Report errors and latency percentiles; this is not a capacity benchmark.',inputSchema:probeSchema,annotations:{readOnlyHint:true}},async args=>result(await probeStaging(args.url,args.authorized,args.requests,args.concurrency)));
   server.registerTool('check_tenant_isolation',{title:'Check customer data isolation',description:'Test two authorized staging customers across up to 12 detail, list, search, export, file, AI retrieval, and controlled write cases. With resource_url alone, run the simple single-resource GET check. Never returns credentials or response bodies.',inputSchema:isolationSchema,annotations:{readOnlyHint:false,destructiveHint:true}},async args=>result(args.cases?await checkTenantBoundary(args):await checkTenantIsolation(args)));

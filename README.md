@@ -21,7 +21,7 @@ It’s a free, open-source MCP server that runs locally. Start with a project fo
 Install [Node.js 24](https://nodejs.org/) with npm, then run this once in your project folder.
 
 ```sh
-npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.3.tgz
+npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.4.tgz
 ```
 
 Upgrading? Run the new command once and choose the same app. For an app-specific command, use the [setup guide](https://mr-bugsy.vercel.app/docs/#start).
@@ -29,10 +29,10 @@ Upgrading? Run the new command once and choose the same app. For an app-specific
 <details>
 <summary>Already downloaded the setup archive?</summary>
 
-Open a terminal in the folder containing [the installer](https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.3.tgz). On Windows, macOS or Linux, run
+Open a terminal in the folder containing [the installer](https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.4.tgz). On Windows, macOS or Linux, run
 
 ```sh
-npx -y --package="./mr-bugsy-setup-0.29.3.tgz" mr-bugsy-setup
+npx -y --package="./mr-bugsy-setup-0.29.4.tgz" mr-bugsy-setup
 ```
 
 Keep the quotes for paths with spaces. For Claude project setup, run from the project and replace the quoted path with the full installer path. npm needs internet access for dependencies. A bare archive path can open a file viewer on Windows. Wait for “setup complete” before reopening your app.
