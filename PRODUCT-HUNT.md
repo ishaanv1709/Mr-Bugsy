@@ -43,26 +43,28 @@ Apparently, building a SaaS today requires you to be a product engineer, a forwa
 
 I’m Ishaan, and I built Mr Bugsy because I was getting pretty good at building apps and increasingly uncomfortable with shipping them.
 
-AI made building ridiculously easy. But who’s checking what happens when…
+AI made building ridiculously easy. But how much of your app have you actually tested beyond the happy path?
 
-• Two people book the last seat at the exact same time?
-• A payment goes through, the order fails and the customer taps “Pay” again?
-• Someone leaves a team but can still open a shared file?
-• Your homepage promises team collaboration, but the first person to sign up can’t find “Invite”?
-• A visitor rejects analytics cookies, but your tracking scripts load anyway?
-• A customer asks you to delete their data under GDPR and you realize you have no record of what was deleted or what’s still sitting in backups?
+• A payment goes through, the order fails and the customer taps “Pay” again. Do they get charged twice?
+• Two people book the last seat at the same time. Who gets it?
+• Your homepage promises team collaboration. Can a new user actually find “Invite”?
+• Someone leaves a team. Can they still open yesterday’s shared files?
+• Does a new user get admin access by default?
+• Can your AI assistant pull an answer from another customer’s private docs?
+• Your app ships a private API key in the browser. Is your first warning a four-figure bill?
+• A visitor opts out of tracking. Does your session recorder actually stop?
+• A customer sends a GDPR deletion request. Can you show what was deleted and what’s still in backups?
+• You finally get featured on Product Hunt. Can your dashboard handle everyone showing up at once? 😅
 
-And then there’s the entire list of things you didn’t even know you were supposed to check.
+That’s why I built Mr Bugsy.
 
-That’s where Mr Bugsy comes in.
-
-It brings product engineering, reliability and security reviews directly into Codex and Claude Code. Ask it what you missed. It shows you what it found, the evidence behind it, a suggested fix and how to retest it. For compliance questions, it flags gaps in your evidence so you know what still needs a closer look.
+It brings product engineering, reliability and security reviews into Codex and Claude Code. Ask “What did I miss?” and it shows you what it found, the evidence, a suggested fix and how to retest. For compliance questions, it flags where you still need proof.
 
 One installation. 26 tools. Free and open source.
 
-We’re still improving it every day, and I’d genuinely love to build this alongside the people who use it.
+We’re improving it every day, and I’d genuinely love to build this alongside the people who use it.
 
-What’s one thing your first users caught that you wish someone had checked before launch?
+What did your first users catch that you wish you’d checked before launch?
 
 Tell me here or request a feature 👇
 https://mr-bugsy.vercel.app/feature-request/
