@@ -24,7 +24,14 @@ async function download(url){
  }
 }
 const digest=data=>createHash('sha256').update(data).digest('hex')
-if(!local)assert.deepEqual(JSON.parse(await download(site+'/release.json')),meta)
+if(!local){
+ // GitHub starts the release job before Vercel finishes promoting the staged build.
+ for(let attempt=0;;attempt++){
+  const served=JSON.parse(await download(site+'/release.json'))
+  if(served.version===version||attempt>=18){assert.deepEqual(served,meta);break}
+  await new Promise(done=>setTimeout(done,10000))
+ }
+}
 const docs=local?read('public-demo/docs/index.html'):(await download(site+'/docs/')).toString()
 assert(docs.includes('npx -y --package="./'+file+'" mr-bugsy-setup'))
 assert(docs.includes('npx -y '+site+installer+' 1'))
