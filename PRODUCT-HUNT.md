@@ -50,7 +50,7 @@ AI made building ridiculously easy. But how much of your app have you actually t
 • Can your AI assistant pull an answer from another customer’s private docs?
 • Your app ships a private API key in the browser. Is your first warning a four-figure bill?
 • A customer sends a GDPR deletion request. Can you show what was deleted and what’s still in backups?
-• You finally get featured on Product Hunt. Can your dashboard handle everyone showing up at once? 😅
+• Two customers book the last seat at the same time. Do they both get a confirmation email?
 
 That’s why I built Mr Bugsy.
 
