@@ -15,6 +15,10 @@ on:
       - 'src/**'
       - 'bin/**'
       - 'public-demo/contracts*'
+      - 'public-demo/course.js'
+      - 'public-demo/rounding.js'
+      - 'public-demo/demo/index.html'
+      - 'scripts/verify-browser-proof.mjs'
       - '.github/workflows/founder.yml'
 permissions:
   contents: read
