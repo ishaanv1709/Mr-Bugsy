@@ -21,7 +21,7 @@ It’s a free, open-source MCP server that runs locally. Start with a project fo
 Install [Node.js 24](https://nodejs.org/) with npm, then run this once in your project folder.
 
 ```sh
-npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.2.tgz
+npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.3.tgz
 ```
 
 Upgrading? Run the new command once and choose the same app. For an app-specific command, use the [setup guide](https://mr-bugsy.vercel.app/docs/#start).
@@ -29,19 +29,19 @@ Upgrading? Run the new command once and choose the same app. For an app-specific
 <details>
 <summary>Already downloaded the setup archive?</summary>
 
-Open a terminal in the folder containing [the installer](https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.2.tgz). On Windows, macOS or Linux, run
+Open a terminal in the folder containing [the installer](https://mr-bugsy.vercel.app/mr-bugsy-setup-0.29.3.tgz). On Windows, macOS or Linux, run
 
 ```sh
-npx -y --package="./mr-bugsy-setup-0.29.2.tgz" mr-bugsy-setup
+npx -y --package="./mr-bugsy-setup-0.29.3.tgz" mr-bugsy-setup
 ```
 
 Keep the quotes for paths with spaces. For Claude project setup, run from the project and replace the quoted path with the full installer path. npm needs internet access for dependencies. A bare archive path can open a file viewer on Windows. Wait for “setup complete” before reopening your app.
 
 </details>
 
-Choose **Codex**, **Claude Code** or **both**. Once setup confirms the connection, reopen your app and paste this into a new project chat.
+Choose **Codex**, **Claude Code** or **both**. Once setup confirms the connection, reopen your app and paste this into the conversation where you worked on the project.
 
-> Mr Bugsy, review this project before launch. Show me the biggest customer problem first, the evidence, the smallest fix and how to retest it. Tell me what you couldn’t verify. Ask before running project code, using external services or making changes.
+> Mr Bugsy, review the latest project we worked on in this chat. Use its saved files to identify the project folder, even if a parent folder is open. Show the path first. Show me the biggest customer problem first, the evidence, the smallest fix and how to retest it. Tell me what you couldn’t verify. Ask before running project code, using external services or making changes.
 
 [Full review prompt](https://mr-bugsy.vercel.app/docs/#full-review) · [Review a GitHub repo](https://mr-bugsy.vercel.app/docs/#github-repo) · [Review a live site](https://mr-bugsy.vercel.app/docs/#live-url)
 

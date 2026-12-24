@@ -1,3 +1,4 @@
+import {projectScope,skipTree} from './project-scope.js'
 import {readdir,lstat,readFile} from 'node:fs/promises'
 import {join,posix} from 'node:path'
 import {createReadStream} from 'node:fs'
@@ -23,7 +24,9 @@ export async function wholeProject(root){
   files.push({path,content})
  }
  async function walk(prefix){
-  for(const e of await readdir(join(root,prefix),{withFileTypes:true})){
+  const entries=await readdir(join(root,prefix),{withFileTypes:true})
+  if(prefix&&skipTree(join(root,prefix),entries.map(e=>e.name)))return
+  for(const e of entries){
    if(e.isSymbolicLink()||ignore(e.name))continue
    const path=prefix+e.name
    if(e.isDirectory())await walk(path+'/')
@@ -38,7 +41,7 @@ export async function wholeProject(root){
   }
  }
  const info=await lstat(root)
- if(info.isDirectory())await walk('')
+ if(info.isDirectory()){root=(await projectScope(root)).root;await walk('')}
  else if(info.isFile()&&root.endsWith('.jsonl.gz')){
   const stream=createReadStream(root)
   const gz=createGunzip()

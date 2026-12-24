@@ -1,6 +1,8 @@
-export const folder=`Mr Bugsy, is the project I have open ready for customers? Review my saved changes and tell me what to fix first.
+export const folder=`Mr Bugsy, is the project we were just working on ready for customers? Review my saved changes and tell me what to fix first.
 
-Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use workflow "release", source_type "folder" and the full path of this project as the source.
+Identify the project first. Use the project I named, otherwise use the latest project we built or discussed in this chat. Check the last relevant files edited or inspected and the project directory used for them. Ignore the chat title, unrelated downloads and file timestamps. The workspace may be a drive or a different project containing this one. If one project is clear, use it without asking for a path. If several are plausible, ask me to choose by name before reviewing.
+
+Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use workflow "release", source_type "folder" and the exact project folder as source. Include active_file with a saved source file from that work when available. Never scan the entire drive. Start the report with the project name and path returned by the tool. Stop if the target is wrong.
 
 Review the customer experience
 • Product

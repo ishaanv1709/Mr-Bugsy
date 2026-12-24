@@ -110,6 +110,19 @@ async function check(mode){
    assert.equal(tests.cases.length,fixed?0:2)
    console.log(mode,process.platform,process.arch,process.version,version,tools.length,'tools',fixed?'after':'before',report.revision,tests.cases.length,'cases')
   }
+  // A parent folder or stale workspace must not merge separate projects.
+  mkdirSync(join(source,'.git'))
+  writeFileSync(join(home,'package.json'),'{}')
+  const unscoped=await client.callTool({name:'review_saas_product',arguments:{...args,source:home}})
+  assert(unscoped.isError)
+  const scoped={...args,source:home,active_file:join(source,'save.js')}
+  const target=(await client.callTool({name:'review_saas_product',arguments:scoped})).structuredContent
+  assert.equal(target.project.project,'Team Notes')
+  assert.equal(target.coverage.analyzed,2)
+  const next=(await client.callTool({name:'generate_regression_tests',arguments:scoped})).structuredContent
+  assert.equal(next.revision,target.revision)
+  assert.equal(next.project.root,target.project.root)
+  console.log('Active project and matching retest verified',mode)
  }finally{await client.close()}
 }
 await check('archive')

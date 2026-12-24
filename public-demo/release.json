@@ -1,9 +1,9 @@
 {
-  "version": "0.29.2",
+  "version": "0.29.3",
   "repository": "https://github.com/ishaanv1709/Mr-Bugsy",
-  "package": "/saas-audit-mcp-0.29.2.tgz",
-  "sha256": "3508658e28fa6b45542c5045c945aaa534b35b20475ecece1a803c2ae739a9ff",
-  "installer": "/mr-bugsy-setup-0.29.2.tgz",
-  "release": "https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.29.2",
-  "installerSha256": "808ba1caea3309da133703c87f7a2148b889a1283f2e70e7be111037a2c0f546"
+  "package": "/saas-audit-mcp-0.29.3.tgz",
+  "sha256": "9018078aa7efe53c9b0a17522a50a10fc8a7b4516d1352a36048f4bf8d5ee233",
+  "installer": "/mr-bugsy-setup-0.29.3.tgz",
+  "release": "https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.29.3",
+  "installerSha256": "a47ddc7cc46cd475579d56549054c8affeaee3755a002f88b3966c02a28e84a8"
 }

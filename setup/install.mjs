@@ -27,7 +27,7 @@ function save(file,old,value){
  renameSync(tmp,file)
 }
 function managed(prior){
- return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0','0.27.0','0.28.0','0.29.0','0.29.1'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
+ return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0','0.27.0','0.28.0','0.29.0','0.29.1','0.29.2'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
 }
 function codex(){
  const file=join(process.env.CODEX_HOME||join(home,'.codex'),'config.toml')
@@ -135,7 +135,7 @@ async function main(){
    try{console.log(register.name+' · '+register())}
    catch(e){console.error(register.name+' · '+e.message);process.exitCode=1}
   }
-  if(!process.exitCode)console.log('Mr Bugsy '+version+' setup complete. Reopen the connected app, open your project and paste this request.\n\n'+folder)
+  if(!process.exitCode)console.log('Mr Bugsy '+version+' setup complete. Reopen the connected app, return to your project conversation and paste this request.\n\n'+folder)
  }finally{unlinkSync(lock)}
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

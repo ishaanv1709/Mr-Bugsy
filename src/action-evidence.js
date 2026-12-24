@@ -86,11 +86,43 @@ const outcomes=[
 ]
 // Report source order, never infer that a particular request failed.
 export function reviewCompletion(f,add){
- if(!/\bawait\b/.test(f.content)||!/(?:saved|sent|uploaded|upload complete)/i.test(f.content))return
+ if(!/\bawait\b/.test(f.content)||!/(?:saved|sent|uploaded|upload complete|complete[A-Z]|mark[A-Z]\w*Completed)/i.test(f.content))return
  const tree=ts.createSourceFile(f.path,f.content,ts.ScriptTarget.Latest,true)
  if(tree.parseDiagnostics.length)return
  const loc=n=>at(f.path,tree.getLineAndCharacterOfPosition(n.getStart(tree)).line+1)
+ // Match an awaited completion call repeated on a path returning an explicit error.
+ // Keep possible cleanup conventions as hypotheses, not runtime failures.
+ function terminalCalls(block){
+  const found=new Map()
+  function walk(n){
+   if(ts.isFunctionLike(n)||ts.isTryStatement(n))return
+   if(ts.isAwaitExpression(n)&&ts.isCallExpression(n.expression)){
+    const call=n.expression
+    if(ts.isIdentifier(call.expression)&&/^(?:complete[A-Z]\w*|mark[A-Z]\w*Completed)$/.test(call.expression.text)&&
+       call.arguments.length===1&&ts.isIdentifier(call.arguments[0]))found.set(call.getText(tree),call)
+   }
+   ts.forEachChild(n,walk)
+  }
+  walk(block)
+  return found
+ }
  function visit(node){
+  if(ts.isTryStatement(node)&&node.catchClause){
+   const block=node.catchClause.block
+   const failure=block.statements.at(-1)
+   if(failure&&ts.isReturnStatement(failure)&&failure.expression&&
+      /^(?:res|response|reply)\.status\([45]\d\d\)\.(?:send|json)\(/.test(failure.expression.getText(tree))){
+    const normal=terminalCalls(node.tryBlock)
+    for(const [name,call] of terminalCalls(block)){
+     if(!normal.has(name))continue
+     add({kind:'completion recorded on error path',certainty:'needs behavior check',
+      evidence:[loc(normal.get(name)),loc(call),loc(failure)],
+      detail:'The same '+call.expression.text+' operation runs on a normal path and can run before an error response. Check whether the UI interprets completion as success.',
+      fix:'Release any lock separately. Preserve failed or partial status and the count of saved items.',
+      retest:'Fail the final write in a test environment. Confirm the UI reports the partial result, the lock releases and retry does not duplicate saved items.'})
+    }
+   }
+  }
   if(ts.isBlock(node)){
    let success
    for(const stmt of node.statements){

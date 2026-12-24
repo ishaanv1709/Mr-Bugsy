@@ -1,17 +1,19 @@
 name: Apple Silicon public installation
 on:
-  push:
-    branches: [apple-silicon-verify, apple-silicon-preview]
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      image:
+        description: Native macOS image
+        type: choice
+        options: [xcode-27, macos-26, macos-15]
+        default: xcode-27
 permissions:
   contents: read
 jobs:
   verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: ${{ fromJSON(github.ref_name == 'apple-silicon-preview' && '["xcode-27"]' || '["macos-15","macos-26"]') }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ inputs.image || 'xcode-27' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5

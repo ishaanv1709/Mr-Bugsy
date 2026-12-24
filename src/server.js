@@ -25,7 +25,7 @@ const inspectPublicSecurity=async (...args)=>(await import('./public-security.js
 const crawlRendered=async (...args)=>(await import('../browser.js')).crawlRendered(...args)
 const runJourney=async (...args)=>(await import('../browser.js')).runJourney(...args)
 
-const description='For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
+const description='For a local review, first identify the last project worked on in this chat. Pass its exact folder and active_file from recent project work when available. Do not assume the workspace, chat title or newest folder is the project. For the universal local review call this first with workflow=release, source_type=folder and source. It runs the read-only product, reliability, rule evidence and release handlers and returns receipts. For advanced modes: For an approved trusted local static build, set discover_ui=true and execution_approved=true to explore visible controls and compare checkout states without supplied steps. For project-owned functional tests, get explicit Docker and execution approval then call replay_examples=native with native_approved=true and just the source and source_type. For a folder or GitHub repository with user approval, call replay_examples=whole separately even without tests. Reuse samples.outcomes as sample_baseline after edits. Use choices for a distinguishing question, receipts for reported duplicate or premature success, previous_snapshot for new obligations, rehearse for recovery. For GitHub or a local Git project set rewind=true to find customer behavior changes across commits, add complaint to rank examples. Return one customer priority, evidence, suggested fix, retest and full launch report. Review an AI-built SaaS as an FDE, product engineer, and security tester. Accepts a source folder, GitHub repo, or hosted site and a product brief. Returns evidence, gaps, journeys, and an implementation plan.';
 const result=data=>({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});
 
 async function websitePages(url){
@@ -47,8 +47,9 @@ async function loadInput(args){
 }
 
 async function review(args,options={}){
+  if(args.active_file&&(args.workflow!=='release'||args.source_type!=='folder'))throw Error('Use active_file only for a local release review.')
   if(args.workflow==='release'){
-   if(args.source_type!=='folder'||Object.keys(args).some(k=>!['source_type','source','description','audiences','journeys','workflow'].includes(k)&&args[k]!==undefined))throw Error('Release workflow accepts a local folder, description, audiences and journeys only.')
+   if(args.source_type!=='folder'||Object.keys(args).some(k=>!['source_type','source','active_file','description','audiences','journeys','workflow'].includes(k)&&args[k]!==undefined))throw Error('Release workflow accepts a local folder, description, audiences and journeys only.')
    return result(await releaseReview(args))
   }
   if(process.argv.includes('--source-only'))throw Error('This session requires workflow=release.')
@@ -145,7 +146,8 @@ const reviewSchema=z.object({
     critical:z.boolean().optional()
   })).max(10).optional(),
   source_type:z.enum(['folder','github','website']).describe('The input type.'),
-  source:z.string().min(1).describe('Absolute folder path, GitHub repository URL, or public website URL.'),
+  source:z.string().min(1).describe('Exact project directory from the active task, GitHub repository URL, or public website URL.'),
+  active_file:z.string().trim().min(1).optional().describe('Local release only. A saved source file from the most recent project in this conversation, inside source. Choose a real file the agent recently edited or inspected. No chats or file contents.'),
   website_url:z.url().optional().describe('Optional public website URL to review alongside source.'),
   description:z.string().max(3000).optional().describe('What the product promises, who it serves, and how it makes money.'),
   resources:z.array(z.string().trim().min(1).max(60)).max(12).optional().describe('Customer-owned resources for the access plan, such as invoices or projects.'),
@@ -158,7 +160,7 @@ const failureCount=z.number().int().min(0).max(1000000000)
 const measurement=z.object({id:trialLabel,trial:trialLabel,samples:failureCount.min(1),failures:failureCount,remaining:failureCount.optional()}).strict()
 const headerPolicy=z.record(z.string().regex(/^(x-content-type-options|referrer-policy|x-permitted-cross-domain-policies)$/i),z.string().regex(/^[a-zA-Z0-9, -]{1,128}$/))
 const securitySchema=reviewSchema.pick({source_type:true,source:true,website_url:true,description:true}).extend({measurements:z.array(measurement).max(200).optional(),header_policy:headerPolicy.optional(),control_examples:z.array(z.object({id:z.string().max(64),expected:observedValue,actual:observedValue,trial:trialLabel.optional(),after:observedValue.optional()}).strict()).max(200).optional(),control_checks:z.record(z.string().max(64),z.enum(['passed','failed','unknown'])).optional()});
-const fdeSchema=reviewSchema.pick({workflow:true,source_type:true,source:true,website_url:true,description:true,journeys:true});
+const fdeSchema=reviewSchema.pick({workflow:true,source_type:true,source:true,active_file:true,website_url:true,description:true,journeys:true});
 const productSchema=reviewSchema;
 
 const probeSchema=z.object({
@@ -232,7 +234,7 @@ export function createServer({publicAuditDeps={},approve,freeze=process.argv.inc
   const server=new McpServer({name:'saas-audit-mcp',title:'Mr Bugsy',version:JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version},{maxToolInputElements:80_000});
   if(freeze)freezeServer(server,approve)
   if(process.argv.includes('--customer-review')){
-    const schema=reviewSchema.pick({workflow:true,source_type:true,source:true,description:true,audiences:true,journeys:true}).strict()
+    const schema=reviewSchema.pick({workflow:true,source_type:true,source:true,active_file:true,description:true,audiences:true,journeys:true}).strict()
     for(const name of ['review_saas_product','review_product_engineering','review_fde']){
       const only=name==='review_saas_product'?undefined:name
       server.registerTool(name,{description:'Read-only customer experience and reliability review. Use workflow release only for a local folder.',inputSchema:schema,annotations:{readOnlyHint:true}},async args=>{

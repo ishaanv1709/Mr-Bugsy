@@ -1,3 +1,4 @@
+import {projectScope,skipTree} from './project-scope.js'
 import {expandWorkspace} from './workspace-exports.js'
 import {sourceRoot} from './source-root.js'
 import {readdir,readFile,lstat} from 'node:fs/promises'
@@ -6,11 +7,14 @@ import {join,posix} from 'node:path'
 // Keep the ordinary review sample intact. Additional sources are only used by
 // approved replay, and must be files enumerated under the selected root.
 export async function replaySources(root,skip){
+ root=(await projectScope(root)).root
  const paths=new Map()
  let visits=0
  async function walk(rel,depth){
   if(depth>30)return
-  for(const ent of await readdir(join(root,rel),{withFileTypes:true})){
+  const entries=await readdir(join(root,rel),{withFileTypes:true})
+  if(rel&&skipTree(join(root,rel),entries.map(e=>e.name)))return
+  for(const ent of entries){
    if(++visits>70000)return
    const name=ent.name
    if(ent.isSymbolicLink()||skip.has(name)||/^\.env/i.test(name)||name.includes('\\'))continue

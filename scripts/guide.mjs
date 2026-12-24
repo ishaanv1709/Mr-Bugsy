@@ -47,7 +47,7 @@ const requests={
  "review_saas_product": [
   "First review",
   "What should we fix first?",
-  "Review the open project for launch. Give me one priority, who it affects, evidence, the smallest change and how to retest. Cover product experience, reliability and privacy. Ask before running code or editing."
+  "Review the last project we worked on in this chat for launch. Identify its folder from a recent project file and show the path first. Give me one priority, who it affects, evidence, the smallest change and how to retest. Cover product experience, reliability and privacy. Ask before running code or editing."
  ],
  "review_product_engineering": [
   "Product",

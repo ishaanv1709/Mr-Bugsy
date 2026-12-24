@@ -1,3 +1,4 @@
+import {projectScope,skipTree} from './src/project-scope.js'
 import { readFile, mkdtemp, rm, readdir, lstat } from 'node:fs/promises';
 import { join, extname, relative } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -33,11 +34,14 @@ export async function filesFromFolder(directory,replay=false){
    Object.defineProperty(files,'coverage',{value:{analyzed:files.length}})
    return files
   }
+  directory=(await projectScope(directory)).root;
   const output=[];
   const coverage={analyzed:0,excludedEntries:0,failedEntries:0,truncated:false};
   Object.defineProperty(output,'coverage',{value:coverage});
   async function walk(dir){
-    for(const name of (await readdir(dir)).sort((a,b)=>Number(['package.json','tsconfig.json','jsconfig.json','readme.md'].includes(b.toLowerCase()))-Number(['package.json','tsconfig.json','jsconfig.json','readme.md'].includes(a.toLowerCase())))){
+    const names=await readdir(dir);
+    if(dir!==directory&&skipTree(dir,names)){coverage.excludedEntries++;return;}
+    for(const name of names.sort((a,b)=>Number(['package.json','tsconfig.json','jsconfig.json','readme.md'].includes(b.toLowerCase()))-Number(['package.json','tsconfig.json','jsconfig.json','readme.md'].includes(a.toLowerCase())))){
       if(output.length>=250){coverage.truncated=true;return;}
       if(skipped.has(name)||/^\.env(?:\.|$)/i.test(name)){coverage.excludedEntries++;continue;}
       const path=join(dir,name);

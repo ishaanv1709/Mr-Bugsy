@@ -1,5 +1,11 @@
 # Mr Bugsy releases
 
+## 0.29.3
+
+- Identify the project from a recent file supplied by the coding agent. Show the selected folder and skipped nested repositories or environments. Stop ambiguous local reviews instead of scanning a drive.
+- Check for a completion call repeated before an error response. Mark it for a behavior retest.
+- Recheck downloaded and online installations with native ARM64 Node on Apple Silicon.
+
 ## 0.29.2
 
 - Provide a local archive command for Windows, macOS and Linux. Explicit package selection keeps npx from opening the file as a standalone command.
