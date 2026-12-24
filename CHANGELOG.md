@@ -1,5 +1,10 @@
 # Mr Bugsy releases
 
+## 1.0.1
+
+- Recognize object-specific confirmations such as “Booking saved” before an awaited write. Exclude negative, partial and conditional examples, unrelated calls and confirmations after the write.
+- Allow managed upgrades from 1.0.0. The prompt library and 26 tool names are unchanged.
+
 ## 1.0.0
 
 - Trace literal routes and relative imports, identify candidate customer journeys, compare localized placeholders and distinguish search results from a first-use empty state.

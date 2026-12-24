@@ -27,7 +27,7 @@ function save(file,old,value){
  renameSync(tmp,file)
 }
 function managed(prior){
- return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0','0.27.0','0.28.0','0.29.0','0.29.1','0.29.2','0.29.3','0.29.4','0.29.5','0.29.6'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
+ return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0','0.27.0','0.28.0','0.29.0','0.29.1','0.29.2','0.29.3','0.29.4','0.29.5','0.29.6','1.0.0'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
 }
 function codex(){
  const file=join(process.env.CODEX_HOME||join(home,'.codex'),'config.toml')

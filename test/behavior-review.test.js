@@ -5,6 +5,23 @@ import {tmpdir} from 'node:os'
 import {resolve,join} from 'node:path'
 import {Client} from '@modelcontextprotocol/client'
 import {StdioClientTransport} from '@modelcontextprotocol/client/stdio'
+import {reviewCompletion} from '../src/action-evidence.js'
+
+test('object labels preserve the difference between a completed write and a pending action',()=>{
+ function report(message,operation='save',after=false){
+  const hits=[]
+  const steps=['toast.success('+JSON.stringify(message)+')','await db.'+operation+'()']
+  reviewCompletion({path:'save.js',content:'async function submit(){'+(after?steps.reverse():steps).join(';')+'}'},x=>hits.push(x))
+  return hits
+ }
+ for(const [message,op] of [['Booking saved','save'],['Your invoice was sent!','sendEmail'],['Profile saved successfully.','persist'],['Workspace created!','create'],['New file uploaded','upload'],['Weekly post published','publish']]){
+  assert.equal(report(message,op).length,1,message)
+  assert.equal(report(message,op,true).length,0,message)
+ }
+ for(const text of ['No changes saved','Booking not saved','Changes saved locally','Last saved','Nothing was saved','Could not be saved','Booking almost saved','Booking pending','If saved','Already saved','Only draft saved','Saving...'])assert.equal(report(text).length,0,text)
+ assert.equal(report('Booking saved','logMetric').length,0)
+})
+
 import {applicationMap} from '../src/application-map.js'
 import {functionPlans} from '../src/function-replay.js'
 import {behaviorReview} from '../src/behavior-review.js'

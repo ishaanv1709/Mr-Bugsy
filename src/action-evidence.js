@@ -87,6 +87,17 @@ const outcomes=[
  [/^(?:sent|email sent|message sent)$/i,/^(?:send|deliver|dispatch)(?:[A-Z_].*)?$/],
  [/^(?:uploaded|file uploaded|upload complete)$/i,/^(?:upload|put)(?:[A-Z_].*)?$/]
 ]
+// Allow a short object name, but never turn a qualified, negative or
+// conditional message into a positive confirmation just by stripping words.
+function completedOperation(label){
+ const text=label.trim().replace(/\s+/gu,' ').replace(/[.!]+$/u,'')
+ const match=phrase=>outcomes.find(([pattern])=>pattern.test(phrase))?.[1]
+ const direct=match(text)
+ if(direct)return direct
+ if(!text||text.length>90||/\b(?:not|no|never|without|unsaved|failed|failure|could|cannot|if|when|unless|until|before|after|already|previously|last|locally|offline|pending|partially|only|once|almost|will|to|none|nothing|yet|might|should|wasn't|isn't)\b/i.test(text))return
+ const parts=/^(?:[\p{L}\d_-]+ ){0,5}(saved|sent|uploaded|created|confirmed|published)(?: successfully)?$/iu.exec(text)
+ return parts&&match(parts[1])
+}
 // Report source order, never infer that a particular request failed.
 export function reviewCompletion(f,add){
  if(!/\bawait\b/.test(f.content)||!/(?:saved|sent|uploaded|upload complete|published|created|confirmed|complete[A-Z]|mark[A-Z]\w*Completed)/i.test(f.content))return
@@ -132,7 +143,7 @@ export function reviewCompletion(f,add){
     const expr=ts.isExpressionStatement(stmt)?stmt.expression:undefined
     if(expr&&ts.isCallExpression(expr)&&/^(?:setStatus|setMessage|setNotice|notify|success|toast|show|display|announce|showToast|showMessage|displayMessage|setFeedback|setResult|flash)$/i.test(property(expr.expression))){
      const label=literal(expr.arguments[0])
-     const effect=outcomes.find(([pattern])=>pattern.test(label))?.[1]
+     const effect=completedOperation(label)
      success=effect?{stmt,label,effect}:undefined
      continue
     }

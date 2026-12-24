@@ -29,9 +29,9 @@ Free, open source and runs locally.
 | Demo | https://mr-bugsy.vercel.app/demo/ |
 | Docs | https://mr-bugsy.vercel.app/docs/ |
 | Feedback | https://mr-bugsy.vercel.app/about/#feedback |
-| Release | https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v1.0.0 |
-| Installer | https://mr-bugsy.vercel.app/mr-bugsy-setup-1.0.0.tgz |
-| MCP archive | https://mr-bugsy.vercel.app/saas-audit-mcp-1.0.0.tgz |
+| Release | https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v1.0.1 |
+| Installer | https://mr-bugsy.vercel.app/mr-bugsy-setup-1.0.1.tgz |
+| MCP archive | https://mr-bugsy.vercel.app/saas-audit-mcp-1.0.1.tgz |
 | Promo code | Leave blank |
 
 ## First maker comment
@@ -79,8 +79,8 @@ Both cuts use animated mockups and synthetic narration. Use the longer cut first
 
 ## Notes for launch-day answers
 
-- **What changed in 1.0.0?** Mr Bugsy maps application flows, proposes examples and can replay isolated controls and selected functions with permission. Save approved expectations and compare the next revision. Setup, docs and the MCP prompt library share the same folder prompt.
-- **How do I install it?** Run `npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-1.0.0.tgz` once. Choose your app, reopen it and use the complete prompt in the docs.
+- **What changed in 1.0.1?** Mr Bugsy maps application flows, proposes examples and can replay isolated controls and selected functions with permission. Save approved expectations and compare the next revision. Setup, docs and the MCP prompt library share the same folder prompt.
+- **How do I install it?** Run `npx -y https://mr-bugsy.vercel.app/mr-bugsy-setup-1.0.1.tgz` once. Choose your app, reopen it and use the complete prompt in the docs.
 - **Will my app be uploaded?** The MCP runs locally. Agent providers may process returned evidence. A public GitHub or website review requires network access.
 - **Does it fix everything?** It suggests fixes and can apply supported configuration changes with approval. Use your coding agent for broader edits, then ask for a retest.
 - **Does a clean review certify my app?** No. Results depend on the source and checks that actually ran. Production behavior, legal requirements and unverified access rules may still need human review.
