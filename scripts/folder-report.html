@@ -7,7 +7,7 @@
 <h4>Mr Bugsy’s release review</h4>
 <p><strong>Recommendation: Hold the release.</strong> Customers cannot create their first note, and the save function can report success before their work is saved.</p>
 <h4>Fix these first</h4>
-<h4>1. Critical — Customers cannot create a note</h4>
+<h4>1. Critical · Customers cannot create a note</h4>
 <p><strong>Mr Bugsy finding · <code>index.html:1</code></strong></p>
 <ul>
 <li><strong>Expected:</strong> Clicking “Create note” opens an editor.</li>
@@ -15,7 +15,7 @@
 <li><strong>Smallest fix:</strong> Connect the button to a working note editor and save flow.</li>
 <li><strong>Retest:</strong> Activate the button by mouse and keyboard. Each activation should open exactly one editor.</li>
 </ul>
-<h4>2. High — Customers could lose work</h4>
+<h4>2. High · Customers could lose work</h4>
 <p><strong>Mr Bugsy finding · <code>save.js:2–3</code></strong></p>
 <ul>
 <li><strong>Expected:</strong> “Saved” appears only after persistence succeeds.</li>
@@ -52,7 +52,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Additional finding — High.</strong> The page loads <code>save.js</code> as a classic script, but <code>save.js:1</code> uses an ES module export. The browser cannot parse that export in a classic script.</p>
+<p><strong>Additional finding (high priority).</strong> The page loads <code>save.js</code> as a classic script, but <code>save.js:1</code> uses an ES module export. The browser cannot parse that export in a classic script.</p>
 <p><strong>Fix:</strong> Load it as a module and connect the editor to <code>saveNote</code>. Supply a persistence implementation.</p>
 <p><strong>Retest:</strong> Create a note, type content, wait for confirmation and reload. The same content must remain available.</p>
 <h4>Unverified concerns</h4>

@@ -11,7 +11,7 @@ function draw(){
   const scene=state.scenes[Math.min(stage,state.scenes.length-1)]
   text(side,scene.message)
   text(side+'-detail',scene.stage+' · '+scene.effects+' effects')
-  text(side+'-count',state.trials.map(t=>t.scenario+' — '+t.effects+' effects, expected '+t.expected).join('\n'))
+  text(side+'-count',state.trials.map(t=>t.scenario+' · '+t.effects+' effects, expected '+t.expected).join('\n'))
  }
  text('advice',row.fix)
  text('phase','Step '+(stage+1)+' of '+row.before.scenes.length)
@@ -32,7 +32,7 @@ $('ownership').onclick=async()=>{
  const r=log.invoice=await disposableProof()
  for(const side of ['before','scoped']){
   const s=r[side]
-  text('invoice-'+side,'A sees B — '+s.aSeesB+' · B sees A — '+s.bSeesA)
+  text('invoice-'+side,'A sees B? '+s.aSeesB+' · B sees A? '+s.bSeesA)
   text('markers-'+side,s.rows.map(v=>v.viewer+' reads '+v.owner+' · '+v.marker+' · '+(v.seen?'visible':'hidden')).join('\n'))
  }
  $('invoices').hidden=false
@@ -51,7 +51,7 @@ function question(){
    const [prompt,a,b]=samples[lens]
    const settled=distinguish({cases:[{id:'choice',question:prompt}],candidates:[{name:'A',results:{choice:a}},{name:'B',results:{choice:b}}],answers:{choice:choice.result}})
    log.decisions[lens]={prompt,result:choice.result,candidate:settled.remaining[0]}
-   text('decision','Keep '+settled.remaining[0]+' — '+choice.result+'. Saved in this report.')
+   text('decision','Keep '+settled.remaining[0]+' · '+choice.result+'. Saved in this report.')
   }
   $('answers').append(btn)
  }

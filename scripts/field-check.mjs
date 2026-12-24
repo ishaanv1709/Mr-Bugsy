@@ -1,7 +1,13 @@
 import {chromium} from 'playwright'
 import {createServer} from 'node:http'
-import {readFile} from 'node:fs/promises'
+import {readFile,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+const emDash=/\u2014|&(?:mdash|#0*8212|#x0*2014);|\\u(?:2014|\{2014\})|\\2014\b/i
+for(const file of await readdir('public-demo',{recursive:true})){
+ if(/\.(?:html?|css|m?js|svg|txt|json)$/i.test(file)){
+  assert.doesNotMatch(await readFile('public-demo/'+file,'utf8'),emDash,file)
+ }
+}
 const srv=createServer(async(req,res)=>{try{
 const f='public-demo'+req.url+(req.url.endsWith('/')?'index.html':'')
 if(f.includes('..'))throw Error()
@@ -58,6 +64,8 @@ for(const width of [1360,390,320]){
   assert(text.includes(needle)&&text.includes('review_saas_product')&&text.includes('source_type "'+type+'"'))
   assert.equal(text.includes('workflow "release"'),type==='folder')
   assert.equal(text,await section.locator('pre code').textContent())
+  assert.doesNotMatch(text,emDash)
+  assert.equal(await section.locator('pre code strong').count(),4)
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
  }
  await page.locator('#tab-live-url').press('ArrowRight')

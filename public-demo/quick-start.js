@@ -15,7 +15,7 @@
     code.replaceChildren()
     lines.forEach((line,index)=>{
       if(index)code.append('\n')
-      const label=lines[index+1]?.startsWith('•')&&!line.startsWith('•')?line:line.match(/^• [^—]+/)?.[0]
+      const label=line.startsWith('• ')||(!line.startsWith(' ')&&lines[index+1]?.startsWith('• '))?line:null
       if(!label){code.append(line);return}
       const strong=document.createElement('strong')
       strong.textContent=label

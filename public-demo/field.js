@@ -46,7 +46,7 @@ if($('#projects'))fetch('/native64.json').then(r=>r.json()).then(({projects})=>{
  for(const row of r.rows){
  const p=document.createElement('p'),a=document.createElement('a')
  a.textContent=row.file;a.href='https://github.com/'+r.project+'/blob/'+r.revision+'/'+row.file
- p.append(a,' — '+(row.reason||row.passed+' passed · '+row.modules[0]));details.append(p)
+ p.append(a,' · '+(row.reason||row.passed+' passed · '+row.modules[0]));details.append(p)
  }}
  el.onchange()
 }).catch(()=>$('#results').textContent='Could not load results. Open the download below.')

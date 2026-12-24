@@ -11,9 +11,12 @@ const folder=`Mr Bugsy, is the project I have open ready for customers? Review m
 Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use workflow "release", source_type "folder" and the full path of this project as the source.
 
 Review the customer experience
-• Product — Can someone get from signup to their first useful result? Compare the promises in the app with the steps a new user can actually take.
-• Reliability — What happens if a job fails halfway or a request runs twice? Look for evidence of recovery and accurate status messages.
-• Security and privacy — Which customer data and access rules have supporting tests or records? What still needs proof?
+• Product
+  Can someone get from signup to their first useful result? Compare the promises in the app with the steps a new user can actually take.
+• Reliability
+  What happens if a job fails halfway or a request runs twice? Look for evidence of recovery and accurate status messages.
+• Security and privacy
+  Which customer data and access rules have supporting tests or records? What still needs proof?
 
 Follow up on the results
 Run each tool marked “call next” with the same inputs. Check that the results refer to the same revision. List what ran and what was skipped. If a required result is missing or revisions disagree, mark the review incomplete and tell me how to resolve it. If the first call fails, stop here.
@@ -29,9 +32,12 @@ const github=`Mr Bugsy, review https://github.com/OWNER/REPO before I ship it. W
 Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use source_type "github" and the public repository URL as the source. Read only this repository. If the tool cannot retrieve it, stop, mark the review incomplete and tell me how to retry.
 
 Compare the promises with the implementation
-• Product — Follow the main workflow from the README to its screens and actions. Where could a new user get stuck?
-• Reliability — Trace one important action through the UI, background work and final result. What happens on a timeout or retry?
-• Security and privacy — Compare documented data handling and permissions with existing tests and policies.
+• Product
+  Follow the main workflow from the README to its screens and actions. Where could a new user get stuck?
+• Reliability
+  Trace one important action through the UI, background work and final result. What happens on a timeout or retry?
+• Security and privacy
+  Compare documented data handling and permissions with existing tests and policies.
 
 If the product journey or recovery evidence is unclear, use review_product_engineering or review_fde for that gap with the same source. Keep conflicting results separate. Never combine different revisions into one verdict.
 
@@ -47,9 +53,12 @@ const website=`Mr Bugsy, review https://example.com as a first-time visitor. Wou
 Start with Mr Bugsy’s review_saas_product tool. If hidden, look for it under saas-audit-mcp or saas_audit_mcp. Use source_type "website" and the homepage URL as the source. If the page cannot be loaded, stop, mark the review incomplete and tell me how to retry. Stay on public pages. Do not sign in, submit forms or make purchases.
 
 Walk through the public experience
-• Product — Who is the page for? Compare the headline, pricing, calls to action and onboarding instructions. Where does the next step become unclear?
-• Reliability — Do the main links lead to the promised destination? If someone gets stuck, can they find a way to recover or contact support?
-• Security and privacy — What do the public notices explain about data use, consent and deletion? Which claims need internal evidence?
+• Product
+  Who is the page for? Compare the headline, pricing, calls to action and onboarding instructions. Where does the next step become unclear?
+• Reliability
+  Do the main links lead to the promised destination? If someone gets stuck, can they find a way to recover or contact support?
+• Security and privacy
+  What do the public notices explain about data use, consent and deletion? Which claims need internal evidence?
 
 If needed, use review_product_engineering for unclear journeys or review_fde for recovery evidence with the same URL. A visible link does not prove its destination works. If pages disagree, quote both and explain the difference.
 
