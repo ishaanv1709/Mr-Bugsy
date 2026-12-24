@@ -5,6 +5,7 @@
     "files": [{"path": "app/page.tsx", "content": "export default function Home(){return <main><h1>Stock forecasts for independent pharmacies</h1><p>See which medicines to reorder before shelves run low.</p><a href='/tour'>See the workflow</a></main>}"}],
     "audiences": ["independent pharmacies", "wholesalers"],
     "check": "audience",
+    "expectedPath": "path not found",
     "expected": true,
     "rationale": "The first named audience is explicitly addressed in the home headline and supporting copy."
   },
@@ -14,6 +15,7 @@
     "files": [{"path": "pages/index.html", "content": "<main><h1>One command center for hospital finance</h1><p>Give revenue teams a daily view of claims and denials.</p></main>"}, {"path": "docs/clinicians.md", "content": "Clinicians can review referrals after their administrator invites them."}],
     "audiences": ["clinicians", "hospital finance teams"],
     "check": "audience",
+    "expectedPath": "path not found",
     "expected": false,
     "rationale": "Clinicians appear only in documentation; the home page serves finance teams."
   },

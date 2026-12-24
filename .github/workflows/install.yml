@@ -1,5 +1,7 @@
 name: Published installation
 on:
+  push:
+    branches: ['verify-setup-*']
   workflow_dispatch:
     inputs:
       macos_runner:
@@ -8,7 +10,7 @@ on:
         options:
           - macos-latest
           - macos-15-intel
-        default: macos-latest
+        default: macos-15-intel
   release:
     types: [published]
 permissions:
@@ -18,17 +20,34 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, "${{ inputs.macos_runner || 'macos-latest' }}"]
+        os: [ubuntu-latest, windows-latest, "${{ inputs.macos_runner || 'macos-15-intel' }}"]
         node: [20, 24]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
+      - name: Build installer for preflight
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/build"
+          cd "$RUNNER_TEMP/build"
+          npm pack --silent --ignore-scripts
+          node scripts/stage-release.mjs
+          setup=$(node scripts/pack-setup.mjs public-demo)
+          npm pack "$setup" --silent --ignore-scripts --pack-destination public-demo
+          node -e "const f=require('fs'),p='public-demo/release.json',m=require('./'+p);m.installerSha256=require('crypto').createHash('sha256').update(f.readFileSync('public-demo'+m.installer)).digest('hex');f.writeFileSync(p,JSON.stringify(m))"
+          node scripts/check-installer.mjs public-demo
+      - name: Verify public npx and downloaded setup with registered MCP
+        if: github.event_name != 'push'
+        run: node scripts/check-installer.mjs
       - name: Verify both archives and run packaged installation in a clean folder
         shell: bash
         run: |
@@ -39,15 +58,19 @@ jobs:
           cd "$RUNNER_TEMP"
           mkdir "New user"
           cd "New user"
-          curl -fsSL --retry 3 "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v$version/$file" -o "$file"
-          # Release publication may precede the production alias switch.
-          for attempt in {1..13}; do
-            if curl -fsSL --connect-timeout 10 --max-time 30 "https://saas-audit-mcp-demo.vercel.app/$file" -o website.tgz; then break; fi
-            if [ "$attempt" -eq 13 ]; then exit 1; fi
-            sleep 10
-          done
-          cmp "$file" website.tgz
-          node -e "require('node:assert/strict').equal(require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(process.argv[1])).digest('hex'),process.argv[2])" "$file" "$expected"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            cp "$RUNNER_TEMP/build/public-demo/$file" "$file"
+          else
+            curl -fsSL --retry 3 "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v$version/$file" -o "$file"
+            # Release publication may precede the production alias switch.
+            for attempt in {1..13}; do
+              if curl -fsSL --connect-timeout 10 --max-time 30 "https://mr-bugsy.vercel.app/$file" -o website.tgz; then break; fi
+              if [ "$attempt" -eq 13 ]; then exit 1; fi
+              sleep 10
+            done
+            cmp "$file" website.tgz
+            node -e "require('node:assert/strict').equal(require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(process.argv[1])).digest('hex'),process.argv[2])" "$file" "$expected"
+          fi
           npm exec --yes --package="./$file" -- saas-audit-doctor | tee doctor.log
           grep -F '26 tools, launch_audit, invoice review OK' doctor.log
           grep -F "$version" doctor.log

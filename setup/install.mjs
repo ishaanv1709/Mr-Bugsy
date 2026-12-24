@@ -27,7 +27,7 @@ function save(file,old,value){
  renameSync(tmp,file)
 }
 function managed(prior){
- return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0','0.27.0','0.28.0','0.29.0'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
+ return prior?.command===command&&Array.isArray(prior.args)&&prior.args.length===1&&['0.25.0','0.26.0','0.27.0','0.28.0','0.29.0','0.29.1'].some(v=>prior.args[0]===join(base,v,'node_modules',name,'mcp.js'))
 }
 function codex(){
  const file=join(process.env.CODEX_HOME||join(home,'.codex'),'config.toml')
@@ -113,9 +113,12 @@ async function main(){
  let choice=process.argv[2]
  if(!choice){
   const rl=createInterface({input:process.stdin,output:process.stdout})
-  try{choice=(await rl.question('Mr Bugsy · Install once and register locally\n1  Codex Desktop or CLI\n2  Claude Code (all projects, CLI required)\n3  Both (Claude Code CLI required)\n4  Claude Code desktop (creates .mcp.json in this folder)\nChoose 1–4, or press Enter to cancel: ')).trim()}finally{rl.close()}
+  try{
+   const closed=new Promise((_,reject)=>rl.once('close',()=>reject(Error('No selection received. Run setup in a terminal or add an app number (1 to 4).'))))
+   choice=(await Promise.race([rl.question('Mr Bugsy · Install once and register locally\n1  Codex Desktop or CLI\n2  Claude Code (all projects, CLI required)\n3  Both (Claude Code CLI required)\n4  Claude Code desktop (creates .mcp.json in this folder)\nChoose 1–4, or press Enter to cancel: '),closed])).trim()
+  }finally{rl.close()}
  }
- if(!choice)return
+ if(!choice){console.log('Setup cancelled. No settings changed.');return}
  if(!Object.hasOwn(options,choice))throw Error('Choose a number from 1 to 4.')
  mkdirSync(base,{recursive:true})
  const lock=join(base,'setup.lock')
@@ -132,7 +135,7 @@ async function main(){
    try{console.log(register.name+' · '+register())}
    catch(e){console.error(register.name+' · '+e.message);process.exitCode=1}
   }
-  if(!process.exitCode)console.log('Reopen the connected app, open your project and paste this request.\n\n'+folder)
+  if(!process.exitCode)console.log('Mr Bugsy '+version+' setup complete. Reopen the connected app, open your project and paste this request.\n\n'+folder)
  }finally{unlinkSync(lock)}
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

@@ -1,5 +1,11 @@
 # Mr Bugsy releases
 
+## 0.29.2
+
+- Provide a local archive command for Windows, macOS and Linux. Explicit package selection keeps npx from opening the file as a standalone command.
+- Report setup completion, cancellation and closed input separately. Upgrade managed 0.29.1 registrations.
+- Exercise both setup paths, registration, repeat installs and before/after reviews on hosted runners. Verify audience mentions and working links separately.
+
 ## 0.29.1
 
 - Flag buttons without visible actions in standalone HTML and premature success messages in supported JavaScript and TypeScript flows. The review reports source evidence. Confirm behavior with a retest.

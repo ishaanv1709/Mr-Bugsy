@@ -2,7 +2,7 @@ import {folder} from '../setup/prompt.mjs'
 import {readFileSync} from 'node:fs'
 const installer='https://mr-bugsy.vercel.app'+JSON.parse(readFileSync(new URL('../public-demo/release.json',import.meta.url))).installer
 const clients=[
-  [1,'Codex Desktop','Open <b>PowerShell</b> on Windows or <b>Terminal</b> on Mac. Paste the command below and press Enter.','When you see “connected” or “already configured”, quit and reopen Codex. This also sets up the Codex CLI.'],
+  [1,'Codex Desktop','Open <b>PowerShell</b> on Windows or <b>Terminal</b> on macOS or Linux. Paste the command below and press Enter.','When you see “connected” or “already configured”, quit and reopen Codex. This also sets up the Codex CLI.'],
   [4,'Claude Code Desktop','Open your project in the <b>Code</b> tab of Claude Desktop. Open the project terminal, paste the command below and press Enter.','Reopen the same project and approve Mr Bugsy if prompted. This connects only this folder. Keep the generated <code>.mcp.json</code> out of Git because it contains local paths.'],
   [2,'Claude Code CLI','Open a terminal where the <code>claude</code> command works. Paste the command below and press Enter.','Once connected, start a new Claude Code session. Mr Bugsy is available across your projects.'],
   [3,'Codex + Claude Code CLI','To connect both apps, open a terminal where the <code>claude</code> command works. Paste the command below and press Enter.','Wait for both connections to finish, then restart Codex and Claude Code.']
@@ -60,6 +60,9 @@ export function quickStart(block){
 <label for="setup-app">Which app do you use?</label>
 <select id="setup-app" aria-controls="setup-steps">${clients.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('')}</select>
 <div id="setup-steps" aria-live="polite">${clients.map(([id,label,before,after])=>`<div data-app="${id}"${id===1?'':' hidden'}><p>${before}</p>${block('npx -y '+installer+' '+id,label+' · Run once')}<p>${after}</p></div>`).join('')}</div>
+<details><summary>Already downloaded the installer?</summary><p>Keep the <a href="${installer}">setup archive</a> intact. Open a terminal in its folder and run this on Windows, macOS or Linux. Choose your app when prompted.</p>
+${block('npx -y --package="./'+installer.split('/').pop()+'" mr-bugsy-setup','Install from a local file','archive-command')}
+<p>For a Claude project, run from the project folder and replace the quoted path with the full path to your download. Keep the quotes and <code>--package</code>. A bare file path can open a file viewer on Windows. npm needs internet access for dependencies. Wait for “setup complete” before reopening your app.</p></details>
 </section>
 <section id="sources"><h2 id="full-review">3. Ask for a full review</h2>
 <div id="review-tabs" role="tablist" aria-label="Review source">${sources.map(([id,label],i)=>`<button type="button" role="tab" id="tab-${id}" aria-selected="${i===0}" aria-controls="${id}" tabindex="${i===0?0:-1}">${label}</button>`).join('')}</div>

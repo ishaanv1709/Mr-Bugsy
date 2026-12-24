@@ -12,7 +12,13 @@ const results=cases.map(c=>{
   let observed;
   if(c.lens==='product'){
     const p=reviewProduct(c);
-    observed=c.check==='audience'?p.audiencePaths[0]?.status==='visible path':p.checks.find(i=>i.id===c.check).status==='signal found';
+    // The corpus labels homepage audience coverage. A mention alone is not a navigation path.
+    if(c.check==='audience'){
+      const audience=p.audiencePaths.find(a=>a.audience===c.audiences[0]);
+      if(!audience)throw Error('Missing audience evaluation for '+c.id);
+      observed=audience.homepageNamed;
+      if(audience.status!==c.expectedPath)throw Error(c.id+' unexpected path: '+audience.status);
+    }else observed=p.checks.find(i=>i.id===c.check).status==='signal found';
   }else if(c.lens==='fde')observed=reviewFde(c).controls.find(i=>i.id===c.check).status==='implementation signal';
   else observed=reviewSecurity(c).findings.some(f=>f.id===c.check);
   const outcome=observed===c.expected?'matched':observed?'falsePositive':'missed';
