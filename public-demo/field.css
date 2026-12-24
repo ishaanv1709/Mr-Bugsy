@@ -32,3 +32,19 @@ section{padding:84px 0}.tint,.end{background:#eeeafc;border-block:1px solid #d4c
 
 @media(max-width:900px){header nav{gap:clamp(13px,5vw,25px)}}
 footer .footer-brand{display:grid;gap:6px;margin-right:auto}footer .footer-brand small{font-size:14px;line-height:1.5;white-space:nowrap}@media(max-width:760px){footer .footer-brand{width:100%}}
+
+body>header nav a{white-space:nowrap}
+@media(min-width:741px) and (max-width:1030px){
+ body>header .git{display:none}
+ body>header .wrap{gap:10px}
+ body>header nav{gap:14px}
+ body>header .actions .btn{font-size:14px;padding:10px 14px}
+}
+@media(min-width:741px) and (max-width:820px){
+ body>header .wrap{width:94%}
+ body>header nav a{font-size:14px}
+}
+@media(max-width:460px){
+ body>header .wrap nav{gap:0;justify-content:space-between}
+ body>header .wrap nav a{font-size:clamp(12px,3.5vw,15px);padding:8px 0}
+}

@@ -3,7 +3,7 @@
   if (location.hostname !== 'mr-bugsy.vercel.app' ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return
 
-  const page = { '/': 'home', '/docs': 'docs', '/demo': 'demo', '/about': 'about' }[location.pathname.replace(/\/$/, '') || '/']
+  const page = { '/': 'home', '/docs': 'docs', '/demo': 'demo', '/about': 'about', '/feature-request': 'feature_request' }[location.pathname.replace(/\/$/, '') || '/']
   if (!page) return
 
   const campaigns = ['producthunt', 'github', 'reddit', 'x', 'verification']

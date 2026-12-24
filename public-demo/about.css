@@ -21,3 +21,9 @@
 #report-note:empty{display:none}
 #report-note{font-size:16px;font-weight:600}
 @media(max-width:740px){.About .letter,#feedback{padding:36px 0}.About h1{margin:10px 0 34px}.report-grid{grid-template-columns:1fr;gap:32px}}
+
+.Request .report-grid h1{font-size:clamp(42px,5.3vw,66px);line-height:1.04;margin:18px 0 26px;letter-spacing:-.06em}
+.Request .report-grid p{line-height:1.55}
+.Request .report-grid small{line-height:1.5}
+.Request .report-grid a{text-underline-offset:.17em}
+.Request .report-grid a:hover{color:#a3370c}

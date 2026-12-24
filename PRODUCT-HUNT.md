@@ -28,6 +28,7 @@ Free, open source and runs locally.
 | Repository | https://github.com/ishaanv1709/Mr-Bugsy |
 | Demo | https://mr-bugsy.vercel.app/demo/ |
 | Docs | https://mr-bugsy.vercel.app/docs/ |
+| Feature request | https://mr-bugsy.vercel.app/feature-request/ |
 | Feedback | https://mr-bugsy.vercel.app/about/#feedback |
 | Release | https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v1.0.1 |
 | Installer | https://mr-bugsy.vercel.app/mr-bugsy-setup-1.0.1.tgz |
@@ -36,19 +37,35 @@ Free, open source and runs locally.
 
 ## First maker comment
 
-Hey Product Hunt 👋 I’m Ishaan, the maker of Mr Bugsy.
+Hey Product Hunt 👋
 
-I kept running into the same thing. I could build an app pretty quickly, and it worked every time I tried it. Then I’d hand it to someone else and realize how much I’d taken for granted.
+Apparently, building a SaaS today requires you to be a product engineer, a forward-deployed engineer, a security reviewer, a designer, a marketer and somehow also a human who sleeps.
 
-I knew where to click. I knew when to wait and when to retry. They didn’t.
+I’m Ishaan, and I built Mr Bugsy because I was getting pretty good at building apps and increasingly uncomfortable with shipping them.
 
-I built Mr Bugsy so I could ask my coding agent one question before shipping. What am I missing that a customer will notice?
+AI made building ridiculously easy. But who’s checking what happens when…
 
-One detail I care about is what happens after the fix. If a failing test disappears, the next run can look perfect. Mr Bugsy can compare the cases in your saved test reports and tell you when one is missing. That’s a lot more useful to me than another green checkmark.
+• Two people book the last seat at the exact same time?
+• A payment goes through, the order fails and the customer taps “Pay” again?
+• Someone leaves a team but can still open a shared file?
+• Your homepage promises team collaboration, but the first person to sign up can’t find “Invite”?
+• A visitor rejects analytics cookies, but your tracking scripts load anyway?
+• A customer asks you to delete their data under GDPR and you realize you have no record of what was deleted or what’s still sitting in backups?
 
-If you have a minute, try the demo. Buy the sample course, leave weekly emails unchecked, and see if you can start lesson one. Then apply the sample fixes and try again. No signup or real payment needed.
+And then there’s the entire list of things you didn’t even know you were supposed to check.
 
-I’d love to hear this from other builders. What’s one thing your first users caught that you never thought to test?
+That’s where Mr Bugsy comes in.
+
+It brings product engineering, reliability and security reviews directly into Codex and Claude Code. Ask it what you missed. It shows you what it found, the evidence behind it, a suggested fix and how to retest it. For compliance questions, it flags gaps in your evidence so you know what still needs a closer look.
+
+One installation. 26 tools. Free and open source.
+
+We’re still improving it every day, and I’d genuinely love to build this alongside the people who use it.
+
+What’s one thing your first users caught that you wish someone had checked before launch?
+
+Tell me here or request a feature 👇
+https://mr-bugsy.vercel.app/feature-request/
 
 ## Gallery order and alt text
 
