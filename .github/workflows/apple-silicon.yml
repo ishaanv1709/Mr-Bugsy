@@ -1,0 +1,46 @@
+name: Apple Silicon public installation
+on:
+  push:
+    branches: [apple-silicon-verify]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Require a native Apple Silicon Mac
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -sm
+          test "$(uname -s)" = Darwin
+          test "$(uname -m)" = arm64
+          test "$(sysctl -n hw.optional.arm64)" = 1
+          test "$(sysctl -in sysctl.proc_translated || true)" != 1
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          architecture: arm64
+      - name: Verify downloaded and online setup on Node 24
+        run: |
+          set -euo pipefail
+          node -e "require('node:assert/strict').equal(process.platform + '/' + process.arch, 'darwin/arm64')"
+          node scripts/check-installer.mjs
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          architecture: arm64
+      - name: Verify downloaded and online setup on Node 20
+        run: |
+          set -euo pipefail
+          node -e "require('node:assert/strict').equal(process.platform + '/' + process.arch, 'darwin/arm64')"
+          node scripts/check-installer.mjs
