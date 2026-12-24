@@ -1,0 +1,1718 @@
+{
+  "cases": [
+    {
+      "repo": "pocketbase/pocketbase",
+      "revision": "7f2773ec234b62d0b80ca47c508397cb3d0da3ea",
+      "snapshot": "7e98124972abaceb40bf0984",
+      "before": 0,
+      "firstRun": 1,
+      "after": 1,
+      "coverage": {
+        "analyzed": 667,
+        "bytes": 6316298,
+        "excluded": 169,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "go": {
+          "checked": 252,
+          "skipped": 0,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "copy indicator set before async confirmation",
+          "certainty": "source control flow",
+          "links": [
+            "https://github.com/pocketbase/pocketbase/blob/7f2773ec234b62d0b80ca47c508397cb3d0da3ea/ui/src/base/copyButton.js#L31",
+            "https://github.com/pocketbase/pocketbase/blob/7f2773ec234b62d0b80ca47c508397cb3d0da3ea/ui/src/base/copyButton.js#L33",
+            "https://github.com/pocketbase/pocketbase/blob/7f2773ec234b62d0b80ca47c508397cb3d0da3ea/ui/src/base/copyButton.js#L47",
+            "https://github.com/pocketbase/pocketbase/blob/7f2773ec234b62d0b80ca47c508397cb3d0da3ea/ui/src/utils.js#L812"
+          ],
+          "detail": "The action ignores the async helper result and sets the state that renders “Copied” immediately. The clipboard write may still be pending.",
+          "fix": "Return an explicit success outcome from the helper, wait for it and show a manual fallback on failure.",
+          "retest": "Keep the write pending, reject it, then retry successfully. Only the last attempt should display “Copied”."
+        }
+      ]
+    },
+    {
+      "repo": "illacloud/illa-builder",
+      "revision": "a468660903e2a17b1778ba97dd17a375181a72e0",
+      "snapshot": "219ca965b80330961e30c7a5",
+      "before": 0,
+      "firstRun": 1,
+      "after": 1,
+      "coverage": {
+        "analyzed": 2521,
+        "bytes": 5881058,
+        "excluded": 380,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {},
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "copy success announced before the attempt",
+          "certainty": "source control flow",
+          "links": [
+            "https://github.com/illacloud/illa-builder/blob/a468660903e2a17b1778ba97dd17a375181a72e0/apps/builder/src/utils/eventHandlerHelper/utils/commonUtils.ts#L89",
+            "https://github.com/illacloud/illa-builder/blob/a468660903e2a17b1778ba97dd17a375181a72e0/apps/builder/src/utils/eventHandlerHelper/utils/commonUtils.ts#L93"
+          ],
+          "detail": "The success message runs before the imported copy function. A failed copy can still appear successful.",
+          "fix": "Serialize first, then show success only when the clipboard helper returns true. Offer manual selection on failure.",
+          "retest": "Stub a false return, then a true return. Only the second attempt should show success."
+        }
+      ]
+    },
+    {
+      "repo": "actualbudget/actual-server",
+      "revision": "7bd499c5be758c47958e351fa62faf91e0bc2b80",
+      "snapshot": "561a3d3c91717c5e67c2400b",
+      "before": 0,
+      "firstRun": 2,
+      "after": 2,
+      "coverage": {
+        "analyzed": 148,
+        "bytes": 419856,
+        "excluded": 15,
+        "oversize": 1,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {},
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "equivalent decimal amounts convert differently",
+          "certainty": "source control flow",
+          "links": [
+            "https://github.com/actualbudget/actual-server/blob/7bd499c5be758c47958e351fa62faf91e0bc2b80/src/app-simplefin/app-simplefin.js#L174"
+          ],
+          "detail": "Removing the decimal point converts 12.30 to 1230 and 12.3 to 123. Verify whether the upstream provider guarantees a fixed decimal scale.",
+          "fix": "Normalize the fractional part to the currency scale before integer conversion. Reject unsupported precision explicitly.",
+          "retest": "For a two-decimal currency, 12, 12.0 and 12.00 must each produce 1200. Check negatives and excess precision as well."
+        },
+        {
+          "kind": "field copied before it is populated",
+          "certainty": "source control flow",
+          "links": [
+            "https://github.com/actualbudget/actual-server/blob/7bd499c5be758c47958e351fa62faf91e0bc2b80/src/app-simplefin/app-simplefin.js#L201",
+            "https://github.com/actualbudget/actual-server/blob/7bd499c5be758c47958e351fa62faf91e0bc2b80/src/app-simplefin/app-simplefin.js#L224"
+          ],
+          "detail": "The new object has no bookingDate when it is copied into valueDate. In JSON the undefined property is omitted.",
+          "fix": "Assign the source field first or derive the destination from the intended input directly.",
+          "retest": "Use a record with a known bookingDate and verify the serialized valueDate value. Check the missing-input case separately."
+        }
+      ]
+    },
+    {
+      "repo": "sissbruecker/linkding",
+      "revision": "33a9c58f57225a81d820ebd47bae653264fcbc59",
+      "snapshot": "798a45e4dca56b81277522c2",
+      "before": 0,
+      "firstRun": 0,
+      "after": 0,
+      "coverage": {
+        "analyzed": 339,
+        "bytes": 1773668,
+        "excluded": 104,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "py": {
+          "checked": 92,
+          "skipped": 0,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [],
+      "observations": []
+    },
+    {
+      "repo": "miniflux/v2",
+      "revision": "95c80627c8223e526bdfac4b00aea5a86f2342d4",
+      "snapshot": "4f0ff07d493abab51c7364ed",
+      "before": 3,
+      "firstRun": 3,
+      "after": 0,
+      "coverage": {
+        "analyzed": 636,
+        "bytes": 5015640,
+        "excluded": 117,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "go": {
+          "checked": 353,
+          "skipped": 0,
+          "observations": 0
+        },
+        "py": {
+          "checked": 1,
+          "skipped": 0,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [],
+      "observations": []
+    },
+    {
+      "repo": "karakeep-app/karakeep",
+      "revision": "6af5adc90de95ee0456117eaf98009b8943cd140",
+      "snapshot": "85d3cdd0d393f27cf462ecc0",
+      "before": 10,
+      "firstRun": 10,
+      "after": 3,
+      "coverage": {
+        "analyzed": 2385,
+        "bytes": 20628569,
+        "excluded": 282,
+        "oversize": 1,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {},
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/mobile/lib/i18n/locales/en.json",
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/mobile/lib/i18n/locales/ar.json",
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/mobile/lib/i18n/locales/cs.json",
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/mobile/lib/i18n/locales/da.json"
+          ],
+          "detail": "29 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/web/lib/i18n/locales/en/translation.json",
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/web/lib/i18n/locales/ar/translation.json",
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/web/lib/i18n/locales/cs/translation.json",
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/apps/web/lib/i18n/locales/da/translation.json"
+          ],
+          "detail": "32 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "fixed service destination",
+          "certainty": "needs behavior check",
+          "links": [
+            "https://github.com/karakeep-app/karakeep/blob/6af5adc90de95ee0456117eaf98009b8943cd140/tools/seed-snapshot/src/index.ts#L325"
+          ],
+          "detail": "A literal dependency is present. Deployment reachability is unverified.",
+          "fix": "Read the destination from the environment or a project-relative path if this executes outside development.",
+          "retest": "Compare the selected dependency with the configured destination in a second deployment. Confirm this line is reachable before treating it as a defect."
+        }
+      ]
+    },
+    {
+      "repo": "netbox-community/netbox",
+      "revision": "d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1",
+      "snapshot": "0f49342b8ba440811ea6104c",
+      "before": 8,
+      "firstRun": 8,
+      "after": 1,
+      "coverage": {
+        "analyzed": 2119,
+        "bytes": 15680322,
+        "excluded": 128,
+        "oversize": 2,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "py": {
+          "checked": 790,
+          "skipped": 1,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "control lacks a visible or accessible name",
+          "certainty": "needs behavior check",
+          "links": [
+            "https://github.com/netbox-community/netbox/blob/d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1/netbox/templates/dcim/device/inc/interface_table_controls.html#L5"
+          ],
+          "detail": "This button contains only icons or hidden content and has no explicit text label here. Verify its computed name after rendering.",
+          "fix": "Give this control a visible label or an accessible name that describes its action.",
+          "retest": "Render this screen and focus the control. Check that the accessibility tree announces its role and the intended action."
+        }
+      ]
+    },
+    {
+      "repo": "shlinkio/shlink",
+      "revision": "010f4595f4eaaab8a0fa387edb812eea989b00da",
+      "snapshot": "d5436167290e19a8c13500ed",
+      "before": 3,
+      "firstRun": 3,
+      "after": 3,
+      "coverage": {
+        "analyzed": 743,
+        "bytes": 2140469,
+        "excluded": 47,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "php": {
+          "checked": 399,
+          "skipped": 0,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "missing local documentation target",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/shlinkio/shlink/blob/010f4595f4eaaab8a0fa387edb812eea989b00da/README.md#L99"
+          ],
+          "detail": "Link CONTRIBUTING.md does not resolve in the checked snapshot.",
+          "fix": "Replace the destination or restore the missing document.",
+          "retest": "Resolve the relative link from this document in a clean checkout before generating the website."
+        },
+        {
+          "kind": "missing local documentation target",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/shlinkio/shlink/blob/010f4595f4eaaab8a0fa387edb812eea989b00da/docs/changelog-archive/CHANGELOG-2.x.md#L909"
+          ],
+          "detail": "Link UPGRADE.md does not resolve in the checked snapshot.",
+          "fix": "Check whether the intended destination is ../../UPGRADE.md.",
+          "retest": "Resolve the relative link from this document in a clean checkout before generating the website."
+        },
+        {
+          "kind": "missing local documentation target",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/shlinkio/shlink/blob/010f4595f4eaaab8a0fa387edb812eea989b00da/docs/changelog-archive/CHANGELOG-3.x.md#L677"
+          ],
+          "detail": "Link UPGRADE.md does not resolve in the checked snapshot.",
+          "fix": "Check whether the intended destination is ../../UPGRADE.md.",
+          "retest": "Resolve the relative link from this document in a clean checkout before generating the website."
+        }
+      ]
+    },
+    {
+      "repo": "solidtime-io/solidtime",
+      "revision": "b4ee40a3c727c8a2da05e9f06ead62c4ac3aeeba",
+      "snapshot": "ca754fd3be0adc5c12bf94f7",
+      "before": 0,
+      "firstRun": 0,
+      "after": 0,
+      "coverage": {
+        "analyzed": 1502,
+        "bytes": 6549529,
+        "excluded": 147,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "php": {
+          "checked": 480,
+          "skipped": 0,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [],
+      "observations": []
+    },
+    {
+      "repo": "go-shiori/shiori",
+      "revision": "cc3fcc0d9c45a8620bad475c08a0aebc0831296c",
+      "snapshot": "bc18be357ad8a2b76f3e2eb6",
+      "before": 2,
+      "firstRun": 2,
+      "after": 2,
+      "coverage": {
+        "analyzed": 375,
+        "bytes": 2072212,
+        "excluded": 143,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "go": {
+          "checked": 93,
+          "skipped": 1,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "duplicate translation key",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/go-shiori/shiori/blob/cc3fcc0d9c45a8620bad475c08a0aebc0831296c/webapp/src/locales/it.json#L30",
+            "https://github.com/go-shiori/shiori/blob/cc3fcc0d9c45a8620bad475c08a0aebc0831296c/webapp/src/locales/it.json#L35"
+          ],
+          "detail": "A later definition replaces the earlier value when parsed as JSON.",
+          "fix": "Keep the intended value and give distinct messages separate keys.",
+          "retest": "Verify key uniqueness before parsing and render both affected messages."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/go-shiori/shiori/blob/cc3fcc0d9c45a8620bad475c08a0aebc0831296c/webapp/src/locales/en.json",
+            "https://github.com/go-shiori/shiori/blob/cc3fcc0d9c45a8620bad475c08a0aebc0831296c/webapp/src/locales/de.json",
+            "https://github.com/go-shiori/shiori/blob/cc3fcc0d9c45a8620bad475c08a0aebc0831296c/webapp/src/locales/es.json",
+            "https://github.com/go-shiori/shiori/blob/cc3fcc0d9c45a8620bad475c08a0aebc0831296c/webapp/src/locales/fr.json"
+          ],
+          "detail": "5 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        }
+      ]
+    },
+    {
+      "repo": "matomo-org/matomo",
+      "revision": "d9520763eb1431ce9c62cf65edefba97747db925",
+      "snapshot": "0781941a6c044d1e55c21be2",
+      "before": 69,
+      "firstRun": 70,
+      "after": 70,
+      "coverage": {
+        "analyzed": 9302,
+        "bytes": 72788605,
+        "excluded": 4746,
+        "oversize": 4,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "php": {
+          "checked": 2628,
+          "skipped": 1,
+          "observations": 1
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "missing translation input",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json#L512",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/da.json#L514"
+          ],
+          "detail": "Key General.SmtpFromEmailHelp drops {DOMAIN}. Confirm whether this locale should change with the input.",
+          "fix": "Restore the named input in the translation and check the wording.",
+          "retest": "Render both values in each language and confirm that the selected value changes."
+        },
+        {
+          "kind": "missing translation input",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json#L512",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/eu.json#L452"
+          ],
+          "detail": "Key General.SmtpFromEmailHelp drops {DOMAIN}. Confirm whether this locale should change with the input.",
+          "fix": "Restore the named input in the translation and check the wording.",
+          "retest": "Render both values in each language and confirm that the selected value changes."
+        },
+        {
+          "kind": "missing translation input",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json#L512",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/it.json#L514"
+          ],
+          "detail": "Key General.SmtpFromEmailHelp drops {DOMAIN}. Confirm whether this locale should change with the input.",
+          "fix": "Restore the named input in the translation and check the wording.",
+          "retest": "Render both values in each language and confirm that the selected value changes."
+        },
+        {
+          "kind": "missing translation input",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json#L512",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/lv.json#L514"
+          ],
+          "detail": "Key General.SmtpFromEmailHelp drops {DOMAIN}. Confirm whether this locale should change with the input.",
+          "fix": "Restore the named input in the translation and check the wording.",
+          "retest": "Render both values in each language and confirm that the selected value changes."
+        },
+        {
+          "kind": "missing translation input",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json#L512",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/pt-br.json#L514"
+          ],
+          "detail": "Key General.SmtpFromEmailHelp drops {DOMAIN}. Confirm whether this locale should change with the input.",
+          "fix": "Restore the named input in the translation and check the wording.",
+          "retest": "Render both values in each language and confirm that the selected value changes."
+        },
+        {
+          "kind": "missing translation input",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json#L512",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/pt.json#L514"
+          ],
+          "detail": "Key General.SmtpFromEmailHelp drops {DOMAIN}. Confirm whether this locale should change with the input.",
+          "fix": "Restore the named input in the translation and check the wording.",
+          "retest": "Render both values in each language and confirm that the selected value changes."
+        },
+        {
+          "kind": "missing translation input",
+          "certainty": "source difference",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json#L512",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/tr.json#L514"
+          ],
+          "detail": "Key General.SmtpFromEmailHelp drops {DOMAIN}. Confirm whether this locale should change with the input.",
+          "fix": "Restore the named input in the translation and check the wording.",
+          "retest": "Render both values in each language and confirm that the selected value changes."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/lang/be.json"
+          ],
+          "detail": "35 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Actions/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Actions/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Actions/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Actions/lang/be.json"
+          ],
+          "detail": "29 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIAgents/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIAgents/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIAgents/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIAgents/lang/be.json"
+          ],
+          "detail": "35 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIProviders/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIProviders/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIProviders/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/AIProviders/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Annotations/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Annotations/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Annotations/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Annotations/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/API/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/API/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/API/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/API/lang/be.json"
+          ],
+          "detail": "25 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ArchivingMetrics/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ArchivingMetrics/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ArchivingMetrics/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ArchivingMetrics/lang/be.json"
+          ],
+          "detail": "32 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/BotTracking/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/BotTracking/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/BotTracking/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/BotTracking/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Contents/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Contents/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Contents/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Contents/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreAdminHome/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreAdminHome/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreAdminHome/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreAdminHome/lang/be.json"
+          ],
+          "detail": "35 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreHome/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreHome/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreHome/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreHome/lang/be.json"
+          ],
+          "detail": "32 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CorePluginsAdmin/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CorePluginsAdmin/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CorePluginsAdmin/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CorePluginsAdmin/lang/be.json"
+          ],
+          "detail": "32 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreUpdater/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreUpdater/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreUpdater/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CoreUpdater/lang/be.json"
+          ],
+          "detail": "32 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomDimensions/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomDimensions/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomDimensions/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomDimensions/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomJsTracker/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomJsTracker/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomJsTracker/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/CustomJsTracker/lang/be.json"
+          ],
+          "detail": "23 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Dashboard/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Dashboard/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Dashboard/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Dashboard/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DBStats/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DBStats/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DBStats/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DBStats/lang/be.json"
+          ],
+          "detail": "23 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicePlugins/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicePlugins/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicePlugins/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicePlugins/lang/be.json"
+          ],
+          "detail": "30 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicesDetection/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicesDetection/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicesDetection/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/DevicesDetection/lang/be.json"
+          ],
+          "detail": "35 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Diagnostics/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Diagnostics/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Diagnostics/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Diagnostics/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Ecommerce/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Ecommerce/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Ecommerce/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Ecommerce/lang/be.json"
+          ],
+          "detail": "36 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Events/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Events/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Events/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Events/lang/be.json"
+          ],
+          "detail": "32 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Feedback/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Feedback/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Feedback/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Feedback/lang/be.json"
+          ],
+          "detail": "27 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/GeoIp2/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/GeoIp2/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/GeoIp2/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/GeoIp2/lang/be.json"
+          ],
+          "detail": "29 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Goals/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Goals/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Goals/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Goals/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ImageGraph/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ImageGraph/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ImageGraph/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ImageGraph/lang/be.json"
+          ],
+          "detail": "21 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Insights/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Insights/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Insights/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Insights/lang/be.json"
+          ],
+          "detail": "35 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Installation/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Installation/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Installation/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Installation/lang/be.json"
+          ],
+          "detail": "27 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Intl/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Intl/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Intl/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Intl/lang/be.json"
+          ],
+          "detail": "57 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/IntranetMeasurable/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/IntranetMeasurable/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/IntranetMeasurable/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/IntranetMeasurable/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/JsTrackerInstallCheck/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/JsTrackerInstallCheck/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/JsTrackerInstallCheck/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/JsTrackerInstallCheck/lang/be.json"
+          ],
+          "detail": "29 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/LanguagesManager/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/LanguagesManager/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/LanguagesManager/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/LanguagesManager/lang/be.json"
+          ],
+          "detail": "16 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Live/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Live/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Live/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Live/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Login/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Login/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Login/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Login/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Marketplace/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Marketplace/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Marketplace/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Marketplace/lang/be.json"
+          ],
+          "detail": "30 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileAppMeasurable/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileAppMeasurable/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileAppMeasurable/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileAppMeasurable/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileMessaging/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileMessaging/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileMessaging/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MobileMessaging/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MultiSites/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MultiSites/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MultiSites/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/MultiSites/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Overlay/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Overlay/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Overlay/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Overlay/lang/be.json"
+          ],
+          "detail": "25 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PagePerformance/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PagePerformance/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PagePerformance/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PagePerformance/lang/be.json"
+          ],
+          "detail": "27 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PrivacyManager/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PrivacyManager/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PrivacyManager/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/PrivacyManager/lang/be.json"
+          ],
+          "detail": "35 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ProfessionalServices/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ProfessionalServices/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ProfessionalServices/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ProfessionalServices/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Referrers/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Referrers/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Referrers/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Referrers/lang/be.json"
+          ],
+          "detail": "30 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Resolution/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Resolution/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Resolution/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Resolution/lang/be.json"
+          ],
+          "detail": "36 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ScheduledReports/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ScheduledReports/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ScheduledReports/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/ScheduledReports/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SegmentEditor/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SegmentEditor/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SegmentEditor/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SegmentEditor/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SitesManager/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SitesManager/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SitesManager/lang/ar.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/SitesManager/lang/az.json"
+          ],
+          "detail": "67 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Tour/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Tour/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Tour/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Tour/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TrackingSpamPrevention/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TrackingSpamPrevention/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TrackingSpamPrevention/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TrackingSpamPrevention/lang/be.json"
+          ],
+          "detail": "36 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Transitions/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Transitions/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Transitions/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Transitions/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TwoFactorAuth/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TwoFactorAuth/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TwoFactorAuth/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/TwoFactorAuth/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountry/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountry/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountry/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountry/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountryMap/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountryMap/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountryMap/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserCountryMap/lang/be.json"
+          ],
+          "detail": "27 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserId/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserId/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserId/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserId/lang/be.json"
+          ],
+          "detail": "36 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserLanguage/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserLanguage/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserLanguage/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UserLanguage/lang/be.json"
+          ],
+          "detail": "23 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UsersManager/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UsersManager/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UsersManager/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/UsersManager/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitFrequency/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitFrequency/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitFrequency/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitFrequency/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitorInterest/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitorInterest/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitorInterest/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitorInterest/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitsSummary/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitsSummary/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitsSummary/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitsSummary/lang/be.json"
+          ],
+          "detail": "33 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitTime/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitTime/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitTime/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/VisitTime/lang/be.json"
+          ],
+          "detail": "28 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/WebsiteMeasurable/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/WebsiteMeasurable/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/WebsiteMeasurable/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/WebsiteMeasurable/lang/be.json"
+          ],
+          "detail": "31 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Widgetize/lang/en.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Widgetize/lang/am.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Widgetize/lang/az.json",
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Widgetize/lang/be.json"
+          ],
+          "detail": "34 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "default list filtering also drops zero",
+          "certainty": "needs behavior check",
+          "links": [
+            "https://github.com/matomo-org/matomo/blob/d9520763eb1431ce9c62cf65edefba97747db925/plugins/Goals/Recommendations/HomepageAnalyzer.php#L1694"
+          ],
+          "detail": "Filtering split text without a callback drops the string “0” as well as empty fields. Verify that zero is an allowed option.",
+          "fix": "Use an explicit empty-string predicate when zero must be retained.",
+          "retest": "Parse a list containing 1, 0 and 2 and confirm that all three positions survive."
+        }
+      ]
+    },
+    {
+      "repo": "InvoiceShelf/InvoiceShelf",
+      "revision": "59a418750d0869542a9ddc09d04d095de53a8257",
+      "snapshot": "f2480d06a7f42a9ce3ef5ca2",
+      "before": 13,
+      "firstRun": 13,
+      "after": 13,
+      "coverage": {
+        "analyzed": 2084,
+        "bytes": 15519000,
+        "excluded": 198,
+        "oversize": 1,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {
+        "php": {
+          "checked": 995,
+          "skipped": 0,
+          "observations": 0
+        }
+      },
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [
+        "generate_regression_tests"
+      ],
+      "observations": [
+        {
+          "kind": "missing translation entries",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ar.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/bg.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/bn.json"
+          ],
+          "detail": "47 catalogs have untranslated entries relative to this English catalog. Some products intentionally fall back to English.",
+          "fix": "Add the missing translations or explicitly declare intentional fallback.",
+          "retest": "Compare both catalogs, then open the affected flow in the target locale."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/components/settings/AdminAnnouncementModal.vue#L211",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references announcements.fields.title which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/components/settings/AdminAnnouncementModal.vue#L212",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references announcements.fields.body which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/components/settings/AdminAnnouncementModal.vue#L213",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references announcements.fields.link_label which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/components/settings/AdminBackupModal.vue#L85",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ur.json"
+          ],
+          "detail": "A settings view references settings.backup.started_message which is missing in 2 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/components/settings/pdfPageSetup.ts#L24",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references validation.invalid_length which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/views/settings/AdminAnnouncementsView.vue#L71",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references announcements.confirm_delete which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/views/settings/AdminAnnouncementsView.vue#L82",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references announcements.deleted which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/views/settings/AdminCurrenciesView.vue#L76",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references settings.currencies.refresh_failed which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/company/settings/views/DevicesView.vue#L129",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references general.yes which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/company/settings/views/DevicesView.vue#L130",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references general.no which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/views/settings/AdminFontView.vue#L57",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references settings.fonts.download_failed which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        },
+        {
+          "kind": "missing journey translation",
+          "certainty": "snapshot mismatch",
+          "links": [
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/resources/scripts/features/admin/views/settings/AdminFontView.vue#L117",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/en.json",
+            "https://github.com/InvoiceShelf/InvoiceShelf/blob/59a418750d0869542a9ddc09d04d095de53a8257/lang/ko.json"
+          ],
+          "detail": "A settings view references settings.fonts.downloading which is missing in 1 catalog(s). Fallback behavior needs confirmation.",
+          "fix": "Translate the referenced message or declare an intentional fallback.",
+          "retest": "Open this flow in the affected languages and compare the rendered message."
+        }
+      ]
+    },
+    {
+      "repo": "jitsi/jitsi-meet",
+      "revision": "73e50274373c842a530db6bb2edb1f05d760b19e",
+      "snapshot": "979b657e6951e0cf2acc135c",
+      "before": 0,
+      "firstRun": 0,
+      "after": 0,
+      "coverage": {
+        "analyzed": 2807,
+        "bytes": 18431821,
+        "excluded": 817,
+        "oversize": 0,
+        "unreadable": 0,
+        "truncated": false
+      },
+      "backend": {},
+      "completed": [
+        "review_product_engineering",
+        "review_fde",
+        "review_business_rules",
+        "decide_release"
+      ],
+      "followUps": [],
+      "observations": []
+    }
+  ],
+  "originalReplay": [
+    {
+      "changed": false,
+      "pocketbase": [
+        {
+          "attempts": [
+            "demo"
+          ],
+          "immediately": "Copied",
+          "settled": "Copied"
+        },
+        {
+          "attempts": [
+            "demo"
+          ],
+          "immediately": "Copied",
+          "settled": "Copied"
+        }
+      ],
+      "illaBuilder": [
+        [
+          "copied",
+          "attempt"
+        ],
+        [
+          "copied",
+          "attempt"
+        ]
+      ],
+      "actualServer": [
+        {
+          "balance": "12.30",
+          "startingBalance": 1230,
+          "date": "2025-02-19"
+        },
+        {
+          "balance": "12.3",
+          "startingBalance": 123,
+          "date": "2025-02-19"
+        },
+        {
+          "balance": "12",
+          "startingBalance": 12,
+          "date": "2025-02-19"
+        },
+        {
+          "balance": "12.00",
+          "startingBalance": 1200,
+          "date": "2025-02-19"
+        }
+      ]
+    },
+    {
+      "changed": true,
+      "pocketbase": [
+        {
+          "attempts": [
+            "demo"
+          ],
+          "immediately": null,
+          "settled": null
+        },
+        {
+          "attempts": [
+            "demo"
+          ],
+          "immediately": null,
+          "settled": "Copied"
+        }
+      ],
+      "illaBuilder": [
+        [
+          "attempt"
+        ],
+        [
+          "attempt",
+          "copied"
+        ]
+      ],
+      "actualServer": [
+        {
+          "balance": "12.30",
+          "startingBalance": 1230,
+          "date": "2025-02-19",
+          "valueDate": "2025-02-19"
+        },
+        {
+          "balance": "12.3",
+          "startingBalance": 1230,
+          "date": "2025-02-19",
+          "valueDate": "2025-02-19"
+        },
+        {
+          "balance": "12",
+          "startingBalance": 1200,
+          "date": "2025-02-19",
+          "valueDate": "2025-02-19"
+        },
+        {
+          "balance": "12.00",
+          "startingBalance": 1200,
+          "date": "2025-02-19",
+          "valueDate": "2025-02-19"
+        }
+      ]
+    }
+  ]
+}

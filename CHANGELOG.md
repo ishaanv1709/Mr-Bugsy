@@ -1,5 +1,12 @@
 # Mr Bugsy releases
 
+## 0.29.6
+
+- Track copy indicators across async helpers, early success notices, decimal amount conversions and fields read from incomplete records.
+- Look for stale or shared Python defaults, Go reader and close handling, duplicate Python and PHP mapping keys, PHP time formats and dropped zero values. Report how many eligible backend files were checked and skipped.
+- Filter unrendered template labels, declarative actions and test-only destinations from customer-facing leads. Source analysis does not run the project.
+- See the [pinned review and runtime evidence](benchmarks/outcomes-0296.md).
+
 ## 0.29.5
 
 - Look for a busy state that skips its reset on rejection, a success message disconnected from the actual write, and side effects in a state updater. Keep potential customer impact separate from the source observation.

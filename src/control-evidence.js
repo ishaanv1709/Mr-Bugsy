@@ -96,9 +96,10 @@ export function controlEvidence(files,add){
 export function markupControl(n,at,add){
  if(!n.attrs)return
  const a=new Map(n.attrs.map(x=>[x.name,x.value]))
- if(n.tagName==='a'&&a.get('href')==='#'&&![...a.keys()].some(k=>/^(?:on|role|data-|aria-disabled|tabindex|hidden|download)/.test(k))){
+ if(n.tagName==='a'&&a.get('href')==='#'&&![...a.keys()].some(k=>/^(?:on|role|data-|hx-|@click|v-on:|x-on:|ng-click|wire:click|aria-disabled|tabindex|hidden|download)/.test(k))){
   const label=n.childNodes.filter(c=>c.nodeName==='#text').map(c=>c.value).join('').trim()
-  if(label&&!/back to top|scroll to top/i.test(label))add(emptyLink(at,label.slice(0,80)))
+  // Unrendered template directives are not customer-facing labels.
+  if(label&&!/\{[%{]|<%|back to top|scroll to top/i.test(label))add(emptyLink(at,label.slice(0,80)))
  }
  if((n.tagName==='button'||n.tagName==='a'&&a.has('href'))&&!nameAttrs.some(k=>a.has(k))){
   const children=n.childNodes.filter(c=>c.nodeName!=='#comment'&&(c.nodeName!=='#text'||c.value.trim()))

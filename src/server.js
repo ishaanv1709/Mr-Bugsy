@@ -83,6 +83,10 @@ async function review(args,options={}){
     const rows=[]
     const {reviewPromises}=await import('./promise-evidence.js')
     const {reviewAsync}=await import('./async-outcomes.js')
+    const {reviewOutcomePaths}=await import('./outcome-paths.js')
+    const {backendOutcomes}=await import('./backend-outcomes.js')
+    reviewOutcomePaths(files,row=>rows.push(row))
+    report.backend=backendOutcomes(files,row=>rows.push(row))
     reviewPromises(files,row=>rows.push(row))
     for(const f of files)reviewAsync(f,row=>rows.push(row))
     reviewButtons(files,row=>rows.push(row))

@@ -17,7 +17,7 @@ import {reviewButtons,reviewCompletion} from './action-evidence.js'
 
 const ignored=/^(?:\.git|\.env.*|\.next|\.nuxt|\.venv|\.cache|\.output|node_modules|coverage|dist|target|vendor|build|out|__pycache__|package-lock.json|.*\.min\.js)$/i
 const eligible=/\.(?:html?|jsx?|[cm]?[jt]s|tsx|vue|svelte|astro|json|mdx?|py|rb|go|php|java|cs|rs|ya?ml)$/i
-const tests=/(?:^|\/)(?:tests?|spec|__tests__|e2e)\/|[._-](?:spec|test)\.|\/test_/i
+const tests=/(?:^|\/)(?:tests?|spec|__tests__|e2e(?:[-_]tests?)?|fixtures?|testdata|integration[-_]tests?)\/|[._-](?:spec|test)\.|\/test_/i
 const language=/(?:^|\/)(?:locales?|i18n|messages|translations?|lang|languages?)\//i
 const line=(s,offset)=>s.slice(0,offset).split('\n').length
 const location=(f,m)=>f.path+':'+line(f.content,m.index)
@@ -138,7 +138,11 @@ function product(input,add){
  return {localizedJourneys,recorded:p.recorded,firstPriority:p.firstPriority,debt:p.opportunities,audiences:p.audiencePaths,interfaceChecks:p.checks.filter(c=>c.rank),interfaceScope:p.interfaceScope,uiFiles:ui.length,homepageCandidate:p.scope.homepage,unverified:p.checks.filter(c=>c.status!=='signal found').map(c=>c.id),journeys:p.journeyTests?.length||0}
 }
 
+import {reviewOutcomePaths} from './outcome-paths.js'
+import {backendOutcomes} from './backend-outcomes.js'
 function reliability(input,add){
+ reviewOutcomePaths(input.files,add)
+ const backend=backendOutcomes(input.files,add)
  const files=input.files.filter(f=>!tests.test(f.path)&&/\.(?:[cm]?[jt]sx?|vue|svelte)$/.test(f.path)&&f.size<250000)
  for(const f of files){
   reviewAsync(f,add)
@@ -171,14 +175,14 @@ function reliability(input,add){
   }
   check(tree)
  }
- const fde=reviewFde({...input,files:input.files.filter(f=>f.size<100000&&!language.test(f.path)&&(!f.path.endsWith('.json')||['bugsy-evidence.json','bugsy-tools.json'].includes(f.path))),operationsOnly:true})
+ const fde=reviewFde({...input,files:input.files.filter(f=>!tests.test(f.path)&&f.size<100000&&!language.test(f.path)&&(!f.path.endsWith('.json')||['bugsy-evidence.json','bugsy-tools.json'].includes(f.path))),operationsOnly:true})
  for(const c of fde.operations.sourceSignals.filter(c=>c.id.startsWith('fixed-')).slice(0,8)){
   add({kind:c.id==='fixed-machine-path'?'machine-specific file path':'fixed service destination',evidence:[c.evidence],detail:'A literal dependency is present. Deployment reachability is unverified.',certainty:'needs behavior check',fix:'Read the destination from the environment or a project-relative path if this executes outside development.',retest:c.acceptance})
  }
  for(const c of fde.operations.ranked){
   add({kind:c.title,evidence:[c.evidence],detail:c.detail,fix:c.acceptance,retest:c.acceptance,certainty:'recorded mismatch'})
  }
- return {toolAuthority:fde.toolAuthority,operations:fde.operations,signals:fde.controls.filter(c=>c.evidence.length).map(c=>c.id),unverified:fde.controls.filter(c=>c.status==='not verified').map(c=>c.id),batchSourceFiles:files.length}
+ return {toolAuthority:fde.toolAuthority,operations:fde.operations,signals:fde.controls.filter(c=>c.evidence.length).map(c=>c.id),unverified:fde.controls.filter(c=>c.status==='not verified').map(c=>c.id),backend,batchSourceFiles:files.length}
 }
 
 function rules({files,paths},add){
