@@ -46,13 +46,9 @@ I’m Ishaan, and I built Mr Bugsy because I was getting pretty good at building
 AI made building ridiculously easy. But how much of your app have you actually tested beyond the happy path?
 
 • A payment goes through, the order fails and the customer taps “Pay” again. Do they get charged twice?
-• Two people book the last seat at the same time. Who gets it?
 • Your homepage promises team collaboration. Can a new user actually find “Invite”?
-• Someone leaves a team. Can they still open yesterday’s shared files?
-• Does a new user get admin access by default?
 • Can your AI assistant pull an answer from another customer’s private docs?
 • Your app ships a private API key in the browser. Is your first warning a four-figure bill?
-• A visitor opts out of tracking. Does your session recorder actually stop?
 • A customer sends a GDPR deletion request. Can you show what was deleted and what’s still in backups?
 • You finally get featured on Product Hunt. Can your dashboard handle everyone showing up at once? 😅
 
