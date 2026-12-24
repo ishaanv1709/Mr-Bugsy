@@ -37,12 +37,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/build"
-          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/build"
+          git archive HEAD | (cd "$RUNNER_TEMP/build" && tar -xf -)
           cd "$RUNNER_TEMP/build"
           npm pack --silent --ignore-scripts
           node scripts/stage-release.mjs
           setup=$(node scripts/pack-setup.mjs public-demo)
-          npm pack "$setup" --silent --ignore-scripts --pack-destination public-demo
+          dest="$PWD/public-demo"
+          (cd "$setup" && npm pack --silent --ignore-scripts --pack-destination "$dest")
           node -e "const f=require('fs'),p='public-demo/release.json',m=require('./'+p);m.installerSha256=require('crypto').createHash('sha256').update(f.readFileSync('public-demo'+m.installer)).digest('hex');f.writeFileSync(p,JSON.stringify(m))"
           node scripts/check-installer.mjs public-demo
       - name: Verify public npx and downloaded setup with registered MCP
@@ -59,7 +60,7 @@ jobs:
           mkdir "New user"
           cd "New user"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            cp "$RUNNER_TEMP/build/public-demo/$file" "$file"
+            cp "../build/public-demo/$file" "$file"
           else
             curl -fsSL --retry 3 "https://github.com/ishaanv1709/Mr-Bugsy/releases/download/v$version/$file" -o "$file"
             # Release publication may precede the production alias switch.
