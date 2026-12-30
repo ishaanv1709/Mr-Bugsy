@@ -57,6 +57,6 @@ if(fresh){
  lines[lines.length-2]='Download additional-0.22.4.json.gz into the repository root and run `node scripts/workspace52.mjs --fresh`. For a fresh run use BUGSY_UNSEEN=53 and BUGSY_FULL pointing to bugsy-unseen53 under BUGSY_PARENT. Run `python scripts/full41.py`, then `node scripts/run41.mjs` with BUGSY_PACKAGE pointing at each installation, BUGSY_VERSION 0.22.3 and 0.22.4 and BUGSY_RUN baseline53 and candidate53 respectively. Then run `node scripts/workspace52.mjs --fresh --capture`.'
 }
 if(capture)writeFileSync(archive,gzipSync(JSON.stringify(pairs)))
-writeFileSync(fresh?'FRESH-53.md':'WORKSPACE-52.md',lines.join('\n'))
+writeFileSync(fresh?'docs/reports/FRESH-53.md':'docs/reports/WORKSPACE-52.md',lines.join('\n'))
 writeFileSync(fresh?'public-demo/fresh53.json':'public-demo/workspace52.json',JSON.stringify({version:'0.22.4',projects,totals},null,2)+'\n')
 console.log(totals)

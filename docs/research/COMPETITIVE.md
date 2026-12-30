@@ -19,11 +19,11 @@ Lead the launch with the full readiness question: *Your app works. Is it ready f
 
 ## Defensible claims to use
 
-- **One MCP, three focused reviews:** `review_security`, `review_fde`, and `review_product_engineering` are callable separately; `review_saas_product` combines their themes. See [README](README.md) and [server registration](src/server.js).
-- **Mixed inputs:** a local folder, public GitHub repository, or hosted website can start a review. Source analysis and public-page analysis are read-only; optional staging checks are separately authorized. See [README](README.md).
-- **Concrete customer boundary evidence:** two authorized test accounts can make up to 12 explicit same-origin staging cases for detail, list, search, export, file, AI retrieval, and controlled writes. The report identifies tested and unverified surfaces. See [README](README.md) and [implementation](core.js).
-- **A visible before-and-after demo:** `npm run demo` exercises the actual MCP against bundled incomplete and fixed SaaS fixtures; `npm run demo:live` demonstrates denied and exposed reads using invented public records. See [demo script](examples/try.mjs) and [public demo](https://saas-audit-mcp-demo.vercel.app/demo/).
-- **Honest review status:** OWASP categories are a coverage map, not proof that all controls passed. Staging requests and browser steps are distinguished from source signals and missing evidence. See [README](README.md).
+- **One MCP, three focused reviews:** `review_security`, `review_fde`, and `review_product_engineering` are callable separately; `review_saas_product` combines their themes. See [README](../../README.md) and [server registration](../../src/server.js).
+- **Mixed inputs:** a local folder, public GitHub repository, or hosted website can start a review. Source analysis and public-page analysis are read-only; optional staging checks are separately authorized. See [README](../../README.md).
+- **Concrete customer boundary evidence:** two authorized test accounts can make up to 12 explicit same-origin staging cases for detail, list, search, export, file, AI retrieval, and controlled writes. The report identifies tested and unverified surfaces. See [README](../../README.md) and [implementation](../../core.js).
+- **A visible before-and-after demo:** `npm run demo` exercises the actual MCP against bundled incomplete and fixed SaaS fixtures; `npm run demo:live` demonstrates denied and exposed reads using invented public records. See [demo script](../../examples/try.mjs) and [public demo](https://saas-audit-mcp-demo.vercel.app/demo/).
+- **Honest review status:** OWASP categories are a coverage map, not proof that all controls passed. Staging requests and browser steps are distinguished from source signals and missing evidence. See [README](../../README.md).
 
 ## Claims to avoid
 
@@ -35,11 +35,11 @@ Lead the launch with the full readiness question: *Your app works. Is it ready f
 
 ## Evidence from the shipped workflow
 
-The [0.7.1 release](https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.7.1) installs directly from a pinned archive version. We tested the [trial commands](TRIAL.md) on Windows with Node 24 and separate temporary client profiles and empty npm caches. Claude Code reported a connection. Codex ran prove_fixture_improvement and returned text and both screenshots. No human usability outcome follows from this test.
+The [0.7.1 release](https://github.com/ishaanv1709/Mr-Bugsy/releases/tag/v0.7.1) installs directly from a pinned archive version. We tested the [trial commands](../guides/TRIAL.md) on Windows with Node 24 and separate temporary client profiles and empty npm caches. Claude Code reported a connection. Codex ran prove_fixture_improvement and returned text and both screenshots. No human usability outcome follows from this test.
 
-The [installation matrix](https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50585508653) exercises the archive on three OS families and two Node versions. These jobs run a fixture suite through the MCP. Desktop clients were checked separately on Windows. The [independent labels](BENCHMARK.md) measure selected synthetic classifications.
+The [installation matrix](https://github.com/ishaanv1709/Mr-Bugsy/actions/runs/50585508653) exercises the archive on three OS families and two Node versions. These jobs run a fixture suite through the MCP. Desktop clients were checked separately on Windows. The [independent labels](../reports/BENCHMARK.md) measure selected synthetic classifications.
 
-The strongest evidence for choosing Mr Bugsy is its ability to keep a source clue, customer-visible state, mock service outcome, generated tests and release decision together inside an agent. The [invoice example](INVESTIGATION.md) demonstrates that sequence in one call. For an unfamiliar app the developer must supply a reviewed fixture adapter. Matching a route or permission word does not establish how it behaves.
+The strongest evidence for choosing Mr Bugsy is its ability to keep a source clue, customer-visible state, mock service outcome, generated tests and release decision together inside an agent. The [invoice example](../guides/INVESTIGATION.md) demonstrates that sequence in one call. For an unfamiliar app the developer must supply a reviewed fixture adapter. Matching a route or permission word does not establish how it behaves.
 
 ## What a head-to-head comparison would need
 

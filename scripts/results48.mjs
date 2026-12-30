@@ -60,4 +60,4 @@ if(fresh){
 console.log(lines.join('\n'))
 if(capture)writeFileSync(join(root,archive),gzipSync(JSON.stringify(data)))
 writeFileSync(fresh?'public-demo/fresh49.json':'public-demo/replay48.json',JSON.stringify({version:'0.22.2',projects},null,2)+'\n')
-writeFileSync(fresh?'FRESH-49.md':'RUNTIME-48.md',lines.join('\n'))
+writeFileSync(fresh?'docs/reports/FRESH-49.md':'docs/reports/RUNTIME-48.md',lines.join('\n'))

@@ -35,5 +35,5 @@ for(const [i,row] of rows.entries()){
 const count=rows.filter(r=>r.after.summary.compared>0&&r.after.summary.compared>=r.before.summary.compared).length
 const wins=rows.filter(r=>r.after.summary.compared>r.before.summary.compared).length
 output.push('',count+'/3 returned at least one result and matched or exceeded the baseline count. '+wins+'/3 increased. Additional mock observations do not count toward this total. Differences require native confirmation.','','For reproduction, run python scripts/final28-sample.py --validation. Set BASELINE_ENTRY and CANDIDATE_ENTRY to the extracted preview.8 and preview.9 mcp.js paths. Run node scripts/final28.mjs --validation and node scripts/validation31-report.mjs. Use a fresh validation31 cache for a new run.','',...details)
-writeFileSync('VALIDATION31.md',output.join('\n').trimEnd()+'\n')
+writeFileSync('docs/reports/VALIDATION31.md',output.join('\n').trimEnd()+'\n')
 console.log(output.slice(5,10))

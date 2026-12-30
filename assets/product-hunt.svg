@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="54" viewBox="0 0 268 54" role="img" aria-labelledby="title">
+  <title id="title">View Mr Bugsy on Product Hunt</title>
+  <rect x=".75" y=".75" width="266.5" height="52.5" rx="13" fill="#fff8f4" stroke="#ff927e" stroke-width="1.5"/>
+  <circle cx="29" cy="27" r="17" fill="#ff6154"/>
+  <path fill="white" fill-rule="evenodd" d="M23 18h7.7a6.25 6.25 0 0 1 0 12.5h-4V36H23zm3.7 3.6V27h4a2.7 2.7 0 1 0 0-5.4z"/>
+  <text x="56" y="33" fill="#241a19" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">View on Product Hunt</text>
+  <path d="M233 33l12-12m-11 0h11v11" fill="none" stroke="#c33924" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+</svg>

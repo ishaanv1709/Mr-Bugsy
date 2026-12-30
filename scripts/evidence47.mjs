@@ -71,5 +71,5 @@ lines.push('## Reading these results','','The old reader split a Unicode line se
  'The first and last groups retain row-by-row outcomes. The middle group records changes against established results. Its runner checks prior completed IDs and generated outcomes before saving. Some localized label properties are deferred when testing data-only fields. Logging from the bundled deprecation helper is suppressed. No production conclusions follow from these counts.','',
  'Download paired-0.22.1.json.gz from the GitHub release into the repository root. Run `node scripts/evidence47.mjs` to recompute this table. For an independent comparison of the fresh group, use separate v0.22.0 and v0.22.1 installations. Set BUGSY_UNSEEN to 47 and BUGSY_FULL to a new directory. Run `python scripts/full41.py` and `python scripts/normalize47.py`. Point BUGSY_FULL to the normalized subfolder and run `node scripts/run41.mjs` once per installation, setting BUGSY_PACKAGE, BUGSY_VERSION and distinct BUGSY_RUN labels.','')
 if(capture)writeFileSync(archive,gzipSync(JSON.stringify(data)))
-writeFileSync('RUNTIME-47.md',lines.join('\n'))
+writeFileSync('docs/reports/RUNTIME-47.md',lines.join('\n'))
 console.log(lines.filter(s=>s.startsWith('| Total')).join('\n'))

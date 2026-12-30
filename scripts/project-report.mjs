@@ -21,7 +21,7 @@ const lines=[
 '',
 sum(x=>x.projectChecks.matched)+' resolved static checks, '+sum(x=>x.projectChecks.different)+' difference, '+sum(x=>x.projectChecks.unresolved)+' unresolved. '+sum(x=>x.replay.compared)+' isolated comparisons across '+sum(x=>Number(x.replay.compared>0))+' repositories, '+sum(x=>x.replay.different)+' differences and '+sum(x=>x.replay.unknown)+' unknown. '+sum(x=>x.forms.checked)+' offline field checks, '+sum(x=>x.forms.conflicts)+' conflicting length limits. '+sum(x=>x.forms.unknown)+' fields unavailable.',
 '',
-'0.18.0 already linked '+rows.reduce((a,r)=>a+r.before.links,0)+' candidate assertions and supported trusted local execution. The new isolated replay and project connection engines were absent. The [first run](benchmarks/automatic-19-frozen.json) and [tuned results](benchmarks/automatic-19-results.json) preserve source model counts separately. Static checks reached '+frozen.filter(r=>r.after.projectChecks.matched).length+' projects on the first run and '+sum(x=>Number(x.projectChecks.matched>0))+' after tuning.',
+'0.18.0 already linked '+rows.reduce((a,r)=>a+r.before.links,0)+' candidate assertions and supported trusted local execution. The new isolated replay and project connection engines were absent. The [first run](../../benchmarks/automatic-19-frozen.json) and [tuned results](../../benchmarks/automatic-19-results.json) preserve source model counts separately. Static checks reached '+frozen.filter(r=>r.after.projectChecks.matched).length+' projects on the first run and '+sum(x=>Number(x.projectChecks.matched>0))+' after tuning.',
 '',
 '## What to fix first',
 '',
@@ -49,4 +49,4 @@ sum(x=>x.projectChecks.matched)+' resolved static checks, '+sum(x=>x.projectChec
 'node scripts/project-report.mjs',
 '~~~',
 '']
-writeFileSync('AUTOMATIC.md',lines.join('\n'))
+writeFileSync('docs/reports/AUTOMATIC.md',lines.join('\n'))

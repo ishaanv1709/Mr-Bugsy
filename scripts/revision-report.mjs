@@ -25,7 +25,7 @@ const report=[
  '| --- | --- | --- | --- | --- | --- | --- | --- |',
  ...rows.map(r=>'| ['+r.project+'](https://github.com/'+r.project+'/tree/'+r.revision+') | '+r.before.compared+' → '+r.after.compared+' | '+r.added.length+' | '+r.lost.length+' | '+r.flipped.length+' | '+r.after.different+' | '+r.before.unknown+' → '+r.after.unknown+' | '+r.controls.join(' → ')+' |'),
  '',
- 'The [full paired record](benchmarks/paired22-comparison.json) lists lost and changed IDs. Run `python scripts/pair-sample.py --fresh` and `node scripts/paired-cohort.mjs --fresh` from the frozen checkout. For the first run set BUGSY_ENTRY to the absolute mcp.js of the baseline checkout. Unset it for the second. Run `node scripts/compare-paired.mjs` to verify pins and digests.',
+ 'The [full paired record](../../benchmarks/paired22-comparison.json) lists lost and changed IDs. Run `python scripts/pair-sample.py --fresh` and `node scripts/paired-cohort.mjs --fresh` from the frozen checkout. For the first run set BUGSY_ENTRY to the absolute mcp.js of the baseline checkout. Unset it for the second. Run `node scripts/compare-paired.mjs` to verify pins and digests.',
  '',
  '### How to interpret disagreements',
  '',
@@ -40,4 +40,4 @@ const report=[
  'See the [source-level report](APPLICATION-REPORT.md). Langfuse’s two JSON precision examples require source-preserving number handling. Outline’s modifier test depends on a prior click and timer setup. Appsmith’s thousands separator depends on the Italian locale. All four disagreements require upstream environment verification. The replay alone establishes no customer defect. A JSX render checks one surface. The local journey does not add a security control to any external project.',
  ''
 ]
-writeFileSync('REVISION-REPORT.md',report.join('\n'))
+writeFileSync('docs/reports/REVISION-REPORT.md',report.join('\n'))

@@ -21,4 +21,4 @@ The same later maintainer assertions ran against selected source files before an
 
 Use Node 24 in a checkout of v0.23.0. Run `npm ci --ignore-scripts`. Install the [0.22.8 release](https://saas-audit-mcp-demo.vercel.app/saas-audit-mcp-0.22.8.tgz) separately, set BUGSY_PACKAGE to its installed node_modules/saas-audit-mcp directory and run `node scripts/history62.mjs`. The verifier retrieves pinned source files, checks their hashes and compares every recorded row through the installed MCP. No application server starts.
 
-[Explore the cases](https://saas-audit-mcp-demo.vercel.app/demo/#history) · [Recorded comparisons](public-demo/history62.json) · [Pinned inputs](benchmarks/history62-pins.json)
+[Explore the cases](https://saas-audit-mcp-demo.vercel.app/demo/#history) · [Recorded comparisons](../../public-demo/history62.json) · [Pinned inputs](../../benchmarks/history62-pins.json)

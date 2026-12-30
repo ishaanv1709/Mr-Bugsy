@@ -15,7 +15,7 @@ A previous review recorded 116 unknowns across PostHog and Rocket.Chat. The firs
 
 ## What the evidence means
 
-73 of the original 116 unresolved examples produced results. 0 previously returned cases were lost. 2 new unknowns appeared when more code was included. [Full identity ledger](benchmarks/dependency25-delta.json).
+73 of the original 116 unresolved examples produced results. 0 previously returned cases were lost. 2 new unknowns appeared when more code was included. [Full identity ledger](../../benchmarks/dependency25-delta.json).
 
 - Three Rocket.Chat time-zone assertions initially disagreed because the guest lacked the time-zone list. It now asks the host for the supported names through the bounded data bridge. The same unmodified assertions agree. No upstream defect is implied.
 - Forty-four PostHog assertions depended on a rollout tolerance exported by a 288 KB source module. The original sampler excluded it. Bugsy reads larger imported sources within a 24 MB total budget, then compiles the declarations the caller uses. The tolerance comes from the project.

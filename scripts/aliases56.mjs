@@ -75,6 +75,6 @@ if(fresh){
  }
 }
 if(capture)writeFileSync(archive,gzipSync(JSON.stringify(pairs)))
-writeFileSync(fresh?'FRESH-57.md':'ALIASES-56.md',lines.join('\n'))
+writeFileSync(fresh?'docs/reports/FRESH-57.md':'docs/reports/ALIASES-56.md',lines.join('\n'))
 writeFileSync(fresh?'public-demo/fresh57.json':'public-demo/aliases56.json',JSON.stringify({version:'0.22.6',projects,totals},null,2)+'\n')
 console.log(totals)

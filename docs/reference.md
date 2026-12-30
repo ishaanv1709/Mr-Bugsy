@@ -71,7 +71,7 @@ A public GitHub repository URL also works as a source. The first run downloads d
 
 Ask “Use Mr Bugsy to observe this folder in whole mode, then repeat after my edit and show the first input whose result changed.” Approve isolated replay once ready. The agent can reuse `samples.outcomes` as `sample_baseline`. No adapter or baseline file is required.
 
-Bugsy tries generated inputs on bounded JS/TS helpers twice in fresh isolated contexts. It reports repeatable input contrasts, changed outcomes and missing observations. Text stays private. Generated examples, including plural form range checks, are separate from existing project assertions. Review changes with the owner before editing. Unsupported dependencies, dynamic UI state and incomplete inputs may leave gaps. [See real project results](../OBSERVE-63.md).
+Bugsy tries generated inputs on bounded JS/TS helpers twice in fresh isolated contexts. It reports repeatable input contrasts, changed outcomes and missing observations. Text stays private. Generated examples, including plural form range checks, are separate from existing project assertions. Review changes with the owner before editing. Unsupported dependencies, dynamic UI state and incomplete inputs may leave gaps. [See real project results](reports/OBSERVE-63.md).
 
 ### Can Mr Bugsy replay Cypress tests?
 
@@ -107,9 +107,9 @@ Ask your agent to run a whole-project review on a trusted folder or GitHub repos
 
 The MCP generates examples for a limited set of ordinary helpers, including numeric bounds, membership, query formatting and list operations. It runs extracted logic in an isolated guest. Generated checks use a five-second discovery budget and up to 100 cases. Their proposed rules are assumptions. They never count toward authored coverage. Check the caller's intended behavior before editing.
 
-[See the first measurement](../BEHAVIOR-RESULTS.md) and [the follow-up with exact inputs and source links](../BEHAVIOR-FOLLOWUP.md).
+[See the first measurement](reports/BEHAVIOR-RESULTS.md) and [the follow-up with exact inputs and source links](reports/BEHAVIOR-FOLLOWUP.md).
 
-[Compare the previous release across 30 pinned projects](../FUNCTIONAL-RESULTS.md), including two groups of ten fresh projects. The report separates blind measurements from later tuning. A zero-example project has no demonstrated coverage.
+[Compare the previous release across 30 pinned projects](reports/FUNCTIONAL-RESULTS.md), including two groups of ten fresh projects. The report separates blind measurements from later tuning. A zero-example project has no demonstrated coverage.
 
 Run `node scripts/report41.mjs` from the repository to verify the 0.22.1 comparison receipts. Use the [interactive report](https://mr-bugsy.vercel.app/demo/#examples) to filter by repository, newly measured examples or remaining blockers. Each row links to the pinned test.
 
@@ -125,15 +125,15 @@ This opt-in mode runs selected project assertions in isolated contexts. It skips
 
 ### Can it follow a payment calculation across packages?
 
-Run `npm run demo:currency` on Node 24. Replay 16 pinned currency examples, change the multiplier in memory, then restore it. [See the workspace evidence](../WORKSPACE-PROOF.md).
+Run `npm run demo:currency` on Node 24. Replay 16 pinned currency examples, change the multiplier in memory, then restore it. [See the workspace evidence](reports/WORKSPACE-PROOF.md).
 
 ### What did the test mock hide?
 
-Run `npm run demo:locale` from the installed checkout on Node 24. Mr Bugsy compares a pinned Appsmith formatter mock with real number formatting. The mock agrees on all eight calls. Two native outputs differ on ICU 78.2. [See both outputs, the proposed fix and the remaining rounding decision](../FUNCTIONAL-PROOF.md).
+Run `npm run demo:locale` from the installed checkout on Node 24. Mr Bugsy compares a pinned Appsmith formatter mock with real number formatting. The mock agrees on all eight calls. Two native outputs differ on ICU 78.2. [See both outputs, the proposed fix and the remaining rounding decision](reports/FUNCTIONAL-PROOF.md).
 
 ### Did the agent change the test to make it pass?
 
-Run `npm run demo:expectations` with Git and Node 24 from the installed checkout. Bugsy verifies two pinned Appwrite files, changes a support schedule and its tests in a disposable copy, then replays the earlier expectations. All 15 current examples pass. Two weekday checks still show a change. See the [reproduction and ten-project retention audit](../RETENTION-REPORT.md).
+Run `npm run demo:expectations` with Git and Node 24 from the installed checkout. Bugsy verifies two pinned Appwrite files, changes a support schedule and its tests in a disposable copy, then replays the earlier expectations. All 15 current examples pass. Two weekday checks still show a change. See the [reproduction and ten-project retention audit](reports/RETENTION-REPORT.md).
 
 For your own Git folder, use `node bin/review.mjs . --compare-parent` or ask your agent to compare this folder with its parent and replay missing expectations. The MCP takes `compare_parent: true` with approved function replay. A confirmed difference from an earlier passing assertion triggers a review hold. Intentionally changed behavior needs a human decision. Unsupported examples stay unverified.
 
@@ -141,59 +141,59 @@ For your own Git folder, use `node bin/review.mjs . --compare-parent` or ask you
 
 Run `npm run demo:retry` from the installed project checkout with Git and Node 24. It downloads one pinned Midday source file if absent, verifies its digest, changes the retry limit in a temporary Git repository and checks the restoration. You get two Markdown reports in the printed folder.
 
-With approved function replay, Bugsy can run an exported async retry wrapper with a synthetic operation. It counts actual calls on immediate success, one failure, and persistent failure. A virtual timer advances waits without contacting the provider. Run `node bin/review.mjs . --compare-parent` to compare a policy change. The [six-project evidence](../RETRY-REPORT.md) separates incomplete bindings and policy differences from confirmed regressions.
+With approved function replay, Bugsy can run an exported async retry wrapper with a synthetic operation. It counts actual calls on immediate success, one failure, and persistent failure. A virtual timer advances waits without contacting the provider. Run `node bin/review.mjs . --compare-parent` to compare a policy change. The [six-project evidence](reports/RETRY-REPORT.md) separates incomplete bindings and policy differences from confirmed regressions.
 
 ### Why did a test stay unknown?
 
-An isolated example may depend on project constants, libraries, browser state or data prepared by a test fixture. The runner can include up to 80 more direct imports beyond its regular 600-file sample. A referenced module can be up to 384 KB within the 24 MB total. Missing inputs remain unverified. See [same-input results and separate dependency expansion](../DEPENDENCY-REPORT.md).
+An isolated example may depend on project constants, libraries, browser state or data prepared by a test fixture. The runner can include up to 80 more direct imports beyond its regular 600-file sample. A referenced module can be up to 384 KB within the 24 MB total. Missing inputs remain unverified. See [same-input results and separate dependency expansion](reports/DEPENDENCY-REPORT.md).
 
 ### Which customers would see the change?
 
-A support widget can return the right answer at noon and the wrong answer an hour before closing. Run `node bin/review.mjs . --compare-parent` from a local Git checkout with its tests. For supported synchronous examples, Bugsy replays the clock set by the test and reports the UTC weekday and time of each changed result. It also checks selected return fields, list lengths and contents. The [controlled regression](../SCENARIO-REPORT.md) shows the change, its reversal and the matched source revisions.
+A support widget can return the right answer at noon and the wrong answer an hour before closing. Run `node bin/review.mjs . --compare-parent` from a local Git checkout with its tests. For supported synchronous examples, Bugsy replays the clock set by the test and reports the UTC weekday and time of each changed result. It also checks selected return fields, list lengths and contents. The [controlled regression](reports/SCENARIO-REPORT.md) shows the change, its reversal and the matched source revisions.
 
 ### Did the example run with the right settings?
 
-Bugsy can replay literal configuration calls from the same test before running its assertion. It uses a fresh module for each example. If an isolated mismatch depends on a detected mock or asynchronous setup, the report shows which fixture to restore and keeps it out of defect counts. See the [paired results and limitations](../CONTEXT-REPORT.md). This checks a subset of local examples. It does not run the full project test harness.
+Bugsy can replay literal configuration calls from the same test before running its assertion. It uses a fresh module for each example. If an isolated mismatch depends on a detected mock or asynchronous setup, the report shows which fixture to restore and keeps it out of defect counts. See the [paired results and limitations](reports/CONTEXT-REPORT.md). This checks a subset of local examples. It does not run the full project test harness.
 
 ### Did the change actually fix the customer example?
 
 Ask your agent to **review this local Git folder, compare current examples with the parent revision, and show the most important changed result, the evidence and a retest.** Approve isolated replay when you want code to run. In this preview, use `review_saas_product` with `source_type: "folder"`, the absolute folder in `source`, `replay_examples: "functions"` and `compare_parent: true`. The CLI equivalent is `node bin/review.mjs . --compare-parent`.
 
-Bugsy reads HEAD^ and the working folder. Current assertions run against both. Only shared assertions in changed source files with a result on each side can show a recovery or regression. Missing setup, inputs outside the sample, and unsupported dependencies can leave gaps. No checkout or edits required. See the [Midday reproduction](../REVISION-REPORT.md) and [20-project sample](../APPLICATION-REPORT.md).
+Bugsy reads HEAD^ and the working folder. Current assertions run against both. Only shared assertions in changed source files with a result on each side can show a recovery or regression. Missing setup, inputs outside the sample, and unsupported dependencies can leave gaps. No checkout or edits required. See the [Midday reproduction](reports/REVISION-REPORT.md) and [20-project sample](reports/APPLICATION-REPORT.md).
 
 An explicitly authorized staging journey also records which same-origin responses failed and where an expected message appeared. If a write failed, verify the receipt before treating the message as proof. The journey can change staging data. Use disposable data. The recorder adds no requests. It excludes paths, bodies and cookies from its own report. Review ordinary journey URLs and screenshots separately before sharing.
 
 ## Project benchmarks and setup
 
-[Original control execution and ten unseen SaaS projects](../CATALOG-REPORT.md). Isolated output comparisons are separate from completed catalog controls. A missing browser API can affect both agreement and disagreement.
+[Original control execution and ten unseen SaaS projects](reports/CATALOG-REPORT.md). Isolated output comparisons are separate from completed catalog controls. A missing browser API can affect both agreement and disagreement.
 
-[Executable benchmark on 14 repositories](../RUNTIME.md) · Run `node bin/review.mjs . --functions` or use `review_saas_product` with `replay_examples: "functions"` after approval for isolated calls only. All counts exclude static links and models.
+[Executable benchmark on 14 repositories](reports/RUNTIME.md) · Run `node bin/review.mjs . --functions` or use `review_saas_product` with `replay_examples: "functions"` after approval for isolated calls only. All counts exclude static links and models.
 
-Review a local project with `node bin/review.mjs . --replay-examples` or replace the dot with a GitHub URL. In MCP, ask “Review this project and replay supported examples offline. Show me the first mismatch and the evidence.” Approve replay before enabling `replay_examples`. The report separates fixed catalog models, static project checks, isolated calls and offline native fields. [See the 14-project benchmark and limitations](../AUTOMATIC.md).
+Review a local project with `node bin/review.mjs . --replay-examples` or replace the dot with a GitHub URL. In MCP, ask “Review this project and replay supported examples offline. Show me the first mismatch and the evidence.” Approve replay before enabling `replay_examples`. The report separates fixed catalog models, static project checks, isolated calls and offline native fields. [See the 14-project benchmark and limitations](reports/AUTOMATIC.md).
 
 Mr Bugsy runs locally as an MCP server. The package and client identifier remain <code>saas-audit-mcp</code> so existing connections keep working.
 
-The [competitive evidence](../COMPETITIVE.md) records where specialist QA and security products go deeper. The [defensive security research](../SECURITY_RESEARCH.md) and [product/FDE research](../PRODUCT_FDE_RESEARCH.md) explain the review questions and their sources. The [100-launch benchmark manifest](../benchmarks/product-hunt-100-manifest.json) fixes the final public test sample before results are collected.
+The [competitive evidence](research/COMPETITIVE.md) records where specialist QA and security products go deeper. The [defensive security research](research/SECURITY_RESEARCH.md) and [product/FDE research](research/PRODUCT_FDE_RESEARCH.md) explain the review questions and their sources. The [100-launch benchmark manifest](../benchmarks/product-hunt-100-manifest.json) fixes the final public test sample before results are collected.
 
-The [controlled fixture benchmark](../BENCHMARK.md), [changelog](../CHANGELOG.md), and [security policy](../SECURITY.md) document what has and has not been verified.
+The [controlled fixture benchmark](reports/BENCHMARK.md), [changelog](../CHANGELOG.md), and [security policy](../SECURITY.md) document what has and has not been verified.
 
 Mr Bugsy is a local MCP server that acts as an FDE, product engineer, and defensive security reviewer for an AI-built SaaS. It accepts a local folder, public GitHub repository, or hosted website plus a product brief. It returns prioritized evidence, separate professional reviews, implementation plans, and explicit test status for each user workflow.
 
 Requires Node 20+. Run `npm install` in this folder. Git is required for GitHub imports. Chrome or Edge is required for browser journeys; set `MCP_BROWSER_PATH` if it is not in a standard location.
 
-[Try the first-use study](../TRIAL.md) and report a useful finding or setup problem.
+[Try the first-use study](guides/TRIAL.md) and report a useful finding or setup problem.
 
 ## Start with one request
 
 > Review this project for launch. Show me the biggest customer issue first, the proof, the smallest fix and how to verify it. Cover security, reliability and product experience. Ask before executing code or making changes.
 
-[Run the browser proof](https://mr-bugsy.vercel.app/demo/#proof) or [get a plain-language local report](../FOUNDER.md). Node 20+ for read-only reviews. Node 24+ for contract execution.
+[Run the browser proof](https://mr-bugsy.vercel.app/demo/#proof) or [get a plain-language local report](guides/FOUNDER.md). Node 20+ for read-only reviews. Node 24+ for contract execution.
 
 ## Specialist workflows
 
 > Use Mr Bugsy to review this folder. Show what blocks release, which checks are missing and the first fix to verify. Stay local and leave my files unchanged.
 
-**Scope** · A passing fixture demonstrates only the supplied checks. Production readiness, uninspected code and real customer outcomes remain unverified. Model simulation, runner execution and caller declarations have different origins. See [evidence and limitations](../VERIFICATION.md).
+**Scope** · A passing fixture demonstrates only the supplied checks. Production readiness, uninspected code and real customer outcomes remain unverified. Model simulation, runner execution and caller declarations have different origins. See [evidence and limitations](guides/VERIFICATION.md).
 
 ## Try a repair with rollback
 
@@ -233,19 +233,19 @@ An invoice reads "sent" while its email is still queued.
 
 > Use Mr Bugsy to compare the original and repaired synthetic fixture. Ask before running the demo.
 
-For your own app, pass **business_rules** and audience **goals** to **review_saas_product**. Inspect **review_business_rules**, save the suite from **generate_regression_tests** and submit the results to **decide_release**. See the [investigation guide](../INVESTIGATION.md) for examples and the adapter contract.
+For your own app, pass **business_rules** and audience **goals** to **review_saas_product**. Inspect **review_business_rules**, save the suite from **generate_regression_tests** and submit the results to **decide_release**. See the [investigation guide](guides/INVESTIGATION.md) for examples and the adapter contract.
 
 ## Compare a release across sessions
 
-Ask your agent to review the same folder and brief before and after an approved change. Tests must carry the revision returned by the review. Ask it to save each run with **record_release** only if you want local history. Then ask **release_history** what improved, which checks regressed, and where evidence disappeared. A deleted file or stale test result cannot by itself close a finding. See the [release workflow](../INVESTIGATION.md#release-history) for storage details and the test command.
+Ask your agent to review the same folder and brief before and after an approved change. Tests must carry the revision returned by the review. Ask it to save each run with **record_release** only if you want local history. Then ask **release_history** what improved, which checks regressed, and where evidence disappeared. A deleted file or stale test result cannot by itself close a finding. See the [release workflow](guides/INVESTIGATION.md#release-history) for storage details and the test command.
 
 ## Would the customer see success too soon?
 
-[Rehearse eight failures](https://mr-bugsy.vercel.app/demo/#rehearse), compare disposable invoice reads and choose a missing example. [Use the MCP to compare receipts, obligations and customer journeys](../REHEARSAL.md).
+[Rehearse eight failures](https://mr-bugsy.vercel.app/demo/#rehearse), compare disposable invoice reads and choose a missing example. [Use the MCP to compare receipts, obligations and customer journeys](guides/REHEARSAL.md).
 
 ## What changed for customers?
 
-Ask Mr Bugsy to rewind a Git project and show the first example that changed. [Try the replay](https://mr-bugsy.vercel.app/demo/#rewind) or [inspect evidence and limitations](../REWIND.md).
+Ask Mr Bugsy to rewind a Git project and show the first example that changed. [Try the replay](https://mr-bugsy.vercel.app/demo/#rewind) or [inspect evidence and limitations](guides/REWIND.md).
 
 ## Try the offline demo
 

@@ -53,5 +53,5 @@ for(const [offset,title] of batches){
 }
 lines.push('Zero linked examples means no usable evidence. This includes projects with unsupported languages or no compatible assertions. The denominator excludes unlinked and unsupported tests. The guest uses pinned library versions that may differ from those in the original projects.','', 'Run `node scripts/compare42.mjs'+(final?' --tuned':'')+'` to recompute these counts from the saved paired results.','')
 if(capture)writeFileSync(file,gzipSync(JSON.stringify(pairs)))
-writeFileSync(final?'FUNCTIONAL-43.md':'FUNCTIONAL-42.md',lines.join('\n'))
+writeFileSync(final?'docs/reports/FUNCTIONAL-43.md':'docs/reports/FUNCTIONAL-42.md',lines.join('\n'))
 console.log(lines.filter(s=>s.startsWith('| [')||s.startsWith('| Total')).map(s=>s.replace(/\]\(.*?\)/,']')).join('\n'))

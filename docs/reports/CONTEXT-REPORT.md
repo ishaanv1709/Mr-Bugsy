@@ -12,7 +12,7 @@ The candidate engine, sampler and two new project revisions were pinned in f2348
 
 ## Reading the changes
 
-The first three rows are development examples. The last two are held out. A comparison requires a returned result. Static links and reconstructed browser fields are excluded. A configuration call changes the input identity. The [case log](benchmarks/context23-delta.json) records these replacements by test location separately from exact-ID recoveries. Old results now unknown counts only identical IDs. A missing case is never a pass.
+The first three rows are development examples. The last two are held out. A comparison requires a returned result. Static links and reconstructed browser fields are excluded. A configuration call changes the input identity. The [case log](../../benchmarks/context23-delta.json) records these replacements by test location separately from exact-ID recoveries. Old results now unknown counts only identical IDs. A missing case is never a pass.
 
 ## Setup and evidence
 
@@ -46,7 +46,7 @@ The first three rows are development examples. The last two are held out. A comp
 
 ## Separate verification after the frozen run
 
-Five Actual Budget examples set a display preference through a separate workspace import. Previously the functions calculated their results under the default preference. After replaying setNumberFormat on the shared dependency, all five agreed with their own tests at lines 43, 65, 137, 138 and 140 in components/budget/util.test.ts. No app code was modified. This follow-up used the same source digest. It is excluded from the frozen table. Run node scripts/context-cohort.mjs --verify-settings to check it. See the [full follow-up record](benchmarks/context23-settings.json).
+Five Actual Budget examples set a display preference through a separate workspace import. Previously the functions calculated their results under the default preference. After replaying setNumberFormat on the shared dependency, all five agreed with their own tests at lines 43, 65, 137, 138 and 140 in components/budget/util.test.ts. No app code was modified. This follow-up used the same source digest. It is excluded from the frozen table. Run node scripts/context-cohort.mjs --verify-settings to check it. See the [full follow-up record](../../benchmarks/context23-settings.json).
 
 ## Limits
 

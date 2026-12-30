@@ -83,4 +83,4 @@ const text=['# Mr Bugsy functional replay audit','',
 '## Scope and reproduction','',
 'These measurements use the packaged function replay engine with a common installed dependency tree. Samples favor test pairs and include at most 600 files. No full applications were booted. The runner excludes generated checks, the original 60-control catalog and browser sessions. Unknown counts cover linked examples only. An agreement does not guarantee that the app is correct.','',
 'From the checkout with dependencies installed, set BUGSY_SAMPLES to a fresh temporary directory and BUGSY_PREVIOUS and BUGSY_CURRENT to the extracted preview.10 and preview.12 roots. Run python scripts/final28-sample.py --holdout37 and node scripts/holdout33.mjs --holdout37. Set VERIFY_37 to that sample directory for optional digest verification. Run node scripts/audit37.mjs to audit the compressed receipts. The two earlier runs use --holdout35 with preview.10 and preview.11, then --repair35 with preview.12 on the same cache.','']
-writeFileSync('FUNCTIONAL-AUDIT.md',text.join('\n'))
+writeFileSync('docs/reports/FUNCTIONAL-AUDIT.md',text.join('\n'))

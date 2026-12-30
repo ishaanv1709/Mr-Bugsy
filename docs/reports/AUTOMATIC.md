@@ -25,7 +25,7 @@ The 60-control column counts candidate models in 0.18.0 and this revision. Neith
 
 551 resolved static checks, 1 difference, 23 unresolved. 594 isolated comparisons across 6 repositories, 6 differences and 320 unknown. 19 offline field checks, 0 conflicting length limits. 0 fields unavailable.
 
-0.18.0 already linked 784 candidate assertions and supported trusted local execution. The new isolated replay and project connection engines were absent. The [first run](benchmarks/automatic-19-frozen.json) and [tuned results](benchmarks/automatic-19-results.json) preserve source model counts separately. Static checks reached 13 projects on the first run and 14 after tuning.
+0.18.0 already linked 784 candidate assertions and supported trusted local execution. The new isolated replay and project connection engines were absent. The [first run](../../benchmarks/automatic-19-frozen.json) and [tuned results](../../benchmarks/automatic-19-results.json) preserve source model counts separately. Static checks reached 13 projects on the first run and 14 after tuning.
 
 ## What to fix first
 

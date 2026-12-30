@@ -33,4 +33,4 @@ const report=['# Mr Bugsy • MCP folder replay','',
 'The comparison distinguishes lost coverage from a changed output. Removing or rewriting a test can change the case ID. A lost ID can also mean the project sample changed. The caller supplies the baseline. The MCP does not store prior results itself.','',
 '## Reproduction','',
 'Run node scripts/verify38.mjs to verify all receipts. To rerun the MCP calls, prepare BUGSY_SAMPLES with python scripts/final28-sample.py --holdout37 and point BUGSY_PACKAGE to the extracted preview.13 folder with installed dependencies. Run node scripts/transport38.mjs. The process creates temporary folders under the system temp directory. Run node scripts/git-transport38.mjs for a local Git fixture that maps a test GitHub URL to a disposable repository using only the file protocol. This fixture does not contact GitHub.','']
-writeFileSync('MCP-REPLAY.md',report.join('\n'))
+writeFileSync('docs/reports/MCP-REPLAY.md',report.join('\n'))

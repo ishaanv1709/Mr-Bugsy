@@ -92,5 +92,5 @@ The separate Midday replay used the upstream import tests from e0b6d22af1cd64f76
 Run python scripts/final28-sample.py --fresh. From the project with dependencies installed, set BASELINE_ENTRY to the absolute path of the baseline mcp.js and CANDIDATE_ENTRY to the extracted preview.6 mcp.js. Run node scripts/final28.mjs. Then set CANDIDATE_ENTRY to the extracted preview.7 mcp.js and run node scripts/final28.mjs --followup. Run node scripts/final28-report.mjs to verify the receipts. Use an empty .migration-runs/final28 directory for a fresh run. Existing receipts cache completed pairs. These runs shared the local dependency tree. Time limits can change the number of completed calls.
 `
 writeFileSync('benchmarks/final28-delta.json',JSON.stringify({stats,counts,totals,controlCounts,projects,positive,data},null,2)+'\n')
-writeFileSync('FINAL-COMPARISON.md',report)
+writeFileSync('docs/reports/FINAL-COMPARISON.md',report)
 console.log({stats,counts,totals:Object.fromEntries(totals),controlCounts,positive,projects})

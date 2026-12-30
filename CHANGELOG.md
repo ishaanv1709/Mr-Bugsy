@@ -120,7 +120,7 @@ Read Java, Kotlin and C# sources. Trace registered agent tools to unique definit
 
 ## 0.7.0
 
-Added customer resource and AI tool maps, source-to-screen candidates, business_rules and audience goals, recovery simulations, workflow and manifest comparisons, regression generation and evidence-based release decisions. Run the synthetic proof in Codex with prove_fixture_improvement or locally with npm run proof. See [the guide](INVESTIGATION.md) for limitations.
+Added customer resource and AI tool maps, source-to-screen candidates, business_rules and audience goals, recovery simulations, workflow and manifest comparisons, regression generation and evidence-based release decisions. Run the synthetic proof in Codex with prove_fixture_improvement or locally with npm run proof. See [the guide](docs/guides/INVESTIGATION.md) for limitations.
 
 ## 0.6.2
 

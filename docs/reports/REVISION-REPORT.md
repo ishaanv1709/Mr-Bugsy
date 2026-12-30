@@ -23,7 +23,7 @@ The previous runtime was frozen locally at 255a0ba. The candidate runtime and th
 | [strapi/strapi](https://github.com/strapi/strapi/tree/15cf6daf166463b0b59692b249c02fde0bb02326) | 59 → 76 | 17 | 0 | 0 | 2 | 32 → 41 | 1 → 1 |
 | [actualbudget/actual](https://github.com/actualbudget/actual/tree/079d936af60b3eb696c945b2979de41e2694444a) | 222 → 231 | 9 | 0 | 0 | 9 | 34 → 43 | 1 → 1 |
 
-The [full paired record](benchmarks/paired22-comparison.json) lists lost and changed IDs. Run `python scripts/pair-sample.py --fresh` and `node scripts/paired-cohort.mjs --fresh` from the frozen checkout. For the first run set BUGSY_ENTRY to the absolute mcp.js of the baseline checkout. Unset it for the second. Run `node scripts/compare-paired.mjs` to verify pins and digests.
+The [full paired record](../../benchmarks/paired22-comparison.json) lists lost and changed IDs. Run `python scripts/pair-sample.py --fresh` and `node scripts/paired-cohort.mjs --fresh` from the frozen checkout. For the first run set BUGSY_ENTRY to the absolute mcp.js of the baseline checkout. Unset it for the second. Run `node scripts/compare-paired.mjs` to verify pins and digests.
 
 ### How to interpret disagreements
 

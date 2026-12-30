@@ -38,4 +38,4 @@ for(const r of unseen.rows){
  out.push('')
 }
 out.push('## Reproduce','','Use a checkout containing the frozen runner, Node 24, npm dependencies and Python 3. Run python scripts/sample-projects.py, python scripts/unseen-sample.py, node scripts/catalog-cohort.mjs, node scripts/catalog-cohort.mjs --unseen and node scripts/catalog-report.mjs. The execution files include every fixed-control status and all measured case IDs.','')
-writeFileSync('CATALOG-REPORT.md',out.join('\n'))
+writeFileSync('docs/reports/CATALOG-REPORT.md',out.join('\n'))

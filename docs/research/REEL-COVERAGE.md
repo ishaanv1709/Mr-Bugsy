@@ -1,6 +1,6 @@
 # Seven prelaunch reviews mapped to Mr Bugsy
 
-Use this alongside the [60-control guide](LAUNCH-CONTROLS.md) and [sample report](examples/launch-report.json). For each ID the guide gives a suggested change, an acceptance check, the failure count to collect and the related evidence signals. The report shows actual sample locations, caller outcomes and missing evidence separately.
+Use this alongside the [60-control guide](../../LAUNCH-CONTROLS.md) and [sample report](../../examples/launch-report.json). For each ID the guide gives a suggested change, an acceptance check, the failure count to collect and the related evidence signals. The report shows actual sample locations, caller outcomes and missing evidence separately.
 
 **Scope.** This is a topic map of public captions and speech. Automated transcription may mishear words. The fifth recording continued beyond the two-minute web transcript, so its remaining audio was transcribed separately. The sixth uses music, with the substantive checklist in its written caption. Screen-only details and gated prompts, PDFs and advertised audit packs were not independently verified. No legal or penalty claims are adopted. No attacks or live load tests were performed.
 

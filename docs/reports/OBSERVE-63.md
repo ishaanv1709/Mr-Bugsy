@@ -107,4 +107,4 @@ Authored counts isolated comparisons against existing expectations, including di
 
 Check out v0.23.0 and run `npm ci --ignore-scripts` with Node 24. Install the two release archives separately. For each N in 53, 55, 57, 59, 61 and 63 set BUGSY_UNSEEN to N and BUGSY_FULL to a new folder named bugsy-unseenN inside BUGSY_PARENT. Run `python scripts/full41.py`. Set BUGSY_OUTPUT to an empty results directory. For each version set BUGSY_PACKAGE to its installed saas-audit-mcp directory and run `node scripts/observe63.mjs 53 55 57 59 61 63`. Run `node scripts/report63.mjs` once. Use fresh directories to avoid reusing cached runs. The index digest under each result refers to file content, while revision identifies the upstream commit.
 
-[Explore all rows](https://saas-audit-mcp-demo.vercel.app/demo/#observe) · [Machine-readable results](public-demo/observe63.json)
+[Explore all rows](https://saas-audit-mcp-demo.vercel.app/demo/#observe) · [Machine-readable results](../../public-demo/observe63.json)

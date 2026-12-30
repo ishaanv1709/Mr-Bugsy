@@ -62,5 +62,5 @@ The two Metabase mismatches were comparison errors. JSON serialization dropped u
 Run node scripts/retention-cohort.mjs --preview7 with BUGSY_ENTRY pointing at the extracted MCP and the earlier sample cache present. Generate both tables from saved evidence with node scripts/final28-both.mjs.
 
 `
-writeFileSync('FINAL-COMPARISON.md',intro+readFileSync('FINAL-COMPARISON.md','utf8'))
+writeFileSync('docs/reports/FINAL-COMPARISON.md',intro+readFileSync('docs/reports/FINAL-COMPARISON.md','utf8'))
 console.log({earlyCounts,earlyUnknown,gates,counts,scopes,totalControls})

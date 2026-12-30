@@ -58,5 +58,5 @@ if(followup){
  writeFileSync('public-demo/behavior-proof.json',JSON.stringify({project:sample.project,revision:sample.revision,...proof},null,2)+'\n')
 }
 if(capture)writeFileSync(archive,gzipSync(JSON.stringify(runs)))
-writeFileSync(followup?'BEHAVIOR-FOLLOWUP.md':'BEHAVIOR-RESULTS.md',lines.join('\n').replace('scripts/behavior-report45.mjs',followup?'scripts/behavior-report45.mjs --followup':'scripts/behavior-report45.mjs').replace('Clear BUGSY_PACKAGE',followup?'Set BUGSY_FOLLOWUP to 1. Clear BUGSY_PACKAGE':'Clear BUGSY_PACKAGE').replace('Fresh comparison',followup?'Third group after tuning':'Fresh comparison'))
+writeFileSync(followup?'docs/reports/BEHAVIOR-FOLLOWUP.md':'docs/reports/BEHAVIOR-RESULTS.md',lines.join('\n').replace('scripts/behavior-report45.mjs',followup?'scripts/behavior-report45.mjs --followup':'scripts/behavior-report45.mjs').replace('Clear BUGSY_PACKAGE',followup?'Set BUGSY_FOLLOWUP to 1. Clear BUGSY_PACKAGE':'Clear BUGSY_PACKAGE').replace('Fresh comparison',followup?'Third group after tuning':'Fresh comparison'))
 console.log(lines.filter(x=>x.startsWith('| Total')).join('\n'))

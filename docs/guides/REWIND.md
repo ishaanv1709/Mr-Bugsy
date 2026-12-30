@@ -2,7 +2,7 @@
 
 Ask your agent to **use Mr Bugsy Rewind on this Git project, find the smallest example that changed, show when it changed and ask which result to keep.** Add the customer complaint if you have one. The complaint ranks relevant changes using shared words. It does not establish a cause.
 
-[Replay the shipping example](https://saas-audit-mcp-demo.vercel.app/demo/#rewind) · [Selected upstream fixes](benchmarks/public-replay.json) · [Separate compatibility sample](benchmarks/compatibility17.json)
+[Replay the shipping example](https://saas-audit-mcp-demo.vercel.app/demo/#rewind) · [Selected upstream fixes](../../benchmarks/public-replay.json) · [Separate compatibility sample](../../benchmarks/compatibility17.json)
 
 ## One request
 

@@ -7,7 +7,7 @@ In a disposable copy of [Appwrite Console](https://github.com/appwrite/console/t
 | Wednesday 16:00:00 UTC | true | false |
 | Friday 16:00:00 UTC | true | false |
 
-From the installed checkout with Node 24 and Git, run `npm run demo:expectations`. It verifies two pinned source files, runs a temporary local repo through stdio MCP and the CLI, and writes current.md, checked.md, cli.md and restored.md in the printed directory. [Machine-readable results](benchmarks/expectations-demo.json).
+From the installed checkout with Node 24 and Git, run `npm run demo:expectations`. It verifies two pinned source files, runs a temporary local repo through stdio MCP and the CLI, and writes current.md, checked.md, cli.md and restored.md in the printed directory. [Machine-readable results](../../benchmarks/expectations-demo.json).
 
 ## Did the original ten projects keep their results?
 
@@ -26,11 +26,11 @@ These are repeat measurements on previously seen inputs. The original run used 2
 | [appsmithorg/appsmith](https://github.com/appsmithorg/appsmith/tree/5af68d14a35ae259c2d94c8d8a6ac9e873a5f693) | 114 → 195 | 114 / 114 | 0 | 1 → 1 | 10 → 65 | 1 → 1 |
 | [toeverything/AFFiNE](https://github.com/toeverything/AFFiNE/tree/168c75c38729bb73abfbfbdeee5a1148ff34b978) | 47 → 64 | 47 / 47 | 0 | 0 → 0 | 104 → 121 | 1 → 1 |
 
-881 of the 882 prior comparison IDs returned. The one missing result previously disagreed in Outline’s split-view test. The test needs a click and timer setup, so that example is now unknown. No existing unknown was resolved on its original ID in this run. [Identity ledger](benchmarks/retention-ledger.json).
+881 of the 882 prior comparison IDs returned. The one missing result previously disagreed in Outline’s split-view test. The test needs a click and timer setup, so that example is now unknown. No existing unknown was resolved on its original ID in this run. [Identity ledger](../../benchmarks/retention-ledger.json).
 
 ## Separate platform follow-up
 
-Using the same 600 Outline files, comparison count moved from 295 to 317. 295 of 295 existing comparison IDs returned. 22 returned comparisons included a getter supplied by a test and a boolean assigned in its setup. These cover 18 previously unresolved example identities before distinguishing platform settings. The new IDs include the settings. The full follow-up has 177 unresolved examples. [Raw follow-up](benchmarks/retention-settings.json).
+Using the same 600 Outline files, comparison count moved from 295 to 317. 295 of 295 existing comparison IDs returned. 22 returned comparisons included a getter supplied by a test and a boolean assigned in its setup. These cover 18 previously unresolved example identities before distinguishing platform settings. The new IDs include the settings. The full follow-up has 177 unresolved examples. [Raw follow-up](../../benchmarks/retention-settings.json).
 
 These are selected test assertions, not full suite execution. A changed expectation can be intentional. Review it before changing code. Incomplete imports, fixture setup or a renamed assertion can leave gaps.
 

@@ -36,8 +36,8 @@ Use these links directly. You need no local files. If you cannot browse a source
 - [25 individual results](https://saas-audit-mcp-demo.vercel.app/team-results.json)
 - [Actual assertions](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/replay/team/controls.mjs)
 - [Clean replay runs](https://github.com/ishaanv1709/Mr-Bugsy/actions/workflows/team-replay.yml)
-- [Benchmark methodology and first-run misses](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/BENCHMARK.md)
-- [Competitive positioning](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/COMPETITIVE.md)
+- [Benchmark methodology and first-run misses](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/docs/reports/BENCHMARK.md)
+- [Competitive positioning](https://github.com/ishaanv1709/Mr-Bugsy/blob/main/docs/research/COMPETITIVE.md)
 
 ## Required response
 

@@ -47,5 +47,5 @@ for(let j=0;j<3;j++){
 }
 lines.push('## Reproduce','','Run `node scripts/compare42.mjs`, `node scripts/compare42.mjs --tuned` and `node scripts/release44.mjs` to recount the saved runs. For a new run use a separate empty BUGSY_FULL directory for each group, set BUGSY_UNSEEN to 42 or 43 for the holdouts, and leave it unset for the first group. Run `python scripts/full41.py` then `node scripts/run41.mjs` with Node 24 and dependencies from the lockfile. Timings and runtime setup can affect results.','')
 if(capture)writeFileSync(file,gzipSync(JSON.stringify(holdouts)))
-writeFileSync('FUNCTIONAL-RESULTS.md',lines.join('\n'))
+writeFileSync('docs/reports/FUNCTIONAL-RESULTS.md',lines.join('\n'))
 console.log(lines.filter(l=>l.startsWith('| Total')).join('\n'))

@@ -40,7 +40,7 @@ Source sampling is bounded. The map groups candidate references by shared resour
 
 ## Write a local adapter
 
-Use the packaged [adapter](examples/proof/fixture.mjs) and [app](examples/proof/before/invoice.mjs) as concrete examples. The generator never imports an arbitrary reviewed app. In a trusted test project with Playwright and @axe-core/playwright installed, export these functions from fixture.mjs beside regression.mjs.
+Use the packaged [adapter](../../examples/proof/fixture.mjs) and [app](../../examples/proof/before/invoice.mjs) as concrete examples. The generator never imports an arbitrary reviewed app. In a trusted test project with Playwright and @axe-core/playwright installed, export these functions from fixture.mjs beside regression.mjs.
 
 | Export | Fixture contract |
 | --- | --- |

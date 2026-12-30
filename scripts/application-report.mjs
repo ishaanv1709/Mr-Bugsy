@@ -60,5 +60,5 @@ for(const [idx,{rows,totals:t}] of cohorts.entries()){
  for(const r of rows)if(r.differences.length)report.push('### '+r.project+' discrepancies','',...r.differences.map(x=>'* ['+x.site+']('+source(r,x.site)+') · '+x.symbol+' · '+x.id+' · check the original test harness before attributing this result to the upstream project.'),'')
 }
 report.push('## Reproduction','','Use the source checkout containing these scripts, Node 24 and Python 3. Install the pinned project dependencies with npm ci --ignore-scripts. The Python sampler reads source archives as text. Every project gets its own MCP process. The sampler prioritizes JS and TS test pairs, relevant components and their imports, with a cap of 600 files. The MCP function replay path runs local examples without a network or provider. Dependency versions supplied by Bugsy may differ from upstream. A successful comparison is not an upstream test suite run.','','~~~sh','python scripts/unseen-sample.py','python scripts/application-sample.py','node scripts/application-cohort.mjs','python scripts/application-sample.py --fresh','node scripts/application-cohort.mjs --fresh','node scripts/application-report.mjs','~~~','')
-writeFileSync('APPLICATION-REPORT.md',report.join('\n'))
+writeFileSync('docs/reports/APPLICATION-REPORT.md',report.join('\n'))
 console.log(verified.length,'verified reports')

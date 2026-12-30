@@ -58,6 +58,6 @@ if(fresh){
  lines[lines.length-2]=lines[lines.length-2].replace('helpers-0.22.5','additional-0.22.5').replaceAll('helpers54.mjs','helpers54.mjs --fresh').replaceAll('53','55').replace('candidate55 and candidate54','baseline55 and candidate55')
 }
 if(capture)writeFileSync(archive,gzipSync(JSON.stringify(pairs)))
-writeFileSync(fresh?'FRESH-55.md':'HELPERS-54.md',lines.join('\n'))
+writeFileSync(fresh?'docs/reports/FRESH-55.md':'docs/reports/HELPERS-54.md',lines.join('\n'))
 writeFileSync(fresh?'public-demo/fresh55.json':'public-demo/helpers54.json',JSON.stringify({version:'0.22.5',projects,totals},null,2)+'\n')
 console.log(totals)

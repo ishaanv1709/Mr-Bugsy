@@ -54,6 +54,6 @@ if(fresh){
  if(!order.length)lines.splice(lines.indexOf('## List order'),lines.indexOf('## Recompute')-lines.indexOf('## List order'))
 }
 if(capture)writeFileSync(join(root,archive),gzipSync(JSON.stringify(pairs)))
-writeFileSync(fresh?'FRESH-51.md':'INTERFACE-50.md',lines.join('\n'))
+writeFileSync(fresh?'docs/reports/FRESH-51.md':'docs/reports/INTERFACE-50.md',lines.join('\n'))
 writeFileSync(fresh?'public-demo/fresh51.json':'public-demo/interface50.json',JSON.stringify({version:'0.22.3',projects,totals,order},null,2)+'\n')
 console.log(totals)

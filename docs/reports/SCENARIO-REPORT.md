@@ -9,7 +9,7 @@ We changed [the upstream source](https://github.com/appwrite/console/blob/843f17
 | [Line 37](https://github.com/appwrite/console/blob/843f17e6e0ebe1f6c6ef01efa1ec96ae9bb2f85c/src/routes/(console)/wizard/support/store.test.ts#L37) | Wednesday 16:00:00 UTC | Online | Offline | Online |
 | [Line 113](https://github.com/appwrite/console/blob/843f17e6e0ebe1f6c6ef01efa1ec96ae9bb2f85c/src/routes/(console)/wizard/support/store.test.ts#L113) | Friday 16:00:00 UTC | Online | Offline | Online |
 
-The runner uses the time set in code. The helper sets minutes and seconds to zero even for descriptions that say 16:59. The 17 assertions contain 15 distinct clock and expectation cases. Bugsy previously reduced them to two because the public function takes no arguments. [Before and after evidence](benchmarks/support-hours.json).
+The runner uses the time set in code. The helper sets minutes and seconds to zero even for descriptions that say 16:59. The 17 assertions contain 15 distinct clock and expectation cases. Bugsy previously reduced them to two because the public function takes no arguments. [Before and after evidence](../../benchmarks/support-hours.json).
 
 ## Same-input comparisons
 
@@ -26,7 +26,7 @@ NocoBase and Appwrite informed development. PostHog and Rocket.Chat were pinned 
 
 All 170 earlier comparison IDs returned. Of the 46 additional results, 43 agreed and three disagreed on Rocket.Chat time-zone name expectations. Verify those with the upstream runtime before filing an issue. PostHog had 75 unresolved runtime calls or exceptions and 14 missing dependency or host capabilities. Rocket.Chat had 23 unresolved runtime calls or exceptions and four calls needing browser fixtures. Unknowns are excluded from returned comparisons.
 
-The previous Appwrite clock IDs omit the clock setting and are superseded. See [added, missing and changed IDs](benchmarks/scenario24-delta.json). More discovered examples can also mean more unknowns. A returned comparison is not an original catalog control. A disagreement can result from missing test context. No live apps or external user data were involved.
+The previous Appwrite clock IDs omit the clock setting and are superseded. See [added, missing and changed IDs](../../benchmarks/scenario24-delta.json). More discovered examples can also mean more unknowns. A returned comparison is not an original catalog control. A disagreement can result from missing test context. No live apps or external user data were involved.
 
 ## Reproduce
 

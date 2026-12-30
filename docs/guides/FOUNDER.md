@@ -21,7 +21,7 @@ Node 20+ for review, Git for public GitHub import, Node 24+ only for local contr
 
 The first screen should explain who is affected, the reason for concern and the next acceptance check. Every review separates customer access, service reliability and product experience. Coverage counts refer to proposed connections. Unmatched controls need evidence. Source inspection cannot certify a release. A hypothesis requires a retest. Reports are project-specific and may contain sensitive findings.
 
-Compare the same project and brief. Only keys and sampled revisions are used for the issue history. Disappearing evidence alone cannot close a finding. For independent behavior comparisons, use the [contract runner](CONTRACTS.md). Compare the same cases before and after an approved change. Review the changed file and retain the rollback backup.
+Compare the same project and brief. Only keys and sampled revisions are used for the issue history. Disappearing evidence alone cannot close a finding. For independent behavior comparisons, use the [contract runner](../../CONTRACTS.md). Compare the same cases before and after an approved change. Review the changed file and retain the rollback backup.
 
 ## Find the business decision that changes a repair
 

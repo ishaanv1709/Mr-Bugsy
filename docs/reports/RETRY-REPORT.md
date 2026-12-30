@@ -19,7 +19,7 @@ Mattermost’s chunk loader returns a successful receipt after one transient fai
 
 Midday’s retry helper returns the receipt on the second call after a transient timeout. Persistent failures stop after three attempts. In a disposable copy we lowered the default from two retries to one. Two examples were unchanged, one regressed. Restoring the original default recovered the same example. This is a controlled change to a published helper. It is not a claim about a shipped issue.
 
-[Source-level attempts](benchmarks/async-retry.json) · [Revision comparison](benchmarks/retry-change.json)
+[Source-level attempts](../../benchmarks/async-retry.json) · [Revision comparison](../../benchmarks/retry-change.json)
 
 ## Reproduce
 

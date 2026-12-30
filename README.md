@@ -1,8 +1,11 @@
 <p align="center">
-  <img src="public-demo/mr-bugsy.png" width="128" alt="">
+  <img src="public-demo/brand.webp" width="128" alt="">
 </p>
 <h1 align="center">Mr Bugsy</h1>
 <p align="center"><strong>Pre-launch checks for vibe-coded apps</strong></p>
+<p align="center">
+  <a href="https://www.producthunt.com/products/mr-bugsy"><img src="assets/product-hunt.svg" width="268" height="54" alt="View Mr Bugsy on Product Hunt"></a>
+</p>
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="https://mr-bugsy.vercel.app/demo/">Demo</a> &nbsp;·&nbsp;
@@ -90,7 +93,7 @@ The fix saves the enrollment request, waits for confirmed access before promisin
 - **A change is ready.** “Compare this revision with the previous one. Show me the first customer outcome that changed.”
 - **Time to ship?** “Retest the issue we just fixed. What’s resolved, what’s still open, and would you ship?”
 
-[Browse prompts for all 26 tools](https://mr-bugsy.vercel.app/docs/#prompts) · [Technical reference](docs/reference.md)
+[Browse prompts for all 26 tools](https://mr-bugsy.vercel.app/docs/#prompts) · [Technical reference](docs/reference.md) · [Guides and reports](docs/README.md)
 
 <details>
 <summary>What stays local, and what can Mr Bugsy change?</summary>

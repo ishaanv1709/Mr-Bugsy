@@ -16,7 +16,7 @@ const lines=[
  '| --- | --- | --- | --- | --- |',
  ...failures.map(r=>'| [Line '+r.site.split(':').at(-1)+'](https://github.com/'+proof.project+'/blob/'+proof.revision+'/'+proof.test+'#L'+r.site.split(':').at(-1)+') | '+r.clockUTC+' | Online | Offline | Online |'),
  '',
- 'The runner uses the time set in code. The helper sets minutes and seconds to zero even for descriptions that say 16:59. The 17 assertions contain 15 distinct clock and expectation cases. Bugsy previously reduced them to two because the public function takes no arguments. [Before and after evidence](benchmarks/support-hours.json).',
+ 'The runner uses the time set in code. The helper sets minutes and seconds to zero even for descriptions that say 16:59. The 17 assertions contain 15 distinct clock and expectation cases. Bugsy previously reduced them to two because the public function takes no arguments. [Before and after evidence](../../benchmarks/support-hours.json).',
  '',
  '## Same-input comparisons',
  '',
@@ -53,7 +53,7 @@ for(const batch of ['context23','scenario24']){
  }
 }
 lines.push('','## Interpreting the fresh results','','All 170 earlier comparison IDs returned. Of the 46 additional results, 43 agreed and three disagreed on Rocket.Chat time-zone name expectations. Verify those with the upstream runtime before filing an issue. PostHog had 75 unresolved runtime calls or exceptions and 14 missing dependency or host capabilities. Rocket.Chat had 23 unresolved runtime calls or exceptions and four calls needing browser fixtures. Unknowns are excluded from returned comparisons.')
-lines.push('','The previous Appwrite clock IDs omit the clock setting and are superseded. See [added, missing and changed IDs](benchmarks/scenario24-delta.json). More discovered examples can also mean more unknowns. A returned comparison is not an original catalog control. A disagreement can result from missing test context. No live apps or external user data were involved.','','## Reproduce','','Use Node 24, Git, Python 3 and the locked dependencies. The sample scripts read pinned archives. To reproduce the clock experiment use python scripts/context-sample.py --fresh and node scripts/support-hours.mjs. For the fresh pair use python scripts/scenario-sample.py --fresh. Set BUGSY_ENTRY to the absolute mcp.js of preview.2 and run node scripts/scenario-cohort.mjs --fresh. Unset it and run the same command in the frozen checkout. Omit --fresh to regenerate the earlier project results. Run node scripts/scenario-report.mjs for the paired report.','')
+lines.push('','The previous Appwrite clock IDs omit the clock setting and are superseded. See [added, missing and changed IDs](../../benchmarks/scenario24-delta.json). More discovered examples can also mean more unknowns. A returned comparison is not an original catalog control. A disagreement can result from missing test context. No live apps or external user data were involved.','','## Reproduce','','Use Node 24, Git, Python 3 and the locked dependencies. The sample scripts read pinned archives. To reproduce the clock experiment use python scripts/context-sample.py --fresh and node scripts/support-hours.mjs. For the fresh pair use python scripts/scenario-sample.py --fresh. Set BUGSY_ENTRY to the absolute mcp.js of preview.2 and run node scripts/scenario-cohort.mjs --fresh. Unset it and run the same command in the frozen checkout. Omit --fresh to regenerate the earlier project results. Run node scripts/scenario-report.mjs for the paired report.','')
 writeFileSync('benchmarks/scenario24-delta.json',JSON.stringify(deltas,null,2)+'\n')
-writeFileSync('SCENARIO-REPORT.md',lines.join('\n'))
+writeFileSync('docs/reports/SCENARIO-REPORT.md',lines.join('\n'))
 console.log(lines.filter(l=>l.startsWith('| [')).join('\n'))
